@@ -185,13 +185,13 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <p>谷歌云把算力、存储和 AI 模型租给企业。今年三季度收入 $307 亿，比去年同期翻了一倍多（涨 103%），而且跟去年同一季比，涨幅一季比一季大：</p>
   </div></div>
   <div class="panel"><div class="fig" id="cloud" style="min-height:290px"></div></div>
-  <div class="stat" style="margin-top:14px">
-    <div><b>$111 亿</b><span>三季度云的利润（交税前）</span></div>
-    <div><b>$36.2 <small style="font-size:15px">/ 每 $100</small></b><span>云每收 $100 留下的利润，一年前是 $23.7</span></div>
-    <div><b>$5,140 亿</b><span>6 月底已经签下、还没做完的云订单，约一半预计两年内变成收入</span></div>
-    <div><b>10 亿</b><span>Gemini 应用的用户数（谷歌的 AI 助手）</span></div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="panel"><h3>利润为什么多了两倍</h3><div class="fig" id="cloudPf" style="min-height:300px"></div>
+      <p class="tiny" style="margin:6px 0 0">三季度，交税前。收入翻了一倍，每收 $100 留下的利润又从 $23.7 变成 $36.2，两样一乘，利润从 $35.9 亿变成 $111.2 亿。</p></div>
+    <div class="panel"><h3>已经签下、还没做完的订单</h3><div class="fig" id="cloudBk" style="min-height:300px"></div>
+      <p class="tiny" style="margin:6px 0 0">6 月底的数。一层约等于今年三季度一季的云收入 $307.1 亿，这些订单够做 16 季以上，约一半预计两年内变成收入。</p></div>
   </div>
-  <p style="margin-top:14px">一年前，云一季大约赚 $36 亿（收入 $151.6 亿 × 23.7%），现在是 $111 亿。要补上那 $1,350 亿的差距，云得继续这样长好几年。</p>
+  <p style="margin-top:14px">要补上那 $1,350 亿的差距，云得继续这样长好几年。手里的订单说明需求还在，接下来要看的是它能不能一直保持这么高的利润。</p>
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -225,10 +225,10 @@ document.getElementById('stepBack').addEventListener('click',()=>{try{const K='t
   <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">数据来源</h3>
   <ul>
     <li>股价 $274.96（2026 年 11 月 27 日收盘）、市值 $3.38 万亿、动态市盈率 19.98、过去 12 个月自由现金流 $197 亿：<a href="https://stockanalysis.com/stocks/googl/statistics/">stockanalysis，2026 年 11 月 28 日查看</a></li>
-    <li>Alphabet 2026 年第三季度财报（2026 年 10 月 28 日发布）：各季经营现金流和资本开支、各部门经营利润（搜索等 $392 亿、云 $111 亿、其他新业务亏 $20 亿、共用 AI 研究亏 $77 亿）、全公司经营利润 $406 亿：<a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf">Alphabet 投资者关系</a></li>
+    <li>Alphabet 2026 年第三季度财报（2026 年 10 月 28 日发布）：各季经营现金流和资本开支、各部门经营利润（搜索等 $392 亿、云 $111 亿（一年前 $35.9 亿）、其他新业务亏 $20 亿、共用 AI 研究亏 $77 亿）、全公司经营利润 $406 亿：<a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf">Alphabet 投资者关系</a></li>
     <li>搜索收入 $633.5 亿和各季增速、云收入和各季增速、云利润率、10 月 28 日和 29 日收盘价、上市以来最大单日跌幅、云订单 $5,140 亿、财务长关于基数和汇率的说法、UBS 和 D.A. Davidson 的评论：<a href="https://www.stocktitan.net/articles/alphabet-q3-2026-earnings-google-cloud-doubles-search-slows">StockTitan，2026 年 10 月 28 日</a></li>
     <li>搜索收入市场预期约 $650 亿：<a href="https://investinglive.com/stocks/alphabet-q3-google-cloud-revenue-jumps-103-but-search-and-ad-sales-miss-forecasts/">investingLive</a></li>
-    <li>收入增长 25%、Gemini 应用 10 亿用户、搜索使用量近五年最快：<a href="https://www.bnnbloomberg.ca/business/company-news/2026/10/29/google-misses-wall-street-expectations-alphabet-stock-sinks/">美联社（BNN Bloomberg 转载），2026 年 10 月 29 日</a></li>
+    <li>收入增长 25%、搜索使用量近五年最快：<a href="https://www.bnnbloomberg.ca/business/company-news/2026/10/29/google-misses-wall-street-expectations-alphabet-stock-sinks/">美联社（BNN Bloomberg 转载），2026 年 10 月 29 日</a></li>
     <li>AI 搜索广告不如传统搜索赚钱、2026 年资本开支计划 $1,950 亿到 $2,050 亿、2027 年大幅增加：<a href="https://www.hl.co.uk/shares/share-research/alphabet-q3-results-search-miss-overshadows-cloud-strength">Hargreaves Lansdown，2026 年 10 月 29 日</a></li>
   </ul>
   <p>本页只用于学习理解，不构成任何投资建议。</p>
@@ -302,6 +302,32 @@ const growth=(id,D,fill)=>{const E=document.getElementById(id);RO(E,()=>{
   E.innerHTML=`<svg role="img" aria-label="${D.map(d=>d[0]+' 比去年同一季涨 '+d[1]+'%（$'+d[2].toFixed(1)+' 亿到 $'+d[3].toFixed(1)+' 亿）').join('；')}">${s}</svg>`})};
 growth('srch',[['2026 Q1',19,507.0,604.0],['2026 Q2',17,541.9,632.7],['2026 Q3',12,565.7,633.5]],'var(--sugar)');
 growth('cloud',[['2026 Q1',63,122.6,200.3],['2026 Q2',82,136.2,247.7],['2026 Q3',103,151.6,307.1]],'var(--gg)');
+// 云：一杯 = 一季收入，底层深色 = 其中的利润；两杯同一比例
+{
+  const E=document.getElementById('cloudPf'),D=[['2025 Q3',151.6,35.9,'23.7'],['2026 Q3',307.1,111.2,'36.2']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<380,cw=W/2,bw=Math.min(90,cw*.5),base=H-72,sc=(base-34)/307.1;let s='';
+    D.forEach((d,i)=>{const c=cw*i+cw/2,x=c-bw/2,top=base-d[1]*sc,yp=base-d[2]*sc,sh=cupD(x,x+bw,top,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.12)),id='cp'+i;
+      s+=`<clipPath id="${id}"><path d="${sh}"/></clipPath><g clip-path="url(#${id})"><rect x="${x-2}" y="${top}" width="${bw+4}" height="${yp-top}" fill="var(--gg)" opacity=".35"/><rect class="lay" x="${x-2}" y="${yp}" width="${bw+4}" height="${base-yp+2}" fill="var(--gg)"/></g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
+      s+=`<text x="${c}" y="${(top-10).toFixed(1)}" text-anchor="middle" font-size="${n?12:13}" fill="var(--ink2)">收入 <tspan font-weight="800" fill="var(--ink)">$${d[1].toFixed(1)} 亿</tspan></text>`;
+      s+=`<text x="${c}" y="${((yp+base)/2+5).toFixed(1)}" text-anchor="middle" font-size="${n?12:13}" font-weight="800" fill="var(--ink)">$${d[2].toFixed(1)} 亿</text>`;
+      s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${d[0]}</text><text x="${c}" y="${base+37}" text-anchor="middle" font-size="${n?11.5:12.5}" fill="var(--ggInk)">每 $100 留下 $${d[3]}</text>`;
+    });
+    s+=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    s+=`<g font-size="12" fill="var(--ink2)"><rect x="4" y="${H-12}" width="11" height="11" rx="2" fill="var(--gg)"/><text x="20" y="${H-2}">其中的利润</text><rect x="96" y="${H-12}" width="11" height="11" rx="2" fill="var(--gg)" opacity=".35"/><text x="112" y="${H-2}">花掉的成本</text></g>`;
+    E.innerHTML=`<svg role="img" aria-label="云一季收入从 $151.6 亿到 $307.1 亿，其中利润从 $35.9 亿到 $111.2 亿，每 $100 留下从 $23.7 到 $36.2">${s}</svg>`});
+}
+// 云的未完成订单：一杯 $5,140 亿，每一层 ≈ 一季收入 $307.1 亿
+{
+  const E=document.getElementById('cloudBk');
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<380,bw=Math.min(110,W*.36),top=34,base=H-14,x=Math.max(8,(W-bw-16-(n?96:120))/2),sh=cupD(x,x+bw,top,x+bw*.07,x+bw*.93,base,Math.min(10,bw*.12)),lh=(base-top)*307.1/5140;
+    let g='';for(let k=0,y=base;y>top+.5;k++,y-=lh){const t=Math.max(top,y-lh);g+=`<rect class="lay" style="animation-delay:${(k*.04).toFixed(2)}s" x="${x-2}" y="${t.toFixed(1)}" width="${bw+4}" height="${(y-t-1).toFixed(1)}" fill="var(--gg)" opacity="${k%2?.55:.8}"/>`}
+    let s=`<clipPath id="bk"><path d="${sh}"/></clipPath><g clip-path="url(#bk)">${g}</g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
+    const lx=x+bw+16;
+    s+=`<text x="${lx}" y="${top+16}" font-size="${n?15:17}" font-weight="800" fill="var(--ink)">$5,140 亿</text><text x="${lx}" y="${top+34}" font-size="${n?11.5:12.5}" fill="var(--ink2)">还没做完的订单</text>`;
+    s+=`<line x1="${x+bw+3}" x2="${lx-5}" y1="${base-lh/2}" y2="${base-lh/2-10}" stroke="var(--ink2)"/><text x="${lx}" y="${base-lh/2-6}" font-size="${n?13:14}" font-weight="800" fill="var(--ink)">一层 $307.1 亿</text><text x="${lx}" y="${base-lh/2+12}" font-size="${n?11.5:12.5}" fill="var(--ink2)">≈ 一季的云收入</text>`;
+    E.innerHTML=`<svg role="img" aria-label="云的未完成订单 $5,140 亿，约等于 16 季以上的云收入">${s}</svg>`});
+}
+
 pairs('cash',[['2025 Q4',524,279,['剩 $245 亿']],['2026 Q1',458,357,['剩 $101 亿']],['2026 Q2',391,449,['倒贴 $58 亿','var(--roseInk)']],['2026 Q3',423,514,['倒贴 $91 亿','var(--roseInk)']]],['var(--sugar2)',1,'收进来的现金'],['var(--rose2)',1,'花在机器和机房上'],0,'每季收进来的现金对花在机器和机房上的钱');
 
 }
