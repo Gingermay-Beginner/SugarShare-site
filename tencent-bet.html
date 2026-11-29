@@ -273,7 +273,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="var(--pearlTc)"/><text x="${ml+18}" y="13">国内游戏</text><rect x="${ml+96}" y="2" width="12" height="12" rx="2" fill="var(--tc)"/><text x="${ml+114}" y="13">海外游戏</text></g>`;
     G.forEach((g,i)=>{const c=ml+i*cw+cw/2;
       [[g[1],'var(--pearlTc)',c-bw-gap/2],[g[2],'var(--tc)',c+gap/2]].forEach(([v,C,x])=>{const h=Math.max(2,Math.abs(v)*sc),neg=v<0;
-        if(neg){const sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(4,h/2));s+=`<path d="${sh}" fill="${C}" opacity=".45"/><text x="${x+bw/2}" y="${(zero+h+15).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="800" fill="var(--roseInk)">${v}%</text>`}
+        if(neg){const sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(4,h/2));s+=`<path d="${sh}" fill="${C}" opacity=".45"/>${rim(x,x+bw,zero,3)}<text x="${x+bw/2}" y="${(zero+h+15).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="800" fill="var(--roseInk)">${v}%</text>`}
         else{const y=zero-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,zero,Math.min(7,bw*.14,h/2));s+=`<path d="${sh}" fill="${C}"/>${rim(x,x+bw,y,3)}<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="800" fill="var(--ink)">+${v}%</text>`}});
       s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="${n?11.5:13}" font-weight="700" fill="var(--ink)">${n?g[0].replace('20',''):g[0]}</text>`;
     });
@@ -300,7 +300,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
   const E=document.getElementById('cash'),D=[['2025 年 9 月底',1024],['2025 年 12 月底',1071],['2026 年 6 月底',581.9],['2026 年 9 月底',-137]];
   RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(78,cw*.56),zero=H-(n?96:84),sc=(zero-34)/1071;let s='';
     D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,v=d[1],h=Math.abs(v)*sc,lb=n?d[0].replace(' 年 ','.').replace('2025','25').replace('2026','26').replace(' 月底',' 月底'):d[0];
-      if(v<0){const sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(6,h/2));s+=`<path d="${sh}" fill="var(--rose2)" opacity=".7"/><text x="${c}" y="${(zero+h+17).toFixed(1)}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="800" fill="var(--roseInk)">欠 ¥${-v} 亿</text>`}
+      if(v<0){const sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(6,h/2));s+=`<path d="${sh}" fill="var(--rose2)" opacity=".7"/>${rim(x,x+bw,zero,3)}<text x="${c}" y="${(zero+h+17).toFixed(1)}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="800" fill="var(--roseInk)">欠 ¥${-v} 亿</text>`}
       else{const y=zero-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,zero,Math.min(8,bw*.14,h/2));s+=`<path d="${sh}" fill="var(--sugar2)"/>${rim(x,x+bw,y,3)}<text x="${c}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="800" fill="var(--ink)">¥${v.toLocaleString('en-US')} 亿</text>`}
       s+=`<text x="${c}" y="${H-(n?24:10)}" text-anchor="middle" font-size="${n?11:13}" font-weight="700" fill="var(--ink)">${n?d[0].slice(0,7).replace(' ',''):d[0]}</text>`+(n?`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--ink)">${d[0].slice(7).trim()}</text>`:'');
     });
