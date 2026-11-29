@@ -13,7 +13,7 @@ html{scroll-behavior:smooth}
 /* VOICE everyday learning, calm and premium (糖分 brand)
    IDEA 吸管珍珠 = 几年回本；一次性退税和赔偿金一推一拉
    PICTURE three cups side by side filling layer by layer; every later section has its own drawing
-   COLOUR warm paper ground, cocoa ink, caramel sugar, rose for Meta, mist blue for market
+   COLOUR warm paper ground, cocoa ink, caramel sugar, peach for Meta, mist blue for market
    TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
    LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
 :root{color-scheme:light dark;
@@ -126,8 +126,8 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 @media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
-:root{--pearlMt:light-dark(#C27D86,#D9969E);--mt:light-dark(#D99AA0,#B98389);--mt2:light-dark(#E8BFC3,#8E676B);--mtInk:light-dark(#9E5A62,#E8B3B8);--pearlGg:light-dark(#9C8FC0,#B4A8D6);--pearlMs:light-dark(#9C7F68,#B8997F)}
-.sval.mt{color:var(--mtInk)}.coins.mt i{--c:var(--pearlMt)}
+:root{--pearlMt:light-dark(#CF8C6F,#E0A68C);--mt:light-dark(#E6A98C,#C08670);--mt2:light-dark(#F2CDBC,#7F5E50);--mtInk:light-dark(#94533A,#F0C2AC);--pearlGg:light-dark(#9C8FC0,#B4A8D6);--pearlMs:light-dark(#9C7F68,#B8997F)}
+.sval.mt{color:var(--mtInk)}.sval.ms{color:light-dark(#6E5442,#E3CDBB)}.coins.mt i{--c:var(--pearlMt)}
 </style>
 <header class="tbar"><div><a id="tbBack" href="./index.html#c-meta" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>Meta · 看懂贵不贵</b><span></span></div></header>
 <script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
@@ -194,13 +194,13 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>拿尺子比一比：19 年贵不贵</h2>
   <p>都按明年的预估算，才能放在一起比。</p>
   <div class="straws" id="cmpStraws"></div>
-  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>不增长的公司（尺子）</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlMt);border-radius:50%"></i>Meta</span><span><i style="background:var(--pearlGg);border-radius:50%"></i>谷歌</span><span><i style="background:var(--pearlMs);border-radius:50%"></i>微软</span></div>
+  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>不增长的公司（尺子）</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlMt);border-radius:50%"></i>Meta</span><span><i style="background:var(--pearlGg);border-radius:50%"></i>谷歌</span><span><i style="background:var(--pearlMs);border-radius:50%"></i>微软</span><span><i style="background:var(--pearlNv);border-radius:50%"></i>英伟达</span></div>
   <div class="grid2" style="margin-top:26px">
     <div>
       <h3>比尺子多约 8 年</h3>
       <p class="small">一家从明年起利润不涨不跌的公司，大约值 11 年的净赚（为什么是 11 年，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。Meta 要 19 年，多出来的约 8 年，就是大家为「它以后还会长大」多付的钱。</p>
       <h3 style="margin-top:18px">比大盘多约 2 年</h3>
-      <p class="small">大盘按明年预估约 17 年。Meta 比大盘稍慢，又比同样靠广告赚钱的谷歌（约 20 年）和微软（约 24 年）快一点：市场对它的期待比一般公司高，但比这两家低。</p>
+      <p class="small">大盘按明年预估约 17 年。Meta 比大盘稍慢，又比同样靠广告赚钱的谷歌（约 20 年）和微软（约 24 年）快一点：市场对它的期待比一般公司高，但比这两家低。英伟达只要 9 到 10 年。</p>
     </div>
     <div class="panel">
       <div class="tiny" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>倒过来说：每花 100 块，一年赚回几块（按明年预估）</span><span>一格<i style="display:inline-block;width:11px;height:11px;background:var(--surface2);border-radius:2px;margin:0 4px;vertical-align:-1px"></i>= 1 块钱</span></div>
@@ -247,7 +247,7 @@ document.getElementById('stepBack').addEventListener('click',()=>{try{const K='t
     <li>2026 年 4 到 6 月净利润 $158.5 亿、诉讼费用 $24.0 亿、裁员费 $11.8 亿、税率 16%：<a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Second-Quarter-2026-Results/default.aspx">Meta 2026 年第二季度财报，2026 年 7 月 29 日</a></li>
     <li>2026 年 7 到 9 月净利润 $98.6 亿、和解费用 $98.9 亿、去掉和解金每股多赚 $3.57、收入 $646.0 亿（一年前 $512.4 亿）、经营利润 $129.9 亿（一年前 $205.4 亿，去掉和解金 $228.8 亿）、四季度税率预计 15% 到 17%：<a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx">Meta 2026 年第三季度财报，2026 年 10 月 21 日</a></li>
     <li>美股大盘（标普 500）按明年预估约 17.1 年回本：<a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf">FactSet（美国金融数据公司）每周报告，2026 年 11 月 20 日</a></li>
-    <li>谷歌约 20 年、微软约 24 年：见<a href="./googl-payback.html">谷歌 · 看懂贵不贵</a>、<a href="./msft-payback.html">微软 · 看懂贵不贵</a></li>
+    <li>谷歌约 20 年、微软约 24 年、英伟达 9 到 10 年：见<a href="./googl-payback.html">谷歌 · 看懂贵不贵</a>、<a href="./msft-payback.html">微软 · 看懂贵不贵</a>、<a href="./nvda-payback.html">英伟达 · 看懂贵不贵</a></li>
   </ul>
   <p>21 年、20 年、19 年、约 11 年、约 $790 亿、5.2 块、75% 等是根据上述数字的简化计算。本页只用于学习理解，不构成任何投资建议。</p>
 </div></section>
@@ -257,7 +257,7 @@ document.getElementById('stepBack').addEventListener('click',()=>{try{const K='t
 const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
   return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
 const rim=(x0,x1,y,w)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)" stroke-width="${w||3}" stroke-linecap="round"/>`;
-const PC={sp:'var(--pearlSp)',mt:'var(--pearlMt)',hy:'var(--pearlMt)',gg:'var(--pearlGg)',ms:'var(--pearlMs)',ru:'var(--sugar)'};
+const PC={sp:'var(--pearlSp)',mt:'var(--pearlMt)',hy:'var(--pearlMt)',gg:'var(--pearlGg)',ms:'var(--pearlMs)',nv:'var(--pearlNv)',ru:'var(--sugar)'};
 const makeStraws=(HS,SR,MAX)=>{
   HS.innerHTML=SR.map((r,i)=>`<div class="srow"><div class="slab"><b>${r.who}</b><span>${r.how}</span></div><div class="sfig" data-i="${i}"></div><div class="sval ${r.t}">${r.v}<small> 年</small></div></div>`).join('')+'<div class="srow"><div class="slab"></div><div class="sfig axis"></div><div></div></div>';
   const drawHS=()=>{
@@ -281,7 +281,8 @@ makeStraws(document.getElementById('cmpStraws'),[
   {y:17.1,who:'美股大盘',how:'标普 500',t:'sp',v:'17'},
   {y:19.35,who:'Meta',how:'',t:'mt',v:'19'},
   {y:20,who:'谷歌',how:'',t:'gg',v:'20'},
-  {y:23.75,who:'微软',how:'',t:'ms',v:'24'}],25);
+  {y:23.75,who:'微软',how:'',t:'ms',v:'24'},
+  {y:9.5,who:'英伟达',how:'约 9 到 10 年',t:'nv',v:'9–10'}],25);
 
 // 四个季度：每杯 = 一季净赚；1–3 月顶层 = 退税；7–9 月上面浅色 = 没有和解金本来能多出来的（交完税）
 {
