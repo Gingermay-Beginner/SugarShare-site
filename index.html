@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="./index.html"><link rel="alternate" hreflang="en" href="./en/index.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="zh",other="./en/";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end --><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#discX{flex:none;border:0;background:none;color:var(--ink-2);font-size:12px;line-height:1;padding:4px 6px;margin:-4px -6px -4px 0;cursor:pointer}.disc-off .disc{display:none}.disc-foot{max-width:480px;margin:28px auto 0;padding:0 16px;font-size:11px;color:var(--ink-2);text-align:center}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
 </style></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -376,9 +378,13 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 
 
   <!-- ============ MAP ============ -->
-  <section id="v-map" class="wrap">
-    <h1>今天，这些公司在市场上怎么样？</h1>
-    <p class="sub">每一块是一家公司。点一下，看看它是做什么的。</p>
+
+  <!-- ============ LEARN ============ -->
+  <section id="v-learn" class="wrap" hidden>
+    <div id="learnHead"></div>
+    <div class="cards" id="cards"></div>
+    <div id="learnMap" hidden>
+    <p class="sub" style="margin-top:4px">每一块是一家公司。点一下，看看它是做什么的。</p>
     <div class="seg" role="group" aria-label="地图范围">
       <button id="segCn" aria-pressed="true">身边的中国公司</button>
       <button id="segGl" aria-pressed="false">全球熟面孔</button>
@@ -399,12 +405,14 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
       <a class="btn ghost compare-link" href="#compare">公司对比</a>
     </div>
     <div class="tip"><b>小知识：</b>多换几天看看，颜色会变来变去，但方块的大小几乎不动。一天的涨跌像天气，公司本身的样子要慢慢看。带白点的方块可以做成一杯奶茶；做完封口的，方块上会标「看懂」。</div>
+    </div>
   </section>
 
-  <!-- ============ LEARN ============ -->
-  <section id="v-learn" class="wrap" hidden>
-    <div id="learnHead"></div>
-    <div class="cards" id="cards"></div>
+  <!-- ============ KNOW ============ -->
+  <section id="v-know" class="wrap" hidden>
+    <h1>小知识</h1>
+    <p class="sub">不随时间变的方法。每张卡讲一件事，任何一家公司都能用。</p>
+    <div class="know"><a class="kc" href="./discount.html"><b>未来的钱要打个折</b><span>为什么一家公司值它好多年的利润：把以后每年赚的钱折回今天再加起来。</span></a><a class="kc" href="./nvda-check.html"><b>怎么验证这三件事</b><span>把「这个价在赌什么」拆成每季能查的一个数，用三种比法来看。以英伟达为例。</span></a><a class="kc" href="#learn/map"><b>一天的涨跌像天气</b><span>地图上的颜色每天都在变，方块的大小几乎不动。公司本身的样子要慢慢看。</span></a><div class="kc soon"><b>我信不信 <em>在做</em></b><span>看完一家公司，用自己的话写下你信它哪件事、什么情况下不信。在做。</span></div></div>
   </section>
 
   <section id="v-compare" class="wrap" hidden>
@@ -427,15 +435,9 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
     <div class="count" id="count">0<small>颗珍珠</small></div>
     <div class="rules">
       <div class="rule"><b>+3</b>一杯封口看懂</div>
-      <div class="rule"><b>+1</b>陪伴一周</div>
-      <div class="rule"><b>+2</b>下跌那周没拿下来</div>
     </div>
-    <div class="sec-title"><h2>架上的奶茶</h2><span class="sub" id="weekLbl"></span></div>
+    <div class="sec-title"><h2>架上的奶茶</h2></div>
     <div class="holds" id="holds"></div>
-    <div class="tools" style="margin-top:12px">
-      <button class="btn" id="ff1">快进一周（模拟）</button>
-      <button class="btn ghost" id="ff4">快进一个月</button>
-    </div>
     <div class="sec-title"><h2>珍珠从哪里来</h2><button class="linkbtn" id="resetBtn">清空重来</button></div>
     <ul class="log" id="log"></ul>
   </section>
@@ -450,8 +452,8 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 <nav class="bottom" aria-label="主导航">
   <div class="disc" id="disc"><span>仅供学习 · 示例数据，非实时行情 · 不构成任何投资建议</span><button type="button" id="discX" onclick="document.body.classList.add('disc-off');try{localStorage.setItem('sugarshare-disc-off','1')}catch(e){}" aria-label="关闭提示">✕</button></div>
   <div class="tabs">
-    <a href="#map" data-v="map"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="10" height="11" rx="2.5"/><rect x="15" y="3" width="6" height="6" rx="2"/><rect x="15" y="11" width="6" height="10" rx="2"/><rect x="3" y="16" width="10" height="5" rx="2"/></svg>地图</a>
     <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 4.1A8.5 8.5 0 1 0 19.9 13H11z"/><path d="M13 2.1V11h8.9A9 9 0 0 0 13 2.1z"/></svg>图解卡</a>
+    <a href="#know" data-v="know"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z"/><rect x="9" y="19.5" width="6" height="2.5" rx="1.25"/></svg>小知识</a>
     <a href="#jar" data-v="jar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 6.5 15.4 1.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="5.5" width="16" height="3.5" rx="1.75"/><path d="M6 8h12v12a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 20z"/><circle cx="10" cy="18.5" r="1.4" fill="var(--surface)"/><circle cx="14" cy="18.5" r="1.4" fill="var(--surface)"/></svg>奶茶架</a>
   </div>
 </nav>
@@ -1755,7 +1757,7 @@ function renderSearchOut(){
   if(grid)grid.hidden=!!q;
   const clr=$("#coClear");if(clr)clr.hidden=!searchQ;
   const wl=wants.length?`<p class="s-wants">我想喝的：<b>${wants.slice(0,6).map(esc).join("、")}</b>${wants.length>6?" 等":""}</p>`:"";
-  if(!q){box.innerHTML=`<p class="s-hint">试试 ${["tengxun","0700","古茗","nvda"].map(s=>`<button data-try="${s}">${s}</button>`).join("")}</p>${wl}`;return}
+  if(!q){box.innerHTML=wl;return}
   const rs=searchCompanies(q);
   const noCard=rs.filter(it=>!(it.id&&CARDS[it.id])&&it.mkt!=="未上市").length;
   box.innerHTML=`<div class="s-res">${rs.map(searchRow).join("")}${rs.length?"":`<div class="sr none"><p>还没收录「${esc(q)}」。试试换个写法、股票代码或拼音；也可以先点「想喝这杯」记下来。</p>${wantBtn(q)}</div>`}</div>
@@ -1763,12 +1765,16 @@ function renderSearchOut(){
 }
 
 const quizStep={};
+let learnView="cards",learnMkt="hk";try{learnView=localStorage.getItem("sugarshare-lv")||"cards";learnMkt=localStorage.getItem("sugarshare-lm")||"hk"}catch(e){}
+function mktOf(id){const m=CARDS[id].mkt||"";return m.indexOf("美股")===0?"us":m.indexOf("A股")===0?"a":"hk"}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lv],[data-lm]");if(!b)return;if(b.dataset.lv){learnView=b.dataset.lv;try{localStorage.setItem("sugarshare-lv",learnView)}catch(_){}}else{learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}}renderLearnList()});
 function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
-  $("#learnHead").innerHTML=`<h1>像选奶茶一样看公司</h1>${searchBoxHTML()}<div class="tools"><a class="btn ghost compare-link" href="#compare">公司对比</a></div>`;
-  $("#cards").innerHTML=`<div class="list-grid">${CARD_ORDER.map(id=>{const k=CARDS[id];const sc=stepCount(id);
+  $("#learnHead").innerHTML=`<h1>像选奶茶一样看公司</h1>${searchBoxHTML()}<div class="seg" role="group" aria-label="看法"><button data-lv="cards" aria-pressed="${learnView==="cards"}">卡片</button><button data-lv="map" aria-pressed="${learnView==="map"}">地图</button></div>`;
+  const map=learnView==="map";$("#learnMap").hidden=!map;if(map){$("#cards").innerHTML="";drawMap();renderSearchOut();return}
+  $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="市场"><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">港股</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">A 股</button><button data-lm="us" aria-pressed="${learnMkt==="us"}">美股</button></div><div class="list-grid">${CARD_ORDER.filter(id=>mktOf(id)===learnMkt).map(id=>{const k=CARDS[id];const sc=stepCount(id);
     return `<a class="lc" href="#c-${id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
-      <span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"已封口，看懂了":sc?`做到第 ${sc} / 6 步`:"还没开始做"}</span></a>`}).join("")}</div>`;
+      <span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"已封口，看懂了":sc?`做到第 ${sc} / 6 步`:"还没开始做"}</span></a>`}).join("")}</div><div class="tools" style="margin-top:16px"><a class="btn ghost compare-link" href="#compare">公司对比</a></div>`;
   renderSearchOut();
 }
 function quizHTML(id){
@@ -1872,7 +1878,7 @@ $("#compareOptions").addEventListener("change",event=>{
 
 function renderCardDetail(id){
   const k=CARDS[id],c=ALL[id],d=secsDone(id),sg=sugarOf(k),sz=sizeOf(k);
-  $("#learnHead").innerHTML="";$("#tbTitle").textContent=k.name;$("#titleBar .tb-r").innerHTML=SEARCH_IC.replace('class="s-ic"','');
+  $("#learnMap").hidden=true;$("#learnHead").innerHTML="";$("#tbTitle").textContent=k.name;$("#titleBar .tb-r").innerHTML=SEARCH_IC.replace('class="s-ic"','');
   const unit=k.currency||"块";
   $("#cards").innerHTML=`${stepsHTML(id)}<article class="card" id="card-${id}">
     <div class="card-top"><div class="logo" style="background:${logoColor(id)}">${esc(k.name[0])}</div><div><h2 style="margin:0">${esc(k.name)} <span class="tag">${k.mkt}</span></h2><div class="sub">${esc(c.sec)} · 市值${esc(fmtCap(c))}</div></div></div>
@@ -1960,13 +1966,11 @@ function spark(path){const W=84,H=34;const mn=Math.min(...path),mx=Math.max(...p
 function badges(w){return [[4,"一个月"],[12,"一个季度"],[52,"一整年"]].filter(b=>w>=b[0]).map(b=>`<span class="badge">陪了${b[1]}</span>`).join("")}
 function renderJar(){
   drawShelf();
-  $("#weekLbl").textContent=S.week?"已模拟 "+S.week+" 周":"";
   $("#holds").innerHTML=S.items.length?S.items.map(it=>{const c=ALL[it.id];const v=it.path[it.path.length-1];
     return `<div class="hold"><div class="logo" style="background:${logoColor(it.id)}">${esc(c.name[0])}</div>
-      <div class="meta"><b>${esc(c.name)}</b>陪伴 ${it.weeks} 周 · 一路走来${v>=100?"高了":"低了"} ${Math.abs(v-100).toFixed(1)}%</div>${spark(it.path)}
-      <div class="x"><div class="badges">${badges(it.weeks)||"第 4 周会得到第一个徽章"}</div><button class="linkbtn" data-out="${it.id}">拿下来</button></div></div>`}).join("")
+      <div class="meta"><b>${esc(c.name)}</b>${esc(c.sec)}</div>
+      <div class="x"><button class="linkbtn" data-out="${it.id}">拿下来</button></div></div>`}).join("")
     :`<div class="empty">架子上还没有奶茶。<br>去 <a href="#learn" style="color:var(--accent);font-weight:700">图解卡</a> 做完一杯并封口，就能放上来。</div>`;
-  $("#ff1").disabled=$("#ff4").disabled=!S.items.length;
   $("#log").innerHTML=S.log.length?S.log.slice(0,12).map(l=>`<li>${esc(l.t)}${l.n?` <b>+${l.n}</b>`:""}</li>`).join(""):`<li>第一杯封口的时候，第一批珍珠就来了。</li>`;
 }
 function weekStep(){
@@ -1982,7 +1986,6 @@ function weekStep(){
   return got;
 }
 function ff(n){let g=0;for(let i=0;i<n;i++)g+=weekStep();save();renderJar();toast(`过了 ${n} 周，+${g} 颗珍珠`)}
-$("#ff1").onclick=()=>ff(1);$("#ff4").onclick=()=>ff(4);
 $("#holds").addEventListener("click",e=>{const b=e.target.closest("[data-out]");if(!b)return;
   if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="再点一次确认（珍珠不会少，陪伴周数清零）";return}
   const id=b.dataset.out;S.items=S.items.filter(i=>i.id!==id);addLog(ALL[id].name+"拿下来了",0);save();renderJar()});
@@ -1990,14 +1993,15 @@ $("#resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.confirm!=="1"){b
   b.dataset.confirm="";b.textContent="清空重来";S=fresh();save();updateExampleQuotes();renderJar();drawMap();toast("已清空")};
 
 /* ---------------- routing ---------------- */
-const VIEWS=["map","learn","compare","jar"];
+const VIEWS=["learn","know","compare","jar"];
 function show(h){
+  if(h==="map"||h==="learn/map"){learnView="map";h="learn"}else if(h==="learn/cards"){learnView="cards";h="learn"}
   let v=h;learnDetail=null;
   if(h&&h.indexOf("c-")===0&&CARDS[h.slice(2)]){v="learn";learnDetail=h.slice(2)}
-  if(!VIEWS.includes(v))v="map";
+  if(!VIEWS.includes(v))v="learn";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===(v==="compare"?"learn":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  if(v==="map")drawMap();if(v==="learn")renderLearn();if(v==="compare")renderCompare();if(v==="jar")renderJar();
+  if(v==="learn")renderLearn();if(v==="compare")renderCompare();if(v==="jar")renderJar();
   document.body.classList.toggle("in-card",!!learnDetail);
   $("#titleBar").hidden=!learnDetail;
   scrollTo(0,0);
