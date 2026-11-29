@@ -159,7 +159,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-size:.87
 </section>
 
 <section style="text-align:center">
-<a id="stepNext" href="./index.html#c-nvda" style="display:inline-block;margin:0 6px 10px;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">看完了，回到英伟达这杯 →</a>
+<a id="stepNext" href="./index.html#c-nvda" style="display:inline-block;margin:0 6px 10px;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← 回到英伟达这杯</a>
 <a href="./nvda-check.html" style="display:inline-block;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:0 6px 10px">怎么验证这三件事 →</a>
 </section>
 
@@ -268,7 +268,7 @@ document.querySelectorAll("#stance button").forEach(b => b.addEventListener("cli
   $("#saved").textContent = store(S) ? "记下了：「" + b.dataset.s + "」。回到图解卡能看到。" : "你选了「" + b.dataset.s + "」。这台设备没法保存，记在心里也行。";
 }));
 
-// 三步里的第三步：点了「看完了」就记为完成，和估值页的做法一样
+// 三步里的第三步：点了回到这杯的按钮就记为完成，和估值页的做法一样
 $("#stepNext").addEventListener("click", () => { const S = load(); S.steps = S.steps || {}; S.steps.nvda = Object.assign({}, S.steps.nvda, { bet: true }); store(S); });
 
 // 恢复上次的选择
