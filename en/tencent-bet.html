@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../tencent-bet.html"><link rel="alternate" hreflang="en" href="./tencent-bet.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>Tencent · What the price bets on</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}.iwrap{position:relative}.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}.ipop li b{font-weight:700}
+
+html{scroll-behavior:smooth}
+/* VOICE everyday learning, calm and premium (SugarShare brand)
+   IDEA what today’s price assumes: three bets, each shown with cups
+   PICTURE three cups side by side filling layer by layer; every later section has its own drawing
+   COLOUR warm paper ground, cocoa ink, caramel sugar, indigo for Tencent, mist blue for market
+   TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
+   LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:2px;background:var(--surface2);--c:var(--pearlNv)}
+.coins.sp i{--c:var(--pearlSp)}
+.coins i.on{background:var(--c)}
+.coins i.half{background:linear-gradient(90deg,var(--c) var(--f),var(--surface2) var(--f))}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>
+:root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#E6DFEE,#4A4459)}
+.sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
+.lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
+.lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--ink2)}
+.coins.gg i{--c:var(--pearlGg)}
+.snav li.off a,.snav li.off span{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#A79B8F,#7D746B)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,48px);max-width:560px;margin:24px auto 0;align-items:end;text-align:center}
+.need svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.need b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.2}
+.need span{font-size:13.5px;color:var(--ink2);line-height:1.4;display:block}
+.bet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.bet .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:20px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
+.two h4{margin:0 0 6px;font-size:15px}
+.two p{font-size:14px;margin:0}
+.believe{display:grid;gap:10px;margin-top:14px}
+.believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}.stat span{font-size:13.5px;color:var(--ink2)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+:root{--pearlTc:light-dark(#7286B2,#94A6CF);--tc:light-dark(#8E9FC4,#7586AD);--tc2:light-dark(#C9D1E4,#4F5A75);--tcInk:light-dark(#3F4F7A,#C9D3EE)}
+</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-tencent" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>Tencent · What the price bets on</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+<style>.snav{max-width:760px;margin:0 auto;padding:14px 16px 4px}.snav ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}.snav li{border:1.5px solid light-dark(#E2DACD,#403A35);border-radius:10px;background:light-dark(#FFFDF9,#2A2623);text-align:center}.snav li.now{border-color:light-dark(#7A5F4B,#D9BFA8);background:light-dark(#EFE6DC,#3D342D)}.snav a{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#4A423B,#F3EEE6);text-decoration:none}.snav a:focus-visible{outline:2px solid light-dark(#7A5F4B,#D9BFA8);outline-offset:3px;border-radius:8px}@media(max-width:420px){.snav a{padding:7px 4px;font-size:13px}}</style><nav class="snav" aria-label="Three steps for this cup"><ol><li><a href="./index.html#c-tencent">Know the company</a></li><li><a href="./tencent-payback.html">Is it pricey?</a></li><li class=now><a href="./tencent-bet.html" aria-current=page>What the price bets on</a></li></ol></nav>
+
+<section class="band hero"><div class="wrap">
+  <h1>What does the price bet on?</h1>
+  <p class="lead">“<a href="./tencent-payback.html" style="color:var(--accent)">Is it pricey?</a>” found that Tencent takes about 10 years to earn back, shorter than a company whose profit stops growing. This page looks at <b>what people paying today’s price are quietly assuming.</b></p>
+  <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price only needs Tencent to earn about <b class="num">¥244B</b> a year. Next year’s forecast is about <b class="num">¥263B</b>, <b>already about ¥19B more</b>. This price doesn’t ask Tencent to grow; it only asks that profit doesn’t fall.</p>
+  <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or say whether it’s pricey or cheap. It is not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How the profit it needs is worked out</h2>
+  <p><b>The price</b>: at the closing price of HK$352.00 on Nov 27, 2026, buying all of Tencent costs about HK$3.16T, or about ¥2.71T in Chinese yuan (Tencent reports in yuan, so everything below is in yuan).</p>
+  <p><b>The return you want</b>: money invested elsewhere can earn roughly 9% a year over the long run (for why, see the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this ¥2.71T should also bring back 9% a year.</p>
+  <p><b>The profit it needs</b>: ¥2.71T × 9% ≈ <b>¥244B of earnings a year</b>. Next year’s forecast is about ¥263B, which is enough.</p>
+  <p>If it’s enough, why isn’t the price higher? First, look at where Tencent’s money comes from.</p>
+  <div class="panel"><div class="fig" id="seg" style="min-height:360px"></div>
+  <p class="tiny" style="margin:6px 0 0">Revenue for July to September 2026, ¥207.34B in all. Other businesses (¥2.3B) are too thin to draw.</p></div>
+  <p style="margin-top:14px">Games, ads inside WeChat, and WeChat Pay plus cloud: all three legs make money. The market isn’t worried that Tencent doesn’t make money. It’s worried about three things: <b>whether games and ads hold up, whether the money poured into AI comes back, and whether the cash it has spent finds its way back to its pocket.</b></p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--sugar)">1</div><div>
+    <h2>Betting on games and ads: can they hold up?</h2>
+    <p>Games are Tencent’s biggest piece. Compared with the same quarter a year earlier, games in China keep growing, while overseas games have been sliding for the past half year:</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="games" style="min-height:300px"></div></div>
+  <div class="two">
+    <div><h4>What supports it</h4><p>In July to September, ad revenue was ¥43.05B, up 19% from a year earlier, faster than the company as a whole. 1.45 billion people use WeChat every month, so there’s still room for ads.</p></div>
+    <div><h4>What to watch</h4><p>Overseas games fell 9% in July to September (down 4% at constant exchange rates), and the company says it is still dealing with problems inside and outside. Paying members were 250 million, short of the 260 million analysts expected.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--tc)">2</div><div>
+    <h2>Betting on AI: will the money come back?</h2>
+    <p>Tencent says new AI products such as Yuanbao and Hunyuan cost about ¥15.2B in July to September. Without them, its core profit is a full cup:</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="ai" style="min-height:300px"></div></div>
+  <p style="margin-top:14px">In the same quarter it spent ¥81.4B on servers and data centres, compared with ¥13.0B a year earlier. Management says spending will stay high in 2026 and 2027, then come down, and that from 2028 things “will be much better”.</p>
+  <div class="two">
+    <div><h4>Payoffs already visible</h4><p>Cloud revenue grew 35% in July to September. Its office AI assistant WorkBuddy has more than 10 million daily users and over US$500M of revenue a year. Xiaowei, an AI assistant being tested in WeChat with a small group, has about 30 million daily users.</p></div>
+    <div><h4>Not yet visible</h4><p>Yuanbao has done worse than hoped, and the company has cut spending on it. US limits on chip exports may slow the training of stronger models; the company says using models to serve customers is not much affected.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--rose2)">3</div><div>
+    <h2>Betting on cash: will what it spent come back?</h2>
+    <p>Tencent used to hold more cash than it owed (net cash). After so much spending on computing power, by the end of September it owed more than it held. Below the line is the amount owed:</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="cash" style="min-height:280px"></div></div>
+  <p style="margin-top:14px">In July to September, after spending on servers and data centres, free cash flow was −¥69.1B; leaving out money paid in advance for computing power, it was +¥16.9B. Tencent used to spend big on buying back its own shares (about HK$80B in 2025), but bought back only about HK$7B in July to September. Buybacks and dividends can only come back once cash does.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>You don’t have to judge the price, just whether you believe these three things</h2>
+  <div class="believe">
+    <div><i style="background:var(--sugar)">1</i><span>Games in China and ads in WeChat keep earning steadily, and overseas games stop sliding.</span></div>
+    <div><i style="background:var(--tc)">2</i><span>The money poured into AI these two years turns into revenue from cloud, ads and new products, instead of weighing on profit for good.</span></div>
+    <div><i style="background:var(--rose2)">3</i><span>Once the spending peak passes, cash builds up again, and buybacks and dividends come back with it.</span></div>
+  </div>
+  <p style="margin-top:16px">Unlike the big US names, Tencent’s price today doesn’t bet on fast growth. As long as profit doesn’t fall, the price makes sense. If AI keeps costing money without earning any, and profit goes down, then 10 years isn’t cheap either. When you read the news, check which of the three it is about.</p>
+  <p class="tiny">¥244B, ¥263B, ¥19B and similar figures are simplified calculations from public numbers. Next year’s earnings ≈ HK$34.2 × 8.99B shares × 0.856. The 9% is an assumption: at 8%, the profit needed is about ¥217B; at 10%, about ¥271B, close to next year’s forecast.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="text-align:center">
+  <a id="stepBack" href="./index.html#c-tencent" style="display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← Back to the Tencent cup</a>
+</div></section>
+<script>
+document.getElementById('stepBack').addEventListener('click',()=>{try{const K='tangguan-v4',S=JSON.parse(localStorage.getItem(K)||'{}');S.steps=S.steps||{};S.steps.tencent=Object.assign({},S.steps.tencent,{bet:true});localStorage.setItem(K,JSON.stringify(S))}catch(e){}});
+</script>
+<section class="band alt"><div class="wrap foot">
+  <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">Data sources</h3>
+  <ul>
+    <li>Share price HK$352.00 (close on Nov 27, 2026): <a href="https://cn.investing.com/news/stock-market-news/article-3688816">Investing.com (Chinese) Hong Kong market close, Nov 27</a>, <a href="https://www.itiger.com/news/1150582721">Tiger Brokers Hong Kong market wrap, Nov 27, 2026</a> (in Chinese)</li>
+    <li>About 8.99B shares, and a forward P/E of 11.31 at a share price of HK$386.60 on Nov 13: <a href="https://stockanalysis.com/quote/hkg/0700/statistics/">stockanalysis, updated Nov 14, 2026</a></li>
+    <li>HK$100 = ¥85.563: <a href="https://www.xinhuanet.com/fortune/20261119/a4b5c83840da4213ae17baee803f7515/c.html">Xinhua, yuan market rates for Nov 19</a> (in Chinese)</li>
+    <li>July to September 2026: revenue ¥207.34B; value-added services ¥98.33B (domestic games ¥47.6B, up 11%; overseas games ¥18.9B, down 9%; social networks ¥31.8B); ads (marketing services) ¥43.05B, up 19%; fintech and business services ¥63.66B; 1.45 billion WeChat users; 250 million paying members; capital spending ¥81.43B (a year earlier ¥12.98B): <a href="https://m.21jingji.com/article/20261118/herald/1c5d9000ee9ca05e60672109e3b713ad.html">21st Century Business Herald, Nov 18, 2026</a> (in Chinese)</li>
+    <li>Adjusted operating profit ¥68.07B, ¥83.3B without new AI products, cloud up 35%, WorkBuddy, Xiaowei, cuts to Yuanbao, spending staying high in 2026 and 2027 and “much better” from 2028, net debt at end of September: <a href="https://www.huxiu.com/article/4906741.html">Huxiu, Nov 19, 2026</a> (in Chinese)</li>
+    <li>Net debt ¥13.7B at end of September, net cash ¥58.19B at end of June, free cash flow −¥69.1B and +¥16.9B without computing-power prepayments, about HK$7B of buybacks in July to September: <a href="https://www.itiger.com/news/1147473651">Tiger Brokers, Nov 18, 2026</a>, <a href="https://www.epochtimes.com/gb/26/11/18/n14890814.htm">Epoch Times, Nov 18, 2026</a> (in Chinese)</li>
+    <li>Effect of chip export limits, overseas games still dealing with problems: <a href="https://cn.investing.com/news/transcripts/article-93CH-3674774">Investing.com (Chinese) earnings call summary, Nov 18, 2026</a></li>
+    <li>Net cash ¥102.4B at end of September 2025 and ¥107.1B at end of December 2025, about HK$80B of buybacks in 2025, October to December 2025 domestic games up 15% and overseas games up 32%: <a href="https://www.ithome.com/0/930/318.htm">IT Home, Mar 18, 2026</a>, <a href="https://finance.eastmoney.com/a/202603183676094321.html">Eastmoney, Mar 18, 2026</a> (in Chinese)</li>
+    <li>January to March 2026 domestic games up 6% and overseas games up 13%: <a href="https://www.36kr.com/p/3807828491820809">36Kr, May 14, 2026</a>; April to June domestic games up 17% and overseas games down 0.8%: <a href="https://tech.ifeng.com/c/8vX3VeHWYjP">ifeng Tech, Aug 12, 2026</a> (in Chinese)</li>
+  </ul>
+  <p>This page is for learning only and is not investment advice.</p>
+</div></section>
+
+<script>
+{
+const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
+  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
+const rim=(x0,x1,y,w,c)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c||'var(--ink2)'}" stroke-width="${w||3}" stroke-linecap="round"/>`;
+const RO=(el,f)=>new ResizeObserver(f).observe(el);
+
+// Profit needed vs next year's forecast: light top of the forecast cup = the extra
+{
+  const N=document.getElementById('need'),MAX=263,bot=236,k=16/190,Y=v=>bot-190*v/MAX;
+  const mk=(v,lab,sub,extra)=>{const top=Y(v),L=40-(bot-top)*k,R=160+(bot-top)*k,s=cupD(L,R,top,40,160,bot,14),yb=Y(244),id='nd'+(extra?1:0);
+    let g=`<clipPath id="${id}"><path d="${s}"/></clipPath><g clip-path="url(#${id})"><rect class="lay" x="0" y="${yb.toFixed(1)}" width="200" height="${(bot-yb).toFixed(1)}" fill="var(--tc)"/>`;
+    if(extra)g+=`<rect class="lay" style="animation-delay:.3s" x="0" y="${top.toFixed(1)}" width="200" height="${(yb-top).toFixed(1)}" fill="var(--tc2)"/>`;
+    g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
+    if(extra)g+=`<text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">¥244B</text><text x="100" y="${(top-8).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--tcInk)">About ¥19B more</text>`;
+    return `<div><svg viewBox="0 18 200 226" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
+  N.innerHTML=mk(244,'¥244B','Yearly earnings today’s price needs',0)+mk(263,'¥263B','Next year’s forecast earnings',1);
+}
+
+// July–September revenue: one layered cup
+{
+  const E=document.getElementById('seg'),L=[['Fintech & business','WeChat Pay, cloud, etc.',63.66,'var(--sugar2)'],['Ads','Marketing services',43.05,'var(--sugar)'],['Social networks','Memberships, live streams, etc.',31.8,'var(--tc2)'],['Overseas games','',18.9,'var(--tc)'],['Domestic games','',47.6,'var(--pearlTc)']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,bw=Math.min(140,W*.34),x=Math.max(10,(W-bw-18-(n?160:220))/2),top=40,base=H-14,tot=205.04,sc=(base-top)/tot;
+    const sh=cupD(x,x+bw,top,x+bw*.08,x+bw*.92,base,Math.min(10,bw*.12)),lx=x+bw+18,fs=n?11.5:13,fb=n?13.5:15.5;
+    let s=`<clipPath id="sgc"><path d="${sh}"/></clipPath><g clip-path="url(#sgc)">`,y=base,labs='';
+    L.forEach((l,i)=>{const h=l[2]*sc,y0=y-h;s+=`<rect class="lay" style="animation-delay:${(i*.12).toFixed(2)}s" x="${x-2}" y="${y0.toFixed(1)}" width="${bw+4}" height="${(h+.6).toFixed(1)}" fill="${l[3]}"/>`;
+      const ym=y0+h/2;labs+=`<line x1="${x+bw+3}" x2="${lx-6}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="var(--ink2)"/><text x="${lx}" y="${(ym-(l[1]?2:-5)).toFixed(1)}" font-size="${fb}" font-weight="800" fill="var(--ink)">¥${l[2]}B<tspan font-size="${fs}" font-weight="700"> ${l[0]}</tspan></text>`+(l[1]?`<text x="${lx}" y="${(ym+15).toFixed(1)}" font-size="${fs}" fill="var(--ink2)">${l[1]}</text>`:'');y=y0});
+    s+=`</g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}${labs}<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">¥207.34B<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> revenue in one quarter</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="Revenue for July to September 2026, ¥207.34B: ${L.map(l=>l[0]+' ¥'+l[2]+'B').join(', ')}">${s}</svg>`});
+}
+
+// Games growth: two cups per quarter; declines drawn below the line, faded
+{
+  const E=document.getElementById('games'),G=[['2025 Q4',15,32],['2026 Q1',6,13],['2026 Q2',17,-0.8],['2026 Q3',11,-9]];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/G.length,bw=Math.min(54,cw*.36),gap=n?3:6,zero=H-(n?92:78),sc=(zero-62)/32;
+    let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="var(--pearlTc)"/><text x="${ml+18}" y="13">Domestic games</text><rect x="${ml+130}" y="2" width="12" height="12" rx="2" fill="var(--tc)"/><text x="${ml+148}" y="13">Overseas games</text></g>`;
+    G.forEach((g,i)=>{const c=ml+i*cw+cw/2;
+      [[g[1],'var(--pearlTc)',c-bw-gap/2],[g[2],'var(--tc)',c+gap/2]].forEach(([v,C,x])=>{const h=Math.max(2,Math.abs(v)*sc),neg=v<0;
+        if(neg){const sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(4,h/2));s+=`<path d="${sh}" fill="${C}" opacity=".45"/><text x="${x+bw/2}" y="${(zero+h+15).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="800" fill="var(--roseInk)">${v}%</text>`}
+        else{const y=zero-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,zero,Math.min(7,bw*.14,h/2));s+=`<path d="${sh}" fill="${C}"/>${rim(x,x+bw,y,3)}<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="800" fill="var(--ink)">+${v}%</text>`}});
+      s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="${n?11.5:13}" font-weight="700" fill="var(--ink)">${n?g[0].replace('20',''):g[0]}</text>`;
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${zero}" y2="${zero}" stroke="var(--ink)" stroke-width="1.5"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="Games revenue vs the same quarter a year earlier: ${G.map(g=>g[0]+' domestic '+g[1]+'%, overseas '+g[2]+'%').join('; ')}">${s}</svg>`});
+}
+
+// AI: one cup = adjusted operating profit without new AI products; top layer = what the new AI products cost
+{
+  const E=document.getElementById('ai');
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<420,bw=Math.min(120,W*.34),x=Math.max(10,(W-bw-18-(n?120:160))/2),top=34,base=H-14,ch=base-top;
+    const tot=83.3,ai=15.2,hA=ch*ai/tot,yA=top+hA,sh=cupD(x,x+bw,top,x+bw*.07,x+bw*.93,base,Math.min(10,bw*.12));
+    const lx=x+bw+18,fs=n?12:13.5,fb=n?14:16;
+    const lab=(y,v,t,c)=>`<line x1="${x+bw+4}" x2="${lx-6}" y1="${y-7}" y2="${y-7}" stroke="var(--ink2)"/><text x="${lx}" y="${y-2}" font-size="${fb}" font-weight="800" fill="${c||'var(--ink)'}">${v}</text><text x="${lx}" y="${y+16}" font-size="${fs}" fill="var(--ink2)">${t}</text>`;
+    let s=`<clipPath id="aic"><path d="${sh}"/></clipPath><g clip-path="url(#aic)"><rect class="lay" x="${x-2}" y="${yA}" width="${bw+4}" height="${base-yA+2}" fill="var(--tc)"/><rect class="lay" style="animation-delay:.25s" x="${x-2}" y="${top}" width="${bw+4}" height="${hA}" fill="var(--rose2)"/></g>`;
+    s+=`<path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
+    s+=`<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">¥83.3B<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> without new AI products</tspan></text>`;
+    s+=lab(top+hA/2+7,'¥15.2B','Cost of new AI products','var(--roseInk)')+lab((yA+base)/2+4,'¥68.1B','Core profit left');
+    E.innerHTML=`<svg role="img" aria-label="July to September 2026: adjusted operating profit without new AI products was ¥83.3B; new AI products cost about ¥15.2B, leaving ¥68.1B">${s}</svg>`});
+}
+
+// Net cash: above the line = more cash than debt; below = more debt than cash
+{
+  const E=document.getElementById('cash'),D=[['Sep 2025',102.4],['Dec 2025',107.1],['Jun 2026',58.19],['Sep 2026',-13.7]];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(78,cw*.56),zero=H-(n?70:60),sc=(zero-34)/107.1;let s='';
+    D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,v=d[1],h=Math.abs(v)*sc;
+      if(v<0){const sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(6,h/2));s+=`<path d="${sh}" fill="var(--rose2)" opacity=".7"/><text x="${c}" y="${(zero+h+17).toFixed(1)}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="800" fill="var(--roseInk)">Owes ¥${-v}B</text>`}
+      else{const y=zero-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,zero,Math.min(8,bw*.14,h/2));s+=`<path d="${sh}" fill="var(--sugar2)"/>${rim(x,x+bw,y,3)}<text x="${c}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="800" fill="var(--ink)">¥${v}B</text>`}
+      s+=`<text x="${c}" y="${H-10}" text-anchor="middle" font-size="${n?11:13}" font-weight="700" fill="var(--ink)">${d[0]}</text>`;
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${zero}" y2="${zero}" stroke="var(--ink)" stroke-width="1.5"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="Tencent’s net cash: ¥102.4B at end of Sep 2025, ¥107.1B at end of Dec 2025, ¥58.19B at end of Jun 2026, and net debt of ¥13.7B at end of Sep 2026">${s}</svg>`});
+}
+}
+</script>

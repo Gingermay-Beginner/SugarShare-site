@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="./tencent-bet.html"><link rel="alternate" hreflang="en" href="./en/tencent-bet.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="zh",other="./en/";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>腾讯 · 这个价在赌什么</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}.iwrap{position:relative}.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}.ipop li b{font-weight:700}
+
+html{scroll-behavior:smooth}
+/* VOICE everyday learning, calm and premium (糖分 brand)
+   IDEA 吸管珍珠 = 几年回本；一杯利润拆成主业和股票账面涨价两层
+   PICTURE three cups side by side filling layer by layer; every later section has its own drawing
+   COLOUR warm paper ground, cocoa ink, caramel sugar, indigo for Tencent, mist blue for market
+   TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
+   LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:2px;background:var(--surface2);--c:var(--pearlNv)}
+.coins.sp i{--c:var(--pearlSp)}
+.coins i.on{background:var(--c)}
+.coins i.half{background:linear-gradient(90deg,var(--c) var(--f),var(--surface2) var(--f))}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>
+:root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#E6DFEE,#4A4459)}
+.sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
+.lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
+.lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--ink2)}
+.coins.gg i{--c:var(--pearlGg)}
+.snav li.off a,.snav li.off span{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#A79B8F,#7D746B)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,48px);max-width:560px;margin:24px auto 0;align-items:end;text-align:center}
+.need svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.need b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.2}
+.need span{font-size:13.5px;color:var(--ink2);line-height:1.4;display:block}
+.bet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.bet .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:20px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
+.two h4{margin:0 0 6px;font-size:15px}
+.two p{font-size:14px;margin:0}
+.believe{display:grid;gap:10px;margin-top:14px}
+.believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}.stat span{font-size:13.5px;color:var(--ink2)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+:root{--pearlTc:light-dark(#7286B2,#94A6CF);--tc:light-dark(#8E9FC4,#7586AD);--tc2:light-dark(#C9D1E4,#4F5A75);--tcInk:light-dark(#3F4F7A,#C9D3EE)}
+</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-tencent" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>腾讯 · 这个价在赌什么</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+<style>.snav{max-width:760px;margin:0 auto;padding:14px 16px 4px}.snav ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}.snav li{border:1.5px solid light-dark(#E2DACD,#403A35);border-radius:10px;background:light-dark(#FFFDF9,#2A2623);text-align:center}.snav li.now{border-color:light-dark(#7A5F4B,#D9BFA8);background:light-dark(#EFE6DC,#3D342D)}.snav a{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#4A423B,#F3EEE6);text-decoration:none}.snav a:focus-visible{outline:2px solid light-dark(#7A5F4B,#D9BFA8);outline-offset:3px;border-radius:8px}@media(max-width:420px){.snav a{padding:7px 4px;font-size:13px}}</style><nav class="snav" aria-label="这杯的三步"><ol><li><a href="./index.html#c-tencent">看懂公司</a></li><li><a href="./tencent-payback.html">看懂贵不贵</a></li><li class=now><a href="./tencent-bet.html" aria-current=page>这个价在赌什么</a></li></ol></nav>
+
+<section class="band hero"><div class="wrap">
+  <h1>这个价在赌什么？</h1>
+  <p class="lead">「<a href="./tencent-payback.html" style="color:var(--accent)">看懂贵不贵</a>」算出腾讯约 10 年回本，比一家利润不再增长的公司还短。这一页看的是：<b>愿意出今天这个价的人，心里默认了哪几件事。</b></p>
+  <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">今天的价格，只要腾讯每年净赚约 <b class="num">¥2,440 亿</b>；明年的预估是约 <b class="num">¥2,630 亿</b>，<b>已经多出约 ¥190 亿</b>。这个价不要求它长大，只要求利润别往下掉。</p>
+  <p class="tiny" style="text-align:center;margin:10px auto 0">这一页不预测股价，也不说贵或便宜，不构成买卖建议。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>需要的利润是怎么算出来的</h2>
+  <p><b>价格</b>：按 2026 年 11 月 27 日收盘价 HK$352.00，买下整家腾讯约 HK$3.16 万亿，换成人民币约 ¥2.71 万亿（腾讯的财报用人民币，所以下面都用人民币算）。</p>
+  <p><b>你要的回报</b>：钱放在别处投资，长期大约每年能有 9%（为什么，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。所以这 ¥2.71 万亿，也要每年带回 9%。</p>
+  <p><b>需要的利润</b>：¥2.71 万亿 × 9% ≈ <b>每年净赚 ¥2,440 亿</b>。明年的预估是约 ¥2,630 亿，够了。</p>
+  <p>既然够了，为什么价格不更高？先看腾讯的钱是从哪几块赚来的。</p>
+  <div class="panel"><div class="fig" id="seg" style="min-height:360px"></div>
+  <p class="tiny" style="margin:6px 0 0">2026 年 7 到 9 月的收入，一共 ¥2,073.4 亿，其中其他业务 ¥23 亿太薄，没有画出来。</p></div>
+  <p style="margin-top:14px">游戏、微信里的广告、微信支付和云，三条腿都在赚钱。市场担心的不是它不赚钱，而是三件事：<b>游戏和广告还能不能稳住、砸在 AI 上的钱能不能收回来、花出去的现金能不能回到口袋里。</b></p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--sugar)">1</div><div>
+    <h2>赌游戏和广告：能不能稳住</h2>
+    <p>游戏是腾讯最大的一块。跟去年同一季比，国内游戏一直在涨，海外游戏这半年却在往下走：</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="games" style="min-height:300px"></div></div>
+  <div class="two">
+    <div><h4>撑得起的一面</h4><p>7 到 9 月，广告收入 ¥430.5 亿，比去年多 19%，涨得比整家公司快。微信每月有 14.5 亿人在用，广告还有地方放。</p></div>
+    <div><h4>要留心的一面</h4><p>海外游戏 7 到 9 月少了 9%（按不变汇率算少 4%），公司说还在处理内外部的问题。付费会员 2.5 亿，比分析师预期的 2.6 亿少。</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--tc)">2</div><div>
+    <h2>赌 AI：砸下去的钱能不能收回来</h2>
+    <p>腾讯说，7 到 9 月元宝、混元这些 AI 新产品花掉了约 ¥152 亿。不算它们，主业利润是一整杯：</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="ai" style="min-height:300px"></div></div>
+  <p style="margin-top:14px">同一季花在服务器和机房上的钱是 ¥814 亿，一年前是 ¥130 亿。管理层说，2026 到 2027 年会维持在高位，之后往下走，2028 年起「会好很多」。</p>
+  <div class="two">
+    <div><h4>已经看到的回报</h4><p>云收入 7 到 9 月涨了 35%。办公 AI 助手 WorkBuddy 每天有超过 1,000 万人在用，一年下来的收入超过 US$5 亿；微信里正在小范围测试的 AI 助手小微，每天约 3,000 万人用。</p></div>
+    <div><h4>还没看到的</h4><p>元宝的表现不如预期，公司已经削减了投入。美国限制芯片出口，可能拖慢训练更强的模型，公司说对用模型提供服务影响不大。</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--rose2)">3</div><div>
+    <h2>赌现金：花出去的能不能回来</h2>
+    <p>腾讯手上的现金原本比借的钱多（净现金）。买算力花得太多，到 9 月底变成了借的比现金多。水平线下面是欠着的部分：</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="cash" style="min-height:280px"></div></div>
+  <p style="margin-top:14px">7 到 9 月，扣掉花在服务器机房上的钱，自由现金流是 −¥691 亿；不算提前付的买算力的钱，是 +¥169 亿。腾讯以前每年拿出大笔现金回购股票（2025 年约 HK$800 亿），7 到 9 月只回购了约 HK$70 亿。现金回来以后，回购和分红才能回来。</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>你不用判断价格，只用判断这三件事你信不信</h2>
+  <div class="believe">
+    <div><i style="background:var(--sugar)">1</i><span>国内游戏和微信广告继续稳稳地赚，海外游戏不再往下掉。</span></div>
+    <div><i style="background:var(--tc)">2</i><span>这两年砸在 AI 上的钱，以后能变成云、广告和新产品的收入，而不是一直压着利润。</span></div>
+    <div><i style="background:var(--rose2)">3</i><span>花钱高峰过去以后，现金重新多起来，回购和分红也跟着回来。</span></div>
+  </div>
+  <p style="margin-top:16px">跟美股那几家不同，腾讯今天的价格并没有押它大涨。三件事里只要利润别往下掉，价格就说得通；如果 AI 一直只花钱不赚钱，利润往下走，那 10 年也不算便宜。看新闻时，可以对照着看它说的是哪一件。</p>
+  <p class="tiny">¥2,440 亿、¥2,630 亿、¥190 亿等是根据公开数字的简化计算；明年净赚 ≈ HK$34.2 × 89.9 亿股 × 0.856。9% 是假设的，换成 8%，需要的利润约 ¥2,170 亿；换成 10%，约 ¥2,710 亿，跟明年预估差不多。</p>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="text-align:center">
+  <a id="stepBack" href="./index.html#c-tencent" style="display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← 回到腾讯这杯</a>
+</div></section>
+<script>
+document.getElementById('stepBack').addEventListener('click',()=>{try{const K='tangguan-v4',S=JSON.parse(localStorage.getItem(K)||'{}');S.steps=S.steps||{};S.steps.tencent=Object.assign({},S.steps.tencent,{bet:true});localStorage.setItem(K,JSON.stringify(S))}catch(e){}});
+</script>
+<section class="band alt"><div class="wrap foot">
+  <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">数据来源</h3>
+  <ul>
+    <li>股价 HK$352.00（2026 年 11 月 27 日收盘）：<a href="https://cn.investing.com/news/stock-market-news/article-3688816">英为财情「港股收盘(11.27)」</a>、<a href="https://www.itiger.com/news/1150582721">老虎证券港股综述，2026 年 11 月 27 日</a></li>
+    <li>股数约 89.9 亿、11 月 13 日股价 HK$386.60 时的动态市盈率 11.31：<a href="https://stockanalysis.com/quote/hkg/0700/statistics/">stockanalysis，2026 年 11 月 14 日更新</a></li>
+    <li>HK$100 = ¥85.563：<a href="https://www.xinhuanet.com/fortune/20261119/a4b5c83840da4213ae17baee803f7515/c.html">新华网「人民币市场汇价（11 月 19 日）」</a></li>
+    <li>2026 年 7 到 9 月：收入 ¥2,073.4 亿、增值服务 ¥983.3 亿（国内游戏 ¥476 亿涨 11%、海外游戏 ¥189 亿少 9%、社交网络 ¥318 亿）、广告（营销服务）¥430.5 亿涨 19%、金融科技及企业服务 ¥636.6 亿、微信 14.5 亿人、付费会员 2.5 亿、资本开支 ¥814.33 亿（一年前 ¥129.83 亿）：<a href="https://m.21jingji.com/article/20261118/herald/1c5d9000ee9ca05e60672109e3b713ad.html">21 世纪经济报道，2026 年 11 月 18 日</a></li>
+    <li>经调整经营利润 ¥680.7 亿、不算 AI 新产品 ¥833 亿、云涨 35%、WorkBuddy、小微、元宝削减投入、资本开支 2026 到 2027 年维持高位、2028 年起会好很多、9 月底净负债：<a href="https://www.huxiu.com/article/4906741.html">虎嗅，2026 年 11 月 19 日</a></li>
+    <li>9 月底净负债 ¥137 亿、6 月底净现金 ¥581.9 亿、自由现金流 −¥691 亿和不算算力预付款的 +¥169 亿、7 到 9 月回购约 HK$70 亿：<a href="https://www.itiger.com/news/1147473651">老虎证券，2026 年 11 月 18 日</a>、<a href="https://www.epochtimes.com/gb/26/11/18/n14890814.htm">大纪元，2026 年 11 月 18 日</a></li>
+    <li>芯片出口限制的影响、海外游戏还在处理内外部问题：<a href="https://cn.investing.com/news/transcripts/article-93CH-3674774">英为财情电话会摘要，2026 年 11 月 18 日</a></li>
+    <li>2025 年 9 月底净现金 ¥1,024 亿、12 月底 ¥1,071 亿、2025 年回购约 HK$800 亿、2025 年 10 到 12 月国内游戏涨 15% 和海外游戏涨 32%：<a href="https://www.ithome.com/0/930/318.htm">IT 之家，2026 年 3 月 18 日</a>、<a href="https://finance.eastmoney.com/a/202603183676094321.html">东方财富，2026 年 3 月 18 日</a></li>
+    <li>2026 年 1 到 3 月国内游戏涨 6%、海外游戏涨 13%：<a href="https://www.36kr.com/p/3807828491820809">36 氪，2026 年 5 月 14 日</a>；4 到 6 月国内游戏涨 17%、海外游戏少 0.8%：<a href="https://tech.ifeng.com/c/8vX3VeHWYjP">凤凰网科技，2026 年 8 月 12 日</a></li>
+  </ul>
+  <p>本页只用于学习理解，不构成任何投资建议。</p>
+</div></section>
+
+<script>
+{
+const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
+  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
+const rim=(x0,x1,y,w,c)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c||'var(--ink2)'}" stroke-width="${w||3}" stroke-linecap="round"/>`;
+const RO=(el,f)=>new ResizeObserver(f).observe(el);
+
+// 需要的利润 vs 明年预估：预估那杯顶上浅色 = 多出来的
+{
+  const N=document.getElementById('need'),MAX=2630,bot=236,k=16/190,Y=v=>bot-190*v/MAX;
+  const mk=(v,lab,sub,extra)=>{const top=Y(v),L=40-(bot-top)*k,R=160+(bot-top)*k,s=cupD(L,R,top,40,160,bot,14),yb=Y(2440),id='nd'+(extra?1:0);
+    let g=`<clipPath id="${id}"><path d="${s}"/></clipPath><g clip-path="url(#${id})"><rect class="lay" x="0" y="${yb.toFixed(1)}" width="200" height="${(bot-yb).toFixed(1)}" fill="var(--tc)"/>`;
+    if(extra)g+=`<rect class="lay" style="animation-delay:.3s" x="0" y="${top.toFixed(1)}" width="200" height="${(yb-top).toFixed(1)}" fill="var(--tc2)"/>`;
+    g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
+    if(extra)g+=`<text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">¥2,440 亿</text><text x="100" y="${(top-8).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--tcInk)">多出约 ¥190 亿</text>`;
+    return `<div><svg viewBox="0 18 200 226" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
+  N.innerHTML=mk(2440,'¥2,440 亿','今天的价格需要的一年净赚',0)+mk(2630,'¥2,630 亿','明年预估的一年净赚',1);
+}
+
+// 7–9 月收入：一杯分层
+{
+  const E=document.getElementById('seg'),L=[['金融科技及企业服务','微信支付、云等',636.6,'var(--sugar2)'],['广告','营销服务',430.5,'var(--sugar)'],['社交网络','会员、直播等',318,'var(--tc2)'],['海外游戏','',189,'var(--tc)'],['国内游戏','',476,'var(--pearlTc)']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,bw=Math.min(140,W*.34),x=Math.max(10,(W-bw-18-(n?150:200))/2),top=40,base=H-14,tot=2050.4,sc=(base-top)/tot;
+    const sh=cupD(x,x+bw,top,x+bw*.08,x+bw*.92,base,Math.min(10,bw*.12)),lx=x+bw+18,fs=n?11.5:13,fb=n?13.5:15.5;
+    let s=`<clipPath id="sgc"><path d="${sh}"/></clipPath><g clip-path="url(#sgc)">`,y=base,labs='';
+    L.forEach((l,i)=>{const h=l[2]*sc,y0=y-h;s+=`<rect class="lay" style="animation-delay:${(i*.12).toFixed(2)}s" x="${x-2}" y="${y0.toFixed(1)}" width="${bw+4}" height="${(h+.6).toFixed(1)}" fill="${l[3]}"/>`;
+      const ym=y0+h/2;labs+=`<line x1="${x+bw+3}" x2="${lx-6}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="var(--ink2)"/><text x="${lx}" y="${(ym-(l[1]?2:-5)).toFixed(1)}" font-size="${fb}" font-weight="800" fill="var(--ink)">¥${l[2]} 亿<tspan font-size="${fs}" font-weight="700"> ${l[0]}</tspan></text>`+(l[1]?`<text x="${lx}" y="${(ym+15).toFixed(1)}" font-size="${fs}" fill="var(--ink2)">${l[1]}</text>`:'');y=y0});
+    s+=`</g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}${labs}<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">¥2,073.4 亿<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> 一季的收入</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="2026 年 7 到 9 月收入 ¥2,073.4 亿：${L.map(l=>l[0]+' ¥'+l[2]+' 亿').join('，')}">${s}</svg>`});
+}
+
+// 游戏涨幅：每季两杯；跌的画在水平线下，浅色
+{
+  const E=document.getElementById('games'),G=[['2025 Q4',15,32],['2026 Q1',6,13],['2026 Q2',17,-0.8],['2026 Q3',11,-9]];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/G.length,bw=Math.min(54,cw*.36),gap=n?3:6,zero=H-(n?92:78),sc=(zero-62)/32;
+    let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="var(--pearlTc)"/><text x="${ml+18}" y="13">国内游戏</text><rect x="${ml+96}" y="2" width="12" height="12" rx="2" fill="var(--tc)"/><text x="${ml+114}" y="13">海外游戏</text></g>`;
+    G.forEach((g,i)=>{const c=ml+i*cw+cw/2;
+      [[g[1],'var(--pearlTc)',c-bw-gap/2],[g[2],'var(--tc)',c+gap/2]].forEach(([v,C,x])=>{const h=Math.max(2,Math.abs(v)*sc),neg=v<0;
+        if(neg){const sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(4,h/2));s+=`<path d="${sh}" fill="${C}" opacity=".45"/><text x="${x+bw/2}" y="${(zero+h+15).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="800" fill="var(--roseInk)">${v}%</text>`}
+        else{const y=zero-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,zero,Math.min(7,bw*.14,h/2));s+=`<path d="${sh}" fill="${C}"/>${rim(x,x+bw,y,3)}<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="800" fill="var(--ink)">+${v}%</text>`}});
+      s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="${n?11.5:13}" font-weight="700" fill="var(--ink)">${n?g[0].replace('20',''):g[0]}</text>`;
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${zero}" y2="${zero}" stroke="var(--ink)" stroke-width="1.5"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="游戏收入比去年同一季：${G.map(g=>g[0]+' 国内 '+g[1]+'%、海外 '+g[2]+'%').join('；')}">${s}</svg>`});
+}
+
+// AI：一杯 = 不算 AI 新产品的经调整经营利润；顶层浅色 = AI 新产品花掉的
+{
+  const E=document.getElementById('ai');
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<420,bw=Math.min(120,W*.34),x=Math.max(10,(W-bw-18-(n?110:140))/2),top=34,base=H-14,ch=base-top;
+    const tot=833,ai=152,hA=ch*ai/tot,yA=top+hA,sh=cupD(x,x+bw,top,x+bw*.07,x+bw*.93,base,Math.min(10,bw*.12));
+    const lx=x+bw+18,fs=n?12:13.5,fb=n?14:16;
+    const lab=(y,v,t,c)=>`<line x1="${x+bw+4}" x2="${lx-6}" y1="${y-7}" y2="${y-7}" stroke="var(--ink2)"/><text x="${lx}" y="${y-2}" font-size="${fb}" font-weight="800" fill="${c||'var(--ink)'}">${v}</text><text x="${lx}" y="${y+16}" font-size="${fs}" fill="var(--ink2)">${t}</text>`;
+    let s=`<clipPath id="aic"><path d="${sh}"/></clipPath><g clip-path="url(#aic)"><rect class="lay" x="${x-2}" y="${yA}" width="${bw+4}" height="${base-yA+2}" fill="var(--tc)"/><rect class="lay" style="animation-delay:.25s" x="${x-2}" y="${top}" width="${bw+4}" height="${hA}" fill="var(--rose2)"/></g>`;
+    s+=`<path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
+    s+=`<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">¥833 亿<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> 不算 AI 新产品</tspan></text>`;
+    s+=lab(top+hA/2+7,'¥152 亿','AI 新产品花掉的','var(--roseInk)')+lab((yA+base)/2+4,'¥681 亿','剩下的主业利润');
+    E.innerHTML=`<svg role="img" aria-label="2026 年 7 到 9 月，不算 AI 新产品的经调整经营利润 ¥833 亿：AI 新产品花掉约 ¥152 亿，剩下 ¥681 亿">${s}</svg>`});
+}
+
+// 净现金：水平线上 = 现金比借的多；线下 = 借的比现金多
+{
+  const E=document.getElementById('cash'),D=[['2025 年 9 月底',1024],['2025 年 12 月底',1071],['2026 年 6 月底',581.9],['2026 年 9 月底',-137]];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(78,cw*.56),zero=H-(n?96:84),sc=(zero-34)/1071;let s='';
+    D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,v=d[1],h=Math.abs(v)*sc,lb=n?d[0].replace(' 年 ','.').replace('2025','25').replace('2026','26').replace(' 月底',' 月底'):d[0];
+      if(v<0){const sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(6,h/2));s+=`<path d="${sh}" fill="var(--rose2)" opacity=".7"/><text x="${c}" y="${(zero+h+17).toFixed(1)}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="800" fill="var(--roseInk)">欠 ¥${-v} 亿</text>`}
+      else{const y=zero-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,zero,Math.min(8,bw*.14,h/2));s+=`<path d="${sh}" fill="var(--sugar2)"/>${rim(x,x+bw,y,3)}<text x="${c}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="800" fill="var(--ink)">¥${v.toLocaleString('en-US')} 亿</text>`}
+      s+=`<text x="${c}" y="${H-(n?24:10)}" text-anchor="middle" font-size="${n?11:13}" font-weight="700" fill="var(--ink)">${n?d[0].slice(0,7).replace(' ',''):d[0]}</text>`+(n?`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--ink)">${d[0].slice(7).trim()}</text>`:'');
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${zero}" y2="${zero}" stroke="var(--ink)" stroke-width="1.5"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="腾讯的净现金：2025 年 9 月底 ¥1,024 亿，12 月底 ¥1,071 亿，2026 年 6 月底 ¥581.9 亿，9 月底变成净负债 ¥137 亿">${s}</svg>`});
+}
+}
+</script>
