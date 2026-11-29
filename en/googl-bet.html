@@ -221,8 +221,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 </div></section>
 
 <section class="band alt"><div class="wrap" style="text-align:center">
-  <a id="stepBack" href="./index.html#c-googl" style="display:inline-block;margin:0 6px 10px;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← Back to the Google cup</a>
-  <a href="./googl-check.html" style="display:inline-block;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:0 6px 10px">How to check the three bets →</a>
+  <div class="btnpair" style="display:flex;flex-wrap:wrap-reverse;justify-content:center;align-items:center"><a id="stepBack" href="./index.html#c-googl" style="display:inline-block;margin:0 6px 10px;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← Back to the Google cup</a>
+  <a href="./googl-check.html" style="display:inline-block;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none;margin:0 6px 10px">How to check the three bets →</a></div>
+
 </div></section>
 <script>
 document.getElementById('stepBack').addEventListener('click',()=>{try{const K='tangguan-v4',S=JSON.parse(localStorage.getItem(K)||'{}');S.steps=S.steps||{};S.steps.googl=Object.assign({},S.steps.googl,{bet:true});localStorage.setItem(K,JSON.stringify(S))}catch(e){}});
