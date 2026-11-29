@@ -154,7 +154,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>What does the price bet on?</h1>
   <p class="lead">“<a href="./meta-payback.html" style="color:var(--accent)">Is it pricey?</a>” found that Meta takes about 19 years to earn back, about 8 years more than a company that doesn’t grow. This page looks at <b>what people paying today’s price are quietly assuming.</b></p>
   <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
-  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Meta’s profit to grow from next year’s forecast of about <b class="num">$83B</b> to about <b class="num">$145B</b> a year, <b>about 75% more</b>, and to stay there year after year.</p>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Meta’s profit to grow from analysts’ forecast for next year of about <b class="num">$83B</b> to about <b class="num">$145B</b> a year, <b>about 75% more</b>, and to stay there year after year.</p>
   <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or say whether it’s pricey or cheap. It is not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
 </div></section>
 
@@ -162,7 +162,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>How the profit it needs is worked out</h2>
   <p><b>Price</b>: at the closing price of $628.96 on Nov 27, 2026, buying all of Meta costs about $1.61T.</p>
   <p><b>The return you want</b>: money invested elsewhere can earn about 9% a year over the long run (to see why, read the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this $1.61T should also bring back 9% a year.</p>
-  <p><b>Profit needed</b>: $1.61T × 9% ≈ <b>$145B earned a year</b>. Next year’s forecast is about $83B, about $62B short.</p>
+  <p><b>Profit needed</b>: $1.61T × 9% ≈ <b>$145B earned a year</b>. Analysts’ forecast for next year is about $83B, about $62B short.</p>
   <p>Where would the missing part come from? First, look at who earns Meta’s profit today.</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:330px"></div>
   <p class="tiny" style="margin:6px 0 0">Operating income before tax, July to September 2026. “Apps” means Facebook, Instagram, WhatsApp and Messenger, and the $9.89B settlement is counted here too. Reality Labs makes VR headsets and AI glasses and keeps losing money. Subtract one from the other and you get the whole company’s $12.99B.</p></div>
@@ -243,7 +243,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mtInk)">About</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--mtInk)">$62B short</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$83B</text>`;
     return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(830,'$83B','Next year’s forecast earnings',0)+mk(1450,'$145B','Yearly earnings today’s price needs',1);
+  N.innerHTML=mk(830,'$83B','Next year’s earnings, analysts’ forecast',0)+mk(1450,'$145B','Yearly earnings today’s price needs',1);
 }
 
 // 7–9 月：应用在水平线上，Reality Labs 的亏损沿同一杯身延续到线下

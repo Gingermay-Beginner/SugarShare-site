@@ -151,7 +151,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>What is this price betting on?</h1>
   <p class="lead">On “<a href="./googl-payback.html" style="color:var(--accent)">Is it pricey?</a>”, we found Google takes about 20 years to earn back its price, about 9 years more than a company that doesn’t grow. This page asks: <b>what do people paying today’s price quietly assume?</b></p>
   <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
-  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Google’s profit to grow from about  <b class="num">$169B</b>, next year’s forecast, to about  <b class="num">$304B</b>，<b>roughly 80% more</b>, and to keep that up every year after.</p>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Google’s profit to grow from about  <b class="num">$169B</b>, analysts’ forecast for next year, to about  <b class="num">$304B</b>，<b>roughly 80% more</b>, and to keep that up every year after.</p>
   <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or call it pricey or cheap. It’s not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
 </div></section>
 
@@ -159,7 +159,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>How the profit it needs is worked out</h2>
   <p><b>Price</b>: at the Nov 27, 2026 closing price of $274.96, buying all of Google costs about $3.38T.</p>
   <p><b>The return you want</b>: money invested elsewhere can earn roughly 9% a year over the long run (to see why, read the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this $3.38T also needs to bring back 9% a year.</p>
-  <p><b>The profit it needs</b>: $3.38T × 9% ≈  <b>$304B of earnings a year</b>. Next year’s forecast is about $169B, so it’s about $135B short.</p>
+  <p><b>The profit it needs</b>: $3.38T × 9% ≈  <b>$304B of earnings a year</b>. Analysts’ forecast for next year is about $169B, so it’s about $135B short.</p>
   <p>Where could the missing piece come from? First, look at which parts of Google earn its profit today.</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:330px"></div>
   <p class="tiny" style="margin:6px 0 0">Q3 this year, before tax. “Search etc.” is the Google Services segment in the financial report, covering Search, YouTube, Android, subscriptions and more. The two money-losing parts are shared AI research costs and other new businesses such as Waymo self-driving cars. The two businesses’ $50.3B minus the $9.7B lost gives the whole company’s operating income of $40.6B.</p></div>
@@ -245,7 +245,7 @@ const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);co
 const rim=(x0,x1,y,w,c)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c||'var(--ink2)'}" stroke-width="${w||3}" stroke-linecap="round"/>`;
 const RO=(el,f)=>new ResizeObserver(f).observe(el);
 
-// two cups: next year’s forecast vs what the price needs (light = hasn’t happened yet)
+// two cups: analysts’ forecast for next year vs what the price needs (light = hasn’t happened yet)
 {
   // both cups on one scale: the right cup’s bottom layer matches the left cup ($169B); the light layer on top hasn’t been earned yet
   const N=document.getElementById('need'),MAX=3040,bot=236,k=16/190,Y=v=>bot-190*v/MAX;
@@ -255,7 +255,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ggInk)">Still short about</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ggInk)">$135B</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$169B</text>`;
     return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}"><rect x="-12" y="30" width="1" height="1" fill="none"/>${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(1690,'$169B','Next year’s forecast earnings',0)+mk(3040,'$304B','Yearly earnings today’s price needs',1);
+  N.innerHTML=mk(1690,'$169B','Next year’s earnings, analysts’ forecast',0)+mk(3040,'$304B','Yearly earnings today’s price needs',1);
 }
 
 // Q3 profit by segment: one cup, cloud and search above the line, the two losses continuing below it

@@ -155,7 +155,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>What does the price bet on?</h1>
   <p class="lead">“<a href="./msft-payback.html" style="color:var(--accent)">Is it pricey?</a>” found that Microsoft takes about 24 years to earn back, about 13 years more than a company that doesn’t grow. This page looks at <b>what people paying today’s price are quietly assuming.</b></p>
   <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
-  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Microsoft’s profit to grow from next year’s forecast of about <b class="num">$154B</b> to about <b class="num">$329B</b> a year, <b>more than double</b>, and to stay there year after year.</p>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Microsoft’s profit to grow from analysts’ forecast for next year of about <b class="num">$154B</b> to about <b class="num">$329B</b> a year, <b>more than double</b>, and to stay there year after year.</p>
   <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or say whether it’s pricey or cheap. It is not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
 </div></section>
 
@@ -163,7 +163,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>How the profit it needs is worked out</h2>
   <p><b>Price</b>: at the closing price of $492.85 on Nov 27, 2026, buying all of Microsoft costs about $3.66T.</p>
   <p><b>The return you want</b>: money invested elsewhere can earn about 9% a year over the long run (to see why, read the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this $3.66T should also bring back 9% a year.</p>
-  <p><b>Profit needed</b>: $3.66T × 9% ≈ <b>$329B earned a year</b>. Next year’s forecast is about $154B, about $175B short.</p>
+  <p><b>Profit needed</b>: $3.66T × 9% ≈ <b>$329B earned a year</b>. Analysts’ forecast for next year is about $154B, about $175B short.</p>
   <p>Where would the missing part come from? First, look at who earns Microsoft’s profit today.</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:300px"></div>
   <p class="tiny" style="margin:6px 0 0">Operating income before tax, July to September 2026. From this financial year Microsoft splits its business in two: cloud and software sold to businesses (called “Agents and Infra” in its reports), and Windows, Xbox and more sold to people (called “Devices and Consumer”). Together they make the whole company’s $45.9B.</p></div>
@@ -211,7 +211,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>You don’t have to judge the price, just whether you believe these three things</h2>
   <div class="believe">
-    <div><i style="background:var(--sugar)">1</i><span>The Azure cloud keeps growing fast for several more years, and businesses are willing to pay for AI tools like Copilot.</span><div class="bv" data-kind="pair" data-cap="Profit has to grow from next year’s forecast of about $154B to about $329B, and most of that gap has to come from the cloud." data-c="var(--ms)" data-a="1540" data-b="3290" data-ca="var(--ms2)" data-fa="$154B" data-fb="$329B" data-la="Next year" data-lb="Needed"></div></div>
+    <div><i style="background:var(--sugar)">1</i><span>The Azure cloud keeps growing fast for several more years, and businesses are willing to pay for AI tools like Copilot.</span><div class="bv" data-kind="pair" data-cap="Analysts on average expect Microsoft to earn about $154B next year, but today’s price needs about $329B a year. Almost all of Microsoft’s profit comes from business cloud and software, so most of that gap has to come from the cloud." data-c="var(--ms)" data-a="1540" data-b="3290" data-ca="var(--ms2)" data-fa="$154B" data-fb="$329B" data-la="Analysts" data-lb="Needed"></div></div>
     <div><i style="background:var(--ms)">2</i><span>OpenAI, the big customer, can keep paying and keeps using Microsoft’s cloud.</span><div class="bv" data-kind="grid" data-cap="Of the $625B in contracts not yet delivered, about 45% is from OpenAI." data-c="var(--ms)" data-v="45"></div></div>
     <div><i style="background:var(--rose2)">3</i><span>Spending of more than $100B a year turns into more profit in the future.</span><div class="bv" data-kind="grid" data-cap="Of the $195.9B in cash brought in over the last 12 months, about 69% went on machines and buildings." data-c="var(--ms)" data-v="69.4"></div></div>
   </div>
@@ -254,7 +254,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--msInk)">About</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--msInk)">$175B short</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$154B</text>`;
     return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(1540,'$154B','Next year’s forecast earnings',0)+mk(3290,'$329B','Yearly earnings today’s price needs',1);
+  N.innerHTML=mk(1540,'$154B','Next year’s earnings, analysts’ forecast',0)+mk(3290,'$329B','Yearly earnings today’s price needs',1);
 }
 
 // 7–9 月两块业务的经营利润：一杯两层

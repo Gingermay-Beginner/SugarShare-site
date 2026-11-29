@@ -151,7 +151,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>这个价在赌什么？</h1>
   <p class="lead">「<a href="./googl-payback.html" style="color:var(--accent)">看懂贵不贵</a>」算出谷歌约 20 年回本，比不增长的公司多出约 9 年。这一页看的是：<b>愿意出今天这个价的人，心里默认了哪几件事。</b></p>
   <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
-  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">今天的价格，要谷歌的利润从明年预估的约 <b class="num">$1,690 亿</b>，长到每年约 <b class="num">$3,040 亿</b>，<b>大约多出八成</b>，而且之后年年如此。</p>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">今天的价格，要谷歌的利润从分析师预计的明年约 <b class="num">$1,690 亿</b>，长到每年约 <b class="num">$3,040 亿</b>，<b>大约多出八成</b>，而且之后年年如此。</p>
   <p class="tiny" style="text-align:center;margin:10px auto 0">这一页不预测股价，也不说贵或便宜，不构成买卖建议。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
 </div></section>
 
@@ -159,7 +159,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>需要的利润是怎么算出来的</h2>
   <p><b>价格</b>：按 2026 年 11 月 27 日收盘价 $274.96，买下整家谷歌约 $3.38 万亿。</p>
   <p><b>你要的回报</b>：钱放在别处投资，长期大约每年能有 9%（为什么，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。所以这 $3.38 万亿，也要每年带回 9%。</p>
-  <p><b>需要的利润</b>：$3.38 万亿 × 9% ≈ <b>每年净赚 $3,040 亿</b>。明年的预估是约 $1,690 亿，还差约 $1,350 亿。</p>
+  <p><b>需要的利润</b>：$3.38 万亿 × 9% ≈ <b>每年净赚 $3,040 亿</b>。分析师预计明年约 $1,690 亿，还差约 $1,350 亿。</p>
   <p>差的这一块从哪来？先看谷歌现在的利润是谁赚的。</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:330px"></div>
   <p class="tiny" style="margin:6px 0 0">今年三季度，交税前。「搜索等」是财报里的谷歌服务部门，包括搜索、YouTube、安卓、订阅等。亏钱的两块是各业务共用的 AI 研究费用，和自动驾驶 Waymo 等其他新业务。两块业务的 $503 亿减去亏掉的 $97 亿，就是全公司的经营利润 $406 亿。</p></div>
@@ -255,7 +255,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ggInk)">还差约</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ggInk)">$1,350 亿</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$1,690 亿</text>`;
     return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}"><rect x="-12" y="30" width="1" height="1" fill="none"/>${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(1690,'$1,690 亿','明年预估的一年净赚',0)+mk(3040,'$3,040 亿','今天的价格需要的一年净赚',1);
+  N.innerHTML=mk(1690,'$1,690 亿','分析师预计的明年净赚',0)+mk(3040,'$3,040 亿','今天的价格需要的一年净赚',1);
 }
 
 // 三季度各部门利润：同一杯从上到下分层：云、搜索等在水平线上；两笔亏损接着往下分层，在水平线下

@@ -154,7 +154,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>What does the price bet on?</h1>
   <p class="lead">“<a href="./tencent-payback.html" style="color:var(--accent)">Is it pricey?</a>” found that Tencent takes about 10 years to earn back, shorter than a company whose profit stops growing. This page looks at <b>what people paying today’s price are quietly assuming.</b></p>
   <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
-  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price only needs Tencent to earn about <b class="num">¥244B</b> a year. Next year’s forecast is about <b class="num">¥263B</b>, <b>already about ¥19B more</b>. This price doesn’t ask Tencent to grow; it only asks that profit doesn’t fall.</p>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price only needs Tencent to earn about <b class="num">¥244B</b> a year. Analysts’ forecast for next year is about <b class="num">¥263B</b>, <b>already about ¥19B more</b>. This price doesn’t ask Tencent to grow; it only asks that profit doesn’t fall.</p>
   <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or say whether it’s pricey or cheap. It is not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
 </div></section>
 
@@ -162,7 +162,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>How the profit it needs is worked out</h2>
   <p><b>The price</b>: at the closing price of HK$352.00 on Nov 27, 2026, buying all of Tencent costs about HK$3.16T, or about ¥2.71T in Chinese yuan (Tencent reports in yuan, so everything below is in yuan).</p>
   <p><b>The return you want</b>: money invested elsewhere can earn roughly 9% a year over the long run (for why, see the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this ¥2.71T should also bring back 9% a year.</p>
-  <p><b>The profit it needs</b>: ¥2.71T × 9% ≈ <b>¥244B of earnings a year</b>. Next year’s forecast is about ¥263B, which is enough.</p>
+  <p><b>The profit it needs</b>: ¥2.71T × 9% ≈ <b>¥244B of earnings a year</b>. Analysts’ forecast for next year is about ¥263B, which is enough.</p>
   <p>If it’s enough, why isn’t the price higher? First, look at where Tencent’s money comes from.</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:360px"></div>
   <p class="tiny" style="margin:6px 0 0">Revenue for July to September 2026, ¥207.34B in all. Other businesses (¥2.3B) are too thin to draw.</p></div>
@@ -211,7 +211,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <div><i style="background:var(--rose2)">3</i><span>Once the spending peak passes, cash builds up again, and buybacks and dividends come back with it.</span><div class="bv" data-kind="pair" data-cap="Net cash of ¥107.1B turned into ¥13.7B of net debt nine months later." data-c="var(--tc)" data-a="1071" data-b="137" data-ca="var(--tc2)" data-fa="¥107.1B" data-fb="owes ¥13.7B" data-la="End 2025" data-lb="Sep 2026" data-neg="b"></div></div>
   </div>
   <p style="margin-top:16px">Unlike the big US names, Tencent’s price today doesn’t bet on fast growth. As long as profit doesn’t fall, the price makes sense. If AI keeps costing money without earning any, and profit goes down, then 10 years isn’t cheap either. When you read the news, check which of the three it is about.</p>
-  <p class="tiny">¥244B, ¥263B, ¥19B and similar figures are simplified calculations from public numbers. Next year’s earnings ≈ HK$34.2 × 8.99B shares × 0.856. The 9% is an assumption: at 8%, the profit needed is about ¥217B; at 10%, about ¥271B, close to next year’s forecast.</p>
+  <p class="tiny">¥244B, ¥263B, ¥19B and similar figures are simplified calculations from public numbers. Next year’s earnings ≈ HK$34.2 × 8.99B shares × 0.856. The 9% is an assumption: at 8%, the profit needed is about ¥217B; at 10%, about ¥271B, close to analysts’ forecast for next year.</p>
 </div></section>
 
 <section class="band alt"><div class="wrap" style="text-align:center">
@@ -252,7 +252,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(extra)g+=`<text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">¥244B</text><text x="100" y="${(top-8).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--tcInk)">About ¥19B more</text>`;
     return `<div><svg viewBox="0 18 200 226" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(244,'¥244B','Yearly earnings today’s price needs',0)+mk(263,'¥263B','Next year’s forecast earnings',1);
+  N.innerHTML=mk(244,'¥244B','Yearly earnings today’s price needs',0)+mk(263,'¥263B','Next year’s earnings, analysts’ forecast',1);
 }
 
 // July–September revenue: one layered cup

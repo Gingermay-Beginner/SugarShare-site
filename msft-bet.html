@@ -155,7 +155,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>这个价在赌什么？</h1>
   <p class="lead">「<a href="./msft-payback.html" style="color:var(--accent)">看懂贵不贵</a>」算出微软约 24 年回本，比不增长的公司多出约 13 年。这一页看的是：<b>愿意出今天这个价的人，心里默认了哪几件事。</b></p>
   <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
-  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">今天的价格，要微软的利润从明年预估的约 <b class="num">$1,540 亿</b>，长到每年约 <b class="num">$3,290 亿</b>，<b>翻一倍还多</b>，而且之后年年如此。</p>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">今天的价格，要微软的利润从分析师预计的明年约 <b class="num">$1,540 亿</b>，长到每年约 <b class="num">$3,290 亿</b>，<b>翻一倍还多</b>，而且之后年年如此。</p>
   <p class="tiny" style="text-align:center;margin:10px auto 0">这一页不预测股价，也不说贵或便宜，不构成买卖建议。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
 </div></section>
 
@@ -163,7 +163,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>需要的利润是怎么算出来的</h2>
   <p><b>价格</b>：按 2026 年 11 月 27 日收盘价 $492.85，买下整家微软约 $3.66 万亿。</p>
   <p><b>你要的回报</b>：钱放在别处投资，长期大约每年能有 9%（为什么，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。所以这 $3.66 万亿，也要每年带回 9%。</p>
-  <p><b>需要的利润</b>：$3.66 万亿 × 9% ≈ <b>每年净赚 $3,290 亿</b>。明年的预估是约 $1,540 亿，还差约 $1,750 亿。</p>
+  <p><b>需要的利润</b>：$3.66 万亿 × 9% ≈ <b>每年净赚 $3,290 亿</b>。分析师预计明年约 $1,540 亿，还差约 $1,750 亿。</p>
   <p>差的这一块从哪来？先看微软现在的利润是谁赚的。</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:300px"></div>
   <p class="tiny" style="margin:6px 0 0">2026 年 7 到 9 月，交税前的经营利润。微软从这个财年起把业务分成两块：卖给企业的云和软件（财报里叫「智能体与基础设施」），以及卖给个人的 Windows、Xbox 等（财报里叫「设备与消费者」）。两块加起来就是全公司的 $459 亿。</p></div>
@@ -211,7 +211,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>你不用判断价格，只用判断这三件事你信不信</h2>
   <div class="believe">
-    <div><i style="background:var(--sugar)">1</i><span>Azure 云还能好几年保持很快的增长，企业也愿意为 Copilot 这类 AI 工具付钱。</span><div class="bv" data-kind="pair" data-cap="利润要从明年预估的约 $1,540 亿涨到约 $3,290 亿，差的这一大块主要得靠云来补。" data-c="var(--ms)" data-a="1540" data-b="3290" data-ca="var(--ms2)" data-fa="$1,540 亿" data-fb="$3,290 亿" data-la="明年预估" data-lb="需要的"></div></div>
+    <div><i style="background:var(--sugar)">1</i><span>Azure 云还能好几年保持很快的增长，企业也愿意为 Copilot 这类 AI 工具付钱。</span><div class="bv" data-kind="pair" data-cap="分析师平均预计微软明年净赚约 $1,540 亿，今天的价格却要它每年赚约 $3,290 亿。微软的利润几乎都来自企业云和软件，差的这一块主要得靠云来补。" data-c="var(--ms)" data-a="1540" data-b="3290" data-ca="var(--ms2)" data-fa="$1,540 亿" data-fb="$3,290 亿" data-la="分析师预计" data-lb="需要的"></div></div>
     <div><i style="background:var(--ms)">2</i><span>OpenAI 这个大客户能一直付得起钱、一直用微软的云。</span><div class="bv" data-kind="grid" data-cap="还没交付的合同 $6,250 亿里，约 45% 来自 OpenAI。" data-c="var(--ms)" data-v="45"></div></div>
     <div><i style="background:var(--rose2)">3</i><span>一年一千多亿美元的投入，将来能换回更多的利润。</span><div class="bv" data-kind="grid" data-cap="过去 12 个月收进来的现金 $1,959 亿，约 69% 花在了机器和机房上。" data-c="var(--ms)" data-v="69.4"></div></div>
   </div>
@@ -254,7 +254,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--msInk)">还差约</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--msInk)">$1,750 亿</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$1,540 亿</text>`;
     return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(1540,'$1,540 亿','明年预估的一年净赚',0)+mk(3290,'$3,290 亿','今天的价格需要的一年净赚',1);
+  N.innerHTML=mk(1540,'$1,540 亿','分析师预计的明年净赚',0)+mk(3290,'$3,290 亿','今天的价格需要的一年净赚',1);
 }
 
 // 7–9 月两块业务的经营利润：一杯两层

@@ -154,7 +154,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>What does the price bet on?</h1>
   <p class="lead">“<a href="./amzn-payback.html" style="color:var(--accent)">Is it pricey?</a>” found that Amazon takes about 26 years to earn back, about 15 years more than a company that doesn’t grow. This page looks at <b>what people paying today’s price are quietly assuming.</b></p>
   <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
-  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Amazon’s profit to grow from about <b class="num">$107B</b> forecast for next year to about <b class="num">$248B</b> a year, <b>about 2.3 times as much</b>, and to stay there year after year.</p>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Amazon’s profit to grow from about <b class="num">$107B</b>, analysts’ forecast for next year, to about <b class="num">$248B</b> a year, <b>about 2.3 times as much</b>, and to stay there year after year.</p>
   <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or say whether it’s pricey or cheap. It is not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
 </div></section>
 
@@ -162,7 +162,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>How the profit it needs is worked out</h2>
   <p><b>The price</b>: at the closing price of $254.12 on Nov 27, 2026, buying all of Amazon costs about $2.75T.</p>
   <p><b>The return you want</b>: money invested elsewhere can earn roughly 9% a year over the long run (for why, see the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this $2.75T should also bring back 9% a year.</p>
-  <p><b>The profit it needs</b>: $2.75T × 9% ≈ <b>$248B of earnings a year</b>. Next year’s forecast is about $107B, about $141B short.</p>
+  <p><b>The profit it needs</b>: $2.75T × 9% ≈ <b>$248B of earnings a year</b>. Analysts’ forecast for next year is about $107B, about $141B short.</p>
   <p>Where would the missing piece come from? First, look at who earns Amazon’s profit today.</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:330px"></div>
   <p class="tiny" style="margin:6px 0 0">Operating income before tax for July to September 2026, $28.1B in all.</p></div>
@@ -246,7 +246,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amInk)">Still short</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--amInk)">~$141B</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$107B</text>`;
     return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(107,'$107B','Next year’s forecast earnings',0)+mk(248,'$248B','Yearly earnings today’s price needs',1);
+  N.innerHTML=mk(107,'$107B','Next year’s earnings, analysts’ forecast',0)+mk(248,'$248B','Yearly earnings today’s price needs',1);
 }
 
 // July–September operating income: one layered cup

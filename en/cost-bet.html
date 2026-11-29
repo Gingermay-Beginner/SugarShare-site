@@ -172,7 +172,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>What does the price bet on?</h1>
   <p class="lead">“<a href="./cost-payback.html" style="color:var(--accent)">Is it pricey?</a>” found that Costco takes about 48 years to pay back, about 37 years more than a company that doesn’t grow. This page looks at <b>what people paying today’s price are quietly assuming.</b></p>
   <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
-  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Costco’s profit to grow from about <b class="num">$10.1B</b> forecast for next year to about <b class="num">$43.8B</b> a year, <b>about 4.3 times as much</b>, and to stay there year after year.</p>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Costco’s profit to grow from about <b class="num">$10.1B</b>, analysts’ forecast for next year, to about <b class="num">$43.8B</b> a year, <b>about 4.3 times as much</b>, and to stay there year after year.</p>
   <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or say whether it’s pricey or cheap. It is not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
 </div></section>
 
@@ -180,7 +180,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>How the profit it needs is worked out</h2>
   <p><b>The price</b>: at the closing price of $1,097.81 on Nov 27, 2026, buying all of Costco costs about $486.5B.</p>
   <p><b>The return you want</b>: money invested elsewhere can earn roughly 9% a year over the long run (for why, see the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this $486.5B should also bring back 9% a year.</p>
-  <p><b>The profit it needs</b>: $486.5B × 9% ≈ <b>$43.8B of earnings a year</b>. Next year’s forecast is about $10.1B, about $33.7B short.</p>
+  <p><b>The profit it needs</b>: $486.5B × 9% ≈ <b>$43.8B of earnings a year</b>. Analysts’ forecast for next year is about $10.1B, about $33.7B short.</p>
   <p>Where would the missing piece come from? First, look at how Costco earns its profit today.</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:330px"></div>
   <p class="tiny" style="margin:6px 0 0">Operating income before tax for fiscal 2026 (to Aug 30, 2026), $11.69B in all. Left from selling goods = the margin on goods minus store, staff and other running costs.</p></div>
@@ -273,7 +273,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--coInk)">Still short</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--coInk)">~$33.7B</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$10.1B</text>`;
     return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(10.1,'$10.1B','Next year’s forecast earnings',0)+mk(43.8,'$43.8B','Yearly earnings today’s price needs',1);
+  N.innerHTML=mk(10.1,'$10.1B','Next year’s earnings, analysts’ forecast',0)+mk(43.8,'$43.8B','Yearly earnings today’s price needs',1);
 }
 
 // Paid members: a year earlier and now, same scale; Executive members at the bottom

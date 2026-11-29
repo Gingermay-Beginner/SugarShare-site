@@ -119,7 +119,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <div class="straws" id="heroStraws"></div>
   <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>US market</span><span><i style="background:var(--pearlNv);border-radius:50%"></i>NVIDIA</span><span>One<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="pearl"></i>= 1 year</span></div>
   <p class="tiny" style="text-align:center;margin:8px auto 0">NVIDIA uses its closing price of $149.30 on Nov 25, 2026. The US market means the S&P 500, using data from Nov 20. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
-  <details class="tiny pekind" style="max-width:640px;margin:10px auto 0;text-align:left"><summary style="cursor:pointer;text-align:center">Which P/E in your stock app matches the ones here?</summary><ul style="margin:8px 0 0;padding-left:18px"><li><b>Trailing (TTM) P/E</b>: uses earnings over the last 12 months. Most apps show this by default. “Last 12 months” on this page is this one.</li><li><b>Forward P/E</b>: uses analysts’ forecast of next year’s earnings. “Next year’s forecast” on this page is this one.</li><li>Some apps, especially Chinese ones, also show a “static” P/E (last full fiscal year) and a “dynamic” P/E (often this year’s reported quarters scaled up to a full year), so their numbers can differ.</li></ul></details>
+  <details class="tiny pekind" style="max-width:640px;margin:10px auto 0;text-align:left"><summary style="cursor:pointer;text-align:center">Which P/E in your stock app matches the ones here?</summary><ul style="margin:8px 0 0;padding-left:18px"><li><b>Trailing (TTM) P/E</b>: uses earnings over the last 12 months. Most apps show this by default. “Last 12 months” on this page is this one.</li><li><b>Forward P/E</b>: uses analysts’ forecast of next year’s earnings. “Analysts’ forecast” on this page is this one.</li><li>Some apps, especially Chinese ones, also show a “static” P/E (last full fiscal year) and a “dynamic” P/E (often this year’s reported quarters scaled up to a full year), so their numbers can differ.</li></ul></details>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -181,14 +181,14 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
       <div class="presets" id="presets">
         <button data-m="0.5">Profit halves</button>
         <button data-m="1" aria-pressed="true">Same as before</button>
-        <button data-m="1.7">Analysts’ forecast for next year</button>
+        <button data-m="1.7">Analysts’ forecast</button>
         <button data-m="2.2">Keeps soaring</button>
       </div>
       <p class="small" id="calcNote" style="margin:6px 0 0"></p>
     </div>
     <div><div id="calcCup"></div><p class="tiny" style="text-align:center;margin:6px auto 0;max-width:none"><i style="display:inline-block;width:12px;height:12px;background:var(--pearlNv);border-radius:50%;margin:0 4px 0 0;vertical-align:-1px" aria-label="One pearl"></i>= one year’s earnings</p></div>
   </div>
-  <p class="tiny" style="margin-top:12px">“Analysts’ forecast for next year” is worked backward: based on analysts’ forecast earnings for next year, it takes about 8.9 and about 10 years to earn back (forward P/E of 8.9 and about 10). That means next year’s earnings are expected to be 1.6 to 1.8 times the last 12 months, and we use 1.7 here. This ignores the time value of money and is only meant to build intuition.</p>
+  <p class="tiny" style="margin-top:12px">“Analysts’ forecast” is worked backward: based on analysts’ forecast earnings for next year, it takes about 8.9 and about 10 years to earn back (forward P/E of 8.9 and about 10). That means next year’s earnings are expected to be 1.6 to 1.8 times the last 12 months, and we use 1.7 here. This ignores the time value of money and is only meant to build intuition.</p>
   <h3 style="margin-top:30px">Why do analysts expect it to earn so much more next year?</h3>
   <p>Because NVIDIA’s earnings are growing fast: a year ago it earned $31.9B in a quarter, and in the latest quarter it earned $65.3B, double that.</p>
   <div class="panel"><div class="fig" id="rev"></div></div>
@@ -234,7 +234,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
       <h3>Why? Because future money gets a discount</h3>
       <div class="dcf" id="dcf"></div>
       <div class="tiny" style="display:flex;justify-content:space-between"><span>Next year</span><span>In 20 years</span></div>
-      <p class="small" style="margin-top:10px">Suppose investors want about 9% a year. Then $1 next year is worth about $0.92 today, and money further out is worth even less. What a company is worth today is all its future yearly earnings, discounted back to today and added up. If profit never rises or falls, adding up every year’s discounted money makes a company worth about 11 years of earnings, or about 11 years to earn it back. The 9% is an assumption: at 8% it’s about 12.5 years, and at 10% about 10 years. On next year’s forecast, NVIDIA takes 9 to 10 years, about the same as this yardstick or even a little lower. Today’s price only pays for a company that stops growing from next year. If it keeps growing after that, this price is low. The market not paying more shows people don’t really believe it will.</p>
+      <p class="small" style="margin-top:10px">Suppose investors want about 9% a year. Then $1 next year is worth about $0.92 today, and money further out is worth even less. What a company is worth today is all its future yearly earnings, discounted back to today and added up. If profit never rises or falls, adding up every year’s discounted money makes a company worth about 11 years of earnings, or about 11 years to earn it back. The 9% is an assumption: at 8% it’s about 12.5 years, and at 10% about 10 years. On analysts’ forecast for next year, NVIDIA takes 9 to 10 years, about the same as this yardstick or even a little lower. Today’s price only pays for a company that stops growing from next year. If it keeps growing after that, this price is low. The market not paying more shows people don’t really believe it will.</p>
       <p class="small" style="margin:6px 0 0"><a href="./discount.html" style="color:var(--accent)">Want the details? Quick lesson: “Future money gets a discount” →</a></p>
     </div>
   </div>
@@ -254,7 +254,7 @@ document.getElementById('stepNext').addEventListener('click',()=>{try{const K='t
     <li>NVIDIA’s fiscal 2026 Q4 and full-year results (Feb 25, 2026): <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026">NVIDIA investor relations</a></li>
     <li>Share price $149.30, market value $3.60T, 52-week range, forward P/E of about 10: <a href="https://www.fool.com/investing/2026/11/26/these-2-ai-chip-stocks-are-down-36-to-39-from-their-highs-here-s-what-history-says-happens-next/">Motley Fool, Nov 26, 2026</a></li>
     <li>Early-October peak market value of $5.77T, forward P/E of 8.9 (Gary Black), five concerns (Gene Munster): <a href="https://stocktwits.com/news-articles/markets/equity/nvidia-s-market-cap-falls-below-microsoft-s-analyst-flags-five-overhangs-for-nvda-stock/cNbx4KZR9Z3">Stocktwits, Nov 25, 2026</a></li>
-    <li>Years for the US market (S&P 500) to earn back its price: about 22.9 on the last 12 months, about 17.1 on next year’s forecast (5-year average of the forward figure 19.8, 10-year average 19.1): <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf">FactSet weekly report, Nov 20, 2026</a></li>
+    <li>Years for the US market (S&P 500) to earn back its price: about 22.9 on the last 12 months, about 17.1 on analysts’ forecast for next year (5-year average of the forward figure 19.8, 10-year average 19.1): <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf">FactSet weekly report, Nov 20, 2026</a></li>
   </ul>
   <p>16 years, 30 years, $6.2, 1.6 to 1.8 times, about 11 years and similar figures are simplified calculations from the numbers above. This page is for learning only and is not investment advice.</p>
 </div></section>
@@ -430,7 +430,7 @@ const draw=()=>{
   M.textContent=m.toFixed(2).replace(/0$/,'')+'×';
   Y.textContent=y<10?y.toFixed(1):Math.round(y);
   if(!PC)pcInit(C);pcTo(y,m);
-  const past=Math.abs(m-1)<.01,base=past?22.9:17.1,lab=past?'the market’s about 23 years based on the last 12 months':'the market’s about 17 years based on next year’s forecast';N.textContent=y>base*1.1?`Slower than ${lab}.`:y>=base*.9?`About the same as ${lab}.`:y>=base*.6?`Faster than ${lab}.`:`Much faster than ${lab}, provided it really earns this much every year from now on.`;
+  const past=Math.abs(m-1)<.01,base=past?22.9:17.1,lab=past?'the market’s about 23 years based on the last 12 months':'the market’s about 17 years based on analysts’ forecast for next year';N.textContent=y>base*1.1?`Slower than ${lab}.`:y>=base*.9?`About the same as ${lab}.`:y>=base*.6?`Faster than ${lab}.`:`Much faster than ${lab}, provided it really earns this much every year from now on.`;
   P.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.m-m)<.01));
 };
 s.addEventListener('input',draw);

@@ -154,7 +154,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>这个价在赌什么？</h1>
   <p class="lead">「<a href="./tencent-payback.html" style="color:var(--accent)">看懂贵不贵</a>」算出腾讯约 10 年回本，比一家利润不再增长的公司还短。这一页看的是：<b>愿意出今天这个价的人，心里默认了哪几件事。</b></p>
   <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
-  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">今天的价格，只要腾讯每年净赚约 <b class="num">¥2,440 亿</b>；明年的预估是约 <b class="num">¥2,630 亿</b>，<b>已经多出约 ¥190 亿</b>。这个价不要求它长大，只要求利润别往下掉。</p>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">今天的价格，只要腾讯每年净赚约 <b class="num">¥2,440 亿</b>；分析师预计明年约 <b class="num">¥2,630 亿</b>，<b>已经多出约 ¥190 亿</b>。这个价不要求它长大，只要求利润别往下掉。</p>
   <p class="tiny" style="text-align:center;margin:10px auto 0">这一页不预测股价，也不说贵或便宜，不构成买卖建议。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
 </div></section>
 
@@ -162,7 +162,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>需要的利润是怎么算出来的</h2>
   <p><b>价格</b>：按 2026 年 11 月 27 日收盘价 HK$352.00，买下整家腾讯约 HK$3.16 万亿，换成人民币约 ¥2.71 万亿（腾讯的财报用人民币，所以下面都用人民币算）。</p>
   <p><b>你要的回报</b>：钱放在别处投资，长期大约每年能有 9%（为什么，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。所以这 ¥2.71 万亿，也要每年带回 9%。</p>
-  <p><b>需要的利润</b>：¥2.71 万亿 × 9% ≈ <b>每年净赚 ¥2,440 亿</b>。明年的预估是约 ¥2,630 亿，够了。</p>
+  <p><b>需要的利润</b>：¥2.71 万亿 × 9% ≈ <b>每年净赚 ¥2,440 亿</b>。分析师预计明年约 ¥2,630 亿，够了。</p>
   <p>既然够了，为什么价格不更高？先看腾讯的钱是从哪几块赚来的。</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:360px"></div>
   <p class="tiny" style="margin:6px 0 0">2026 年 7 到 9 月的收入，一共 ¥2,073.4 亿，其中其他业务 ¥23 亿太薄，没有画出来。</p></div>
@@ -252,7 +252,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(extra)g+=`<text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">¥2,440 亿</text><text x="100" y="${(top-8).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--tcInk)">多出约 ¥190 亿</text>`;
     return `<div><svg viewBox="0 18 200 226" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(2440,'¥2,440 亿','今天的价格需要的一年净赚',0)+mk(2630,'¥2,630 亿','明年预估的一年净赚',1);
+  N.innerHTML=mk(2440,'¥2,440 亿','今天的价格需要的一年净赚',0)+mk(2630,'¥2,630 亿','分析师预计的明年净赚',1);
 }
 
 // 7–9 月收入：一杯分层
