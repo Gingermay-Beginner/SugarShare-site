@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../index.html"><link rel="alternate" hreflang="en" href="./index.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end --><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>SugarShare</title>
+<title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
@@ -49,7 +49,7 @@ body.in-card .topbar{display:none}
 .brand{display:flex;align-items:center;gap:8px}
 .brand svg{width:30px;height:30px;flex:none}
 .brand b{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.01em;color:var(--ink)}
-.brand span{font-size:12px;color:var(--ink-2)}
+.brand{min-width:0}.brand>div{display:flex;flex-direction:column;min-width:0;line-height:1.15}.brand span{font-size:11.5px;color:var(--ink-2);white-space:nowrap}.brand>div span{margin-top:2px}.chip-k{white-space:pre}@media (max-width:400px){.chip-k{display:none}}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
 
 h1{font-size:20px;line-height:1.35;margin:4px 0 4px;text-wrap:balance}
@@ -64,7 +64,7 @@ h2{font-size:17px;margin:0 0 8px;text-wrap:balance}
 .grp-label{position:absolute;font-size:11px;font-weight:700;color:var(--ink-2);padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.5px}
 .tile{position:absolute;border:0;border-radius:8px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--tile-ink);overflow:hidden;transition:background-color .5s ease,transform .15s}
 .tile:active{transform:scale(.97)}
-.tile .n{font-weight:700;line-height:1.15;word-break:keep-all}
+.tile .n{font-weight:700;line-height:1.15;white-space:nowrap}
 .tile .p{font-family:var(--f-num);font-weight:500;opacity:.85;line-height:1.2}
 .tile.has-card::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(74,66,59,.35)}
 .tile.has-card.lv::after{background:var(--accent);box-shadow:0 0 0 2px #fff}
@@ -204,7 +204,7 @@ h2{font-size:17px;margin:0 0 8px;text-wrap:balance}
 .chk.done{border-style:solid;border-color:transparent;background:var(--ok-soft);font-size:13px;color:var(--ink-2)}
 .chk.done b{color:var(--accent);margin-right:6px}
 .locked{border-radius:10px;padding:12px 14px;background:var(--surface-2);font-size:13.5px;color:var(--ink-2)}
-.tile .sw{position:absolute;top:3px;right:3px;font-size:10px;line-height:1.5;background:#fff;color:#7A5F4B;border-radius:6px;padding:0 4px;font-weight:700}
+.keys .dotk{width:9px!important;height:9px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 0 0 2px rgba(74,66,59,.35)}.keys .swk{font-size:10px;line-height:1.5;background:#fff;color:#7A5F4B;border-radius:6px;padding:0 4px;margin-right:6px;border:1px solid var(--line)}.tile .sw{position:absolute;top:3px;right:3px;font-size:10px;line-height:1.5;background:#fff;color:#7A5F4B;border-radius:6px;padding:0 4px;font-weight:700}
 
 /* ---------- milk tea ---------- */
 .make{display:flex;gap:14px;align-items:center;background:var(--surface-2);border-radius:10px;padding:12px 14px}
@@ -353,7 +353,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 .candy.new{animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* lang:css */.tb-right{display:flex;align-items:center;gap:8px;min-width:0}.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;font-size:12.5px;font-weight:700;line-height:1}.lang a,.lang span{display:grid;place-items:center;min-width:30px;padding:6px 8px;border-radius:999px;color:var(--ink-2);text-decoration:none}.lang span[aria-current]{background:var(--accent);color:var(--surface)}@media (max-width:470px){.brand span{display:none}}/* lang:css-end */
+/* lang:css */.tb-right{display:flex;align-items:center;gap:8px;min-width:0}.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;font-size:12.5px;font-weight:700;line-height:1}.lang a,.lang span{display:grid;place-items:center;min-width:30px;padding:6px 8px;border-radius:999px;color:var(--ink-2);text-decoration:none}.lang span[aria-current]{background:var(--accent);color:var(--surface)}@media (max-width:440px){.brand span{display:none}}.brand b{white-space:nowrap}@media (max-width:360px){.chip{padding:5px 9px}.brand b{font-size:17px}.brand svg{width:26px;height:26px}.topbar{gap:8px}}/* lang:css-end */
 </style>
 
 <header class="titlebar wrap" id="titleBar" hidden>
@@ -363,16 +363,12 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 </header>
 <div class="app">
   <header class="topbar wrap">
-    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
-<defs><clipPath id="brandlogo"><path d="M30 40H90L82.94 98Q82 106 74 106H46Q38 106 37.06 98Z"/></clipPath></defs>
-<rect x="62" y="4" width="4.5" height="22" transform="rotate(14 64 15)" fill="#A09487"/>
-<path d="M24 38.5H96Q97 38.5 97 37V35.5Q97 34 95.5 34H89A29 17 0 0 0 31 34H24.5Q23 34 23 35.5V37Q23 38.5 24.5 38.5Z" fill="#A09487"/>
-<g clip-path="url(#brandlogo)">
-<rect x="0" y="38" width="120" height="70" fill="#A7B08C"/>
-<path d="M0 66L46 58L62 64L120 46V120H0Z" fill="#FBF8F2"/>
-<path d="M0 88L46 80L62 86L120 68V120H0Z" fill="#D99AA0"/>
-<circle cx="47" cy="98" r="3.6" fill="#A09487"/><circle cx="59" cy="93.5" r="3.6" fill="#A09487"/><circle cx="71" cy="97.5" r="3.6" fill="#A09487"/>
-</g><path d="M30 40H90L82.94 98Q82 106 74 106H46Q38 106 37.06 98Z" fill="none" stroke="#A09487" stroke-width="2.6" stroke-linejoin="round"/></svg><b>SugarShare</b><span>Understand first, then hold</span></div>
+    <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><clipPath id="bslogo"><path d="M30 30H90L84 98Q83 106 75 106H45Q37 106 36 98Z"/></clipPath></defs>
+<g clip-path="url(#bslogo)"><rect x="0" y="30" width="120" height="80" fill="#C4A383"/><rect x="0" y="30" width="120" height="14" fill="#F3E9DA"/><rect x="0" y="84" width="120" height="30" fill="#D99AA0"/><circle cx="45.5" cy="95" r="4" fill="#7A6A5D"/><circle cx="55" cy="98" r="4" fill="#7A6A5D"/><circle cx="64.5" cy="95" r="4" fill="#7A6A5D"/><circle cx="74" cy="98" r="4" fill="#7A6A5D"/></g>
+<path d="M30 30H90L84 98Q83 106 75 106H45Q37 106 36 98Z" fill="none" stroke="#6B5F55" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="27" y1="30" x2="93" y2="30" stroke="#6B5F55" stroke-width="2.6" stroke-linecap="round"/>
+<rect x="64" y="56" width="34" height="30" rx="4" fill="#FFFDF8" stroke="#6B5F55" stroke-width="2"/>
+<rect x="69" y="62" width="24" height="3.4" rx="1.7" fill="#C4A383"/><rect x="69" y="69" width="16" height="3.4" rx="1.7" fill="#D99AA0"/><rect x="69" y="76" width="20" height="3.4" rx="1.7" fill="#C9B98F"/></svg><div><b>Boba Shares</b><span>Understand first, then hold</span></div></div>
     <!-- lang:toggle --><div class="tb-right"><span class="chip" id="dayChip">Sample</span><div class="lang" role="group" aria-label="Language"><a href="../index.html" data-lang="zh" lang="zh-CN" aria-label="切换到中文">中</a><span aria-current="true" lang="en">EN</span></div></div><script>document.querySelectorAll(".lang a[data-lang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("sugarshare-lang",a.dataset.lang)}catch(e){}a.href=a.getAttribute("href").split("#")[0]+location.hash})});</script><!-- lang:toggle-end -->
   </header>
 
@@ -392,6 +388,8 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
         <span><i style="background:#C97770"></i>Warm: price up today</span>
         <span><i style="background:#7F9C8C"></i>Cool: price down today</span>
         <span>The bigger the block, the “bigger” the company in the market</span>
+        <span><i class="dotk"></i>White dot: has a card, so you can make the cup</span>
+        <span><b class="swk">Got it</b>You sealed this cup</span>
       </div>
     </div>
     <div class="tools">
@@ -3580,6 +3578,24 @@ function squarify(items,rect){
     if(!row.length||worst(row.concat(n),side)<=worst(row,side)){row.push(n);i++}else{lay(row);row=[]}}
   if(row.length)lay(row);return out;
 }
+
+/* fit text into a tile: full name -> short name -> ticker -> nothing; never cut a word */
+const TICK={nvda:"NVDA",aapl:"AAPL",msft:"MSFT",googl:"GOOGL",amzn:"AMZN",meta:"META",tsla:"TSLA",ant:"ANT",spcx:"SPCX",brkb:"BRK.B",mo:"MO",cola:"KO",mcd:"MCD",sbux:"SBUX",cost:"COST",nke:"NKE",unh:"UNH",hermes:"RMS",loreal:"OR",dis:"DIS",ntdo:"NTDOY"},SHORT={},SECSHORT={"Magnificent Seven":"Mag 7","Space & satellites":"Space","Conglomerates":"Mixed","Everyday life":"Everyday","Health care":"Health","Beauty & fashion":"Beauty","Food & drink":"Food","Getting around":"Transport","Fun & social":"Social","Banks & insurance":"Banks"};
+const _cv=document.createElement("canvas").getContext("2d");let _ff=null;
+function tw(t,px,wt){if(!_ff)_ff=getComputedStyle(document.body).fontFamily;_cv.font=`${wt||700} ${px}px ${_ff}`;return _cv.measureText(t).width}
+function fitTile(c,w,h,dot){
+  const fs=Math.max(10,Math.min(20,Math.sqrt(w*h)/5.2)),floor=10,padW=w-10,padH=h-6;
+  const cands=[c.name,SHORT[c.id]||c.short,TICK[c.id]].filter((t,i,a)=>t&&a.indexOf(t)===i);
+  for(const t of cands){
+    const s=Math.min(fs,padW/tw(t,1));
+    if(s<floor||s*1.2>padH)continue;
+    const ps=Math.max(9,s*0.72);let showP=s*1.2+ps*1.25<=padH&&tw(fmtPct(c.chg),ps,500)<=padW;
+    if(dot){const bh=s*1.2+(showP?ps*1.25:0);if((h-bh)/2<14){const nw=padW-26;if(tw(t,s)>nw)continue;if(showP&&tw(fmtPct(c.chg),ps,500)>nw)showP=false}}
+    return {t,s:Math.floor(s*10)/10,ps,showP};
+  }
+  return null;
+}
+function fitLabel(sec,w){for(const t of [sec,SECSHORT[sec]]){if(t&&tw(t,11)+t.length*.5+8<=w)return t}return null}
 let region="cn";
 function drawMap(){
   const el=$("#map");const W=el.clientWidth||360;const H=Math.round(Math.min(W*1.5,640));
@@ -3588,18 +3604,16 @@ function drawMap(){
   const groups=Object.entries(set).map(([sec,arr])=>({sec,v:arr.reduce((s,r)=>s+r[2],0)}));
   let html="";
   squarify(groups,{x:0,y:0,w:W,h:H}).forEach(g=>{
-    const gap=2;const hasLabel=g.h>70&&g.w>54;const top=hasLabel?18:gap;
-    if(hasLabel)html+=`<div class="grp-label" style="left:${g.x+gap}px;top:${g.y}px;width:${g.w-gap*2}px">${esc(g.sec)}</div>`;
+    const gap=2;const lab=g.h>70?fitLabel(g.sec,g.w-gap*2):null;const top=lab?18:gap;
+    if(lab)html+=`<div class="grp-label" style="left:${g.x+gap}px;top:${g.y}px;width:${g.w-gap*2}px" title="${esc(g.sec)}">${esc(lab)}</div>`;
     const inner={x:g.x+gap,y:g.y+top,w:Math.max(g.w-gap*2,1),h:Math.max(g.h-top-gap,1)};
     const items=set[g.sec].map(r=>({id:r[0],v:r[2]}));
     squarify(items,inner).forEach(t=>{
       const c=ALL[t.id];const w=t.w-gap,h=t.h-gap;
-      const fs=Math.max(10,Math.min(20,Math.sqrt(w*h)/5.2));
-      const showN=w>30&&h>22, showP=h>fs*2.9&&w>36;
-      const room=t=>(w-8)/(0.62*t.length);let nm=c.name,nf=fs;if(room(nm)<fs){if(c.short!==c.name&&room(c.short)>=Math.min(fs,11))nm=c.short;nf=Math.max(8.5,Math.min(fs,room(nm)))}
       const lv=CARDS[c.id]?(sealed(c.id)?10:(stepCount(c.id)?1:0)):-1;const pill=lv===10&&w>46&&h>34;
-      html+=`<button class="tile${CARDS[c.id]&&!pill?" has-card"+(lv>0?" lv":""):""}" data-id="${c.id}" title="${esc(c.name)}" aria-label="${esc(c.name)}, ${fmtPct(c.chg)} today" style="left:${t.x+gap/2}px;top:${t.y+gap/2}px;width:${w}px;height:${h}px;background:${tileColor(c.chg)};border-radius:${Math.min(10,Math.min(w,h)/4)}px">`+
-        (showN?`<span class="n" style="font-size:${nf}px">${esc(nm)}</span>`:"")+(showP?`<span class="p" style="font-size:${fs*0.72}px">${fmtPct(c.chg)}</span>`:"")+(pill?`<span class="sw">Got it</span>`:"")+`</button>`;
+      const ft=fitTile(c,w,h,lv>=0);
+      html+=`<button class="tile${CARDS[c.id]&&!pill?" has-card"+(lv>0?" lv":""):""}" data-id="${c.id}" title="${esc(c.name)} ${fmtPct(c.chg)}" aria-label="${esc(c.name)}, ${fmtPct(c.chg)} today" style="left:${t.x+gap/2}px;top:${t.y+gap/2}px;width:${w}px;height:${h}px;background:${tileColor(c.chg)};border-radius:${Math.min(10,Math.min(w,h)/4)}px">`+
+        (ft?`<span class="n" style="font-size:${ft.s}px">${esc(ft.t)}</span>`+(ft.showP?`<span class="p" style="font-size:${ft.ps}px">${fmtPct(c.chg)}</span>`:""):"")+(pill?`<span class="sw">Got it</span>`:"")+`</button>`;
     });
   });
   el.innerHTML=html;
@@ -3620,7 +3634,7 @@ function updateExampleQuotes(){
     const sample=((seed^(seed>>>16))>>>0)/4294967296;
     c.chg=Math.round((sample-0.5)*96)/10;
   });
-  $("#dayChip").textContent="Sample · "+new Date(exampleDate(S.day)).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+  $("#dayChip").innerHTML='Sample<span class="chip-k"> · '+new Date(exampleDate(S.day)).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})+'</span>';
 }
 $("#reroll").onclick=()=>{
   S.day++;
@@ -3950,7 +3964,7 @@ function quizHTML(id){
   const k=CARDS[id];
   if(sealed(id)){
     const inJar=S.items.some(i=>i.id===id);const sg=sugarOf(k),sz=sizeOf(k);
-    return `<div class="share" id="share-${id}"><div class="share-top">${cupSVG(id,70,{full:1,pearls:3})}<div><div class="share-h">I understand ${esc(k.name)}</div><div class="share-tags">${esc(BASE[id])} · ${sg.name} · ${sz.name}</div></div></div><ol>${k.three.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="share-f">SugarShare · Understand first, then hold</div></div>
+    return `<div class="share" id="share-${id}"><div class="share-top">${cupSVG(id,70,{full:1,pearls:3})}<div><div class="share-h">I understand ${esc(k.name)}</div><div class="share-tags">${esc(BASE[id])} · ${sg.name} · ${sz.name}</div></div></div><ol>${k.three.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="share-f">Boba Shares · Understand first, then hold</div></div>
       <div class="done-row"><button class="btn ghost" data-copy="${id}">Copy and tell a friend</button>${inJar?`<button class="btn ghost" data-nav="jar">It’s on your shelf</button>`:`<button class="btn" data-add="${id}">Put it on the shelf</button>`}</div>`;
   }
   const d=secsDone(id);const left=[0,1,2,3,4].filter(j=>!d.includes(j));
@@ -4103,7 +4117,7 @@ $("#cards").addEventListener("click",e=>{
     else{o.classList.add("wrong");o.disabled=true;fb.textContent="Think again. The answer is in the five parts above."}}
   const a=e.target.closest("[data-add]");if(a)addToJar(a.dataset.add);
   const n=e.target.closest("[data-nav]");if(n)go(n.dataset.nav);
-  const cp=e.target.closest("[data-copy]");if(cp){const id=cp.dataset.copy,k=CARDS[id];const txt=`I understand ${k.name} (${BASE[id]} · ${sugarOf(k).name} · ${sizeOf(k).name}):\n`+k.three.map((t,i)=>`${i+1}. ${t}`).join("\n")+"\n— SugarShare · Understand first, then hold";
+  const cp=e.target.closest("[data-copy]");if(cp){const id=cp.dataset.copy,k=CARDS[id];const txt=`I understand ${k.name} (${BASE[id]} · ${sugarOf(k).name} · ${sizeOf(k).name}):\n`+k.three.map((t,i)=>`${i+1}. ${t}`).join("\n")+"\n— Boba Shares · Understand first, then hold";
     const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("share-"+id));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast("Selected. Long-press or press Ctrl+C to copy")};
     try{navigator.clipboard.writeText(txt).then(()=>toast("Copied. Send it to a friend!"),fallback)}catch(err){fallback()}}
 });
