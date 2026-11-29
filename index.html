@@ -1507,7 +1507,7 @@ function sugarOf(k){const p=k.per100[2];const b=p<3?0:p<8?1:p<15?2:p<30?3:4;retu
 function secsDone(id){return (S.secs&&S.secs[id])||[]}
 function sealed(id){return S.understood.includes(id)}
 /* 三步走：看懂公司 → 看懂贵不贵 → 这个价在赌什么。三格样式一样，只高亮当前页；还没有页面的一步不能点。 */
-const STEP_PAGES={nvda:{price:"./nvda-payback.html",bet:"./nvda-bet.html"},googl:{price:"./googl-payback.html",bet:"./googl-bet.html"},msft:{price:"./msft-payback.html",bet:"./msft-bet.html"},meta:{price:"./meta-payback.html",bet:"./meta-bet.html"},tencent:{price:"./tencent-payback.html",bet:"./tencent-bet.html"},amzn:{price:"./amzn-payback.html",bet:"./amzn-bet.html"},cost:{price:"./cost-payback.html",bet:"./cost-bet.html"}};
+const STEP_PAGES={nvda:{price:"./nvda-payback.html",bet:"./nvda-bet.html"},googl:{price:"./googl-payback.html",bet:"./googl-bet.html"},msft:{price:"./msft-payback.html",bet:"./msft-bet.html"},meta:{price:"./meta-payback.html",bet:"./meta-bet.html"},tencent:{price:"./tencent-payback.html",bet:"./tencent-bet.html"},amzn:{price:"./amzn-payback.html",bet:"./amzn-bet.html"},cost:{price:"./cost-payback.html",bet:"./cost-bet.html"},byd:{price:"./byd-payback.html"}};
 function stepDone(id,k){return !!(S.steps&&S.steps[id]&&S.steps[id][k])}
 function stepsHTML(id){
   const pg=STEP_PAGES[id]||{},d=[sealed(id),stepDone(id,"price"),stepDone(id,"bet")];
@@ -1949,7 +1949,7 @@ $("#learnHead").addEventListener("click",e=>{
 
 /* ---------------- 我的奶茶架 ---------------- */
 let pendingDrop=0;
-const PX={amzn:["$254.12","2026-11-27"],cost:["$1,097.81","2026-11-27"],googl:["$274.96","2026-11-27"],meta:["$628.96","2026-11-27"],msft:["$492.85","2026-11-27"],nvda:["$149.30","2026-11-25"],tencent:["HK$352.00","2026-11-27"]};
+const PX={amzn:["$254.12","2026-11-27"],byd:["¥76.13","2026-11-27"],cost:["$1,097.81","2026-11-27"],googl:["$274.96","2026-11-27"],meta:["$628.96","2026-11-27"],msft:["$492.85","2026-11-27"],nvda:["$149.30","2026-11-25"],tencent:["HK$352.00","2026-11-27"]};
 function fd(iso){const [y,m,d]=iso.split("-");return `${y} 年 ${+m} 月 ${+d} 日`}
 function sealLine(id){const r=(S.sealedAt||{})[id];if(!r)return "";return `${fd(r.d)} 封口`+(r.px?` · 当时页面上的股价 ${r.px[0]}（${fd(r.px[1])}收盘）`:"")}
 function recSeal(id){S.sealedAt=S.sealedAt||{};if(!S.sealedAt[id]){const t=new Date();S.sealedAt[id]={d:`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`,px:PX[id]||null}}}

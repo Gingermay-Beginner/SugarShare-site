@@ -162,15 +162,15 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 
 <section class="band"><div class="wrap foot">
   <p>The boba shop numbers are made up for illustration. Sources:</p>
-  <ul><li>Share prices, share counts, earnings and years for NVIDIA, Tencent, Meta, Google, Microsoft, Amazon and Costco: see the sources at the bottom of each “Is it pricey?” page (<a href="./nvda-payback.html">NVIDIA</a>, <a href="./tencent-payback.html">Tencent</a>, <a href="./meta-payback.html">Meta</a>, <a href="./googl-payback.html">Google</a>, <a href="./msft-payback.html">Microsoft</a>, <a href="./amzn-payback.html">Amazon</a>, <a href="./cost-payback.html">Costco</a>)</li><li>S&amp;P 500 about 17.1 years on analysts’ estimates (forward P/E 17.1): FactSet Earnings Insight, Nov 20, 2026</li><li>Anthropic’s 2025 net loss of about $41.97B, of which about $34.31B was value changes: <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">Anthropic IPO prospectus</a></li></ul>
+  <ul><li>Share prices, share counts, earnings and years for NVIDIA, Tencent, BYD, Meta, Google, Microsoft, Amazon and Costco: see the sources at the bottom of each “Is it pricey?” page (<a href="./nvda-payback.html">NVIDIA</a>, <a href="./tencent-payback.html">Tencent</a>, <a href="./byd-payback.html">BYD</a>, <a href="./meta-payback.html">Meta</a>, <a href="./googl-payback.html">Google</a>, <a href="./msft-payback.html">Microsoft</a>, <a href="./amzn-payback.html">Amazon</a>, <a href="./cost-payback.html">Costco</a>)</li><li>S&amp;P 500 about 17.1 years on analysts’ estimates (forward P/E 17.1): FactSet Earnings Insight, Nov 20, 2026</li><li>Anthropic’s 2025 net loss of about $41.97B, of which about $34.31B was value changes: <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">Anthropic IPO prospectus</a></li></ul>
   <p>For learning only. Not investment advice.</p>
 </div></section>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const L={"unitW": "K", "yrs": "years", "approx": "~", "unit": "yrs", "band": "No growth ≈10–12.5 yrs", "aria": "Years to earn it back on analysts’ estimate for next year: NVIDIA about 9 to 10, Tencent about 10, US market about 17, Meta about 19, Google about 20, Microsoft about 24, Amazon about 26, Costco about 48", "zh": false};
-const ROWS=[["NVIDIA", 9, 10, "./nvda-payback.html"], ["Tencent", 10, 10, "./tencent-payback.html"], ["US market", 17.1, 17.1, ""], ["Meta", 19, 19, "./meta-payback.html"], ["Google", 20, 20, "./googl-payback.html"], ["Microsoft", 24, 24, "./msft-payback.html"], ["Amazon", 26, 26, "./amzn-payback.html"], ["Costco", 48, 48, "./cost-payback.html"]];
+const L={"unitW": "K", "yrs": "years", "approx": "~", "unit": "yrs", "band": "No growth ≈10–12.5 yrs", "aria": "Years to earn it back on analysts’ estimate for next year: NVIDIA about 9 to 10, Tencent about 10, BYD A-share about 15, US market about 17, Meta about 19, Google about 20, Microsoft about 24, Amazon about 26, Costco about 48", "zh": false};
+const ROWS=[["NVIDIA", 9, 10, "./nvda-payback.html"], ["Tencent", 10, 10, "./tencent-payback.html"], ["BYD", 15, 15, "./byd-payback.html"], ["US market", 17.1, 17.1, ""], ["Meta", 19, 19, "./meta-payback.html"], ["Google", 20, 20, "./googl-payback.html"], ["Microsoft", 24, 24, "./msft-payback.html"], ["Amazon", 26, 26, "./amzn-payback.html"], ["Costco", 48, 48, "./cost-payback.html"]];
 const money=v=>L.zh?'$'+v+' 万':v>=100?'$'+(v/100)+'M':'$'+(v*10)+'K';
 const yr=v=>(Math.round(v*10)/10).toString();
 const E=$('earn');

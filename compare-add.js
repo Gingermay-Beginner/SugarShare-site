@@ -7,7 +7,7 @@
   const LIST = [
     ['NVDA','英伟达','NVIDIA','yingweida ywd nvidia',9.5],['GOOGL','谷歌','Google','guge alphabet goog google',20],['MSFT','微软','Microsoft','weiruan microsoft',23.75],
     ['META','Meta','Meta','meta facebook lianshu',19.35],['AMZN','亚马逊','Amazon','yamaxun ymx amazon',25.69],['COST','好市多','Costco','haoshiduo kaishike costco',48.18],
-    ['0700','腾讯','Tencent','tengxun tx tencent 00700 700',10.3],['AAPL','苹果','Apple','pingguo apple',38.06],['TSLA','特斯拉','Tesla','tesila tsl tesla',161.85],
+    ['0700','腾讯','Tencent','tengxun tx tencent 00700 700',10.3],['002594','比亚迪（A 股）','BYD (A-share)','biyadi byd 002594 1211 01211',14.6],['AAPL','苹果','Apple','pingguo apple',38.06],['TSLA','特斯拉','Tesla','tesila tsl tesla',161.85],
     ['WMT','沃尔玛','Walmart','woerma wem walmart',42.87],['TGT','塔吉特','Target','tajite target',16.45],['HD','家得宝','Home Depot','jiadebao homedepot',23.41],
     ['BABA','阿里巴巴','Alibaba','alibaba albb ali 9988',10.12],['NTES','网易','NetEase','wangyi netease 9999',12.02],['PDD','拼多多','PDD','pinduoduo pdd temu',7.22],
     ['JD','京东','JD.com','jingdong jd',7.09],['BIDU','百度','Baidu','baidu bd',16.26],['AMD','AMD','AMD','amd chaowei',28.15],['AVGO','博通','Broadcom','botong broadcom',17.97],
