@@ -149,7 +149,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>几家公司放一起看</h2>
   <p>都按分析师预计的明年净赚算，才能放在一起比：</p>
-  <div class="panel"><div class="hb" id="hb"></div><div class="key" style="justify-content:flex-start;margin-top:10px"><span><i style="background:var(--sugar2)"></i>不再增长的公司约 10 到 12.5 年（见下面）</span></div></div>
+  <div class="panel"><div class="hb" id="hb"></div></div>
   <p class="tiny" style="margin-top:10px">股价按 2026 年 11 月 27 日收盘（英伟达按 11 月 25 日）；美股大盘是标普 500，按 FactSet 2026 年 11 月 20 日。点公司名看每家怎么算的。</p>
 </div></section>
 
@@ -168,7 +168,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <script>
 {
 const $=id=>document.getElementById(id);
-const L={"unitW": "万", "yrs": "年", "approx": "约 ", "unit": "年", "aria": "几年回本，按分析师预计的明年净赚：英伟达约 9 到 10 年，腾讯约 10 年，美股大盘约 17 年，Meta 约 19 年，谷歌约 20 年，微软约 24 年，亚马逊约 26 年，好市多约 48 年", "zh": true};
+const L={"unitW": "万", "yrs": "年", "approx": "约 ", "unit": "年", "band": "不再增长 ≈10–12.5 年", "aria": "几年回本，按分析师预计的明年净赚：英伟达约 9 到 10 年，腾讯约 10 年，美股大盘约 17 年，Meta 约 19 年，谷歌约 20 年，微软约 24 年，亚马逊约 26 年，好市多约 48 年", "zh": true};
 const ROWS=[["英伟达", 9, 10, "./nvda-payback.html"], ["腾讯", 10, 10, "./tencent-payback.html"], ["美股大盘", 17.1, 17.1, ""], ["Meta", 19, 19, "./meta-payback.html"], ["谷歌", 20, 20, "./googl-payback.html"], ["微软", 24, 24, "./msft-payback.html"], ["亚马逊", 26, 26, "./amzn-payback.html"], ["好市多", 48, 48, "./cost-payback.html"]];
 const money=v=>L.zh?'$'+v+' 万':v>=100?'$'+(v/100)+'M':'$'+(v*10)+'K';
 const yr=v=>(Math.round(v*10)/10).toString();
@@ -194,14 +194,13 @@ const upd=()=>{const e=+E.value;$('earnV').textContent=money(e);$('yrsV').textCo
 E.addEventListener('input',upd);upd();
 const HB=$('hb');
 const drawHb=()=>{
-  const W=HB.clientWidth||600,nar=W<480,lw=nar?84:120,rh=nar?34:38,max=50,x0=lw,x1=W-(nar?58:70),sc=(x1-x0)/max,H=ROWS.length*rh+24;let s='';
-  s+=`<rect x="${x0+10*sc}" y="0" width="${2.5*sc}" height="${H-20}" fill="var(--sugar2)" opacity=".7"/>`;
-  ROWS.forEach(([lab,lo,hi,href],i)=>{const y=i*rh+4,bh=rh-14,c=href?'var(--sugar)':'var(--surface2)';
+  const W=HB.clientWidth||600,nar=W<480,lw=nar?84:120,rh=nar?34:38,max=50,x0=lw,x1=W-(nar?58:70),sc=(x1-x0)/max,T=24,H=ROWS.length*rh+24+T;let s='';
+  s+=`<rect x="${x0+10*sc}" y="${T-6}" width="${2.5*sc}" height="${H-20-T+6}" fill="var(--sugar2)" opacity=".7"/><text x="${x0+10*sc}" y="${T-11}" font-size="12.5" font-weight="700" fill="var(--accent)">${L.band}</text>`;
+  ROWS.forEach(([lab,lo,hi,href],i)=>{const y=T+i*rh+4,bh=rh-14,mid=(lo+hi)/2,c=href?'var(--sugar)':'var(--surface2)';
     const t=`<text x="${x0-10}" y="${y+bh/2+5}" text-anchor="end" font-size="${nar?13:14}" font-weight="600" fill="var(--ink)">${lab}</text>`;
     s+=href?`<a href="${href}">${t}</a>`:t;
-    s+=`<rect x="${x0}" y="${y}" width="${(lo*sc).toFixed(1)}" height="${bh}" rx="4" fill="${c}"/>`;
-    if(hi>lo)s+=`<rect x="${(x0+lo*sc).toFixed(1)}" y="${y}" width="${((hi-lo)*sc).toFixed(1)}" height="${bh}" rx="4" fill="${c}" opacity=".5"/>`;
-    s+=`<text x="${(x0+hi*sc+8).toFixed(1)}" y="${y+bh/2+5}" font-size="${nar?13:14}" font-weight="800" font-family="Manrope,sans-serif" fill="var(--ink)">${L.approx}${hi>lo?lo+'–'+hi:hi}</text>`});
+    s+=`<rect x="${x0}" y="${y}" width="${(mid*sc).toFixed(1)}" height="${bh}" rx="4" fill="${c}"/>`;
+    s+=`<text x="${(x0+mid*sc+8).toFixed(1)}" y="${y+bh/2+5}" font-size="${nar?13:14}" font-weight="800" font-family="Manrope,sans-serif" fill="var(--ink)">${L.approx}${hi>lo?lo+'–'+hi:hi}</text>`});
   for(let v=0;v<=max;v+=10)s+=`<text x="${x0+v*sc}" y="${H-4}" text-anchor="middle" font-size="11" fill="var(--ink2)">${v}${v===max?' '+L.unit:''}</text>`;
   HB.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.aria}" style="width:100%;height:auto;display:block;overflow:visible">${s}</svg>`;
 };
