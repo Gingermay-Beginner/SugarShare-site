@@ -131,6 +131,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 :root{--pearlMt:light-dark(#9C7F68,#B8997F);--mt:light-dark(#B89C84,#9C8270);--mt2:light-dark(#DCCBBE,#7A6656);--mtInk:light-dark(#6E5442,#E3CDBB);--pearlGg:light-dark(#9C8FC0,#B4A8D6);--pearlMs:light-dark(#9C7F68,#B8997F)}
 .sval.mt{color:var(--mtInk)}.sval.ms{color:light-dark(#6E5442,#E3CDBB)}.coins.mt i{--c:var(--pearlMt)}
 </style>
+<script src="./cupline.js"></script>
 <header class="tbar"><div><a id="tbBack" href="./index.html#c-meta" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>Meta · 看懂贵不贵</b><span></span></div></header>
 <script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
 
@@ -323,7 +324,7 @@ coins('coinMt',5.2);coins('coinSp',5.8);
     const W=G.clientWidth,H=G.clientHeight,ml=6,gw=(W-12)/2,base=H-46,sc=(base-50)/646,bw=Math.min(64,gw*.34),gap=Math.min(14,gw*.08);
     let s='';
     D.forEach((d,i)=>{const c=ml+i*gw+gw/2;
-      [[d[1],.45,c-bw-gap/2],[d[2],1,c+gap/2]].forEach(([v,op,x])=>{const h=v*sc,y=base-h,tp=bw*.07,sh=cupD(x,x+bw,y,x+tp,x+bw-tp,base,Math.min(8,bw*.16,h/2));
+      [[d[1],.45,c-bw-gap/2],[d[2],1,c+gap/2]].forEach(([v,op,x])=>{const P_=(globalThis.__cp=globalThis.__cp||[]);P_.push([v,x]);if(P_.length===2){const [[v0,x0],[v1,x1]]=P_;P_.length=0;if(v0>0&&v1>0){const y0=(base-v0*sc).toFixed(1);s+=`<line class="cldash" x1="${(x0+bw+3).toFixed(1)}" x2="${(x1+bw).toFixed(1)}" y1="${y0}" y2="${y0}" stroke="var(--ink2)" stroke-width="1.4" stroke-dasharray="4 3"/>`}}const h=v*sc,y=base-h,tp=bw*.07,sh=cupD(x,x+bw,y,x+tp,x+bw-tp,base,Math.min(8,bw*.16,h/2));
         s+=`<path d="${sh}" fill="${d[4]}" opacity="${op}"/><g opacity="${op<1?.6:1}">${rim(x,x+bw,y,3)}</g><text x="${x+bw/2}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${W<420?11.5:13}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">$${v.toFixed(1)} 亿</text>`});
       [['2025 Q3',c-bw/2-gap/2],['2026 Q3',c+gap/2+bw/2]].forEach(([t,px],q)=>{s+=`<text x="${px.toFixed(1)}" y="${base+16}" text-anchor="middle" font-size="12" fill="${q?'var(--ink)':'var(--ink2)'}">${t}</text>`});
       s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${d[0]} <tspan fill="var(--mtInk)">↑${d[3]}</tspan></text>`;

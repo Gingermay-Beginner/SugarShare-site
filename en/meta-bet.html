@@ -147,6 +147,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 :root{--pearlMt:light-dark(#9C7F68,#B8997F);--mt:light-dark(#B89C84,#9C8270);--mt2:light-dark(#DCCBBE,#7A6656);--mtInk:light-dark(#94533A,#F0C2AC)}
 h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-.005em}
 </style>
+<script src="../cupline.js"></script>
 <header class="tbar"><div><a id="tbBack" href="./index.html#c-meta" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>Meta · What the price bets on</b><span></span></div></header>
 <script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
 
@@ -244,8 +245,8 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     if(gap)g+=`<rect class="lay" style="animation-delay:.3s" x="0" y="${top.toFixed(1)}" width="200" height="${(yb-top).toFixed(1)}" fill="var(--mt2)" opacity=".55"/>`;
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mtInk)">About</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--mtInk)">$62B short</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$83B</text>`;
-    return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(830,'$83B','Next year’s earnings, analysts’ forecast',0)+mk(1450,'$145B','Yearly earnings today’s price needs',1);
+    return `<div><svg data-lvl="${yb.toFixed(1)}" data-r="${(160+(bot-yb)*k).toFixed(1)}" viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
+  N.innerHTML=mk(830,'$83B','Next year’s earnings, analysts’ forecast',0)+mk(1450,'$145B','Yearly earnings today’s price needs',1);window.cupLine&&cupLine(N);
 }
 
 // 7–9 月：应用在水平线上，Reality Labs 的亏损沿同一杯身延续到线下
@@ -265,8 +266,8 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
   const E=document.getElementById('ads'),D=[['2025 Q4',24],['2026 Q1',33],['2026 Q2',28],['2026 Q3',26],['2026 Q4',27,'Expected 22–27%']];
   RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(78,cw*.56),base=H-36,sc=(base-40)/33;let s='';
     D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,y=base-h,f=!!d[2],sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,h/2));
-      s+=`<path d="${sh}" fill="var(--mt)" opacity="${f?.35:1}"/><g opacity="${f?.5:1}">${rim(x,x+bw,y,3)}</g><text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="${f?(n?11.5:13):(n?16:22)}" font-weight="800" fill="${f?'var(--ink2)':'var(--ink)'}">${f?(n?'Expected':d[2]):'↑'+d[1]+'%'}</text>`;
-      if(f&&n)s+=`<text x="${c}" y="${(y+14).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink2)">22–27%</text>`;
+      s+=`<path d="${sh}" fill="var(--mt)" opacity="${f?.35:1}"/><g opacity="${f?.5:1}">${rim(x,x+bw,y,3)}</g><text x="${c}" y="${(f&&n?y-28:y-10).toFixed(1)}" text-anchor="middle" font-size="${f?(n?11.5:13):(n?16:22)}" font-weight="800" fill="${f?'var(--ink2)':'var(--ink)'}">${f?(n?'Expected':d[2]):'↑'+d[1]+'%'}</text>`;
+      if(f&&n)s+=`<text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink2)">22–27%</text>`;
       s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?11.5:13.5}" font-weight="700" fill="${f?'var(--ink2)':'var(--ink)'}">${n?d[0].replace('20',''):d[0]}</text>`;
     });
     s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
@@ -280,7 +281,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     const f=v=>'$'+(v/10).toFixed(2)+'B';
     let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="var(--sugar2)"/><text x="${ml+18}" y="13">Cash brought in</text><rect x="${ml+(n?124:130)}" y="2" width="12" height="12" rx="2" fill="var(--rose2)"/><text x="${ml+(n?142:148)}" y="13">Spent on machines, buildings</text></g>`;
     G.forEach((g,i)=>{const c=ml+i*cw+cw/2;
-      [[g[1],'var(--sugar2)',c-bw-gap/2],[g[2],'var(--rose2)',c+gap/2]].forEach(([v,C,x])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(7,bw*.14,h/2));
+      [[g[1],'var(--sugar2)',c-bw-gap/2],[g[2],'var(--rose2)',c+gap/2]].forEach(([v,C,x])=>{const P_=(globalThis.__cp=globalThis.__cp||[]);P_.push([v,x]);if(P_.length===2){const [[v0,x0],[v1,x1]]=P_;P_.length=0;if(v0>0&&v1>0){const y0=(base-v0*sc).toFixed(1);s+=`<line class="cldash" x1="${(x0+bw+3).toFixed(1)}" x2="${(x1+bw).toFixed(1)}" y1="${y0}" y2="${y0}" stroke="var(--ink2)" stroke-width="1.4" stroke-dasharray="4 3"/>`}}const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(7,bw*.14,h/2));
         s+=`<path d="${sh}" fill="${C}"/>${rim(x,x+bw,y,3)}`+(n?'':`<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${f(v)}</text>`)});
       s+=`<text x="${c}" y="${base+18}" text-anchor="middle" font-size="${n?11.5:13}" fill="var(--ink2)">${n?g[0].replace('20',''):g[0]}</text>`;
       if(n)s+=`<text x="${c}" y="${base+34}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${f(g[1])}</text><text x="${c}" y="${base+48}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">${f(g[2])}</text>`;

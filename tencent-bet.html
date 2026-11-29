@@ -146,6 +146,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <style>
 :root{--pearlTc:light-dark(#9C7F68,#B8997F);--tc:light-dark(#B89C84,#9C8270);--tc2:light-dark(#DCCBBE,#7A6656);--tcInk:light-dark(#3F4F7A,#C9D3EE)}
 </style>
+<script src="./cupline.js"></script>
 <header class="tbar"><div><a id="tbBack" href="./index.html#c-tencent" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>腾讯 · 这个价在赌什么</b><span></span></div></header>
 <script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
 
@@ -251,8 +252,8 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     if(extra)g+=`<rect class="lay" style="animation-delay:.3s" x="0" y="${top.toFixed(1)}" width="200" height="${(yb-top).toFixed(1)}" fill="var(--tc2)"/>`;
     g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
     if(extra)g+=`<text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">¥2,440 亿</text><text x="100" y="${(top-8).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--tcInk)">多出约 ¥190 亿</text>`;
-    return `<div><svg viewBox="0 18 200 226" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(2440,'¥2,440 亿','今天的价格需要的一年净赚',0)+mk(2630,'¥2,630 亿','分析师预计的明年净赚',1);
+    return `<div><svg data-lvl="${yb.toFixed(1)}" data-r="${(160+(bot-yb)*k).toFixed(1)}" viewBox="0 18 200 226" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
+  N.innerHTML=mk(2440,'¥2,440 亿','今天的价格需要的一年净赚',0)+mk(2630,'¥2,630 亿','分析师预计的明年净赚',1);window.cupLine&&cupLine(N);
 }
 
 // 7–9 月收入：一杯分层
@@ -273,7 +274,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
   RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/G.length,bw=Math.min(54,cw*.36),gap=n?3:6,zero=H-(n?92:78),sc=(zero-62)/32;
     let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="var(--pearlTc)"/><text x="${ml+18}" y="13">国内游戏</text><rect x="${ml+96}" y="2" width="12" height="12" rx="2" fill="var(--tc)"/><text x="${ml+114}" y="13">海外游戏</text></g>`;
     G.forEach((g,i)=>{const c=ml+i*cw+cw/2;
-      [[g[1],'var(--pearlTc)',c-bw-gap/2],[g[2],'var(--tc)',c+gap/2]].forEach(([v,C,x])=>{const h=Math.max(2,Math.abs(v)*sc),neg=v<0;
+      [[g[1],'var(--pearlTc)',c-bw-gap/2],[g[2],'var(--tc)',c+gap/2]].forEach(([v,C,x])=>{const P_=(globalThis.__cp=globalThis.__cp||[]);P_.push([v,x]);if(P_.length===2){const [[v0,x0],[v1,x1]]=P_;P_.length=0;if(v0>0&&v1>0){const y0=(zero-v0*sc).toFixed(1);s+=`<line class="cldash" x1="${(x0+bw+3).toFixed(1)}" x2="${(x1+bw).toFixed(1)}" y1="${y0}" y2="${y0}" stroke="var(--ink2)" stroke-width="1.4" stroke-dasharray="4 3"/>`}}const h=Math.max(2,Math.abs(v)*sc),neg=v<0;
         if(neg){const sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(4,h/2));s+=`<path d="${sh}" fill="${C}" opacity=".45"/>${rim(x,x+bw,zero,3)}<text x="${x+bw/2}" y="${(zero+h+15).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="800" fill="var(--roseInk)">${v}%</text>`}
         else{const y=zero-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,zero,Math.min(7,bw*.14,h/2));s+=`<path d="${sh}" fill="${C}"/>${rim(x,x+bw,y,3)}<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="800" fill="var(--ink)">+${v}%</text>`}});
       s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="${n?11.5:13}" font-weight="700" fill="var(--ink)">${n?g[0].replace('20',''):g[0]}</text>`;

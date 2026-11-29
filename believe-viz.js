@@ -19,6 +19,7 @@
     const anyNeg = neg.length > 0, anyPos = neg !== 'ab';
     const base = anyNeg && anyPos ? 52 : anyNeg ? 22 : H - 18, room = anyNeg && anyPos ? 30 : 58;
     let s = anyNeg ? `<line x1="8" x2="${W - 8}" y1="${base}" y2="${base}" stroke="var(--line)"/>` : '';
+    if (!anyNeg) { const y0 = (base - Math.max(3, room * a / mx)).toFixed(1); s += `<line class="cldash" x1="${18 + cw + 3}" x2="${80 + cw}" y1="${y0}" y2="${y0}" stroke="var(--ink2)" stroke-width="1.2" stroke-dasharray="4 3"/>`; }
     [['a', a, d.fa, d.la, d.ca || 'var(--surface2)', 18], ['b', b, d.fb, d.lb, d.c || 'var(--sugar)', 80]].forEach(([k, v, f, l, c, x]) => {
       const n = neg.includes(k), h = Math.max(3, room * v / mx), top = n ? base : base - h, bot = n ? base + h : base;
       s += `<path d="${cup(x, cw, top, bot)}" fill="${n ? 'var(--rose2)' : c}" stroke="var(--ink2)" stroke-width="1.2"/>`;
