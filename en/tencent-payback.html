@@ -47,6 +47,7 @@ p{margin:0 0 12px;max-width:68ch}
 .cupcard .who{font-weight:700;font-size:15px}
 .cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
 .straws{display:grid;gap:6px;margin-top:28px}
+.srow.sub{margin-top:-2px}
 .srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
 .slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
 .sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -269,7 +270,7 @@ const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);co
 const rim=(x0,x1,y,w)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)" stroke-width="${w||3}" stroke-linecap="round"/>`;
 const PC={hs:'var(--pearlSp)',sp:'var(--pearlUs)',tc:'var(--pearlTc)',hy:'var(--pearlTc)',mt:'var(--pearlMt)',nv:'var(--pearlNv)',ru:'var(--sugar)'};
 const makeStraws=(HS,SR,MAX)=>{
-  HS.innerHTML=SR.map((r,i)=>`<div class="srow"><div class="slab"><b>${r.who}</b><span>${r.how}${r.add?`<button class="rm" data-i="${i}" aria-label="Remove">×</button>`:''}</span></div><div class="sfig" data-i="${i}"></div><div class="sval ${r.t}">${r.v}<small> yrs</small></div></div>`).join('')+'<div class="srow"><div class="slab"></div><div class="sfig axis"></div><div></div></div>';
+  HS.innerHTML=SR.map((r,i)=>`<div class="srow${r.who?'':' sub'}"><div class="slab">${r.who?`<b>${r.who}</b>`:''}<span>${r.how}${r.add?`<button class="rm" data-i="${i}" aria-label="Remove">×</button>`:''}</span></div><div class="sfig" data-i="${i}"></div><div class="sval ${r.t}">${r.v}<small> yrs</small></div></div>`).join('')+'<div class="srow"><div class="slab"></div><div class="sfig axis"></div><div></div></div>';
   const drawHS=()=>{
     HS.querySelectorAll('.sfig').forEach(el=>{
       const W=el.clientWidth,H=el.clientHeight,ml=10,mr=16,u=(W-ml-mr)/MAX;
