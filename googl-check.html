@@ -197,7 +197,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <div><b>分析师预期（只作参考）</b>三季度市场原本猜约 $650 亿，实际 $633.5 亿。</div>
   </div>
   <div class="vote" data-k="s"><span>最新一季，你觉得：</span><button type="button" data-v="y">达标</button><button type="button" data-v="n">没达标</button><button type="button" data-v="q">看不懂</button></div>
-  <p class="tiny" style="margin-top:10px">10% 是糖分为教学选的及格线：比今年三季度的 12% 再慢一点，还算稳。你可以定自己的线。</p>
+  <p class="tiny" style="margin-top:10px">10% 从今天的价格算来：价格要谷歌的利润比明年预计的多约八成；假设用 6 年做到，每年要涨约 10%。6 年是假设，换成 5 年约 12.5%，8 年约 7.6%。用利润的涨幅当搜索的线是简化。</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -247,7 +247,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <li>亚马逊 AWS 三季度收入 $459.8 亿、一年前 $330.1 亿；微软 Azure 三季度收入 $331.7 亿、一年前 $223.8 亿（按微软 2026 年 9 月调整后的口径）：<a href="https://www.stocktitan.net/articles/aws-vs-azure-vs-google-cloud-q3-2026-google-cloud-added-most-sales">StockTitan，2026 年 10 月 29 日</a>，与 <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262298399-amazon-microsoft-alphabet-cloud-business-performance-comparison-google-cloud-tradingkey">TradingKey，2026 年 11 月 10 日</a>一致</li>
     <li>搜索收入市场预期约 $650 亿：<a href="https://investinglive.com/stocks/alphabet-q3-google-cloud-revenue-jumps-103-but-search-and-ad-sales-miss-forecasts/">investingLive</a>；2026 年资本开支计划 $1,950 亿到 $2,050 亿：<a href="https://www.hl.co.uk/shares/share-research/alphabet-q3-results-search-miss-overshadows-cloud-strength">Hargreaves Lansdown，2026 年 10 月 29 日</a></li>
   </ul>
-  <p>多收进来的钱、涨幅、$630 亿到 $730 亿是根据上述数字的简化计算；10% 及格线是糖分为教学选的。本页只用于学习理解，不构成任何投资建议。</p>
+  <p>多收进来的钱、涨幅、$630 亿到 $730 亿是根据上述数字的简化计算；10% 及格线按 6 年做到的假设算出。本页只用于学习理解，不构成任何投资建议。</p>
 </div></section>
 
 <script>
@@ -264,7 +264,7 @@ const row=(id,D,aria)=>{const E=document.getElementById(id);new ResizeObserver((
     s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="700" fill="var(--ink)">${d.name}</text>${(n&&(d.sub||'').includes('→')?d.sub.split(' → ').map((t,j)=>(j?'→ ':'')+t):[d.sub||'']).map((t,j)=>`<text x="${c}" y="${base+35+j*15}" text-anchor="middle" font-size="${n?11:12}" fill="var(--ink2)">${t}</text>`).join('')}`;});
   E.innerHTML=`<svg role="img" aria-label="${aria}">${s}</svg>`}).observe(E)};
 const ACC='var(--ggInk)';
-row('c1',[{v:10,top:'10%',name:'及格线',sub:'糖分定的',fill:'var(--mist)'},{v:19,top:'↑19%',name:'2026 Q1',sub:'$507.0 亿 → $604.0 亿',fill:'var(--gg)'},{v:17,top:'↑17%',name:'2026 Q2',sub:'$541.9 亿 → $632.7 亿',fill:'var(--gg)'},{v:12,top:'↑12%',name:'2026 Q3',sub:'$565.7 亿 → $633.5 亿',fill:'var(--gg)'}],'搜索收入比去年同一季涨了多少：一季度 19%，二季度 17%，三季度 12%；及格线 10%');
+row('c1',[{v:10,top:'10%',name:'及格线',sub:'按价格算的',fill:'var(--mist)'},{v:19,top:'↑19%',name:'2026 Q1',sub:'$507.0 亿 → $604.0 亿',fill:'var(--gg)'},{v:17,top:'↑17%',name:'2026 Q2',sub:'$541.9 亿 → $632.7 亿',fill:'var(--gg)'},{v:12,top:'↑12%',name:'2026 Q3',sub:'$565.7 亿 → $633.5 亿',fill:'var(--gg)'}],'搜索收入比去年同一季涨了多少：一季度 19%，二季度 17%，三季度 12%；及格线 10%');
 row('c2',[{v:129.8,top:'$129.8 亿',name:'亚马逊 AWS',sub:'↑39%',fill:'var(--mist)'},{v:107.8,top:'$107.8 亿',name:'微软 Azure',sub:'↑48%',fill:'var(--mist)'},{v:155.5,top:'$155.5 亿',name:'谷歌云',sub:'↑103%',fill:'var(--gg)'}],'2026 年三季度比去年同一季多收进来的钱：谷歌云 $155.5 亿，亚马逊 AWS $129.8 亿，微软 Azure $107.8 亿');
 row('c3',[{v:114,top:'↑114%',name:'花在机器机房上',sub:'$239.5 亿 → $513.6 亿',fill:'var(--mist)'},{v:103,top:'↑103%',name:'云收入',sub:'$151.6 亿 → $307.1 亿',fill:'var(--gg)'}],'2026 年三季度比去年同一季：花在机器机房上的钱涨 114%，云收入涨 103%');
 // 首屏：三件事各一个数，跟及格线并排

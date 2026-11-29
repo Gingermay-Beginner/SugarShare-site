@@ -197,7 +197,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <div><b>Analyst expectations (reference only)</b>The market expected about $65.0B for Q3; the actual figure was $63.35B.</div>
   </div>
   <div class="vote" data-k="s"><span>Latest quarter, you think:</span><button type="button" data-v="y">On track</button><button type="button" data-v="n">Off track</button><button type="button" data-v="q">Can't tell</button></div>
-  <p class="tiny" style="margin-top:10px">10% is a teaching pass line SugarShare picked: a little slower than Q3's 12%, still steady. You can set your own.</p>
+  <p class="tiny" style="margin-top:10px">The 10% comes from today's price: it needs Google's profit about 80% above next year's forecast. If that takes 6 years, profit has to grow about 10% a year. The 6 years is an assumption: 5 years means about 12.5%, 8 years about 7.6%. Using profit growth as the bar for search is a simplification.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -247,7 +247,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <li>Amazon AWS Q3 revenue $45.98B, a year earlier $33.01B; Microsoft Azure Q3 revenue $33.17B, a year earlier $22.38B (on Microsoft's September 2026 restated basis): <a href="https://www.stocktitan.net/articles/aws-vs-azure-vs-google-cloud-q3-2026-google-cloud-added-most-sales">StockTitan, October 29, 2026</a>, consistent with <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262298399-amazon-microsoft-alphabet-cloud-business-performance-comparison-google-cloud-tradingkey">TradingKey, November 10, 2026</a></li>
     <li>Search revenue expectation of about $65.0B: <a href="https://investinglive.com/stocks/alphabet-q3-google-cloud-revenue-jumps-103-but-search-and-ad-sales-miss-forecasts/">investingLive</a>; 2026 capex plan of $195B to $205B: <a href="https://www.hl.co.uk/shares/share-research/alphabet-q3-results-search-miss-overshadows-cloud-strength">Hargreaves Lansdown, October 29, 2026</a></li>
   </ul>
-  <p>Added revenue, growth rates and the $63B to $73B range are simple calculations from the figures above; the 10% pass line is a teaching choice by SugarShare. This page is for learning only and is not investment advice.</p>
+  <p>Added revenue, growth rates and the $63B to $73B range are simple calculations from the figures above; the 10% pass line assumes 6 years. This page is for learning only and is not investment advice.</p>
 </div></section>
 <script>
 {
@@ -263,7 +263,7 @@ const row=(id,D,aria)=>{const E=document.getElementById(id);new ResizeObserver((
     s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="700" fill="var(--ink)">${d.name}</text>${(n&&(d.sub||'').includes('→')?d.sub.split(' → ').map((t,j)=>(j?'→ ':'')+t):[d.sub||'']).map((t,j)=>`<text x="${c}" y="${base+35+j*15}" text-anchor="middle" font-size="${n?11:12}" fill="var(--ink2)">${t}</text>`).join('')}`;});
   E.innerHTML=`<svg role="img" aria-label="${aria}">${s}</svg>`}).observe(E)};
 const ACC='var(--ggInk)';
-row('c1',[{v:10,top:'10%',name:'Pass line',sub:'set by SugarShare',fill:'var(--mist)'},{v:19,top:'↑19%',name:'2026 Q1',sub:'$50.70B → $60.40B',fill:'var(--gg)'},{v:17,top:'↑17%',name:'2026 Q2',sub:'$54.19B → $63.27B',fill:'var(--gg)'},{v:12,top:'↑12%',name:'2026 Q3',sub:'$56.57B → $63.35B',fill:'var(--gg)'}],'Search revenue growth on the same quarter last year: Q1 19%, Q2 17%, Q3 12%; pass line 10%');
+row('c1',[{v:10,top:'10%',name:'Pass line',sub:'from the price',fill:'var(--mist)'},{v:19,top:'↑19%',name:'2026 Q1',sub:'$50.70B → $60.40B',fill:'var(--gg)'},{v:17,top:'↑17%',name:'2026 Q2',sub:'$54.19B → $63.27B',fill:'var(--gg)'},{v:12,top:'↑12%',name:'2026 Q3',sub:'$56.57B → $63.35B',fill:'var(--gg)'}],'Search revenue growth on the same quarter last year: Q1 19%, Q2 17%, Q3 12%; pass line 10%');
 row('c2',[{v:129.8,top:'$12.98B',name:'Amazon AWS',sub:'↑39%',fill:'var(--mist)'},{v:107.8,top:'$10.78B',name:'Microsoft Azure',sub:'↑48%',fill:'var(--mist)'},{v:155.5,top:'$15.55B',name:'Google Cloud',sub:'↑103%',fill:'var(--gg)'}],'Revenue added in Q3 2026 on a year earlier: Google Cloud $15.55B, Amazon AWS $12.98B, Microsoft Azure $10.78B');
 row('c3',[{v:114,top:'↑114%',name:'Data-centre spending',sub:'$23.95B → $51.36B',fill:'var(--mist)'},{v:103,top:'↑103%',name:'Cloud revenue',sub:'$15.16B → $30.71B',fill:'var(--gg)'}],'Q3 2026 on a year earlier: data-centre spending up 114%, cloud revenue up 103%');
 // hero: one number per bet beside its benchmark
