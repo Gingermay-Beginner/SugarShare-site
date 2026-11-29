@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../track.html"><link rel="alternate" hreflang="en" href="./track.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>Tracking a company: numbers you can check each quarter, three yardsticks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;500;600&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Quick lesson: future money gets a discount. Same tokens as the NVIDIA explainer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 Manrope,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:Newsreader,"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:Manrope,"Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:Manrope,'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);height:76px;display:flex;align-items:center;justify-content:center}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:50%;background:var(--surface2)}
+.coins i.on{background:var(--rose)}
+.coins i.half{background:linear-gradient(90deg,var(--rose) 30%,var(--surface2) 30%)}
+.coins.sp i.on{background:var(--mist)}
+.coins.sp i.half{background:linear-gradient(90deg,var(--mist) 50%,var(--surface2) 50%)}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}.eq2 .op{height:auto}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:Manrope,"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:Newsreader,"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;height:48px}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+.band a{color:var(--accent)}.bets{display:grid;gap:0;margin-top:14px}.bets .r{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}.bets .r.h{border-top:0;padding:0 0 4px;font-size:13px;color:var(--ink2)}.bets .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--sugar2);font-family:Manrope;font-weight:800}.bets b{display:block}.bets em{font-style:normal;font-size:13px;color:var(--ink2)}@media(max-width:560px){.bets .r{grid-template-columns:32px minmax(0,1fr)}.bets .r>p{grid-column:2}.bets .r.h{display:none}}.rul h3{font-size:16px;margin:0 0 4px}.rul .v{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.rul .v span{font-family:Manrope,"Noto Sans SC";font-weight:700;font-size:14px}.rul .v b{font-size:14px;background:var(--surface2);border-radius:999px;padding:2px 10px;white-space:nowrap}.lad{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;margin-top:12px}.lad .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;color:var(--ink)}.lad p{margin:0 0 12px}.lad b{display:block}.co a{color:var(--ink);text-decoration:none;display:block;height:100%}.co h3{font-size:17px}.co ol{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--ink2)}.co .go{display:block;margin-top:10px;font-size:14px;color:var(--accent);font-weight:700}
+</style>
+<style>
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:8px}
+.ctrl b{font-family:Manrope;font-weight:800;font-size:22px;min-width:3.2em;text-align:right}
+.yrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center;margin-top:14px}
+.yrs svg{width:100%;height:auto;display:block}
+.yrs b{font-family:Manrope;font-weight:800;font-size:clamp(16px,2.4vw,22px);display:block}
+.yrs span{font-size:12.5px;color:var(--ink2)}
+.strip svg{width:100%;height:auto;display:block}
+.mult{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vs svg{width:100%;height:auto;display:block}
+.vs .pct{font-family:Manrope;font-weight:800;font-size:26px}
+@media(max-width:560px){.yrs{grid-template-columns:repeat(3,minmax(0,1fr))}.vs{grid-template-columns:minmax(0,1fr)}.ctrl{grid-template-columns:minmax(0,1fr) auto}.ctrl .lab{grid-column:1/-1}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-.005em}
+</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>Basics</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+<section class="band hero"><div class="wrap">
+  <h1>Turn what the price bets on into numbers you can check</h1>
+  <p class="lead">Years to earn it back only tells you what the market is waiting for. Once you own it, you check each quarter whether those things are coming true. Two steps: <b>for each bet, find one number that’s published every quarter and that you can look up; then measure it with three yardsticks.</b></p>
+  <p class="lead" style="margin-top:6px">Take the same $1M boba shop (see <a href="./pe.html">P/E: years to earn it back</a>). Paying that price is a bet on three things:</p>
+  <div class="panel" style="margin-top:18px"><div class="bets"><div class="r h"><span></span><span>The bet</span><span>The number to check each quarter</span></div><div class="r"><span class="n">1</span><div><b>More people on the street buy boba</b><em>Market</em></div><p class="small" style="margin:0">How much more boba the whole street sold than in the same quarter last year</p></div><div class="r"><span class="n">2</span><div><b>Customers don’t go to the new shop next door</b><em>Share</em></div><p class="small" style="margin:0">How much more this shop sold, against how much more the shop next door sold</p></div><div class="r"><span class="n">3</span><div><b>Each $100 sold still leaves about the same</b><em>Margin</em></div><p class="small" style="margin:0">Gross margin: from each $100 sold, what’s left after ingredients</p></div></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>One number, three yardsticks, three readings</h2>
+  <p>Measure the first bet. Say that, working back from the price, the shop needs to sell 15% more than in the same quarter last year for the price to add up. Over the last four quarters it sold this much more:</p>
+  <div class="panel"><div id="gr"></div>
+    <div class="key" style="justify-content:flex-start;margin-top:10px"><span><i style="background:var(--sugar)"></i>Sold more than a year earlier</span><span><i style="height:3px;vertical-align:3px;background:var(--accent)"></i>What the price needs</span><span><i style="height:3px;vertical-align:3px;background:var(--ink2)"></i>Its own 2-year average</span></div>
+  </div>
+  <div class="grid3" style="margin-top:14px"><div class="panel rul"><h3>Against the price</h3><p class="small muted" style="margin:0">Work back from today’s price to the growth it needs, then see if the real number gets there.</p><div class="v"><span>20% is above 15%</span><b>On track</b></div></div><div class="panel rul"><h3>Against its own past</h3><p class="small muted" style="margin:0">Is it faster or slower than usual for this company?</p><div class="v"><span>20% is below 25%</span><b>Below average</b></div></div><div class="panel rul"><h3>Direction only</h3><p class="small muted" style="margin:0">Ignore the level; is growth speeding up or slowing down?</p><div class="v"><span>30%, 28%, 24%, 20%</span><b>Slowing</b></div></div></div>
+  <p style="margin-top:14px">The same 20% passes one yardstick and looks like a step back on the other two. Read all three together so you don’t hear only the good news or only the bad.</p>
+  <p class="small muted">NVIDIA, for example: its four biggest customers spent 108% more on data centres in July–September 2026 than a year earlier. That’s above the roughly 24% the price needs, above the 2-year average of about 58%, and the last three quarters (81%, 87%, 108%) are speeding up. <a href="./nvda-check.html">NVIDIA’s three numbers</a></p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Where evidence comes from, most reliable first</h2>
+  <div class="lad"><span class="n" style="background:var(--sugar);">1</span><p><b>The shop’s own books</b><span class="small">Quarterly reports are audited and carry legal liability, so they are the most reliable.</span></p><span class="n" style="background:var(--sugar2);">2</span><p><b>Customers’ and rivals’ books</b><span class="small">If the shop next door reports its sales too, you can see who sold more. NVIDIA’s share, for example, is compared with Broadcom’s AI chip revenue.</span></p><span class="n" style="background:var(--surface2);">3</span><p><b>Signals you can see around you</b><span class="small">How long the queue is, whether another shop opened next door. Scattered, so only a small signal.</span></p><span class="n" style="background:transparent;border:1px solid var(--line)">4</span><p><b>Other people’s guesses, for reference only</b><span class="small">“Missed expectations” in the news means it fell short of analysts’ guesses, not that the shop got worse. Look, but don’t use it as the bar.</span></p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Did they do what they said?</h2>
+  <p>Many companies say each quarter what they expect next quarter (or this year). That’s a yardstick too, and the easiest one: when the next report comes out, you just compare.</p>
+  <div class="panel"><p style="margin:0">The manager says next quarter’s gross margin will be about 60%; it comes in at 61%. Done. If it misses several quarters in a row, pay closer attention.</p>
+  <ul class="small muted" style="margin:10px 0 0;padding-left:20px"><li>NVIDIA forecast a 74.0% gross margin for Aug–Oct 2026; it came in at 74.8%.</li><li>In July, Microsoft said Azure would grow about 45% in Jul–Sep; it grew 48%.</li></ul></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Companies checked this way</h2>
+  <p>Each one has three numbers, each with three yardsticks. After every quarter’s results you can tick: on track, not on track, or can’t tell. “Can’t tell” is an answer too: it’s where to look harder next quarter.</p>
+  <div class="grid3" style="margin-top:12px"><div class="panel co"><a href="./nvda-check.html"><h3>NVIDIA</h3><ol><li>How much more the four big customers spend on data centres</li><li>Added data centre revenue, against Broadcom</li><li>Gross margin</li></ol><span class="go">See the three numbers →</span></a></div><div class="panel co"><a href="./googl-check.html"><h3>Google</h3><ol><li>How much search revenue grows</li><li>Added Google Cloud revenue, against Amazon and Microsoft</li><li>Is cloud revenue growing as fast as spending?</li></ol><span class="go">See the three numbers →</span></a></div><div class="panel co"><a href="./msft-check.html"><h3>Microsoft</h3><ol><li>How much Azure revenue grows</li><li>Has the backlog of contracts shrunk?</li><li>Is Azure growing as fast as spending?</li></ol><span class="go">See the three numbers →</span></a></div></div>
+  <p class="tiny" style="margin-top:12px">This method doesn’t predict whether the bets come true, and it doesn’t say whether to buy or sell.</p>
+</div></section>
+
+<section class="band"><div class="wrap foot">
+  <p>The boba shop numbers are made up for illustration. Sources:</p>
+  <ul><li>Where the three yardsticks come from: these are three common ways to compare, not an agreed standard. Comparing with the price is reverse DCF; Alfred Rappaport and Michael Mauboussin’s <i>Expectations Investing</i> is about this method. Comparing with its own past is the most basic analyst habit. Direction only looks at whether growth is getting better or worse.</li><li>NVIDIA customers’ spending up 108%, the roughly 24% the price needs, the 2-year average of about 58%, the gross margin forecast and result: see the sources at the bottom of <a href="./nvda-check.html">NVIDIA “Checking the bets”</a></li><li>Microsoft’s Azure forecast of about 45% and actual 48%: see the sources at the bottom of <a href="./msft-check.html">Microsoft “How to check the three bets”</a></li></ul>
+  <p>For learning only. Not investment advice.</p>
+</div></section>
+
+<script>
+{
+const G=document.getElementById('gr');
+const Q=["Q1", "Q2", "Q3", "Q4"],V=[30, 28, 24, 20],LN=[["Price needs 15%", 15, "var(--accent)"], ["2-year average 25%", 25, "var(--ink2)"]],ARIA="The last four quarters sold 30%, 28%, 24% and 20% more than a year earlier; the price needs 15%; the 2-year average is 25%";
+const draw=()=>{
+  const W=G.clientWidth||600,nar=W<480,H=200,ml=8,mr=nar?44:150,top=14,bot=H-26,max=35,y=v=>bot-(bot-top)*v/max;
+  const n=V.length,slot=(W-ml-mr)/n,bw=Math.min(64,slot*.56);let s='';
+  s+=`<line x1="${ml}" x2="${W-mr+8}" y1="${bot}" y2="${bot}" stroke="var(--line)"/>`;
+  V.forEach((v,i)=>{const cx=ml+slot*(i+.5);s+=`<rect x="${(cx-bw/2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(bot-y(v)).toFixed(1)}" rx="4" fill="var(--sugar)"/><text x="${cx}" y="${y(v)-6}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">${v}%</text><text x="${cx}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--ink2)">${Q[i]}</text>`});
+  LN.forEach(([lab,v,c])=>{s+=`<line x1="${ml}" x2="${W-mr+8}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="2"/><text x="${W-mr+14}" y="${y(v)+4}" font-size="12.5" font-weight="700" fill="${c}">${nar?v+'%':lab}</text>`});
+  G.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${ARIA}" style="width:100%;height:auto;display:block">${s}</svg>`;
+};
+new ResizeObserver(draw).observe(G);
+}
+</script>
+</html>
