@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../msft-bet.html"><link rel="alternate" hreflang="en" href="./msft-bet.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>Microsoft · What the price bets on</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}.iwrap{position:relative}.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}.ipop li b{font-weight:700}
+
+html{scroll-behavior:smooth}
+/* VOICE everyday learning, calm and premium (SugarShare brand)
+   IDEA what today’s price assumes: three bets, each shown with cups
+   PICTURE three cups side by side filling layer by layer; every later section has its own drawing
+   COLOUR warm paper ground, cocoa ink, caramel sugar, cocoa for Microsoft, mist blue for market
+   TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
+   LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:2px;background:var(--surface2);--c:var(--pearlNv)}
+.coins.sp i{--c:var(--pearlSp)}
+.coins i.on{background:var(--c)}
+.coins i.half{background:linear-gradient(90deg,var(--c) var(--f),var(--surface2) var(--f))}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>
+:root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#E6DFEE,#4A4459)}
+.sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
+.lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
+.lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--ink2)}
+.coins.gg i{--c:var(--pearlGg)}
+.snav li.off a,.snav li.off span{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#A79B8F,#7D746B)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,48px);max-width:560px;margin:24px auto 0;align-items:end;text-align:center}
+.need svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.need b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.2}
+.need span{font-size:13.5px;color:var(--ink2);line-height:1.4;display:block}
+.bet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.bet .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:20px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
+.two h4{margin:0 0 6px;font-size:15px}
+.two p{font-size:14px;margin:0}
+.believe{display:grid;gap:10px;margin-top:14px}
+.believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}.stat span{font-size:13.5px;color:var(--ink2)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+:root{--pearlMs:light-dark(#9C7F68,#B8997F);--ms:light-dark(#B89C84,#9C8270);--ms2:light-dark(#DCCBBE,#7A6656);--msInk:light-dark(#6E5442,#E3CDBB)}
+</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-msft" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>Microsoft · What the price bets on</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+<style>.snav{max-width:760px;margin:0 auto;padding:14px 16px 4px}.snav ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}.snav li{border:1.5px solid light-dark(#E2DACD,#403A35);border-radius:10px;background:light-dark(#FFFDF9,#2A2623);text-align:center}.snav li.now{border-color:light-dark(#7A5F4B,#D9BFA8);background:light-dark(#EFE6DC,#3D342D)}.snav a{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#4A423B,#F3EEE6);text-decoration:none}.snav a:focus-visible{outline:2px solid light-dark(#7A5F4B,#D9BFA8);outline-offset:3px;border-radius:8px}@media(max-width:420px){.snav a{padding:7px 4px;font-size:13px}}</style><nav class="snav" aria-label="Three steps for this cup"><ol><li><a href="./index.html#c-msft">Know the company</a></li><li><a href="./msft-payback.html">Is it pricey?</a></li><li class=now><a href="./msft-bet.html" aria-current=page>What the price bets on</a></li></ol></nav>
+
+<section class="band hero"><div class="wrap">
+  <h1>What does the price bet on?</h1>
+  <p class="lead">“<a href="./msft-payback.html" style="color:var(--accent)">Is it pricey?</a>” found that Microsoft takes about 24 years to earn back, about 13 years more than a company that doesn’t grow. This page looks at <b>what people paying today’s price are quietly assuming.</b></p>
+  <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Microsoft’s profit to grow from next year’s forecast of about <b class="num">$154B</b> to about <b class="num">$329B</b> a year, <b>more than double</b>, and to stay there year after year.</p>
+  <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or say whether it’s pricey or cheap. It is not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How the profit it needs is worked out</h2>
+  <p><b>Price</b>: at the closing price of $492.85 on Nov 27, 2026, buying all of Microsoft costs about $3.66T.</p>
+  <p><b>The return you want</b>: money invested elsewhere can earn about 9% a year over the long run (to see why, read the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this $3.66T should also bring back 9% a year.</p>
+  <p><b>Profit needed</b>: $3.66T × 9% ≈ <b>$329B earned a year</b>. Next year’s forecast is about $154B, about $175B short.</p>
+  <p>Where would the missing part come from? First, look at who earns Microsoft’s profit today.</p>
+  <div class="panel"><div class="fig" id="seg" style="min-height:300px"></div>
+  <p class="tiny" style="margin:6px 0 0">Operating income before tax, July to September 2026. From this financial year Microsoft splits its business in two: cloud and software sold to businesses (called “Agents and Infra” in its reports), and Windows, Xbox and more sold to people (called “Devices and Consumer”). Together they make the whole company’s $45.9B.</p></div>
+  <p style="margin-top:14px">Almost all the profit comes from the business side, and its fastest-growing part is the Azure cloud. So the price is really a bet on three things: <b>whether the cloud keeps growing fast, whether its biggest customer OpenAI can be relied on, and whether the money being poured in comes back.</b></p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--sugar)">1</div><div>
+    <h2>Bet on the cloud: can Azure keep growing this fast?</h2>
+    <p>Azure rents computing power, storage and AI models to businesses. Revenue in July to September 2026 was $33.17B, up 48% from a year earlier. Compared with the same quarter a year before, growth has got bigger every quarter:</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="azure" style="min-height:290px"></div></div>
+  <div class="two">
+    <div><h4>What supports it</h4><p>Growth is still speeding up: Microsoft expects Azure to grow 49% to 50% in October to December. Microsoft 365 Copilot, the AI assistant it sells to businesses, had more than 30 million paid seats by July this year.</p></div>
+    <div><h4>What to watch</h4><p>Not enough data center space can hold back revenue: Microsoft said it spent less than expected in July to September because partners delivered their data center capacity late, which could shift revenue between quarters.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--ms)">2</div><div>
+    <h2>Bet on OpenAI: can its biggest customer be relied on?</h2>
+    <p>Contracts businesses have signed with Microsoft but not yet received came to $677B at the end of September 2026, up 73% from a year earlier. At the end of December last year the figure was $625B, and Microsoft said then that about 45% of it came from OpenAI alone:</p>
+  </div></div>
+  <div class="panel split"><div id="rpo"></div>
+    <div>
+      <div class="tiny">Contracts not yet delivered at the end of December 2025, $625B in total:</div>
+      <div class="lg"><i style="background:var(--ms)"></i><div><b>About $281B</b><span class="small">From OpenAI (about 45%)</span></div></div>
+      <div class="lg"><i style="background:var(--sugar)"></i><div><b>About $344B</b><span class="small">From all other customers (about 55%)</span></div></div>
+      <p class="tiny" style="margin:8px 0 0">That quarter, OpenAI signed up for an extra $250B of Azure cloud services.</p>
+    </div>
+  </div>
+  <div class="two">
+    <div><h4>The good side</h4><p>A big order book means revenue for the next few years is lined up. Microsoft has also invested in OpenAI, so if OpenAI does well, Microsoft’s investment is worth more too.</p></div>
+    <div><h4>What to watch</h4><p>One customer makes up almost half. OpenAI itself is still spending heavily. If it can’t pay later, or moves to another cloud, these orders would be worth less. After results on Jan 29 this year, Microsoft’s share price fell 9.99% in a day, its biggest one-day drop since 2020, and this was one of the worries.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--rose2)">3</div><div>
+    <h2>Bet on spending: will the money poured in come back?</h2>
+    <p>For the cloud and AI to grow, Microsoft first has to build data centers and buy chips. On the left is the cash the business brought in that quarter, on the right the money spent on machines and buildings:</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="cash" style="min-height:290px"></div></div>
+  <p style="margin-top:14px">In one year, spending on machines and buildings doubled while cash brought in rose only about 30%, so less was left over. Over the last 12 months it spent $135.9B in total, and the cash actually left over was $60.0B.</p>
+  <p>If these data centers fill up with cloud customers’ orders, they are the foundation for future profit. If they don’t, the yearly depreciation will keep weighing on profit.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>You don’t have to judge the price, just whether you believe these three things</h2>
+  <div class="believe">
+    <div><i style="background:var(--sugar)">1</i><span>The Azure cloud keeps growing fast for several more years, and businesses are willing to pay for AI tools like Copilot.</span></div>
+    <div><i style="background:var(--ms)">2</i><span>OpenAI, the big customer, can keep paying and keeps using Microsoft’s cloud.</span></div>
+    <div><i style="background:var(--rose2)">3</i><span>Spending of more than $100B a year turns into more profit in the future.</span></div>
+  </div>
+  <p style="margin-top:16px">If all three hold, today’s price makes sense. If one slips, the other two have to do even better to make up for it. When you read the news, check which of the three it is about.</p>
+  <p class="tiny">$329B, $154B, $175B, $281B, $344B and similar figures are simplified calculations from public numbers. The 9% is an assumption: at 8%, the profit needed is about $293B; at 10%, about $366B.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="text-align:center">
+  <a id="stepBack" href="./index.html#c-msft" style="display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← Back to the Microsoft cup</a>
+</div></section>
+<script>
+document.getElementById('stepBack').addEventListener('click',()=>{try{const K='tangguan-v4',S=JSON.parse(localStorage.getItem(K)||'{}');S.steps=S.steps||{};S.steps.msft=Object.assign({},S.steps.msft,{bet:true});localStorage.setItem(K,JSON.stringify(S))}catch(e){}});
+</script>
+<section class="band alt"><div class="wrap foot">
+  <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">Data sources</h3>
+  <ul>
+    <li>Share price $492.85 (close on Nov 27, 2026), market value $3.66T, forward P/E 23.75, last-12-month capital spending $135.9B and free cash flow $60.0B: <a href="https://stockanalysis.com/stocks/msft/statistics/">stockanalysis, viewed Nov 28, 2026</a></li>
+    <li>July to September 2026 operating income of the two businesses ($40.6B and $5.4B), Azure revenue $33.17B (a year earlier $22.38B), operating cash flow about $58.0B (a year earlier $45.1B), spending on machines and buildings $39.4B (a year earlier $19.4B): <a href="https://www.securities.io/microsoft-q1-revenue-rises-19-to-92-3-billion-as-azure-grows-48/">Microsoft results summarised by securities.io, Oct 28, 2026</a>; contracts not yet delivered $677B, up 73%, Azure up 48%: <a href="https://www.jamessharp.co.uk/market-news/microsoft-announces-first-quarter-results/">Microsoft results for Q1 of financial year 2027 (reprinted by James Sharp)</a></li>
+    <li>Azure growth of 39%, 40% and 43% by quarter: Microsoft results for <a href="https://news.microsoft.com/source/2026/01/28/microsoft-cloud-and-ai-strength-drives-second-quarter-results-3/">Q2</a>, <a href="https://news.microsoft.com/source/2026/04/29/microsoft-cloud-and-ai-strength-fuels-third-quarter-results/">Q3</a> and <a href="https://news.microsoft.com/source/2026/07/29/microsoft-cloud-and-ai-strength-fuels-fourth-quarter-results-4">Q4</a> of financial year 2026 (the Q4 release has Copilot above 30 million paid seats)</li>
+    <li>Azure expected to grow 49% to 50% next quarter, late capacity deliveries: <a href="https://www.roic.ai/news/microsoft-shares-reverse-course-last-down-13-despite-strong-earnings-10-29-2026">roic.ai, Oct 29, 2026</a></li>
+    <li>Contracts not yet delivered of $625B at the end of December 2025, about 45% from OpenAI, OpenAI’s extra $250B of Azure services: <a href="https://www.theregister.com/2026/01/29/microsoft_earnings_q2_2026/">The Register, Jan 29, 2026</a>, <a href="https://www.constellationr.com/insights/news/microsoft-q2-strong-azure-growth-39-openai-45-rpo">Constellation Research, Jan 28, 2026</a></li>
+    <li>Share price down 9.99% on Jan 29, the biggest one-day drop since 2020: <a href="https://finance.yahoo.com/news/microsoft-stock-plunges-10-earnings-215433298.html">Quartz (via Yahoo Finance), Jan 29, 2026</a></li>
+  </ul>
+  <p>This page is for learning only and is not investment advice.</p>
+</div></section>
+
+<script>
+{
+const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
+  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
+const rim=(x0,x1,y,w,c)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c||'var(--ink2)'}" stroke-width="${w||3}" stroke-linecap="round"/>`;
+const RO=(el,f)=>new ResizeObserver(f).observe(el);
+
+// 两杯同一比例：右杯底层和左杯一样是 $1,540 亿，上面浅色一层是还没赚到的
+{
+  const N=document.getElementById('need'),MAX=3290,bot=236,k=16/190,Y=v=>bot-190*v/MAX;
+  const mk=(v,lab,sub,gap)=>{const top=Y(v),L=40-(bot-top)*k,R=160+(bot-top)*k,s=cupD(L,R,top,40,160,bot,14),yb=Y(1540),id='nd'+(gap?1:0);
+    let g=`<clipPath id="${id}"><path d="${s}"/></clipPath><g clip-path="url(#${id})"><rect class="lay" x="0" y="${yb.toFixed(1)}" width="200" height="${(bot-yb).toFixed(1)}" fill="var(--ms)"/>`;
+    if(gap)g+=`<rect class="lay" style="animation-delay:.3s" x="0" y="${top.toFixed(1)}" width="200" height="${(yb-top).toFixed(1)}" fill="var(--ms2)" opacity=".55"/>`;
+    g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
+    if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--msInk)">About</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--msInk)">$175B short</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$154B</text>`;
+    return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
+  N.innerHTML=mk(1540,'$154B','Next year’s forecast earnings',0)+mk(3290,'$329B','Yearly earnings today’s price needs',1);
+}
+
+// 7–9 月两块业务的经营利润：一杯两层
+{
+  const E=document.getElementById('seg');
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,bw=Math.min(140,W*.36),x=Math.max(10,(W-bw-18-(n?118:170))/2),top=40,base=H-14,sc=(base-top)/459;
+    const yA=base-406*sc,sh=cupD(x,x+bw,top,x+bw*.08,x+bw*.92,base,Math.min(10,bw*.12)),lx=x+bw+18,fs=n?12:13.5,fb=n?14:16;
+    const lab=(yl,yt,v,t)=>`<line x1="${x+bw+3}" x2="${lx-6}" y1="${yl}" y2="${yt-7}" stroke="var(--ink2)"/><text x="${lx}" y="${yt-2}" font-size="${fb}" font-weight="800" fill="var(--ink)">${v}</text><text x="${lx}" y="${yt+16}" font-size="${fs}" fill="var(--ink2)">${t}</text>`;
+    let s=`<clipPath id="sgc"><path d="${sh}"/></clipPath><g clip-path="url(#sgc)"><rect class="lay" x="${x-2}" y="${yA}" width="${bw+4}" height="${base-yA+2}" fill="var(--ms)"/><rect class="lay" style="animation-delay:.25s" x="${x-2}" y="${top}" width="${bw+4}" height="${yA-top}" fill="var(--sugar)"/></g>`
+      +`<path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
+    s=`<line x1="${x-14}" x2="${x+bw+14}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
+    s+=lab((top+yA)/2,(top+yA)/2+4,'$5.4B','People: Windows, Xbox…')+lab((yA+base)/2,(yA+base)/2+4,'$40.6B','Business: cloud, software');
+    s+=`<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">$45.9B<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> operating income</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="One cup of operating income for July to September 2026, $45.9B: cloud and software for businesses $40.6B, Windows, Xbox and more for people $5.4B">${s}</svg>`});
+}
+
+// Azure：杯子高度 = 比去年同一季涨了多少；最后一杯浅色 = 微软给的预计
+{
+  const E=document.getElementById('azure'),D=[['2025 Q4',39],['2026 Q1',40],['2026 Q2',43],['2026 Q3',48],['2026 Q4',50,'Expected 49–50%']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(78,cw*.56),base=H-(n?40:36),sc=(base-40)/50;let s='';
+    D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,y=base-h,f=!!d[2],sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,h/2));
+      s+=`<path d="${sh}" fill="var(--ms)" opacity="${f?.35:1}"/><g opacity="${f?.5:1}">${rim(x,x+bw,y,3)}</g><text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="${f?(n?11.5:13):(n?16:22)}" font-weight="800" fill="${f?'var(--ink2)':'var(--ink)'}">${f?(n?'Expected':d[2]):'↑'+d[1]+'%'}</text>`;
+      if(f&&n)s+=`<text x="${c}" y="${(y+12).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink2)">49–50%</text>`;
+      s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?11.5:13.5}" font-weight="700" fill="${f?'var(--ink2)':'var(--ink)'}">${n?d[0].replace('20',''):d[0]}</text>`;
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="Azure growth from the same quarter a year earlier: Q4 2025 39%, Q1 2026 40%, Q2 2026 43%, Q3 2026 48%, and Microsoft expects 49% to 50% in Q4 2026">${s}</svg>`});
+}
+
+// 未交付合同：一杯两层，OpenAI 约 45%
+{
+  const top=30,bot=236,a=2810,o=3440,shape=cupD(24,176,top,40,160,bot,16),ha=(bot-top)*a/(a+o);
+  document.getElementById('rpo').innerHTML=`<svg viewBox="0 10 200 240" role="img" aria-label="Contracts not yet delivered at the end of December 2025, $625B: about $281B from OpenAI on top, about $344B from other customers below"><defs><clipPath id="rc"><path d="${shape}"/></clipPath></defs><path d="${shape}" fill="var(--glass)"/><g clip-path="url(#rc)"><rect class="lay" x="0" y="${(top+ha).toFixed(1)}" width="200" height="${(bot-top-ha).toFixed(1)}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.3s" x="0" y="${top}" width="200" height="${ha.toFixed(1)}" fill="var(--ms)"/></g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top)}<text x="100" y="${(top+ha/2+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">OpenAI</text><text x="100" y="${((top+ha+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">Others</text></svg>`;
+}
+
+// 两季对比：收进来的现金 vs 花在机器机房上的钱，同一比例
+const pairs=(id,G,A,B,aria)=>{const E=document.getElementById(id);RO(E,()=>{
+  const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/G.length,bw=Math.min(72,cw*.3),gap=n?4:8,max=Math.max(...G.map(g=>Math.max(g[1],g[2]))),base=H-44,sc=(base-56)/max;
+  const f=v=>'$'+(v/10).toFixed(1)+'B';
+  let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="${A[0]}"/><text x="${ml+18}" y="13">${A[1]}</text><rect x="${ml+(n?110:130)}" y="2" width="12" height="12" rx="2" fill="${B[0]}"/><text x="${ml+(n?128:148)}" y="13">${B[1]}</text></g>`;
+  G.forEach((g,i)=>{const c=ml+i*cw+cw/2;
+    [[g[1],A,c-bw-gap/2],[g[2],B,c+gap/2]].forEach(([v,C,x])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(7,bw*.14,h/2));
+      s+=`<path d="${sh}" fill="${C[0]}"/>${rim(x,x+bw,y,3)}<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?11.5:13}" font-weight="800" fill="var(--ink)">${f(v)}</text>`});
+    s+=`<text x="${c}" y="${base+18}" text-anchor="middle" font-size="13" fill="var(--ink2)">${g[0]}</text><text x="${c}" y="${base+36}" text-anchor="middle" font-size="${n?12.5:13.5}" font-weight="800" fill="var(--ink)">${g[3]}</text>`;
+  });
+  s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
+  E.innerHTML=`<svg role="img" aria-label="${aria}">${s}</svg>`})};
+pairs('cash',[['Jul–Sep 2025',451,194,'$25.7B left'],['Jul–Sep 2026',580,394,'$18.6B left']],['var(--sugar2)','Cash brought in'],['var(--rose2)','Spent on machines, buildings'],'July to September 2025: $45.1B of cash brought in, $19.4B spent on machines and buildings, $25.7B left; July to September 2026: about $58.0B brought in, $39.4B spent, $18.6B left');
+}
+</script>
