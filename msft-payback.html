@@ -208,13 +208,16 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>拿尺子比一比：24 年贵不贵</h2>
   <p>都按明年的预估算，才能放在一起比。</p>
   <div class="straws" id="cmpStraws"></div>
-  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>不增长的公司（尺子）</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlMs);border-radius:50%"></i>微软</span><span><i style="background:var(--pearlGg);border-radius:50%"></i>谷歌</span><span><i style="background:var(--pearlNv);border-radius:50%"></i>英伟达</span></div>
+  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>不增长的公司（尺子）</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlMs);border-radius:50%"></i>微软</span><span><i style="background:var(--surface);border:1.5px solid var(--ink2);box-sizing:border-box;border-radius:50%"></i>同行</span><span><i style="background:var(--pearlNv);border-radius:50%"></i>英伟达</span></div>
+  <style>:root{--pearlPeer:light-dark(#A39686,#8C8073)}.addco{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.addco input{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.addco button{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer}.addco .addmsg{flex-basis:100%;margin:2px 0 0}.srow .rm{margin-left:6px;border:0;background:none;color:var(--ink2);font-size:16px;cursor:pointer;padding:0 4px}</style>
+  <script src="./compare-add.js"></script>
+  <div class="addco" id="addCo"><input list="coList" placeholder="想比别家？输入公司名或股票代码，比如 苹果、AAPL" aria-label="公司名或股票代码"><button type="button">添加</button><datalist id="coList"></datalist><p class="tiny addmsg" aria-live="polite">能加的是美股和中概股里常见的几十家，按 2026 年 11 月下旬的动态市盈率。</p></div>
   <div class="grid2" style="margin-top:26px">
     <div>
       <h3>比尺子多约 13 年</h3>
       <p class="small">一家从明年起利润不涨不跌的公司，大约值 11 年的净赚（为什么是 11 年，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。微软要 24 年，多出来的约 13 年，就是大家为「它以后还会长大」多付的钱。</p>
-      <h3 style="margin-top:18px">比大盘多约 7 年</h3>
-      <p class="small">大盘按明年预估约 17 年，谷歌约 20 年，英伟达只要 9 到 10 年。这几家里微软最慢，说明市场对它以后的增长最有信心，也就是期待最高。</p>
+      <h3 style="margin-top:18px">比大盘多约 7 年，同行里偏慢</h3>
+      <p class="small">大盘按明年预估约 17 年。同样卖云服务的亚马逊约 26 年、谷歌约 20 年、甲骨文约 13 年。微软跟亚马逊接近，比谷歌和甲骨文慢：市场对它以后的增长期待很高。英伟达只要 9 到 10 年。</p>
     </div>
     <div class="panel">
       <div class="tiny" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>倒过来说：每花 100 块，一年赚回几块（按明年预估）</span><span>一格<i style="display:inline-block;width:11px;height:11px;background:var(--surface2);border-radius:2px;margin:0 4px;vertical-align:-1px"></i>= 1 块钱</span></div>
@@ -262,6 +265,7 @@ document.getElementById('stepBack').addEventListener('click',()=>{try{const K='t
     <li>2026 年 7 到 9 月的收入、经营利润、净利润、去掉 OpenAI 影响的净利润（涨 18%）、OpenAI 收益 $2.1 亿：<a href="https://www.jamessharp.co.uk/market-news/microsoft-announces-first-quarter-results/">微软 2027 财年第一季度财报（James Sharp 转载），2026 年 10 月 28 日</a>；一年前同季的收入和经营利润：<a href="https://www.securities.io/microsoft-q1-revenue-rises-19-to-92-3-billion-as-azure-grows-48/">securities.io，2026 年 10 月 28 日</a></li>
     <li>美股大盘（标普 500）按明年预估约 17.1 年回本：<a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf">FactSet（美国金融数据公司）每周报告，2026 年 11 月 20 日</a></li>
     <li>谷歌约 20 年、英伟达 9 到 10 年：见<a href="./googl-payback.html">谷歌 · 看懂贵不贵</a>、<a href="./nvda-payback.html">英伟达 · 看懂贵不贵</a></li>
+    <li>亚马逊约 26 年、谷歌约 20 年：见<a href="./amzn-payback.html">亚马逊</a>、<a href="./googl-payback.html">谷歌</a>的「看懂贵不贵」；甲骨文动态市盈率 12.55（2026 年 11 月 27 日收盘）：<a href="https://stockanalysis.com/stocks/orcl/statistics/">stockanalysis，11 月 28 日更新</a></li>
   </ul>
   <p>26 年、27 年、24 年、约 11 年、4.2 块、2.2 倍、四季合计 $83 亿和 $1,344 亿等是根据上述数字的简化计算。本页只用于学习理解，不构成任何投资建议。</p>
 </div></section>
@@ -273,29 +277,33 @@ const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);co
 const rim=(x0,x1,y,w)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)" stroke-width="${w||3}" stroke-linecap="round"/>`;
 const PC={sp:'var(--pearlSp)',ms:'var(--pearlMs)',hy:'var(--pearlMs)',gg:'var(--pearlGg)',nv:'var(--pearlNv)',ru:'var(--sugar)'};
 const makeStraws=(HS,SR,MAX)=>{
-  HS.innerHTML=SR.map((r,i)=>`<div class="srow"><div class="slab"><b>${r.who}</b><span>${r.how}</span></div><div class="sfig" data-i="${i}"></div><div class="sval ${r.t}">${r.v}<small> 年</small></div></div>`).join('')+'<div class="srow"><div class="slab"></div><div class="sfig axis"></div><div></div></div>';
+  HS.innerHTML=SR.map((r,i)=>`<div class="srow"><div class="slab"><b>${r.who}</b><span>${r.how}${r.add?`<button class="rm" data-i="${i}" aria-label="去掉">×</button>`:''}</span></div><div class="sfig" data-i="${i}"></div><div class="sval ${r.t}">${r.v}<small> 年</small></div></div>`).join('')+'<div class="srow"><div class="slab"></div><div class="sfig axis"></div><div></div></div>';
   const drawHS=()=>{
     HS.querySelectorAll('.sfig').forEach(el=>{
       const W=el.clientWidth,H=el.clientHeight,ml=10,mr=16,u=(W-ml-mr)/MAX;
-      if(el.classList.contains('axis')){let t='';for(let k=0;k<=MAX;k+=(W<420?10:5)){const x=ml+k*u;t+=`<line x1="${x}" x2="${x}" y1="2" y2="8" stroke="var(--ink2)"/><text x="${x}" y="24" text-anchor="middle" font-size="12" fill="var(--ink2)">${k}${k?' 年':''}</text>`}el.innerHTML=`<svg><line x1="${ml}" x2="${W-mr}" y1="2" y2="2" stroke="var(--line)"/>${t}</svg>`;return}
-      const r0=SR[+el.dataset.i],r=Math.max(2.5,Math.min(13,u/2-.6)),sh=2*r+8,sy=(H-sh)/2,cy=H/2,ex=ml+(r0.y%1?Math.floor(r0.y)*u+u/2+1:r0.y*u)+5;
-      const pc=PC[r0.t],op=r0.t==='hy'?' opacity=".4"':'';
-      let g='';const cid=HS.id+el.dataset.i;for(let i=0;i<Math.ceil(r0.y);i++){const f=Math.min(1,r0.y-i),x=ml+i*u+u/2+1,cl=f<1?` clip-path="url(#${cid})"`:'';if(f<1)g+=`<defs><clipPath id="${cid}"><rect x="${(ml+i*u).toFixed(1)}" y="0" width="${(u/2+1).toFixed(1)}" height="${H}"/></clipPath></defs>`;g+=`<g${cl}><circle class="pop" style="animation-delay:${(i*.04).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy}" r="${r.toFixed(1)}" fill="${pc}"${op}/></g>`}
+      if(el.classList.contains('axis')){let t='';for(let k=0,st=MAX>80?(W<420?50:20):(W<420?10:5);k<=MAX;k+=st){const x=ml+k*u;t+=`<line x1="${x}" x2="${x}" y1="2" y2="8" stroke="var(--ink2)"/><text x="${x}" y="24" text-anchor="middle" font-size="12" fill="var(--ink2)">${k}${k?' 年':''}</text>`}el.innerHTML=`<svg><line x1="${ml}" x2="${W-mr}" y1="2" y2="2" stroke="var(--line)"/>${t}</svg>`;return}
+      const r0=SR[+el.dataset.i],Y=Math.min(r0.y,MAX),r=Math.max(2.5,Math.min(13,u/2-.6)),sh=2*r+8,sy=(H-sh)/2,cy=H/2,ex=ml+(Y%1?Math.floor(Y)*u+u/2+1:Y*u)+5;
+      const pc=PC[r0.t]||(r0.t==='add'?'var(--pearlPeer)':'var(--surface)'),ring=PC[r0.t]?'':' stroke="var(--ink2)" stroke-width="1.3"',op=r0.t==='hy'?' opacity=".4"':'';
+      let g='';const cid=HS.id+el.dataset.i;for(let i=0;i<Math.ceil(Y);i++){const f=Math.min(1,Y-i),x=ml+i*u+u/2+1,cl=f<1?` clip-path="url(#${cid})"`:'';if(f<1)g+=`<defs><clipPath id="${cid}"><rect x="${(ml+i*u).toFixed(1)}" y="0" width="${(u/2+1).toFixed(1)}" height="${H}"/></clipPath></defs>`;g+=`<g${cl}><circle class="pop" style="animation-delay:${(i*.04).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy}" r="${r.toFixed(1)}" fill="${pc}"${op}${ring}/></g>`}
       el.innerHTML=`<svg><path d="M${ml} ${sy} L${ex+6} ${sy} L${ex} ${sy+sh} L${ml} ${sy+sh} Z" fill="var(--glass)" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>${g}</svg>`;
     });
   };
-  new ResizeObserver(drawHS).observe(HS);
+  if(HS._ro)HS._ro.disconnect();HS._ro=new ResizeObserver(drawHS);HS._ro.observe(HS);
 };
 makeStraws(document.getElementById('heroStraws'),[
   {y:17.1,who:'美股大盘',how:'标普 500，按明年预估',t:'sp',v:'17'},
   {y:24,who:'微软',how:'按明年预估',t:'ms',v:'24'},
   {y:25.7,who:'微软，过去 12 个月',how:'软件上显示的数',t:'hy',v:'26'}],28);
-makeStraws(document.getElementById('cmpStraws'),[
+const CMP=[
   {y:11,who:'不增长的公司',how:'尺子：约 10 到 12.5 年',t:'ru',v:'11'},
   {y:17.1,who:'美股大盘',how:'标普 500',t:'sp',v:'17'},
   {y:24,who:'微软',how:'',t:'ms',v:'24'},
-  {y:20,who:'谷歌',how:'',t:'gg',v:'20'},
-  {y:9.5,who:'英伟达',how:'约 9 到 10 年',t:'nv',v:'9–10'}],28);
+  {y:25.69,who:'亚马逊',how:'同行 · 云服务 AWS',t:'pr',v:'26'},
+  {y:20,who:'谷歌',how:'同行 · 云服务',t:'pr',v:'20'},
+  {y:12.55,who:'甲骨文',how:'同行 · 云服务和数据库',t:'pr',v:'13'},
+  {y:9.5,who:'英伟达',how:'固定参照 · 约 9 到 10 年',t:'nv',v:'9–10'}],CMPMAX=30;
+makeStraws(document.getElementById('cmpStraws'),CMP,CMPMAX);
+tgAddCompare({box:document.getElementById('addCo'),hs:document.getElementById('cmpStraws'),rows:CMP,max:CMPMAX,draw:makeStraws,lang:'zh'});
 
 // 一杯拆两层：主业（焦糖色）在下，主业以外（可可色）在上
 {
