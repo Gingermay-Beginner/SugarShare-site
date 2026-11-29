@@ -192,6 +192,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
       <p class="tiny" style="margin:6px 0 0">6 月底的数。一排 4 颗是一年，按今年三季度的速度，这些订单要做大约 4 年。谷歌预计其中约一半两年内变成收入。</p></div>
   </div>
   <p style="margin-top:14px">要补上那 $1,350 亿的差距，云得继续这样长好几年。手里的订单说明需求还在，接下来要看的是它能不能一直保持这么高的利润。</p>
+  <h3 style="margin-top:28px">每季多收进来的钱：云已经超过搜索</h3>
+  <p class="small">跟去年同一季比，每季多收进来多少钱。搜索多出来的越来越少，云多出来的越来越多，二季度起云就超过了搜索。到三季度，云多收进来的已经是搜索的两倍多：谷歌长大的力气，正在从搜索换到云。</p>
+  <div class="panel"><div class="fig" id="swap" style="min-height:290px"></div></div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -280,7 +283,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
 const pairs=(id,G,A,B,dec,aria)=>{const E=document.getElementById(id);RO(E,()=>{
   const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/G.length,bw=Math.min(54,cw*.36),gap=n?3:6,max=Math.max(...G.map(g=>Math.max(g[1],g[2]))),base=H-(n?66:44),sc=(base-52)/max;
   const f=v=>'$'+(dec?v.toFixed(1):Math.round(v).toLocaleString())+' 亿';
-  let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="${A[0]}" opacity="${A[1]}"/><text x="${ml+18}" y="13">${A[2]}</text><rect x="${ml+(n?110:140)}" y="2" width="12" height="12" rx="2" fill="${B[0]}" opacity="${B[1]}"/><text x="${ml+(n?128:158)}" y="13">${B[2]}</text></g>`;
+  let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="${A[0]}" opacity="${A[1]}"/><text x="${ml+18}" y="13">${A[2]}</text><rect x="${ml+(n?126:140)}" y="2" width="12" height="12" rx="2" fill="${B[0]}" opacity="${B[1]}"/><text x="${ml+(n?144:158)}" y="13">${B[2]}</text></g>`;
   G.forEach((g,i)=>{const c=ml+i*cw+cw/2;
     [[g[1],A,c-bw-gap/2],[g[2],B,c+gap/2]].forEach(([v,C,x])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(7,bw*.14,h/2));
       s+=`<path d="${sh}" fill="${C[0]}" opacity="${C[1]}"/><g opacity="${C[1]<1?.6:1}">${rim(x,x+bw,y,3)}</g>`+(n?'':`<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="${C[1]<1?'var(--ink2)':'var(--ink)'}">${f(v)}</text>`)});
@@ -336,6 +339,7 @@ growth('cloud',[['2026 Q1',63,122.6,200.3],['2026 Q2',82,136.2,247.7],['2026 Q3'
 
 
 
+pairs('swap',[['2026 Q1',97.0,77.7,['搜索多']],['2026 Q2',90.8,111.5,['云多','var(--ggInk)']],['2026 Q3',67.8,155.5,['云是 2.3 倍','var(--ggInk)']]],['var(--sugar)',1,'搜索多收进来的'],['var(--gg)',1,'云多收进来的'],1,'每季比去年同一季多收进来的钱，搜索对云');
 pairs('cash',[['2025 Q4',524,279,['剩 $245 亿']],['2026 Q1',458,357,['剩 $101 亿']],['2026 Q2',391,449,['倒贴 $58 亿','var(--roseInk)']],['2026 Q3',423,514,['倒贴 $91 亿','var(--roseInk)']]],['var(--sugar2)',1,'收进来的现金'],['var(--rose2)',1,'花在机器和机房上'],0,'每季收进来的现金对花在机器和机房上的钱');
 
 }
