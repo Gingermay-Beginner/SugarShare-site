@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="./aapl-bet.html"><link rel="alternate" hreflang="en" href="./en/aapl-bet.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="zh",other="./en/";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>苹果 · 这个价在赌什么</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}.iwrap{position:relative}.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}.ipop li b{font-weight:700}
+
+html{scroll-behavior:smooth}
+/* VOICE everyday learning, calm and premium (糖分 brand)
+   IDEA 吸管珍珠 = 几年回本；一杯利润拆成主业和股票账面涨价两层
+   PICTURE three cups side by side filling layer by layer; every later section has its own drawing
+   COLOUR warm paper ground, cocoa ink, caramel sugar, lavender for Google, mist blue for market
+   TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
+   LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"PingFang SC","Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:"PingFang SC","Noto Sans SC"}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:2px;background:var(--surface2);--c:var(--pearlNv)}
+.coins.sp i{--c:var(--pearlSp)}
+.coins i.on{background:var(--c)}
+.coins i.half{background:linear-gradient(90deg,var(--c) var(--f),var(--surface2) var(--f))}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:"PingFang SC","Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>
+:root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#C3B6DE,#62577F)}
+.sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
+.cupnote svg{width:100%;max-width:440px;height:auto;display:block;margin:8px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
+.lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
+.lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--ink2)}
+.coins.gg i{--c:var(--pearlGg)}
+.snav li.off a,.snav li.off span{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#A79B8F,#7D746B)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,48px);max-width:560px;margin:24px auto 0;align-items:end;text-align:center}
+.need svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.need b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.2}
+.need span{font-size:13.5px;color:var(--ink2);line-height:1.4;display:block}
+.bet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.bet .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:20px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
+.two h4{margin:0 0 6px;font-size:15px}
+.two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
+.believe{display:grid;gap:10px;margin-top:14px}
+.believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}.stat span{font-size:13.5px;color:var(--ink2)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+:root{--pearlAp:light-dark(#9C7F68,#B8997F);--ap:light-dark(#B89C84,#9C8270);--ap2:light-dark(#DCCBBE,#7A6656);--apInk:light-dark(#6E5442,#E3CDBB)}
+</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-aapl" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>苹果 · 这个价在赌什么</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+
+
+<section class="band hero"><div class="wrap">
+  <h1>这个价在赌什么？</h1>
+  <p class="lead">「<a href="./aapl-payback.html" style="color:var(--accent)">看懂贵不贵</a>」算出苹果约 38 年回本，比不增长的公司多出约 27 年。这一页看的是：<b>愿意出今天这个价的人，心里默认了哪几件事。</b></p>
+  <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">今天的价格，要苹果的利润从分析师预计的明年约 <b class="num">$1,369 亿</b>，长到每年约 <b class="num">$4,689 亿</b>，<b>约 3.4 倍</b>，而且之后年年如此。</p>
+  <p class="tiny" style="text-align:center;margin:10px auto 0">这一页不预测股价，也不说贵或便宜，不构成买卖建议。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>需要的利润是怎么算出来的</h2>
+  <p><b>价格</b>：按 2026 年 11 月 27 日收盘价 $358.54，买下整家苹果约 $5.21 万亿（<a href="./mcap.html" style="color:var(--accent)">市值</a>）。</p>
+  <p><b>你要的回报</b>：钱放在别处投资，长期大约每年能有 9%（为什么，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。所以这 $5.21 万亿，也要每年带回 9%。</p>
+  <p><b>需要的利润</b>：$5.21 万亿 × 9% ≈ <b>每年净赚 $4,689 亿</b>。分析师预计明年约 $1,369 亿，还差约 $3,320 亿。</p>
+  <p>差的这一块从哪来？先看苹果现在的利润是谁赚的。</p>
+  <div class="panel"><div class="fig" id="seg" style="min-height:300px"></div>
+  <p class="tiny" style="margin:6px 0 0">到 2026 年 9 月的这个财年，卖东西收的钱扣掉直接成本，先留下的毛利。硬件包括 iPhone、Mac、iPad、手表和耳机；服务包括 App Store、iCloud、Apple Music、AppleCare 和别家付给苹果的授权费。</p></div>
+  <p style="margin-top:14px">服务的收入只占约四分之一，留下的钱却占约四成：每卖 $100 服务留下约 $76，每卖 $100 硬件只留下约 $39。硬件里一半多是 iPhone。所以这个价格，主要在赌三件事：<b>服务能不能一直较快地长、iPhone 大年之后还能不能卖得好、内存涨价时每卖 $100 还能留下多少。</b></p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--sugar)">1</div><div>
+    <h2>赌服务：高利润的那一块能不能一直长</h2>
+    <p>服务一年收入 $1,233 亿，过去三年每年都涨 13% 左右。但跟去年同一季比，最近的涨幅在变小：</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="svc" style="min-height:290px"></div><p class="tiny" style="margin:6px 0 0">按自然季度标；苹果的财年在每年 9 月底结束。</p></div>
+  <div class="two">
+    <div><h4>撑得起的一面</h4><p>用苹果设备的人越多，付钱买 iCloud 空间、订 Apple Music 的人就越多。服务每卖 $100 留下约 $76，涨一点就能多赚不少。</p></div>
+    <div><h4>要留心的一面</h4><p>苹果预计 10 到 12 月服务只涨 8% 到 9%，说别家公司付给苹果的授权费和汇率在拖后腿。服务涨得慢，整杯利润就很难翻几倍。</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--ap)">2</div><div>
+    <h2>赌 iPhone：大年之后还能不能卖得好</h2>
+    <p>这一年 iPhone 卖了 $2,541 亿，比前一年多 21%，是苹果最大的一块生意。前两年，它几乎没涨：</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="iph" style="min-height:290px"></div></div>
+  <div class="two">
+    <div><h4>好的一面</h4><p>新款 iPhone 卖得好，大中华区一年多卖 28%。苹果预计 10 到 12 月全公司收入还能多 7% 到 10%，会是有史以来收入最多的一季。</p></div>
+    <div><h4>要留心的一面</h4><p>很多人隔几年才换一次手机，大家集中在一年里换完，下一年就可能卖得少。分析师预计苹果明年每股净赚只多约 5%，就是在担心这个。</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--rose2)">3</div><div>
+    <h2>赌毛利率：内存涨价时，每卖 $100 还能留下多少</h2>
+    <p>每卖 $100，扣掉零件和制造的钱先留下多少，叫毛利率。苹果这几季都在 48% 到 50% 之间，比前几年高。</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="gm" style="min-height:290px"></div><p class="tiny" style="margin:6px 0 0">按自然季度标。7 到 9 月的 47.9% 里有约 1 个点来自拿回的关税。</p></div>
+  <p style="margin-top:14px">苹果说内存价格涨得「前所未有」，预计 10 到 12 月毛利率降到 45% 到 46%。苹果一年卖约 $5,000 亿，毛利率每少 1 个点，就少留下约 $50 亿。</p>
+  <p>能不能把成本转给买手机的人、或者靠卖更多高利润的服务补回来，决定了「每卖 $100 留下多少」会不会一直往下走。</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>你不用判断价格，只用判断这三件事你信不信</h2>
+  <div class="believe">
+    <div><i style="background:var(--sugar)">1</i><span>服务还能好几年保持两位数的增长，用户愿意为 iCloud、Apple Music 这些一直付钱。</span><div class="bv" data-kind="pair" data-cap="分析师平均预计苹果明年净赚约 $1,369 亿，今天的价格却要它每年赚约 $4,689 亿。服务每卖 $100 留下约 $76，差的这一块很大程度要靠它补。" data-c="var(--ap)" data-a="1369" data-b="4689" data-ca="var(--ap2)" data-fa="$1,369 亿" data-fb="$4,689 亿" data-la="分析师预计" data-lb="需要的"></div></div>
+    <div><i style="background:var(--ap)">2</i><span>iPhone 大年之后不会掉下来，换机的人一年年接着来。</span><div class="bv" data-kind="grid" data-cap="这一年苹果收入的约 53% 来自 iPhone。" data-c="var(--ap)" data-v="53"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>内存涨价只是一阵子，每卖 $100 还能留下差不多的钱。</span><div class="bv" data-kind="grid" data-cap="2026 年 7 到 9 月，每卖 $100 先留下约 $47.9；苹果预计下一季 $45 到 $46。" data-c="var(--ap)" data-v="47.9"></div></div>
+  </div>
+  <p style="margin-top:16px">三件事都成立，今天的价格就说得通；有一件掉链子，其他两件就得做得更好来补。</p>
+  <p class="small">其他的都是小事，不太影响价格：Mac、iPad、手表和耳机加起来约占收入两成，利润也比 iPhone 和服务薄。</p>
+  <p style="margin-top:6px">每件事每季该看哪个数、去哪儿找、多少算在轨道上：<a href="./aapl-check.html" style="color:var(--accent);font-weight:700">怎么验证这三件事 →</a></p>
+  <p class="tiny">$4,689 亿、$1,369 亿、$3,320 亿、3.4 倍、$937 亿、$1,399 亿等是根据公开数字的简化计算；9% 是假设的，换成 8%，需要的利润约 $4,168 亿；换成 10%，约 $5,210 亿。</p>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="text-align:center">
+  <div class="btnpair" style="display:flex;flex-wrap:wrap-reverse;justify-content:center;align-items:center"><a id="stepBack" href="./index.html#c-aapl" style="display:inline-block;margin:0 6px 10px;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← 回到苹果这杯</a>
+  <a href="./aapl-check.html" style="display:inline-block;margin:0 6px 10px;background:var(--surface);color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:11px 22px;font-weight:700;text-decoration:none">怎么验证这三件事 →</a></div>
+</div></section>
+<script>
+document.getElementById('stepBack').addEventListener('click',()=>{try{const K='tangguan-v4',S=JSON.parse(localStorage.getItem(K)||'{}');S.steps=S.steps||{};S.steps.aapl=Object.assign({},S.steps.aapl,{bet:true});localStorage.setItem(K,JSON.stringify(S))}catch(e){}});
+</script>
+<section class="band alt"><div class="wrap foot">
+  <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">数据来源</h3>
+  <ul>
+    <li>股价 $358.54（2026 年 11 月 27 日收盘）、市值 $5.21 万亿、动态市盈率 38.06：<a href="https://stockanalysis.com/stocks/aapl/statistics/">stockanalysis，2026 年 11 月 28 日更新</a>；分析师预计明年每股净赚多 4.9%：<a href="https://stockanalysis.com/stocks/aapl/forecast/">stockanalysis 分析师预测，11 月 25 日更新</a></li>
+    <li>2026 财年收入 $4,788 亿、毛利 $2,336 亿，各季收入和毛利率：<a href="https://stockanalysis.com/stocks/aapl/financials/income-statement/?p=quarterly">stockanalysis 利润表</a>；服务每季的毛利率（约 76%）：<a href="https://stockanalysis.com/stocks/aapl/metrics/gross-margin-by-type/">stockanalysis 毛利率分类</a></li>
+    <li>iPhone 和服务每季、每年的收入（服务 2026 财年 $1,233 亿，iPhone $2,541 亿、2025 财年 $2,096 亿、2024 财年 $2,012 亿、2023 财年 $2,006 亿）：苹果各季财报，经 stockanalysis 整理；7 到 9 月 iPhone 涨 17%、服务涨 10%、毛利率 47.9%：<a href="https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/">苹果第四季度财报，2026 年 11 月 2 日</a></li>
+    <li>10 到 12 月收入预计涨 7% 到 10%、服务预计涨 8% 到 9%、毛利率预计 45% 到 46%、内存价格「前所未有」、授权费和汇率拖累服务：<a href="https://www.macrumors.com/2026/11/02/apple-4q-2026-earnings/">苹果财报电话会（MacRumors 文字稿），2026 年 11 月 2 日</a>；大中华区一年涨 28%：<a href="https://fifthperson.com/apple-q4-2026/">The Fifth Person，2026 年 11 月 16 日</a></li>
+  </ul>
+  <p>本页只用于学习理解，不构成任何投资建议。</p>
+</div></section>
+
+<script>
+{
+const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
+  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
+const rim=(x0,x1,y,w,c)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c||'var(--ink2)'}" stroke-width="${w||3}" stroke-linecap="round"/>`;
+const RO=(el,f)=>new ResizeObserver(f).observe(el);
+
+// 两杯同一比例：右杯底层和左杯一样是 $1,369 亿，上面浅色一层是还没赚到的
+{
+  const N=document.getElementById('need'),MAX=4689,bot=236,k=16/190,Y=v=>bot-190*v/MAX;
+  const mk=(v,lab,sub,gap)=>{const top=Y(v),L=40-(bot-top)*k,R=160+(bot-top)*k,s=cupD(L,R,top,40,160,bot,14),yb=Y(1369),id='nd'+(gap?1:0);
+    let g=`<clipPath id="${id}"><path d="${s}"/></clipPath><g clip-path="url(#${id})"><rect class="lay" x="0" y="${yb.toFixed(1)}" width="200" height="${(bot-yb).toFixed(1)}" fill="var(--ap)"/>`;
+    if(gap)g+=`<rect class="lay" style="animation-delay:.3s" x="0" y="${top.toFixed(1)}" width="200" height="${(yb-top).toFixed(1)}" fill="var(--ap2)" opacity=".55"/>`;
+    g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
+    if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--apInk)">还差约</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--apInk)">$3,320 亿</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$1,369 亿</text>`;
+    return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
+  N.innerHTML=mk(1369,'$1,369 亿','分析师预计的明年净赚',0)+mk(4689,'$4,689 亿','今天的价格需要的一年净赚',1);
+}
+
+// 毛利一杯两层：硬件（焦糖）在下，服务（可可）在上
+{
+  const E=document.getElementById('seg');
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,bw=Math.min(140,W*.36),x=Math.max(10,(W-bw-18-(n?130:190))/2),top=40,base=H-14,sc=(base-top)/2336;
+    const yA=base-1399*sc,sh=cupD(x,x+bw,top,x+bw*.08,x+bw*.92,base,Math.min(10,bw*.12)),lx=x+bw+18,fs=n?12:13.5,fb=n?14:16;
+    const lab=(yl,yt,v,t)=>`<line x1="${x+bw+3}" x2="${lx-6}" y1="${yl}" y2="${yt-7}" stroke="var(--ink2)"/><text x="${lx}" y="${yt-2}" font-size="${fb}" font-weight="800" fill="var(--ink)">${v}</text>${t.map((l,k)=>`<text x="${lx}" y="${yt+16+k*(fs+3)}" font-size="${fs}" fill="var(--ink2)">${l}</text>`).join('')}`;
+    let s=`<clipPath id="sgc"><path d="${sh}"/></clipPath><g clip-path="url(#sgc)"><rect class="lay" x="${x-2}" y="${yA}" width="${bw+4}" height="${base-yA+2}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.25s" x="${x-2}" y="${top}" width="${bw+4}" height="${yA-top}" fill="var(--ap)"/></g>`
+      +`<path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
+    s=`<line x1="${x-14}" x2="${x+bw+14}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
+    s+=lab((top+yA)/2,(top+yA)/2-4,'$937 亿',['服务','卖 $1,233 亿，留下约 76%'])+lab((yA+base)/2,(yA+base)/2-4,'$1,399 亿',['硬件','卖 $3,555 亿，留下约 39%']);
+    s+=`<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">$2,336 亿<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> 一年的毛利</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="2026 财年毛利一杯 $2,336 亿：服务 $937 亿（卖 $1,233 亿，留下约 76%），硬件 $1,399 亿（卖 $3,555 亿，留下约 39%）">${s}</svg>`});
+}
+
+// 杯子高度 = 比去年同一季涨了多少；最后一杯浅色 = 苹果给的预计
+const growth=(id,D,max,aria)=>{const E=document.getElementById(id);
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(78,cw*.56),base=H-(n?40:36),sc=(base-40)/max;let s='';
+    D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,y=base-h,f=!!d[2],sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,h/2));
+      s+=`<path d="${sh}" fill="var(--ap)" opacity="${f?.35:1}"/><g opacity="${f?.5:1}">${rim(x,x+bw,y,3)}</g><text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="${f?(n?11.5:13):(n?15:20)}" font-weight="800" fill="${f?'var(--ink2)':'var(--ink)'}">${f?(n?'预计':d[2]):d[3]||('↑'+d[1]+'%')}</text>`;
+      if(f&&n)s+=`<text x="${c}" y="${(y+12).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink2)">${d[2].replace('预计 ','')}</text>`;
+      s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?11.5:13.5}" font-weight="700" fill="${f?'var(--ink2)':'var(--ink)'}">${n?d[0].replace('20',''):d[0]}</text>`;
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="${aria}">${s}</svg>`})};
+growth('svc',[['2025 Q4',13.9],['2026 Q1',16.3],['2026 Q2',12.1],['2026 Q3',9.8],['2026 Q4',8.5,'预计 8–9%']],16.3,'服务收入比去年同一季涨：2025 年第四季度 13.9%，2026 年第一季度 16.3%，第二季度 12.1%，第三季度 9.8%，第四季度苹果预计 8% 到 9%');
+
+// iPhone 一年卖多少：四个财年，同一比例
+{
+  const E=document.getElementById('iph'),D=[['2023 财年',2006,''],['2024 财年',2012,'↑0.3%'],['2025 财年',2096,'↑4%'],['2026 财年',2541,'↑21%']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(78,cw*.56),base=H-(n?40:36),sc=(base-46)/2541;let s='';
+    D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,y=base-h,last=i===D.length-1,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,h/2));
+      s+=`<path d="${sh}" fill="var(--ap)" opacity="${last?1:.55}"/>${rim(x,x+bw,y,3)}<text x="${c}" y="${(y-24).toFixed(1)}" text-anchor="middle" font-size="${n?11.5:13.5}" font-weight="800" fill="var(--ink)">$${d[1].toLocaleString()} 亿</text>${d[2]?`<text x="${c}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?11:12.5}" font-weight="700" fill="var(--apInk)">${d[2]}</text>`:''}`;
+      s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?11:13}" font-weight="700" fill="var(--ink)">${n?d[0].replace('20','').replace(' 财年','财年'):d[0]}</text>`;
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="iPhone 一年的收入：2023 财年 $2,006 亿，2024 财年 $2,012 亿，涨 0.3%；2025 财年 $2,096 亿，涨 4%；2026 财年 $2,541 亿，涨 21%">${s}</svg>`});
+}
+
+growth('gm',[['2025 Q4',48.2,'','48.2%'],['2026 Q1',49.3,'','49.3%'],['2026 Q2',50.1,'','50.1%'],['2026 Q3',47.9,'','47.9%'],['2026 Q4',45.5,'预计 45–46%']],50.1,'每卖 $100 先留下多少（毛利率）：2025 年第四季度 48.2%，2026 年第一季度 49.3%，第二季度 50.1%，第三季度 47.9%，第四季度苹果预计 45% 到 46%');
+}
+</script>
+<script src="./believe-viz.js"></script>
