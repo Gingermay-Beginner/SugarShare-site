@@ -195,8 +195,8 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>拿尺子比一比：19 年贵不贵</h2>
   <p>都按明年的预估算，才能放在一起比。</p>
   <div class="straws" id="cmpStraws"></div>
-  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>不增长的公司（尺子）</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlMt);border-radius:50%"></i>Meta</span><span><i style="background:var(--surface);border:1.5px solid var(--ink2);box-sizing:border-box;border-radius:50%"></i>同行</span><span><i style="background:var(--pearlNv);border-radius:50%"></i>英伟达</span></div>
-  <style>:root{--pearlPeer:light-dark(#A39686,#8C8073)}.addco{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.addco input{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.addco button{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer}.addco .addmsg{flex-basis:100%;margin:2px 0 0}.srow .rm{margin-left:6px;border:0;background:none;color:var(--ink2);font-size:16px;cursor:pointer;padding:0 4px}</style>
+  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>不增长的公司（尺子）</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlMt);border-radius:50%"></i>Meta</span><span><i style="background:var(--pearlPeer);border-radius:50%"></i>同行</span></div>
+  <style>:root{--pearlPeer:light-dark(#8F98A3,#7A828C)}.addco{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.addco input{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.addco button{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer}.addco .addmsg{flex-basis:100%;margin:2px 0 0}.srow .rm{margin-left:6px;border:0;background:none;color:var(--ink2);font-size:16px;cursor:pointer;padding:0 4px}</style>
   <script src="./compare-add.js"></script>
   <div class="addco" id="addCo"><input list="coList" placeholder="想比别家？输入公司名或股票代码，比如 苹果、AAPL" aria-label="公司名或股票代码"><button type="button">添加</button><datalist id="coList"></datalist><p class="tiny addmsg" aria-live="polite">能加的是美股和中概股里常见的几十家，按 2026 年 11 月下旬的动态市盈率。</p></div>
   <div class="grid2" style="margin-top:26px">
@@ -204,7 +204,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
       <h3>比尺子多约 8 年</h3>
       <p class="small">一家从明年起利润不涨不跌的公司，大约值 11 年的净赚（为什么是 11 年，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。Meta 要 19 年，多出来的约 8 年，就是大家为「它以后还会长大」多付的钱。</p>
       <h3 style="margin-top:18px">比大盘多约 2 年</h3>
-      <p class="small">大盘按明年预估约 17 年。同样靠广告赚钱的谷歌约 20 年，跟 Meta 差不多。同样做社交和广告的腾讯只要约 10 年，一大原因是它在港股上市，港股大盘本身也只要约 11 年。英伟达 9 到 10 年。</p>
+      <p class="small">大盘按明年预估约 17 年。同样靠广告赚钱的谷歌约 20 年，跟 Meta 差不多。同样做社交和广告的腾讯只要约 10 年，一大原因是它在港股上市，港股大盘本身也只要约 11 年。</p>
     </div>
     <div class="panel">
       <div class="tiny" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>倒过来说：每花 100 块，一年赚回几块（按明年预估）</span><span>一格<i style="display:inline-block;width:11px;height:11px;background:var(--surface2);border-radius:2px;margin:0 4px;vertical-align:-1px"></i>= 1 块钱</span></div>
@@ -251,7 +251,7 @@ document.getElementById('stepBack').addEventListener('click',()=>{try{const K='t
     <li>2026 年 4 到 6 月净利润 $158.5 亿、诉讼费用 $24.0 亿、裁员费 $11.8 亿、税率 16%：<a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Second-Quarter-2026-Results/default.aspx">Meta 2026 年第二季度财报，2026 年 7 月 29 日</a></li>
     <li>2026 年 7 到 9 月净利润 $98.6 亿、和解费用 $98.9 亿、去掉和解金每股多赚 $3.57、收入 $646.0 亿（一年前 $512.4 亿）、经营利润 $129.9 亿（一年前 $205.4 亿，去掉和解金 $228.8 亿）、四季度税率预计 15% 到 17%：<a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx">Meta 2026 年第三季度财报，2026 年 10 月 21 日</a></li>
     <li>美股大盘（标普 500）按明年预估约 17.1 年回本：<a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf">FactSet每周报告，2026 年 11 月 20 日</a></li>
-    <li>谷歌约 20 年、微软约 24 年、英伟达 9 到 10 年：见<a href="./googl-payback.html">谷歌 · 看懂贵不贵</a>、<a href="./msft-payback.html">微软 · 看懂贵不贵</a>、<a href="./nvda-payback.html">英伟达 · 看懂贵不贵</a></li>
+    <li>谷歌约 20 年、微软约 24 年：见<a href="./googl-payback.html">谷歌 · 看懂贵不贵</a>、<a href="./msft-payback.html">微软 · 看懂贵不贵</a></li>
     <li>谷歌约 20 年、腾讯约 10 年：见<a href="./googl-payback.html">谷歌</a>、<a href="./tencent-payback.html">腾讯</a>的「看懂贵不贵」</li>
   </ul>
   <p>21 年、20 年、19 年、约 11 年、约 $790 亿、5.2 块、75% 等是根据上述数字的简化计算。本页只用于学习理解，不构成任何投资建议。</p>
@@ -270,7 +270,7 @@ const makeStraws=(HS,SR,MAX)=>{
       const W=el.clientWidth,H=el.clientHeight,ml=10,mr=16,u=(W-ml-mr)/MAX;
       if(el.classList.contains('axis')){let t='';for(let k=0,st=MAX>80?(W<420?50:20):(W<420?10:5);k<=MAX;k+=st){const x=ml+k*u;t+=`<line x1="${x}" x2="${x}" y1="2" y2="8" stroke="var(--ink2)"/><text x="${x}" y="24" text-anchor="middle" font-size="12" fill="var(--ink2)">${k}${k?' 年':''}</text>`}el.innerHTML=`<svg><line x1="${ml}" x2="${W-mr}" y1="2" y2="2" stroke="var(--line)"/>${t}</svg>`;return}
       const r0=SR[+el.dataset.i],Y=Math.min(r0.y,MAX),r=Math.max(2.5,Math.min(13,u/2-.6)),sh=2*r+8,sy=(H-sh)/2,cy=H/2,ex=ml+(Y%1?Math.floor(Y)*u+u/2+1:Y*u)+5;
-      const pc=PC[r0.t]||(r0.t==='add'?'var(--pearlPeer)':'var(--surface)'),ring=PC[r0.t]?'':' stroke="var(--ink2)" stroke-width="1.3"',op=r0.t==='hy'?' opacity=".4"':'';
+      const pc=PC[r0.t]||'var(--pearlPeer)',ring='',op=r0.t==='hy'?' opacity=".4"':'';
       let g='';const cid=HS.id+el.dataset.i;for(let i=0;i<Math.ceil(Y);i++){const f=Math.min(1,Y-i),x=ml+i*u+u/2+1,cl=f<1?` clip-path="url(#${cid})"`:'';if(f<1)g+=`<defs><clipPath id="${cid}"><rect x="${(ml+i*u).toFixed(1)}" y="0" width="${(u/2+1).toFixed(1)}" height="${H}"/></clipPath></defs>`;g+=`<g${cl}><circle class="pop" style="animation-delay:${(i*.04).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy}" r="${r.toFixed(1)}" fill="${pc}"${op}${ring}/></g>`}
       el.innerHTML=`<svg><path d="M${ml} ${sy} L${ex+6} ${sy} L${ex} ${sy+sh} L${ml} ${sy+sh} Z" fill="var(--glass)" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>${g}</svg>`;
     });
@@ -286,8 +286,7 @@ const CMP=[
   {y:17.1,who:'美股大盘',how:'标普 500',t:'sp',v:'17'},
   {y:19.35,who:'Meta',how:'',t:'mt',v:'19'},
   {y:20,who:'谷歌',how:'同行 · 广告',t:'pr',v:'20'},
-  {y:10.3,who:'腾讯',how:'同行 · 社交和广告（港股）',t:'pr',v:'10'},
-  {y:9.5,who:'英伟达',how:'固定参照 · 约 9 到 10 年',t:'nv',v:'9–10'}],CMPMAX=25;
+  {y:10.3,who:'腾讯',how:'同行 · 社交和广告（港股）',t:'pr',v:'10'}],CMPMAX=25;
 makeStraws(document.getElementById('cmpStraws'),CMP,CMPMAX);
 tgAddCompare({box:document.getElementById('addCo'),hs:document.getElementById('cmpStraws'),rows:CMP,max:CMPMAX,draw:makeStraws,lang:'zh'});
 

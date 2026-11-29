@@ -195,8 +195,8 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>拿尺子比一比：26 年贵不贵</h2>
   <p>都按明年的预估算，才能放在一起比。</p>
   <div class="straws" id="cmpStraws"></div>
-  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>不增长的公司（尺子）</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlAm);border-radius:50%"></i>亚马逊</span><span><i style="background:var(--surface);border:1.5px solid var(--ink2);box-sizing:border-box;border-radius:50%"></i>同行</span><span><i style="background:var(--pearlNv);border-radius:50%"></i>英伟达</span></div>
-  <style>:root{--pearlPeer:light-dark(#A39686,#8C8073)}.addco{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.addco input{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.addco button{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer}.addco .addmsg{flex-basis:100%;margin:2px 0 0}.srow .rm{margin-left:6px;border:0;background:none;color:var(--ink2);font-size:16px;cursor:pointer;padding:0 4px}</style>
+  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>不增长的公司（尺子）</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlAm);border-radius:50%"></i>亚马逊</span><span><i style="background:var(--pearlPeer);border-radius:50%"></i>同行</span></div>
+  <style>:root{--pearlPeer:light-dark(#8F98A3,#7A828C)}.addco{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.addco input{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.addco button{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer}.addco .addmsg{flex-basis:100%;margin:2px 0 0}.srow .rm{margin-left:6px;border:0;background:none;color:var(--ink2);font-size:16px;cursor:pointer;padding:0 4px}</style>
   <script src="./compare-add.js"></script>
   <div class="addco" id="addCo"><input list="coList" placeholder="想比别家？输入公司名或股票代码，比如 苹果、AAPL" aria-label="公司名或股票代码"><button type="button">添加</button><datalist id="coList"></datalist><p class="tiny addmsg" aria-live="polite">能加的是美股和中概股里常见的几十家，按 2026 年 11 月下旬的动态市盈率。</p></div>
   <div class="grid2" style="margin-top:26px">
@@ -204,7 +204,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
       <h3>比尺子多约 15 年</h3>
       <p class="small">一家从明年起利润不涨不跌的公司，大约值 11 年的净赚（为什么是 11 年，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。亚马逊要 26 年，多出来的约 15 年，就是大家为「它以后还会长大」多付的钱。</p>
       <h3 style="margin-top:18px">比大盘多约 9 年</h3>
-      <p class="small">大盘按明年预估约 17 年。同样卖货的沃尔玛约 43 年，比亚马逊还慢；同样卖云服务的微软约 24 年、谷歌约 20 年，比亚马逊快一些。英伟达只要 9 到 10 年。</p>
+      <p class="small">大盘按明年预估约 17 年。同样卖货的沃尔玛约 43 年，比亚马逊还慢；同样卖云服务的微软约 24 年、谷歌约 20 年，比亚马逊快一些。</p>
     </div>
     <div class="panel">
       <div class="tiny" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>倒过来说：每花 100 块，一年赚回几块（按明年预估）</span><span>一格<i style="display:inline-block;width:11px;height:11px;background:var(--surface2);border-radius:2px;margin:0 4px;vertical-align:-1px"></i>= 1 块钱</span></div>
@@ -251,7 +251,7 @@ document.getElementById('stepBack').addEventListener('click',()=>{try{const K='t
     <li>2026 年 4 到 6 月净利润 $626.5 亿、做生意之外的收益 $534 亿（主要来自 Anthropic）：<a href="https://www.businesswire.com/news/home/20260729379483/en/Amazon.com-Announces-Second-Quarter-Results">亚马逊 2026 年第二季度财报，2026 年 7 月 29 日</a></li>
     <li>2026 年 7 到 9 月净利润 $207 亿、收入 $2,019 亿（一年前 $1,802 亿）、经营利润 $281 亿（一年前 $174 亿）、AWS 经营利润 $178 亿、去年同期 $25 亿和解金和 $18 亿裁员费、过去 12 个月经营现金流 $1,683 亿和自由现金流 −$424 亿、全年资本开支约 $2,200 亿：<a href="https://www.aboutamazon.com/news/company-news/amazon-earnings-q3-2026-report">亚马逊 2026 年第三季度财报，2026 年 10 月 29 日</a>、<a href="https://sec-api.io/insights/amazon-amzn-q3-2026-earnings-sec-filing-analysis">sec-api 财报分析</a></li>
     <li>美股大盘（标普 500）按明年预估约 17.1 年回本：<a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf">FactSet每周报告，2026 年 11 月 20 日</a></li>
-    <li>微软约 24 年、谷歌约 20 年、Meta 约 19 年、英伟达 9 到 10 年：见<a href="./msft-payback.html">微软</a>、<a href="./googl-payback.html">谷歌</a>、<a href="./meta-payback.html">Meta</a>、<a href="./nvda-payback.html">英伟达</a>的「看懂贵不贵」</li>
+    <li>微软约 24 年、谷歌约 20 年、Meta 约 19 年：见<a href="./msft-payback.html">微软</a>、<a href="./googl-payback.html">谷歌</a>、<a href="./meta-payback.html">Meta</a>的「看懂贵不贵」</li>
     <li>沃尔玛动态市盈率 42.87（2026 年 11 月 27 日收盘）：<a href="https://stockanalysis.com/stocks/wmt/statistics/">stockanalysis，11 月 28 日更新</a>；微软约 24 年、谷歌约 20 年：见<a href="./msft-payback.html">微软</a>、<a href="./googl-payback.html">谷歌</a>的「看懂贵不贵」</li>
   </ul>
   <p>21 年、34 年、26 年、约 $810 亿、3.9 块、2.3 倍等是根据上述数字的简化计算。花在机器机房上的 $2,107 亿 = 经营现金流 $1,683 亿 + 自由现金流流出 $424 亿。本页只用于学习理解，不构成任何投资建议。</p>
@@ -270,7 +270,7 @@ const makeStraws=(HS,SR,MAX)=>{
       const W=el.clientWidth,H=el.clientHeight,ml=10,mr=16,u=(W-ml-mr)/MAX;
       if(el.classList.contains('axis')){let t='';for(let k=0,st=MAX>80?(W<420?50:20):(W<420?10:5);k<=MAX;k+=st){const x=ml+k*u;t+=`<line x1="${x}" x2="${x}" y1="2" y2="8" stroke="var(--ink2)"/><text x="${x}" y="24" text-anchor="middle" font-size="12" fill="var(--ink2)">${k}${k?' 年':''}</text>`}el.innerHTML=`<svg><line x1="${ml}" x2="${W-mr}" y1="2" y2="2" stroke="var(--line)"/>${t}</svg>`;return}
       const r0=SR[+el.dataset.i],Y=Math.min(r0.y,MAX),r=Math.max(2.5,Math.min(13,u/2-.6)),sh=2*r+8,sy=(H-sh)/2,cy=H/2,ex=ml+(Y%1?Math.floor(Y)*u+u/2+1:Y*u)+5;
-      const pc=PC[r0.t]||(r0.t==='add'?'var(--pearlPeer)':'var(--surface)'),ring=PC[r0.t]?'':' stroke="var(--ink2)" stroke-width="1.3"',op=r0.t==='hy'?' opacity=".4"':'';
+      const pc=PC[r0.t]||'var(--pearlPeer)',ring='',op=r0.t==='hy'?' opacity=".4"':'';
       let g='';const cid=HS.id+el.dataset.i;for(let i=0;i<Math.ceil(Y);i++){const f=Math.min(1,Y-i),x=ml+i*u+u/2+1,cl=f<1?` clip-path="url(#${cid})"`:'';if(f<1)g+=`<defs><clipPath id="${cid}"><rect x="${(ml+i*u).toFixed(1)}" y="0" width="${(u/2+1).toFixed(1)}" height="${H}"/></clipPath></defs>`;g+=`<g${cl}><circle class="pop" style="animation-delay:${(i*.04).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy}" r="${r.toFixed(1)}" fill="${pc}"${op}${ring}/></g>`}
       el.innerHTML=`<svg><path d="M${ml} ${sy} L${ex+6} ${sy} L${ex} ${sy+sh} L${ml} ${sy+sh} Z" fill="var(--glass)" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>${g}</svg>`;
     });
@@ -288,8 +288,7 @@ const CMP=[
   {y:25.69,who:'亚马逊',how:'',t:'am',v:'26'},
   {y:42.87,who:'沃尔玛',how:'同行 · 卖货',t:'pr',v:'43'},
   {y:23.75,who:'微软',how:'同行 · 云服务',t:'pr',v:'24'},
-  {y:20,who:'谷歌',how:'同行 · 云服务和广告',t:'pr',v:'20'},
-  {y:9.5,who:'英伟达',how:'固定参照 · 约 9 到 10 年',t:'nv',v:'9–10'}],CMPMAX=45;
+  {y:20,who:'谷歌',how:'同行 · 云服务和广告',t:'pr',v:'20'}],CMPMAX=45;
 makeStraws(document.getElementById('cmpStraws'),CMP,CMPMAX);
 tgAddCompare({box:document.getElementById('addCo'),hs:document.getElementById('cmpStraws'),rows:CMP,max:CMPMAX,draw:makeStraws,lang:'zh'});
 

@@ -196,8 +196,8 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>Measure it with a yardstick: is 10 years pricey?</h2>
   <p>Everything here uses next year’s forecasts, so they can be compared side by side.</p>
   <div class="straws" id="cmpStraws"></div>
-  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>A company that doesn’t grow (the yardstick)</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>Hong Kong market</span><span><i style="background:var(--pearlTc);border-radius:50%"></i>Tencent</span><span><i style="background:var(--pearlUs);border-radius:50%"></i>US market</span><span><i style="background:var(--surface);border:1.5px solid var(--ink2);box-sizing:border-box;border-radius:50%"></i>Peers</span><span><i style="background:var(--pearlNv);border-radius:50%"></i>NVIDIA</span></div>
-  <style>:root{--pearlPeer:light-dark(#A39686,#8C8073)}.addco{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.addco input{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.addco button{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer}.addco .addmsg{flex-basis:100%;margin:2px 0 0}.srow .rm{margin-left:6px;border:0;background:none;color:var(--ink2);font-size:16px;cursor:pointer;padding:0 4px}</style>
+  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>A company that doesn’t grow (the yardstick)</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>Hong Kong market</span><span><i style="background:var(--pearlTc);border-radius:50%"></i>Tencent</span><span><i style="background:var(--pearlUs);border-radius:50%"></i>US market</span><span><i style="background:var(--pearlPeer);border-radius:50%"></i>Peers</span></div>
+  <style>:root{--pearlPeer:light-dark(#8F98A3,#7A828C)}.addco{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.addco input{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.addco button{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer}.addco .addmsg{flex-basis:100%;margin:2px 0 0}.srow .rm{margin-left:6px;border:0;background:none;color:var(--ink2);font-size:16px;cursor:pointer;padding:0 4px}</style>
   <script src="../compare-add.js"></script>
   <div class="addco" id="addCo"><input list="coList" placeholder="Compare another? Type a name or ticker, e.g. Apple, AAPL" aria-label="Company name or ticker"><button type="button">Add</button><datalist id="coList"></datalist><p class="tiny addmsg" aria-live="polite">You can add dozens of common US-listed companies, using forward P/E from late November 2026.</p></div>
   <div class="grid2" style="margin-top:26px">
@@ -205,7 +205,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
       <h3>About 1 year shorter than the yardstick</h3>
       <p class="small">A company whose profit stays flat from next year on is worth about 11 years of earnings (for why it’s 11, see the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). Tencent takes only about 10. Today’s price includes almost nothing extra for “it will keep growing”.</p>
       <h3 style="margin-top:18px">About the same as the Hong Kong market</h3>
-      <p class="small">Based on next year’s forecasts, the Hang Seng Index averaged about 10.7 years over the past ten years. A year ago (early December 2025) it was about 11.8 years, and since then the index has fallen from about 25,900 points to 22,695. Alibaba, another Chinese internet company, is about 10 and NetEase, a games maker, about 12, close to Tencent. The US market is about 17 years, and Meta, also in social and ads, is about 19. NVIDIA is 9 to 10.</p>
+      <p class="small">Based on next year’s forecasts, the Hang Seng Index averaged about 10.7 years over the past ten years. A year ago (early December 2025) it was about 11.8 years, and since then the index has fallen from about 25,900 points to 22,695. Alibaba, another Chinese internet company, is about 10 and NetEase, a games maker, about 12, close to Tencent. The US market is about 17 years, and Meta, also in social and ads, is about 19.</p>
     </div>
     <div class="panel">
       <div class="tiny" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Flip it around: for every 100 you pay, how much it earns in a year (next year’s forecast)</span><span>One square<i style="display:inline-block;width:11px;height:11px;background:var(--surface2);border-radius:2px;margin:0 4px;vertical-align:-1px"></i>= 1</span></div>
@@ -256,7 +256,7 @@ document.getElementById('stepBack').addEventListener('click',()=>{try{const K='t
     <li>Capital spending ¥81.43B (a year earlier ¥12.98B): <a href="https://m.21jingji.com/article/20261118/herald/1c5d9000ee9ca05e60672109e3b713ad.html">21st Century Business Herald, Nov 18, 2026</a> (in Chinese)</li>
     <li>Hang Seng Index based on next year’s forecast: about 11.8 years on Dec 2, 2025, and a ten-year average of about 10.7 years (LSEG I/B/E/S data): <a href="https://www.ig.com/en/news-and-trade-ideas/Asia-stock-market-outlook-for-2026-251209">IG, Asia stock market outlook for 2026, Dec 8, 2025</a>. Hang Seng close of 25,945.93 on Nov 27, 2025: <a href="http://www.news.cn/20251127/5e570abd04b34e3a9c8961d9c3701b2d/c.html">Xinhua</a> (in Chinese)</li>
     <li>US market (S&P 500) takes about 17.1 years based on next year’s forecast: <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf">FactSet weekly report, Nov 20, 2026</a></li>
-    <li>Meta about 19 years, NVIDIA 9 to 10 years: see <a href="./meta-payback.html">Meta · Is it pricey?</a> and <a href="./nvda-payback.html">NVIDIA · Is it pricey?</a></li>
+    <li>Meta about 19 years: see <a href="./meta-payback.html">Meta · Is it pricey?</a></li>
     <li>Alibaba forward P/E 10.12 (close on Nov 25, 2026) and NetEase 12.02 (close on Oct 23), on their US-listed shares: <a href="https://stockanalysis.com/stocks/baba/statistics/">stockanalysis Alibaba</a>, <a href="https://stockanalysis.com/stocks/ntes/statistics/">NetEase</a>; Meta about 19 years: see <a href="./meta-payback.html">Meta’s “Is it pricey?”</a></li>
   </ul>
   <p>Revenue of about ¥192.9B and adjusted operating profit of about ¥72.4B for July to September 2025 are worked back from the 2026 figures and their percentage changes. 11.5 years, 10 years, ¥236B, ¥267.5B, 9.7 and similar figures are simplified calculations from the numbers above. This page is for learning only and is not investment advice.</p>
@@ -275,7 +275,7 @@ const makeStraws=(HS,SR,MAX)=>{
       const W=el.clientWidth,H=el.clientHeight,ml=10,mr=16,u=(W-ml-mr)/MAX;
       if(el.classList.contains('axis')){let t='';for(let k=0,st=MAX>80?(W<420?50:20):(W<420?10:5);k<=MAX;k+=st){const x=ml+k*u;t+=`<line x1="${x}" x2="${x}" y1="2" y2="8" stroke="var(--ink2)"/><text x="${x}" y="24" text-anchor="middle" font-size="12" fill="var(--ink2)">${k}${k?' yrs':''}</text>`}el.innerHTML=`<svg><line x1="${ml}" x2="${W-mr}" y1="2" y2="2" stroke="var(--line)"/>${t}</svg>`;return}
       const r0=SR[+el.dataset.i],Y=Math.min(r0.y,MAX),r=Math.max(2.5,Math.min(13,u/2-.6)),sh=2*r+8,sy=(H-sh)/2,cy=H/2,ex=ml+(Y%1?Math.floor(Y)*u+u/2+1:Y*u)+5;
-      const pc=PC[r0.t]||(r0.t==='add'?'var(--pearlPeer)':'var(--surface)'),ring=PC[r0.t]?'':' stroke="var(--ink2)" stroke-width="1.3"',op=r0.t==='hy'?' opacity=".4"':'';
+      const pc=PC[r0.t]||'var(--pearlPeer)',ring='',op=r0.t==='hy'?' opacity=".4"':'';
       let g='';const cid=HS.id+el.dataset.i;for(let i=0;i<Math.ceil(Y);i++){const f=Math.min(1,Y-i),x=ml+i*u+u/2+1,cl=f<1?` clip-path="url(#${cid})"`:'';if(f<1)g+=`<defs><clipPath id="${cid}"><rect x="${(ml+i*u).toFixed(1)}" y="0" width="${(u/2+1).toFixed(1)}" height="${H}"/></clipPath></defs>`;g+=`<g${cl}><circle class="pop" style="animation-delay:${(i*.04).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy}" r="${r.toFixed(1)}" fill="${pc}"${op}${ring}/></g>`}
       el.innerHTML=`<svg><path d="M${ml} ${sy} L${ex+6} ${sy} L${ex} ${sy+sh} L${ml} ${sy+sh} Z" fill="var(--glass)" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>${g}</svg>`;
     });
@@ -293,8 +293,7 @@ const CMP=[
   {y:17.1,who:'US market',how:'S&P 500',t:'sp',v:'17'},
   {y:10.12,who:'Alibaba',how:'Peer · Chinese internet',t:'pr',v:'10'},
   {y:12.02,who:'NetEase',how:'Peer · games',t:'pr',v:'12'},
-  {y:19.35,who:'Meta',how:'Peer · social and ads (US)',t:'pr',v:'19'},
-  {y:9.5,who:'NVIDIA',how:'Fixed reference · about 9 to 10 years',t:'nv',v:'9–10'}],CMPMAX=25;
+  {y:19.35,who:'Meta',how:'Peer · social and ads (US)',t:'pr',v:'19'}],CMPMAX=25;
 makeStraws(document.getElementById('cmpStraws'),CMP,CMPMAX);
 tgAddCompare({box:document.getElementById('addCo'),hs:document.getElementById('cmpStraws'),rows:CMP,max:CMPMAX,draw:makeStraws,lang:'en'});
 
