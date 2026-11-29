@@ -113,8 +113,8 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <style>
 :root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#C3B6DE,#62577F)}
 .sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
-.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
-.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.split{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:330px;height:auto;display:block;margin:0 auto}
 .lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
 .lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
 .lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
@@ -299,7 +299,8 @@ tgAddCompare({box:document.getElementById('addCo'),hs:document.getElementById('c
 // one cup in two layers: core business (caramel) below, paper gains on stocks (light purple) above
 {
   const top=30,bot=236,core=1570,inv=1307,tot=core+inv,shape=cupD(24,176,top,40,160,bot,16),hc=(bot-top)*core/tot;
-  document.getElementById('splitCup').innerHTML=`<svg viewBox="0 10 200 240" role="img" aria-label="One cup of profit: core business $157.0B in the bottom layer, paper gains on stocks and other items $130.7B on top"><defs><clipPath id="sc"><path d="${shape}"/></clipPath></defs><path d="${shape}" fill="var(--glass)"/><g clip-path="url(#sc)"><rect class="lay" x="0" y="${(bot-hc).toFixed(1)}" width="200" height="${hc.toFixed(1)}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.3s" x="0" y="${top}" width="200" height="${(bot-hc-top).toFixed(1)}" fill="var(--inv)"/></g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top)}<text x="100" y="${(bot-hc/2+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">Core business</text><text x="100" y="${((top+bot-hc)/2+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">Stock gains etc.</text></svg>`;
+  const lbl=(y,v,t)=>{const xe=176-16*(y-top)/(bot-top);return `<line x1="${(xe+4).toFixed(1)}" x2="196" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)"/><text x="202" y="${(y+1).toFixed(1)}" font-size="15" font-weight="800" fill="var(--ink)">${v}</text><text x="202" y="${(y+19).toFixed(1)}" font-size="13" fill="var(--ink2)">${t}</text>`};
+  document.getElementById('splitCup').innerHTML=`<svg viewBox="0 10 330 240" role="img" aria-label="One cup of profit: core business $157.0B in the bottom layer, paper gains on stocks and other items $130.7B on top"><defs><clipPath id="sc"><path d="${shape}"/></clipPath></defs><path d="${shape}" fill="var(--glass)"/><g clip-path="url(#sc)"><rect class="lay" x="0" y="${(bot-hc).toFixed(1)}" width="200" height="${hc.toFixed(1)}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.3s" x="0" y="${top}" width="200" height="${(bot-hc-top).toFixed(1)}" fill="var(--inv)"/></g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top)}${lbl(bot-hc/2,'$157.0B','Core business')}${lbl((top+bot-hc)/2,'$130.7B','Stock gains etc.')}</svg>`;
 }
 
 // four quarters: top cups = core profit, bottom cups = gains outside the core; a negative value hangs below the zero line in a light color
