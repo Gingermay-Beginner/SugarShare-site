@@ -266,7 +266,8 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
       +`<rect x="${x-2}" y="${base}" width="${bw+4}" height="${y77-base}" fill="var(--rose2)" opacity=".5"/>`
       +`<rect x="${x-2}" y="${y77}" width="${bw+4}" height="${bot-y77+2}" fill="var(--rose)" opacity=".9"/></g>`
       +`<path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`
-      +`<line x1="${x-14}" x2="${x+bw+14}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      ;
+    s=`<line x1="${x-14}" x2="${x+bw+14}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/>`+s;
     const m=(ySv+top)/2;
     s+=lab(m,m+4,'$111 亿','云')+lab((ySv+base)/2,(ySv+base)/2+4,'$392 亿','搜索等（谷歌服务）');
     s+=lab((base+y77)/2,base+20,'亏 $77 亿','共用 AI 研究','var(--roseInk)')+lab((y77+bot)/2,base+60,'亏 $20 亿','其他新业务','var(--roseInk)');
@@ -287,7 +288,7 @@ const pairs=(id,G,A,B,dec,aria)=>{const E=document.getElementById(id);RO(E,()=>{
     if(n)s+=`<text x="${c}" y="${base+34}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${f(g[1])}</text><text x="${c}" y="${base+48}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">${f(g[2])}</text>`;
     s+=`<text x="${c}" y="${base+(n?64:36)}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="800" fill="${g[3][1]||'var(--ink)'}">${g[3][0]}</text>`;
   });
-  s+=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+  s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
   E.innerHTML=`<svg role="img" aria-label="${aria}：${G.map(g=>g[0]+' '+f(g[1])+' 对 '+f(g[2])).join('；')}">${s}</svg>`})};
 // 搜索、云：杯子高度 = 比去年同一季涨了多少，突出涨幅的变化；金额放小字
 const growth=(id,D,fill)=>{const E=document.getElementById(id);RO(E,()=>{
@@ -298,7 +299,7 @@ const growth=(id,D,fill)=>{const E=document.getElementById(id);RO(E,()=>{
     s+=n?`<text x="${c}" y="${base+35}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">$${d[2].toFixed(1)} 亿 →</text><text x="${c}" y="${base+50}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">$${d[3].toFixed(1)} 亿</text>`
       :`<text x="${c}" y="${base+38}" text-anchor="middle" font-size="12" fill="var(--ink2)">$${d[2].toFixed(1)} 亿 → $${d[3].toFixed(1)} 亿</text>`;
   });
-  s+=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+  s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
   E.innerHTML=`<svg role="img" aria-label="${D.map(d=>d[0]+' 比去年同一季涨 '+d[1]+'%（$'+d[2].toFixed(1)+' 亿到 $'+d[3].toFixed(1)+' 亿）').join('；')}">${s}</svg>`})};
 growth('srch',[['2026 Q1',19,507.0,604.0],['2026 Q2',17,541.9,632.7],['2026 Q3',12,565.7,633.5]],'var(--sugar)');
 growth('cloud',[['2026 Q1',63,122.6,200.3],['2026 Q2',82,136.2,247.7],['2026 Q3',103,151.6,307.1]],'var(--gg)');
@@ -312,7 +313,7 @@ growth('cloud',[['2026 Q1',63,122.6,200.3],['2026 Q2',82,136.2,247.7],['2026 Q3'
       s+=`<text x="${c}" y="${((yp+base)/2+5).toFixed(1)}" text-anchor="middle" font-size="${n?12:13}" font-weight="800" fill="var(--ink)">$${d[2].toFixed(1)} 亿</text>`;
       s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${d[0]}</text><text x="${c}" y="${base+37}" text-anchor="middle" font-size="${n?11.5:12.5}" fill="var(--ggInk)">每 $100 留下 $${d[3]}</text>`;
     });
-    s+=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    s=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
     s+=`<g font-size="12" fill="var(--ink2)"><rect x="4" y="${H-12}" width="11" height="11" rx="2" fill="var(--gg)"/><text x="20" y="${H-2}">其中的利润</text><rect x="96" y="${H-12}" width="11" height="11" rx="2" fill="var(--gg)" opacity=".35"/><text x="112" y="${H-2}">花掉的成本</text></g>`;
     E.innerHTML=`<svg role="img" aria-label="云一季收入从 $151.6 亿到 $307.1 亿，其中利润从 $35.9 亿到 $111.2 亿，每 $100 留下从 $23.7 到 $36.2">${s}</svg>`});
 }

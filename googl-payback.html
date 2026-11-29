@@ -311,7 +311,7 @@ makeStraws(document.getElementById('cmpStraws'),[
       else{const sh=cupD(x,x+bw,zero,x+tp,x+bw-tp,zero+bh,Math.min(8,bw*.16,bh/2));
         s+=`<path d="${sh}" fill="var(--rose2)"/><text x="${cx}" y="${(zero+bh+17).toFixed(1)}" text-anchor="middle" font-size="${narrow?12:13}" font-weight="800" fill="var(--roseInk)">亏 $${-v} 亿</text>`}
     });
-    s+=`<line x1="${ml}" x2="${W-mr}" y1="${cupBase}" y2="${cupBase}" stroke="var(--line)"/><line x1="${ml}" x2="${W-mr}" y1="${zero}" y2="${zero}" stroke="var(--ink2)" stroke-width="1"/>`;
+    s=`<line x1="${ml}" x2="${W-mr}" y1="${cupBase}" y2="${cupBase}" stroke="var(--line)"/><line x1="${ml}" x2="${W-mr}" y1="${zero}" y2="${zero}" stroke="var(--ink2)" stroke-width="1"/>`+s;
     Q.innerHTML=`<svg role="img" aria-label="四个季度主业利润约 $359 亿到 $408 亿；主业以外收益分别为 $32 亿、$377 亿、$980 亿、亏 $82 亿">${s}</svg>`;
   };
   new ResizeObserver(draw).observe(Q);
@@ -332,7 +332,7 @@ coins('coinGg',5.0);coins('coinSp',5.8);
       const top2=base-d[2]*sc;
       s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${d[0]} <tspan fill="var(--ggInk)">↑${d[3]}</tspan></text>`;
     });
-    s+=`<line x1="${ml}" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    s=`<line x1="${ml}" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
     G.innerHTML=`<svg role="img" aria-label="三季度收入从 $1,023 亿涨到 $1,276 亿，涨 25%；主业利润从 $312 亿涨到 $406 亿，涨 30%">${s}</svg>`;
   }).observe(G);
 }
