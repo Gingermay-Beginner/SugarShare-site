@@ -224,7 +224,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <div>
       <h3>Revenue is still growing, but profit fell</h3>
       <div class="panel" style="margin-top:12px"><div class="fig" id="grow" style="min-height:300px"></div>
-      <p class="tiny" style="margin:4px 0 0">Light is July to September 2025, dark is July to September 2026. Core profit means adjusted operating profit; ¥83.3B is the figure without the new AI products.</p></div>
+      <p class="tiny" style="margin:4px 0 0">Core profit means adjusted operating profit; ¥83.3B is the figure without the new AI products.</p></div>
     </div>
     <div>
       <h3>Spending on computing power: over 6 times a year ago</h3>
@@ -326,13 +326,14 @@ coins('coinTc',9.7);coins('coinHs',9.3);
 {
   const G=document.getElementById('grow'),D=[['Revenue',192.87,207.34,'↑7.5%',0,'var(--sugar2)'],['Core profit',72.4,68.07,'↓6%',83.3,'var(--tc)']];
   new ResizeObserver(()=>{
-    const W=G.clientWidth,H=G.clientHeight,n=W<420,ml=6,gw=(W-12)/2,base=H-30,sc=(base-50)/207.34,bw=Math.min(64,gw*.34),gap=Math.min(14,gw*.08),fs=n?11:13;
+    const W=G.clientWidth,H=G.clientHeight,n=W<420,ml=6,gw=(W-12)/2,base=H-46,sc=(base-50)/207.34,bw=Math.min(64,gw*.34),gap=Math.min(14,gw*.08),fs=n?11:13;
     let s='';
     D.forEach((d,i)=>{const c=ml+i*gw+gw/2;
       [[d[1],.45,c-bw-gap/2,0],[d[2],1,c+gap/2,d[4]]].forEach(([v,op,x,ex])=>{const h=v*sc,y=base-h,tp=bw*.07,rr=Math.min(8,bw*.16,h/2),sh=cupD(x,x+bw,y,x+tp,x+bw-tp,base,rr);
         if(ex){const ye=base-ex*sc,she=cupD(x,x+bw,ye,x+tp,x+bw-tp,base,rr);s+=`<path d="${she}" fill="var(--tc2)" opacity=".6"/><g opacity=".5">${rim(x,x+bw,ye,3)}</g><text x="${x+bw/2}" y="${(ye-9).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="var(--ink2)">¥83.3B</text>`}
         s+=`<path d="${sh}" fill="${d[5]}" opacity="${op}"/><g opacity="${op<1?.6:1}">${rim(x,x+bw,y,3)}</g>`;
         s+=ex?`<text x="${x+bw/2}" y="${(y+18).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="var(--ink)">¥${v.toFixed(1)}B</text>`:`<text x="${x+bw/2}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">${op<1?'~':''}¥${v.toFixed(1)}B</text>`});
+      [['2025 Q3',c-bw/2-gap/2],['2026 Q3',c+gap/2+bw/2]].forEach(([t,px],q)=>{s+=`<text x="${px.toFixed(1)}" y="${base+16}" text-anchor="middle" font-size="12" fill="${q?'var(--ink)':'var(--ink2)'}">${t}</text>`});
       s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${d[0]} <tspan fill="${i?'var(--roseInk)':'var(--tcInk)'}">${d[3]}</tspan></text>`;
     });
     s=`<line x1="${ml}" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;

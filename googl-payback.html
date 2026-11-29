@@ -225,8 +225,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <div class="grid2">
     <div>
       <h3>撑得起的地方：主业还在快速长大</h3>
-      <div class="panel" style="margin-top:12px"><div class="fig" id="grow" style="min-height:300px"></div>
-      <p class="tiny" style="margin:4px 0 0">浅色是 2025 年三季度，深色是 2026 年三季度。</p></div>
+      <div class="panel" style="margin-top:12px"><div class="fig" id="grow" style="min-height:300px"></div></div>
     </div>
     <div>
       <h3>要留心的地方：钱都拿去盖机房了</h3>
@@ -332,12 +331,13 @@ coins('coinGg',5.0);coins('coinSp',5.8);
 {
   const G=document.getElementById('grow'),D=[['收入',1023,1276,'25%','var(--sugar2)'],['主业利润',312,406,'30%','var(--sugar)']];
   new ResizeObserver(()=>{
-    const W=G.clientWidth,H=G.clientHeight,ml=6,gw=(W-12)/2,base=H-30,sc=(base-50)/1276,bw=Math.min(64,gw*.34),gap=Math.min(14,gw*.08);
+    const W=G.clientWidth,H=G.clientHeight,ml=6,gw=(W-12)/2,base=H-46,sc=(base-50)/1276,bw=Math.min(64,gw*.34),gap=Math.min(14,gw*.08);
     let s='';
     D.forEach((d,i)=>{const c=ml+i*gw+gw/2;
       [[d[1],.45,c-bw-gap/2,'2025 Q3'],[d[2],1,c+gap/2,'2026 Q3']].forEach(([v,op,x,lab])=>{const h=v*sc,y=base-h,tp=bw*.07,sh=cupD(x,x+bw,y,x+tp,x+bw-tp,base,Math.min(8,bw*.16,h/2));
         s+=`<path d="${sh}" fill="${d[4]}" opacity="${op}"/><g opacity="${op<1?.6:1}">${rim(x,x+bw,y,3)}</g><text x="${x+bw/2}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${W<420?11.5:13}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">$${v.toLocaleString()} 亿</text>`});
       const top2=base-d[2]*sc;
+      [['2025 Q3',c-bw/2-gap/2],['2026 Q3',c+gap/2+bw/2]].forEach(([t,px],q)=>{s+=`<text x="${px.toFixed(1)}" y="${base+16}" text-anchor="middle" font-size="12" fill="${q?'var(--ink)':'var(--ink2)'}">${t}</text>`});
       s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${d[0]} <tspan fill="var(--ggInk)">↑${d[3]}</tspan></text>`;
     });
     s=`<line x1="${ml}" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;

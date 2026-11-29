@@ -224,7 +224,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <div>
       <h3>收入还在涨，利润却少了</h3>
       <div class="panel" style="margin-top:12px"><div class="fig" id="grow" style="min-height:300px"></div>
-      <p class="tiny" style="margin:4px 0 0">浅色是 2025 年 7 到 9 月，深色是 2026 年 7 到 9 月。主业利润指经调整的经营利润，¥833 亿是不算 AI 新产品时的数。</p></div>
+      <p class="tiny" style="margin:4px 0 0">主业利润指经调整的经营利润，¥833 亿是不算 AI 新产品时的数。</p></div>
     </div>
     <div>
       <h3>买算力的钱，一季变成一年前的 6 倍多</h3>
@@ -326,13 +326,14 @@ coins('coinTc',9.7);coins('coinHs',9.3);
 {
   const G=document.getElementById('grow'),D=[['收入',1928.7,2073.4,'↑7.5%',0,'var(--sugar2)'],['主业利润',724,680.7,'↓6%',833,'var(--tc)']];
   new ResizeObserver(()=>{
-    const W=G.clientWidth,H=G.clientHeight,n=W<420,ml=6,gw=(W-12)/2,base=H-30,sc=(base-50)/2073.4,bw=Math.min(64,gw*.34),gap=Math.min(14,gw*.08),fs=n?11:13;
+    const W=G.clientWidth,H=G.clientHeight,n=W<420,ml=6,gw=(W-12)/2,base=H-46,sc=(base-50)/2073.4,bw=Math.min(64,gw*.34),gap=Math.min(14,gw*.08),fs=n?11:13;
     let s='';
     D.forEach((d,i)=>{const c=ml+i*gw+gw/2;
       [[d[1],.45,c-bw-gap/2,0],[d[2],1,c+gap/2,d[4]]].forEach(([v,op,x,ex])=>{const h=v*sc,y=base-h,tp=bw*.07,rr=Math.min(8,bw*.16,h/2),sh=cupD(x,x+bw,y,x+tp,x+bw-tp,base,rr);
         if(ex){const ye=base-ex*sc,she=cupD(x,x+bw,ye,x+tp,x+bw-tp,base,rr);s+=`<path d="${she}" fill="var(--tc2)" opacity=".6"/><g opacity=".5">${rim(x,x+bw,ye,3)}</g><text x="${x+bw/2}" y="${(ye-9).toFixed(1)}" text-anchor="middle" font-size="${fs}" fill="var(--ink2)">¥833 亿</text>`}
         s+=`<path d="${sh}" fill="${d[5]}" opacity="${op}"/><g opacity="${op<1?.6:1}">${rim(x,x+bw,y,3)}</g>`;
         s+=ex?`<text x="${x+bw/2}" y="${(y+18).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="var(--ink)">¥${v.toFixed(0)}</text>`:`<text x="${x+bw/2}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">${op<1?'约 ':''}¥${Math.round(v).toLocaleString('en-US')} 亿</text>`});
+      [['2025 Q3',c-bw/2-gap/2],['2026 Q3',c+gap/2+bw/2]].forEach(([t,px],q)=>{s+=`<text x="${px.toFixed(1)}" y="${base+16}" text-anchor="middle" font-size="12" fill="${q?'var(--ink)':'var(--ink2)'}">${t}</text>`});
       s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${d[0]} <tspan fill="${i?'var(--roseInk)':'var(--tcInk)'}">${d[3]}</tspan></text>`;
     });
     s=`<line x1="${ml}" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
