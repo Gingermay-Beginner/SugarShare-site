@@ -107,7 +107,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-size:.87
 <section>
 <span class="step">Put it next to the forecasts</span>
 <h2 id="cmpTitle"></h2>
-<div class="box"><small>What the world spends on AI chips in a year · same yardstick · gray-blue hatching is a forecast, dark is what today’s price needs</small><div id="cmpChart"></div></div>
+<div class="box"><small>What the world spends on AI chips in a year</small><div id="cmpChart"></div></div>
 <ul class="says" id="cmpSays"></ul>
 <p class="note"><b>This conclusion is very sensitive to “the return you want”.</b> At 9%, the market the price needs is smaller than next year’s forecast. At 12%, it’s bigger than next year’s forecast. You can switch between them in step 2 above.</p>
 <p id="cmpAsk"></p>
@@ -123,13 +123,13 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-size:.87
 <p class="ask">Kept from every $100 of revenue</p>
 <div class="choices" data-dial="mg" aria-label="Profit margin assumption"><button data-v="62.5" aria-pressed="true">About $63 (same as today)</button><button data-v="55">$55</button><button data-v="50">$50</button></div>
 <p class="verdict" id="verdict" aria-live="polite"></p>
-<div class="box"><small>Same yardstick</small><div id="whatIf"></div></div>
+<div class="box"><div id="whatIf"></div></div>
 <details><summary>See how these three numbers moved in the past</summary>
 <p class="ask">The market: what the big customers spend</p>
-<div class="box"><small>Yearly capital spending of Microsoft, Google, Amazon and Meta combined · hatching is company guidance that hasn’t happened yet</small><div id="capexChart"></div></div>
+<div class="box"><small>Yearly capital spending of Microsoft, Google, Amazon and Meta combined</small><div id="capexChart"></div></div>
 <p class="note">Approximate figures, from a third-party roundup of each company’s financial reports. Capital spending isn’t only chips. It also covers buildings, power and land.</p>
 <p class="ask">The share: big customers are making their own chips</p>
-<div class="box"><small>AI-related revenue · same yardstick · hatching is company guidance</small><div id="shareChart"></div></div>
+<div class="box"><small>AI-related revenue</small><div id="shareChart"></div></div>
 <p class="note">For NVIDIA this is data center revenue. For Broadcom it is AI chip revenue (it builds custom chips for big customers). The two companies’ fiscal years start and end at different times, so only compare the size.</p>
 <p class="ask">What’s kept: profit margin’s ups and downs</p>
 <div class="box"><small>Net profit kept from every $100 of revenue · by fiscal year (each ends in late January)</small><div id="marginChart"></div></div>

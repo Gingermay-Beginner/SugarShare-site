@@ -107,7 +107,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-size:.87
 <section>
 <span class="step">和大家的预测放在一起</span>
 <h2 id="cmpTitle"></h2>
-<div class="box"><small>全世界一年买 AI 芯片花的钱 · 单位：亿美元 · 同一把尺子 · 灰蓝斜纹是预测，深色是今天的价格需要的</small><div id="cmpChart"></div></div>
+<div class="box"><small>全世界一年买 AI 芯片花的钱</small><div id="cmpChart"></div></div>
 <ul class="says" id="cmpSays"></ul>
 <p class="note"><b>这个结论对「要的回报」很敏感。</b>按 9% 算，价格需要的市场比明年的预测低；按 12% 算，比明年的预测高。上面第 2 步可以切换。</p>
 <p id="cmpAsk"></p>
@@ -123,16 +123,16 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-size:.87
 <p class="ask">每 100 美元收入留下</p>
 <div class="choices" data-dial="mg" aria-label="利润率假设"><button data-v="62.5" aria-pressed="true">约 63 美元（和今天一样）</button><button data-v="55">55 美元</button><button data-v="50">50 美元</button></div>
 <p class="verdict" id="verdict" aria-live="polite"></p>
-<div class="box"><small>单位：亿美元 · 同一把尺子</small><div id="whatIf"></div></div>
+<div class="box"><div id="whatIf"></div></div>
 <details><summary>看看这三个数过去怎么走的</summary>
 <p class="ask">市场：大客户的开支</p>
-<div class="box"><small>微软、谷歌、亚马逊、Meta 四家合计的年度资本开支 · 单位：亿美元 · 斜纹为公司指引，尚未发生</small><div id="capexChart"></div></div>
+<div class="box"><small>微软、谷歌、亚马逊、Meta 四家合计的年度资本开支</small><div id="capexChart"></div></div>
 <p class="note">约数，按各公司财报的第三方汇总整理。资本开支不只买芯片，还包括机房、电力和土地。</p>
 <p class="ask">份额：大客户在自己做芯片</p>
-<div class="box"><small>AI 相关收入 · 单位：亿美元 · 同一把尺子 · 斜纹为公司指引</small><div id="shareChart"></div></div>
+<div class="box"><small>AI 相关收入</small><div id="shareChart"></div></div>
 <p class="note">英伟达为数据中心业务收入，博通为 AI 芯片收入（替大客户代工自研芯片），两家财年起止不同，只看量级。</p>
 <p class="ask">留下：利润率的起落</p>
-<div class="box"><small>每 100 美元收入留下的净利润 · 单位：美元 · 按财年（每年 1 月底结束）</small><div id="marginChart"></div></div>
+<div class="box"><small>每 100 美元收入留下的净利润 · 按财年（每年 1 月底结束）</small><div id="marginChart"></div></div>
 <p class="note">GAAP 净利润 ÷ 收入。过去 12 个月可能含投资收益等非经营项目，会把数字抬高一些。</p>
 </details>
 <details><summary>别人怎么预测 2030 年</summary>
@@ -193,9 +193,9 @@ const margin = [["FY2022", 36], ["FY2023", 16], ["FY2024", 49], ["FY2025", 56], 
 
 const $ = s => document.querySelector(s);
 const fmt = new Intl.NumberFormat("zh-CN");
-const yi = n => "约 " + fmt.format(Math.round(n / 50) * 50) + " 亿";
-const yi10 = n => "约 " + fmt.format(Math.round(n / 10) * 10) + " 亿";
-const yi1 = n => "约 " + fmt.format(Math.round(n)) + " 亿";
+const yi = n => "约 $" + fmt.format(Math.round(n / 50) * 50) + " 亿";
+const yi10 = n => "约 $" + fmt.format(Math.round(n / 10) * 10) + " 亿";
+const yi1 = n => "约 $" + fmt.format(Math.round(n)) + " 亿";
 const pct = n => Math.round(n * 100) + "%";
 
 function bars(el, rows, max, show) {
@@ -223,7 +223,7 @@ function store(S) { try { localStorage.setItem(KEY, JSON.stringify(S)); return t
 const vs = (a, b) => Math.abs(a / b - 1) < 0.05 ? "差不多" : a < b ? "少 " + pct(1 - a / b) : "多 " + pct(a / b - 1);
 function render() {
   const rp = Math.round(pick.r * 100) + "%", pn = profitNeed(), nb = needBase();
-  $("#needLine").innerHTML = "3.60 万亿 × " + rp + " ＝ 每年净赚<b>" + yi10(pn) + "美元</b>，年年如此。";
+  $("#needLine").innerHTML = "3.60 万亿 × " + rp + " ＝ 每年净赚<b>" + yi10(pn) + "</b>，年年如此。";
   $("#eqLine").innerHTML = "＝ 每年净赚 <b>" + yi10(pn).slice(2) + "美元</b>";
   $("#backLine").innerHTML = "倒着算回去：" + yi10(pn).slice(2) + " ÷ 63% ÷ 75% ≈ <b>" + yi(nb).slice(2) + "美元</b>。";
   $("#mainVerdict").innerHTML = "所以按 " + rp + " 的回报，今天的价格在说：全世界每年花<em>" + yi(nb) + "</em>美元买 AI 芯片，并且一直保持下去。";
@@ -236,14 +236,14 @@ function render() {
   $("#cmpAsk").innerHTML = "<b>这就是要你判断的那个数：长期来看，全世界每年买 AI 芯片的钱，会比 " + yi(nb).slice(2) + "多，还是少？</b>";
   const g = 0.03, pg = CAP * (pick.r - g), ng = pg / (MARGIN_NOW / 100) / SHARE_NOW;
   $("#growNote").innerHTML = "上面假设利润永远不涨也不跌。如果换成「利润以后每年跟着经济涨 3%」，起步时需要的利润就少一些：3.60 万亿 × （" + rp + " − 3%）≈ " +
-    yi10(pg).slice(2) + "美元，对应的市场" + yi(ng) + "美元。";
+    yi10(pg).slice(2) + "美元，对应的市场" + yi(ng) + "。";
   $("#growRange").innerHTML = "所以更完整的说法是：按 " + rp + " 的回报，今天的价格需要 AI 芯片市场长期在 <b>" + yi(ng).slice(2) + " 到 " + yi(nb).slice(2) +
     "美元</b>之间，看你觉得以后还涨不涨。明年的预测约 8,100 亿。";
   const n = need(), same = pick.sh === 0.75 && pick.mg === 62.5;
   $("#verdict").innerHTML = (same ? "份额和利润都和今天一样：" : "份额 " + pct(pick.sh) + "、每 100 美元留下 " + Math.round(mg()) + " 美元：") +
     "按 " + rp + " 的回报，今天的价格需要全世界每年花<em>" + yi(n) + "</em>美元买 AI 芯片，比明年的预测" + vs(n, MK_NEXT) + "。";
   bars("#whatIf", cmp(n), Math.max(MK_2030, n), yi);
-  $("#beliefQ").innerHTML = "按 " + rp + " 的回报，今天的价格在说：<b>全世界每年花" + yi(n) + "美元买 AI 芯片，英伟达拿走 " + pct(pick.sh) +
+  $("#beliefQ").innerHTML = "按 " + rp + " 的回报，今天的价格在说：<b>全世界每年花" + yi(n) + "买 AI 芯片，英伟达拿走 " + pct(pick.sh) +
     "，每 100 美元留下 " + Math.round(mg()) + " 美元，并且一直保持。</b>长期来看，你觉得全世界每年买 AI 芯片的钱：";
   document.querySelectorAll("#stance button").forEach(b => b.removeAttribute("aria-pressed"));
   $("#saved").textContent = "";
