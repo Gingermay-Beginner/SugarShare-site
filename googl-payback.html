@@ -223,17 +223,15 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <div class="grid2">
     <div>
       <h3>撑得起的地方：主业还在快速长大</h3>
-      <div class="stat">
-        <div><b>$1,276 亿 <small style="font-size:15px;color:var(--ggInk)">↑25%</small></b><span>今年三季度收入，和去年同期比</span></div>
-        <div><b>$406 亿 <small style="font-size:15px;color:var(--ggInk)">↑30%</small></b><span>今年三季度主业利润，和去年同期比</span></div>
-      </div>
+      <p class="small" style="margin:0">去年三季度和今年三季度比，按同一个比例画：</p>
+      <div class="panel" style="margin-top:10px"><div class="fig" id="grow" style="min-height:300px"></div>
+      <p class="tiny" style="margin:4px 0 0">浅色是 2025 年三季度，深色是 2026 年三季度。</p></div>
     </div>
     <div>
       <h3>要留心的地方：钱都拿去盖机房了</h3>
-      <div class="stat">
-        <div><b>$1,598 亿</b><span>过去 12 个月花在机器和机房上的钱</span></div>
-        <div><b>$197 亿</b><span>过去 12 个月真正剩下的现金（自由现金流）</span></div>
-      </div>
+      <p class="small" style="margin:0">过去 12 个月的现金，按同一个比例画：</p>
+      <div class="panel" style="margin-top:10px"><div class="fig" id="spend" style="min-height:300px"></div>
+      <p class="tiny" style="margin:4px 0 0">收进来的减去花掉的，就是真正剩下的现金（自由现金流）。</p></div>
     </div>
   </div>
   <p style="margin-top:18px">做生意收进来的现金，几乎都花在了 AI 数据中心上，剩下的 $197 亿，跟 $3.38 万亿的市值比非常少。这些投入以后能不能变成更多利润，就是这杯价格里装着的期待。</p>
@@ -250,7 +248,7 @@ document.getElementById('stepBack').addEventListener('click',()=>{try{const K='t
 <section class="band alt"><div class="wrap foot">
   <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">数据来源</h3>
   <ul>
-    <li>股价 $274.96（2026 年 11 月 27 日收盘）、市值 $3.38 万亿、滚动市盈率 14.35、动态市盈率 19.98、近 12 个月每股净赚 $19.15、净利润、经营利润、税前利润、资本开支和自由现金流：<a href="https://stockanalysis.com/stocks/googl/statistics/">stockanalysis，2026 年 11 月 28 日查看</a></li>
+    <li>股价 $274.96（2026 年 11 月 27 日收盘）、市值 $3.38 万亿、滚动市盈率 14.35、动态市盈率 19.98、近 12 个月每股净赚 $19.15、净利润、经营利润、税前利润、经营现金流、资本开支和自由现金流：<a href="https://stockanalysis.com/stocks/googl/statistics/">stockanalysis，2026 年 11 月 28 日查看</a></li>
     <li>Alphabet 2026 年第三季度财报（2026 年 10 月 28 日发布）：收入、经营利润、股票投资损益、净利润、每股净赚、折旧、资本开支、前三季度其他收入：<a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf">Alphabet 投资者关系</a></li>
     <li>各季度经营利润和其他收入、SpaceX 持股价值：<a href="https://www.money365.market/articles/alphabet-q3-2026-earnings-analysis">Money365 三季度财报分析</a>（各季数加起来和上面两个来源的合计一致）</li>
     <li>2026 年资本开支计划 $1,950 亿到 $2,050 亿、明年预估每股净赚 $14.92：<a href="https://www.investing.com/analysis/alphabets-19x-earnings-test-ai-growth-versus-cash-burn-200692299">Investing.com，2026 年 11 月 25 日</a></li>
@@ -323,6 +321,36 @@ makeStraws(document.getElementById('cmpStraws'),[
 
 const coins=(el,v)=>{let h='';const f=Math.round((v%1)*100);for(let i=0;i<100;i++)h+=i<Math.floor(v)?'<i class="on"></i>':(i<v?`<i class="half" style="--f:${f}%"></i>`:'<i></i>');document.getElementById(el).innerHTML=h};
 coins('coinGg',5.0);coins('coinSp',5.8);
+
+// 去年三季度 vs 今年三季度：收入、主业利润，同一个比例
+{
+  const G=document.getElementById('grow'),D=[['收入',1023,1276,'25%','var(--sugar2)'],['主业利润',312,406,'30%','var(--sugar)']];
+  new ResizeObserver(()=>{
+    const W=G.clientWidth,H=G.clientHeight,ml=6,gw=(W-12)/2,base=H-30,sc=(base-50)/1276,bw=Math.min(64,gw*.34),gap=Math.min(14,gw*.08);
+    let s='';
+    D.forEach((d,i)=>{const c=ml+i*gw+gw/2;
+      [[d[1],.45,c-bw-gap/2,'2025 Q3'],[d[2],1,c+gap/2,'2026 Q3']].forEach(([v,op,x,lab])=>{const h=v*sc,y=base-h,tp=bw*.07,sh=cupD(x,x+bw,y,x+tp,x+bw-tp,base,Math.min(8,bw*.16,h/2));
+        s+=`<path d="${sh}" fill="${d[4]}" opacity="${op}"/><g opacity="${op<1?.6:1}">${rim(x,x+bw,y,3)}</g><text x="${x+bw/2}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${W<420?11.5:13}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">$${v.toLocaleString()} 亿</text>`});
+      const top2=base-d[2]*sc;
+      s+=`<text x="${c}" y="${H-8}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${d[0]} <tspan fill="var(--ggInk)">↑${d[3]}</tspan></text>`;
+    });
+    s+=`<line x1="${ml}" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    G.innerHTML=`<svg role="img" aria-label="三季度收入从 $1,023 亿涨到 $1,276 亿，涨 25%；主业利润从 $312 亿涨到 $406 亿，涨 30%">${s}</svg>`;
+  }).observe(G);
+}
+
+// 过去 12 个月：收进来的现金、花在机器机房上的、剩下的
+{
+  const E=document.getElementById('spend'),D=[['收进来的现金',1795,'var(--sugar2)'],['花在机器机房上',1598,'var(--rose2)'],['剩下的现金',197,'var(--sugar)']];
+  new ResizeObserver(()=>{
+    const W=E.clientWidth,H=E.clientHeight,ml=6,cw=(W-12)/3,base=H-30,sc=(base-50)/1795,bw=Math.min(64,cw*.55),n=W<420;
+    let s='';
+    D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,y=base-h,tp=bw*.07,sh=cupD(x,x+bw,y,x+tp,x+bw-tp,base,Math.min(8,bw*.16,h/2));
+      s+=`<path d="${sh}" fill="${d[2]}"/>${rim(x,x+bw,y,3)}<text x="${c}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${n?11.5:13}" font-weight="800" fill="var(--ink)">$${d[1].toLocaleString()} 亿</text><text x="${c}" y="${H-8}" text-anchor="middle" font-size="${n?11.5:13.5}" font-weight="700" fill="var(--ink)">${d[0]}</text>`});
+    s+=`<line x1="${ml}" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    E.innerHTML=`<svg role="img" aria-label="过去 12 个月收进来的现金 $1,795 亿，花在机器机房上 $1,598 亿，剩下 $197 亿">${s}</svg>`;
+  }).observe(E);
+}
 }
 </script>
 
