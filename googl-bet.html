@@ -161,7 +161,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p><b>需要的利润</b>：$3.38 万亿 × 9% ≈ <b>每年净赚 $3,040 亿</b>。明年的预估是约 $1,690 亿，还差约 $1,350 亿。</p>
   <p>差的这一块从哪来？先看谷歌现在的利润是谁赚的。</p>
   <div class="panel"><div class="fig" id="seg" style="min-height:330px"></div>
-  <p class="tiny" style="margin:6px 0 0">今年三季度，交税前。「搜索等」是财报里的谷歌服务部门，包括搜索、YouTube、安卓、订阅等。线下的两小杯是亏掉的钱：各业务共用的 AI 研究费用，和自动驾驶 Waymo 等其他新业务。两块业务的 $503 亿减去亏掉的 $97 亿，就是全公司的经营利润 $406 亿。</p></div>
+  <p class="tiny" style="margin:6px 0 0">今年三季度，交税前。「搜索等」是财报里的谷歌服务部门，包括搜索、YouTube、安卓、订阅等。右下方倒挂的小杯是亏掉的钱：各业务共用的 AI 研究费用，和自动驾驶 Waymo 等其他新业务。两块业务的 $503 亿减去亏掉的 $97 亿，就是全公司的经营利润 $406 亿。</p></div>
   <p style="margin-top:14px">利润的大头还是搜索那一边。所以这个价格，其实是在赌三件事：<b>搜索还能不能一直赚钱、云能不能接着快速长大、砸下去的钱能不能收回来。</b></p>
 </div></section>
 
@@ -257,19 +257,20 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
 // 三季度各部门利润：一杯分两层（搜索等、云），亏钱的部分画成线下倒挂的浅色小杯，同一比例
 {
   const E=document.getElementById('seg');
-  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,bw=Math.min(130,W*.34),x=n?14:Math.max(20,W/2-bw/2-110),top=40,base=top+(H-40-60)*503/600,sc=(base-top)/503;
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,bw=Math.min(130,W*.34),x=n?14:Math.max(20,W/2-bw/2-110),top=40,base=H-96,sc=(base-top)/503;
     const ySv=base-392*sc,sh=cupD(x,x+bw,top,x+bw*.07,x+bw*.93,base,Math.min(10,bw*.12)),lx=x+bw+18,fs=n?12:13.5,fb=n?14:16;
     const lab=(y,v,t,c)=>`<line x1="${x+bw+4}" x2="${lx-6}" y1="${y-7}" y2="${y-7}" stroke="var(--ink2)"/><text x="${lx}" y="${y-2}" font-size="${fb}" font-weight="800" fill="${c||'var(--ink)'}">${v}</text><text x="${lx}" y="${y+16}" font-size="${fs}" fill="var(--ink2)">${t}</text>`;
     let s=`<clipPath id="sgc"><path d="${sh}"/></clipPath><g clip-path="url(#sgc)"><rect class="lay" x="${x-2}" y="${ySv}" width="${bw+4}" height="${base-ySv+2}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.25s" x="${x-2}" y="${top}" width="${bw+4}" height="${ySv-top}" fill="var(--gg)"/></g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
     s+=lab((top+ySv)/2+4,'$111 亿','云')+lab((ySv+base)/2+4,'$392 亿','搜索等（谷歌服务）');
-    // 倒挂的小杯：口朝上贴着线，往下装亏掉的钱
-    const hw=bw*.46,neg=[[77,'共用 AI 研究',x],[20,'其他新业务',x+bw-hw]];
-    neg.forEach(([v,t,nx])=>{const h=v*sc,c=cupD(nx,nx+hw,base,nx+hw*.08,nx+hw*.92,base+h,Math.min(6,h/2));s+=`<path d="${c}" fill="var(--rose2)" opacity=".75"/>`;});
-    s+=`<line x1="${x-10}" x2="${x+bw+10}" y1="${base}" y2="${base}" stroke="var(--ink2)"/>`;
-    const yN=base+77*sc/2+6;
-    s+=`<line x1="${x+bw+4}" x2="${lx-6}" y1="${yN-7}" y2="${yN-7}" stroke="var(--ink2)"/><text x="${lx}" y="${yN-2}" font-size="${fb}" font-weight="800" fill="var(--roseInk)">亏 $77 亿 · 亏 $20 亿</text><text x="${lx}" y="${yN+16}" font-size="${fs}" fill="var(--ink2)">共用 AI 研究 · 其他新业务</text>`;
+    // 亏掉的钱：主杯右边、线下面一只倒挂的浅色小杯，分两层，不放在主杯正下方
+    const hw=bw*.62,nx=x+bw+22,h1=77*sc,h2=20*sc,nb=base+h1+h2,nc=cupD(nx,nx+hw,base,nx+hw*.08,nx+hw*.92,nb,Math.min(6,(h1+h2)/2));
+    s+=`<line x1="${x-10}" x2="${nx+hw+10}" y1="${base}" y2="${base}" stroke="var(--ink2)"/>`;
+    s+=`<clipPath id="sgn"><path d="${nc}"/></clipPath><g clip-path="url(#sgn)"><rect x="${nx-2}" y="${base}" width="${hw+4}" height="${h1}" fill="var(--rose2)" opacity=".45"/><rect x="${nx-2}" y="${base+h1}" width="${hw+4}" height="${h2+2}" fill="var(--rose)" opacity=".95"/></g><path d="${nc}" fill="none" stroke="var(--ink2)" stroke-width="1.5" opacity=".6"/>`;
+    const nl=nx+hw+16,ya=base+18,yb=base+58;
+    s+=`<line x1="${nx+hw+3}" x2="${nl-5}" y1="${base+h1/2}" y2="${ya-5}" stroke="var(--ink2)"/><text x="${nl}" y="${ya}" font-size="${fb}" font-weight="800" fill="var(--roseInk)">亏 $77 亿</text><text x="${nl}" y="${ya+17}" font-size="${fs}" fill="var(--ink2)">共用 AI 研究</text>`;
+    s+=`<line x1="${nx+hw+1}" x2="${nl-5}" y1="${base+h1+h2/2}" y2="${yb-5}" stroke="var(--ink2)"/><text x="${nl}" y="${yb}" font-size="${fb}" font-weight="800" fill="var(--roseInk)">亏 $20 亿</text><text x="${nl}" y="${yb+17}" font-size="${fs}" fill="var(--ink2)">其他新业务</text>`;
     s+=`<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">$503 亿<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> 两块业务合计</tspan></text>`;
-    E.innerHTML=`<svg role="img" aria-label="三季度交税前利润一杯：搜索等 $392 亿，云 $111 亿；线下两小杯亏掉的：共用 AI 研究 $77 亿，其他新业务 $20 亿；两块业务合计 $503 亿，减去亏掉的 $97 亿，全公司 $406 亿">${s}</svg>`});
+    E.innerHTML=`<svg role="img" aria-label="三季度交税前利润一杯：搜索等 $392 亿，云 $111 亿；线下一小杯亏掉的：共用 AI 研究 $77 亿，其他新业务 $20 亿；两块业务合计 $503 亿，减去亏掉的 $97 亿，全公司 $406 亿">${s}</svg>`});
 }
 
 // 增速柱：每根是一杯，高度 = 比去年同期涨了多少
