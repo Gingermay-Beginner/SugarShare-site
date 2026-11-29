@@ -185,9 +185,10 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <h2>Betting on shopping and ads: can they earn more?</h2>
     <p>Online shopping sells a lot but earns thin margins. This year they got a bit thicker, and ads are still growing fast:</p>
   </div></div>
-  <div class="stat">
-    <div><b class="num">4.5% → 7.7%</b><span>Profit on every $100 of North America sales (July to September 2025 → same period 2026)</span></div>
-    <div><b class="num">$78B</b><span>Ad revenue over the last 12 months, up 21% from a year earlier</span></div>
+  <div class="grid2">
+    <div class="panel"><h3 style="margin:0 0 6px">Profit on every $100 of North America sales</h3><div class="fig" id="naM" style="min-height:260px"></div></div>
+    <div class="panel"><h3 style="margin:0 0 6px">Ad revenue over the last 12 months: up 21%</h3><div class="fig" id="ads" style="min-height:260px"></div>
+    <p class="tiny" style="margin:4px 0 0">The year-earlier figure is worked back from $78B and 20.7% growth.</p></div>
   </div>
   <p style="margin-top:16px">Ads need no stock and no delivery, so they earn far more than selling goods. Ads grew only 12% in July to September (at constant exchange rates) because the big Prime Day sale moved to April to June this year; Amazon expects growth to climb back close to 20% in October to December.</p>
 </div></section>
@@ -259,6 +260,14 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     s+=`</g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}${labs}<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">$28.1B<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> operating income in a quarter</tspan></text>`;
     E.innerHTML=`<svg role="img" aria-label="Operating income for July to September 2026, $28.1B: AWS $17.77B, North America stores $8.72B, International stores $1.58B">${s}</svg>`});
 }
+
+// 两杯并排、同一比例：一年前（浅）和现在
+const pair=(E,D,fmt,aria)=>RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<380,cw=(W-16)/2,bw=Math.min(80,cw*.5),base=H-30,mx=Math.max(D[0][1],D[1][1]),sc=(base-46)/mx;let s='';
+  D.forEach((d,i)=>{const c=8+i*cw+cw/2,x=c-bw/2,y=base-d[1]*sc,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,(base-y)/2));
+    s+=`<path d="${sh}" fill="var(--sugar)" opacity="${i?1:.5}"/><g opacity="${i?1:.6}">${rim(x,x+bw,y,3)}</g><text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="${n?15:17}" font-weight="800" fill="${i?'var(--ink)':'var(--ink2)'}">${fmt(d[1])}</text><text x="${c}" y="${base+20}" text-anchor="middle" font-size="${n?12:13}" font-weight="700" fill="var(--ink)">${d[0]}</text>`});
+  E.innerHTML=`<svg role="img" aria-label="${aria}"><line x1="6" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>${s}</svg>`});
+pair(document.getElementById('naM'),[['Jul–Sep 2025',4.5],['Jul–Sep 2026',7.7]],v=>'$'+v,'Profit on every $100 of North America sales: $4.5 in July to September 2025, $7.7 in the same period of 2026');
+pair(document.getElementById('ads'),[['A year earlier',64.6],['Now',78]],v=>'$'+v+'B','Ad revenue over the last 12 months: about $64.6B a year earlier, $78B now, up 21%');
 
 // AWS revenue growth: cup height = growth vs the same quarter a year earlier; faded last cup = Jassy's 2027 outlook
 {

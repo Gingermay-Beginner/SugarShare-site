@@ -185,9 +185,10 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <h2>赌网购和广告：能不能更赚钱</h2>
     <p>网购卖得多，但赚得薄。这一年它变厚了一些，广告也还在快速长大：</p>
   </div></div>
-  <div class="stat">
-    <div><b class="num">4.5% → 7.7%</b><span>北美网购每卖 $100，赚到的利润（2025 年 7 到 9 月 → 2026 年同期）</span></div>
-    <div><b class="num">$780 亿</b><span>过去 12 个月的广告收入，比一年前多 21%</span></div>
+  <div class="grid2">
+    <div class="panel"><h3 style="margin:0 0 6px">北美网购每卖 $100，赚到的利润</h3><div class="fig" id="naM" style="min-height:260px"></div></div>
+    <div class="panel"><h3 style="margin:0 0 6px">过去 12 个月的广告收入：多了 21%</h3><div class="fig" id="ads" style="min-height:260px"></div>
+    <p class="tiny" style="margin:4px 0 0">一年前的数按 $780 亿和 20.7% 的涨幅倒算。</p></div>
   </div>
   <p style="margin-top:16px">广告不用进货、不用送货，比卖东西赚钱得多。7 到 9 月广告只涨了 12%（按不变汇率），是因为大促 Prime Day 今年挪到了 4 到 6 月；亚马逊预计 10 到 12 月会涨回到接近两成。</p>
 </div></section>
@@ -259,6 +260,14 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
     s+=`</g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}${labs}<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">$281 亿<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> 一季的经营利润</tspan></text>`;
     E.innerHTML=`<svg role="img" aria-label="2026 年 7 到 9 月经营利润 $281 亿：AWS $177.7 亿，北美网购 $87.2 亿，海外网购 $15.8 亿">${s}</svg>`});
 }
+
+// 两杯并排、同一比例：一年前（浅）和现在
+const pair=(E,D,fmt,aria)=>RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<380,cw=(W-16)/2,bw=Math.min(80,cw*.5),base=H-30,mx=Math.max(D[0][1],D[1][1]),sc=(base-46)/mx;let s='';
+  D.forEach((d,i)=>{const c=8+i*cw+cw/2,x=c-bw/2,y=base-d[1]*sc,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,(base-y)/2));
+    s+=`<path d="${sh}" fill="var(--sugar)" opacity="${i?1:.5}"/><g opacity="${i?1:.6}">${rim(x,x+bw,y,3)}</g><text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="${n?15:17}" font-weight="800" fill="${i?'var(--ink)':'var(--ink2)'}">${fmt(d[1])}</text><text x="${c}" y="${base+20}" text-anchor="middle" font-size="${n?12:13}" font-weight="700" fill="var(--ink)">${d[0]}</text>`});
+  E.innerHTML=`<svg role="img" aria-label="${aria}"><line x1="6" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>${s}</svg>`});
+pair(document.getElementById('naM'),[['2025 年 7–9 月',4.5],['2026 年 7–9 月',7.7]],v=>'$'+v,'北美网购每卖 $100 赚到的利润：2025 年 7 到 9 月 $4.5，2026 年同期 $7.7');
+pair(document.getElementById('ads'),[['一年前',646],['现在',780]],v=>'$'+v+' 亿','过去 12 个月的广告收入：一年前约 $646 亿，现在 $780 亿，多 21%');
 
 // AWS 收入涨幅：杯高 = 比去年同一季涨了多少；最后一杯浅色 = 贾西说的 2027 年
 {
