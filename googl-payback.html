@@ -341,7 +341,7 @@ coins('coinGg',5.0);coins('coinSp',5.8);
 {
   const E=document.getElementById('spend');
   new ResizeObserver(()=>{
-    const W=E.clientWidth,H=E.clientHeight,n=W<420,bw=Math.min(120,W*.34),x=n?12:Math.max(16,W*.12),top=34,base=H-14,ch=base-top;
+    const W=E.clientWidth,H=E.clientHeight,n=W<420,bw=Math.min(120,W*.34),x=Math.max(10,(W-bw-18-(n?100:120))/2),top=34,base=H-14,ch=base-top;
     const tot=1795,sp=1598,hs=ch*sp/tot,yS=base-hs,tp=bw*.07,sh=cupD(x,x+bw,top,x+tp,x+bw-tp,base,Math.min(10,bw*.12));
     const lx=x+bw+18,fs=n?12:13.5,fb=n?14:16;
     const lab=(y,v,t,c)=>`<line x1="${x+bw+4}" x2="${lx-6}" y1="${y-7}" y2="${y-7}" stroke="var(--ink2)"/><text x="${lx}" y="${y-2}" font-size="${fb}" font-weight="800" fill="${c||'var(--ink)'}">$${v} 亿</text><text x="${lx}" y="${y+16}" font-size="${fs}" fill="var(--ink2)">${t}</text>`;
