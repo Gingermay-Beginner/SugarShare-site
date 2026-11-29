@@ -188,7 +188,7 @@ const $=id=>document.getElementById(id);
 const R=$('rate'),RV=$('rateV');
 const YS=[1,2,5,10,20,30];
 const pv=(t,r)=>Math.pow(1+r,-t);
-const circle=(v,max,fill)=>{const S=96,rr=Math.sqrt(v)*S/2*.96;return `<svg viewBox="0 0 ${S} ${S}" aria-hidden="true"><circle cx="${S/2}" cy="${S/2}" r="${S/2*.96}" fill="none" stroke="var(--line)" stroke-dasharray="3 3"/><circle cx="${S/2}" cy="${S/2}" r="${rr.toFixed(1)}" fill="${fill}"/></svg>`};
+const circle=(v,max,fill)=>{const S=96,rr=Math.sqrt(v)*S/2*.96;return `<svg viewBox="0 0 ${S} ${S}" aria-hidden="true"><circle cx="${S/2}" cy="${S/2}" r="${S/2*.96}" fill="none" stroke="var(--line)"/><circle cx="${S/2}" cy="${S/2}" r="${rr.toFixed(1)}" fill="${fill}"/></svg>`};
 const drawY=r=>{$('yrs').innerHTML=YS.map(t=>{const v=pv(t,r);return `<div>${circle(v,1,'var(--sugar)')}<b>${Math.round(v*100)} 块</b><span>${t===1?'明年':t+' 年后'}</span></div>`}).join('')};
 const ST=$('strip');
 const drawS=r=>{
