@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="./index.html"><link rel="alternate" hreflang="en" href="./en/index.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="zh",other="./en/";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end --><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="./index.html"><link rel="alternate" hreflang="en" href="./en/index.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="zh",other="./en/";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end --><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#discX{flex:none;border:0;background:none;color:var(--ink-2);font-size:12px;line-height:1;padding:4px 6px;margin:-4px -6px -4px 0;cursor:pointer}.disc-off .disc{display:none}.disc-off.in-card .bottom{display:none}.disc-foot{max-width:480px;margin:28px auto 0;padding:0 16px;font-size:11px;color:var(--ink-2);text-align:center}
+</style></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -342,7 +343,7 @@ section[hidden]{display:none}
 /* ---------- bottom ---------- */
 body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.disc{max-width:480px;margin:0 auto;font-size:11px;color:var(--ink-2);text-align:center;padding:5px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.disc{display:flex;align-items:center;justify-content:center;gap:6px;max-width:480px;margin:0 auto;font-size:11px;color:var(--ink-2);text-align:center;padding:5px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 .tabs{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding:2px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--ink-2);font-size:12px;padding:6px 0;border-radius:12px}
 .tabs a svg{width:24px;height:24px}
@@ -437,14 +438,16 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
     <div class="sec-title"><h2>珍珠从哪里来</h2><button class="linkbtn" id="resetBtn">清空重来</button></div>
     <ul class="log" id="log"></ul>
   </section>
+<p class="disc-foot">仅供学习 · 示例数据，非实时行情 · 不构成任何投资建议</p>
 </div>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="公司介绍"><div class="grab"></div><div id="sheetBody"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script>try{if(localStorage.getItem("sugarshare-disc-off"))document.body.classList.add("disc-off")}catch(e){}</script>
 <nav class="bottom" aria-label="主导航">
-  <div class="disc">仅供学习 · 示例数据，非实时行情 · 不构成任何投资建议</div>
+  <div class="disc" id="disc"><span>仅供学习 · 示例数据，非实时行情 · 不构成任何投资建议</span><button type="button" id="discX" onclick="document.body.classList.add('disc-off');try{localStorage.setItem('sugarshare-disc-off','1')}catch(e){}" aria-label="关闭提示">✕</button></div>
   <div class="tabs">
     <a href="#map" data-v="map"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="10" height="11" rx="2.5"/><rect x="15" y="3" width="6" height="6" rx="2"/><rect x="15" y="11" width="6" height="10" rx="2"/><rect x="3" y="16" width="10" height="5" rx="2"/></svg>地图</a>
     <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 4.1A8.5 8.5 0 1 0 19.9 13H11z"/><path d="M13 2.1V11h8.9A9 9 0 0 0 13 2.1z"/></svg>图解卡</a>
