@@ -130,7 +130,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h2>One number, three yardsticks, three readings</h2>
   <p>Measure the first bet. Say that, working back from the price, the shop needs to sell 15% more than in the same quarter last year for the price to add up. Over the last four quarters it sold this much more:</p>
   <div class="panel"><div id="gr"></div>
-    <div class="key" style="justify-content:flex-start;margin-top:10px"><span><i style="background:var(--sugar)"></i>Sold more than a year earlier</span><span><i style="height:3px;vertical-align:3px;background:var(--roseInk)"></i>What the $1M price needs: at least 15% more than the same quarter last year</span><span><i style="height:3px;vertical-align:3px;background:var(--blueLn)"></i>Its own 2-year average</span></div>
+    <div class="key" style="justify-content:flex-start;margin-top:10px"><span><i style="background:var(--sugar)"></i>Sold more than a year earlier</span><span><i style="height:3px;vertical-align:3px;background:var(--roseInk)"></i>Implied by the price: the $1M price needs at least 15% more than the same quarter last year</span><span><i style="height:3px;vertical-align:3px;background:var(--blueLn)"></i>Its own 2-year average</span></div>
     <p class="tiny" style="margin:10px 0 0">Where 15% comes from: the $1M price assumes the shop will earn more and more. Working back, sales need to grow about 15% a year for the earnings to support that price; if they don’t, the price doesn’t hold up. The 15% here is made up; for a real company it’s worked back from market value and the required return, see <a href="./nvda-check.html">how NVIDIA’s is worked out</a>.</p>
   </div>
   <div class="grid3" style="margin-top:14px"><div class="panel rul"><h3>Against the price</h3><p class="small muted" style="margin:0">Work back from today’s price to the growth it needs, then see if the real number gets there.</p><div class="v"><span>20% is above 15%</span><b>On track</b></div></div><div class="panel rul"><h3>Against its own past</h3><p class="small muted" style="margin:0">Is it faster or slower than usual for this company?</p><div class="v"><span>20% is below 25%</span><b>Below average</b></div></div><div class="panel rul"><h3>Direction only</h3><p class="small muted" style="margin:0">Ignore the level; is growth speeding up or slowing down?</p><div class="v"><span>30%, 28%, 24%, 20%</span><b>Slowing</b></div></div></div>
@@ -166,7 +166,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <script>
 {
 const G=document.getElementById('gr');
-const Q=["Q1", "Q2", "Q3", "Q4"],V=[30, 28, 24, 20],LN=[["Price needs 15%", 15, "var(--roseInk)"], ["2-year average 25%", 25, "var(--blueLn)"]],ARIA="The last four quarters sold 30%, 28%, 24% and 20% more than a year earlier; the price needs 15%; the 2-year average is 25%";
+const Q=["Q1", "Q2", "Q3", "Q4"],V=[30, 28, 24, 20],LN=[["Implied by price 15%", 15, "var(--roseInk)"], ["2-year average 25%", 25, "var(--blueLn)"]],ARIA="The last four quarters sold 30%, 28%, 24% and 20% more than a year earlier; the price needs 15%; the 2-year average is 25%";
 const draw=()=>{
   const W=G.clientWidth||600,nar=W<480,H=200,ml=8,mr=nar?44:150,top=14,bot=H-26,max=35,y=v=>bot-(bot-top)*v/max;
   const n=V.length,slot=(W-ml-mr)/n,bw=Math.min(64,slot*.56);let s='';
