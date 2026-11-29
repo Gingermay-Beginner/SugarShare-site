@@ -160,8 +160,8 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p><b>你要的回报</b>：钱放在别处投资，长期大约每年能有 9%（为什么，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。所以这 $3.38 万亿，也要每年带回 9%。</p>
   <p><b>需要的利润</b>：$3.38 万亿 × 9% ≈ <b>每年净赚 $3,040 亿</b>。明年的预估是约 $1,690 亿，还差约 $1,350 亿。</p>
   <p>差的这一块从哪来？先看谷歌现在的利润是谁赚的。</p>
-  <div class="panel"><div class="fig" id="seg" style="min-height:250px"></div>
-  <p class="tiny" style="margin:6px 0 0">今年三季度，交税前。「搜索等」是财报里的谷歌服务部门，包括搜索、YouTube、安卓、订阅等。共用的 AI 研究费用约 $77 亿不算在任何一个部门里，另有其他新业务的亏损，所以三项加起来不等于全公司的 $406 亿。</p></div>
+  <div class="panel"><div class="fig" id="seg" style="min-height:330px"></div>
+  <p class="tiny" style="margin:6px 0 0">今年三季度，交税前。「搜索等」是财报里的谷歌服务部门，包括搜索、YouTube、安卓、订阅等。线下的两小杯是亏掉的钱：各业务共用的 AI 研究费用，和自动驾驶 Waymo 等其他新业务。两块业务的 $503 亿减去亏掉的 $97 亿，就是全公司的经营利润 $406 亿。</p></div>
   <p style="margin-top:14px">利润的大头还是搜索那一边。所以这个价格，其实是在赌三件事：<b>搜索还能不能一直赚钱、云能不能接着快速长大、砸下去的钱能不能收回来。</b></p>
 </div></section>
 
@@ -225,8 +225,8 @@ document.getElementById('stepBack').addEventListener('click',()=>{try{const K='t
   <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">数据来源</h3>
   <ul>
     <li>股价 $274.96（2026 年 11 月 27 日收盘）、市值 $3.38 万亿、动态市盈率 19.98、过去 12 个月自由现金流 $197 亿：<a href="https://stockanalysis.com/stocks/googl/statistics/">stockanalysis，2026 年 11 月 28 日查看</a></li>
-    <li>Alphabet 2026 年第三季度财报（2026 年 10 月 28 日发布）：各季经营现金流和资本开支、全公司经营利润 $406 亿：<a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf">Alphabet 投资者关系</a></li>
-    <li>搜索收入 $633.5 亿和各季增速、云收入和各季增速、部门利润、云利润率、10 月 28 日和 29 日收盘价、上市以来最大单日跌幅、云订单 $5,140 亿、财务长关于基数和汇率的说法、UBS 和 D.A. Davidson 的评论：<a href="https://www.stocktitan.net/articles/alphabet-q3-2026-earnings-google-cloud-doubles-search-slows">StockTitan，2026 年 10 月 28 日</a></li>
+    <li>Alphabet 2026 年第三季度财报（2026 年 10 月 28 日发布）：各季经营现金流和资本开支、各部门经营利润（搜索等 $392 亿、云 $111 亿、其他新业务亏 $20 亿、共用 AI 研究亏 $77 亿）、全公司经营利润 $406 亿：<a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf">Alphabet 投资者关系</a></li>
+    <li>搜索收入 $633.5 亿和各季增速、云收入和各季增速、云利润率、10 月 28 日和 29 日收盘价、上市以来最大单日跌幅、云订单 $5,140 亿、财务长关于基数和汇率的说法、UBS 和 D.A. Davidson 的评论：<a href="https://www.stocktitan.net/articles/alphabet-q3-2026-earnings-google-cloud-doubles-search-slows">StockTitan，2026 年 10 月 28 日</a></li>
     <li>搜索收入市场预期约 $650 亿：<a href="https://investinglive.com/stocks/alphabet-q3-google-cloud-revenue-jumps-103-but-search-and-ad-sales-miss-forecasts/">investingLive</a></li>
     <li>收入增长 25%、Gemini 应用 10 亿用户、搜索使用量近五年最快：<a href="https://www.bnnbloomberg.ca/business/company-news/2026/10/29/google-misses-wall-street-expectations-alphabet-stock-sinks/">美联社（BNN Bloomberg 转载），2026 年 10 月 29 日</a></li>
     <li>AI 搜索广告不如传统搜索赚钱、2026 年资本开支计划 $1,950 亿到 $2,050 亿、2027 年大幅增加：<a href="https://www.hl.co.uk/shares/share-research/alphabet-q3-results-search-miss-overshadows-cloud-strength">Hargreaves Lansdown，2026 年 10 月 29 日</a></li>
@@ -254,16 +254,22 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
   N.innerHTML=mk(1690,'$1,690 亿','明年预估的一年净赚',0)+mk(3040,'$3,040 亿','今天的价格需要的一年净赚',1);
 }
 
-// 三季度各部门利润
+// 三季度各部门利润：一杯分两层（搜索等、云），亏钱的部分画成线下倒挂的浅色小杯，同一比例
 {
-  const E=document.getElementById('seg'),D=[['搜索等',392,'var(--sugar)'],['云',111,'var(--gg)'],['共用 AI 研究',-77,'var(--rose2)']];
-  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,cw=(W-16)/3,bw=Math.min(90,cw*.55),base=H-66,sc=(base-40)/392;let s='';
-    D.forEach((d,i)=>{const x=ml+i*cw+(cw-bw)/2,cx=x+bw/2,v=Math.abs(d[1]),h=v*sc;
-      if(d[1]>0){const y=base-h,tp=bw*.07;s+=`<path d="${cupD(x,x+bw,y,x+tp,x+bw-tp,base,Math.min(8,bw*.16))}" fill="${d[2]}"/>${rim(x,x+bw,y,3)}<text x="${cx}" y="${y-9}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">$${v} 亿</text>`}
-      else{s+=`<rect x="${x+bw*.15}" y="${base}" width="${bw*.7}" height="${h}" rx="3" fill="${d[2]}"/><text x="${cx}" y="${base-8}" text-anchor="middle" font-size="14" font-weight="800" fill="var(--roseInk)">−$${v} 亿</text>`}
-      s+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--ink2)">${d[0]}</text>`});
-    s+=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--ink2)"/>`;
-    E.innerHTML=`<svg role="img" aria-label="三季度交税前利润：搜索等 $392 亿，云 $111 亿，共用 AI 研究费用 −$77 亿">${s}</svg>`});
+  const E=document.getElementById('seg');
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,bw=Math.min(130,W*.34),x=n?14:Math.max(20,W/2-bw/2-110),top=40,base=top+(H-40-60)*503/600,sc=(base-top)/503;
+    const ySv=base-392*sc,sh=cupD(x,x+bw,top,x+bw*.07,x+bw*.93,base,Math.min(10,bw*.12)),lx=x+bw+18,fs=n?12:13.5,fb=n?14:16;
+    const lab=(y,v,t,c)=>`<line x1="${x+bw+4}" x2="${lx-6}" y1="${y-7}" y2="${y-7}" stroke="var(--ink2)"/><text x="${lx}" y="${y-2}" font-size="${fb}" font-weight="800" fill="${c||'var(--ink)'}">${v}</text><text x="${lx}" y="${y+16}" font-size="${fs}" fill="var(--ink2)">${t}</text>`;
+    let s=`<clipPath id="sgc"><path d="${sh}"/></clipPath><g clip-path="url(#sgc)"><rect class="lay" x="${x-2}" y="${ySv}" width="${bw+4}" height="${base-ySv+2}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.25s" x="${x-2}" y="${top}" width="${bw+4}" height="${ySv-top}" fill="var(--gg)"/></g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
+    s+=lab((top+ySv)/2+4,'$111 亿','云')+lab((ySv+base)/2+4,'$392 亿','搜索等（谷歌服务）');
+    // 倒挂的小杯：口朝上贴着线，往下装亏掉的钱
+    const hw=bw*.46,neg=[[77,'共用 AI 研究',x],[20,'其他新业务',x+bw-hw]];
+    neg.forEach(([v,t,nx])=>{const h=v*sc,c=cupD(nx,nx+hw,base,nx+hw*.08,nx+hw*.92,base+h,Math.min(6,h/2));s+=`<path d="${c}" fill="var(--rose2)" opacity=".75"/>`;});
+    s+=`<line x1="${x-10}" x2="${x+bw+10}" y1="${base}" y2="${base}" stroke="var(--ink2)"/>`;
+    const yN=base+77*sc/2+6;
+    s+=`<line x1="${x+bw+4}" x2="${lx-6}" y1="${yN-7}" y2="${yN-7}" stroke="var(--ink2)"/><text x="${lx}" y="${yN-2}" font-size="${fb}" font-weight="800" fill="var(--roseInk)">亏 $77 亿 · 亏 $20 亿</text><text x="${lx}" y="${yN+16}" font-size="${fs}" fill="var(--ink2)">共用 AI 研究 · 其他新业务</text>`;
+    s+=`<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">$503 亿<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> 两块业务合计</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="三季度交税前利润一杯：搜索等 $392 亿，云 $111 亿；线下两小杯亏掉的：共用 AI 研究 $77 亿，其他新业务 $20 亿；两块业务合计 $503 亿，减去亏掉的 $97 亿，全公司 $406 亿">${s}</svg>`});
 }
 
 // 增速柱：每根是一杯，高度 = 比去年同期涨了多少
