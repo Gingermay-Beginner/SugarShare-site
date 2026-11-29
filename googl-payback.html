@@ -113,8 +113,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <style>
 :root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#C3B6DE,#62577F)}
 .sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
-.split{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:center}
-.split svg{width:100%;max-width:330px;height:auto;display:block;margin:0 auto}
+.cupnote svg{width:100%;max-width:440px;height:auto;display:block;margin:8px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
 .lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
 .lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
 .lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
@@ -163,14 +164,10 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band alt"><div class="wrap">
   <h2>这一年的利润，有将近一半是股票涨价记的账</h2>
   <p>谷歌手里拿着不少别家公司的股票。这些股票涨了，即使一股没卖，也要在利润表里记一笔收益；跌了就记一笔亏损。过去 12 个月，这类收益特别多。</p>
-  <div class="panel split">
+  <div class="panel cupnote">
+    <div class="tiny">过去 12 个月，交税前一共赚了 $2,877 亿，拆开是两层：</div>
     <div id="splitCup"></div>
-    <div>
-      <div class="tiny">过去 12 个月，交税前一共赚了 $2,877 亿，拆开是两层：</div>
-      <div class="lg"><i style="background:var(--sugar)"></i><div><b>$1,570 亿</b><span class="small">主业赚的：搜索广告、YouTube、云、订阅（经营利润）</span></div></div>
-      <div class="lg"><i style="background:var(--inv)"></i><div><b>$1,307 亿</b><span class="small">主业以外的，主要是手里股票的账面涨价（其他收入）</span></div></div>
-      <p class="tiny" style="margin:8px 0 0">这里比的是交税前的数，因为两层要交的税没有分开公布。交完税，就是前面的一年净赚 $2,357 亿。</p>
-    </div>
+    <p class="tiny" style="margin:8px 0 0">这里比的是交税前的数，因为两层要交的税没有分开公布。交完税，就是前面的一年净赚 $2,357 亿。</p>
   </div>
   <h3 style="margin-top:30px">主业很稳，股票涨跌却像过山车</h3>
   <p>上排每个杯子是一个季度的主业利润，下排是同一季度主业以外的收益。主业每季都稳稳赚约 $360 亿到 $410 亿；主业以外的，二季度一下子多了 $980 亿，三季度又倒亏 $82 亿。</p>
@@ -299,8 +296,8 @@ tgAddCompare({box:document.getElementById('addCo'),hs:document.getElementById('c
 // 一杯拆两层：主业（焦糖色）在下，股票账面涨价（浅紫）在上
 {
   const top=30,bot=236,core=1570,inv=1307,tot=core+inv,shape=cupD(24,176,top,40,160,bot,16),hc=(bot-top)*core/tot;
-  const lbl=(y,v,t)=>{const xe=176-16*(y-top)/(bot-top);return `<line x1="${(xe+4).toFixed(1)}" x2="196" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)"/><text x="202" y="${(y+1).toFixed(1)}" font-size="15" font-weight="800" fill="var(--ink)">${v}</text><text x="202" y="${(y+19).toFixed(1)}" font-size="13" fill="var(--ink2)">${t}</text>`};
-  document.getElementById('splitCup').innerHTML=`<svg viewBox="0 10 330 240" role="img" aria-label="一杯利润：下层主业 $1,570 亿，上层股票账面涨价等 $1,307 亿"><defs><clipPath id="sc"><path d="${shape}"/></clipPath></defs><path d="${shape}" fill="var(--glass)"/><g clip-path="url(#sc)"><rect class="lay" x="0" y="${(bot-hc).toFixed(1)}" width="200" height="${hc.toFixed(1)}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.3s" x="0" y="${top}" width="200" height="${(bot-hc-top).toFixed(1)}" fill="var(--inv)"/></g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top)}${lbl(bot-hc/2,'$1,570 亿','主业')}${lbl((top+bot-hc)/2,'$1,307 亿','股票涨价等')}</svg>`;
+  const lbl=(y,v,t)=>{const xe=176-16*(y-top)/(bot-top);return `<line x1="${(xe+4).toFixed(1)}" x2="196" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)"/><text x="202" y="${(y+1).toFixed(1)}" font-size="15" font-weight="800" fill="var(--ink)">${v}</text>${t.map((l,k)=>`<text x="202" y="${(y+20+k*18).toFixed(1)}" font-size="14" fill="var(--ink2)">${l}</text>`).join('')}`};
+  document.getElementById('splitCup').innerHTML=`<svg viewBox="0 10 440 240" role="img" aria-label="一杯利润：下层主业 $1,570 亿，上层股票账面涨价等 $1,307 亿"><defs><clipPath id="sc"><path d="${shape}"/></clipPath></defs><path d="${shape}" fill="var(--glass)"/><g clip-path="url(#sc)"><rect class="lay" x="0" y="${(bot-hc).toFixed(1)}" width="200" height="${hc.toFixed(1)}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.3s" x="0" y="${top}" width="200" height="${(bot-hc-top).toFixed(1)}" fill="var(--inv)"/></g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top)}${lbl(bot-hc/2,'$1,570 亿',["主业赚的：搜索广告、YouTube、", "云、订阅（经营利润）"])}${lbl((top+bot-hc)/2,'$1,307 亿',["主业以外的，主要是手里", "股票的账面涨价（其他收入）"])}</svg>`;
 }
 
 // 四个季度：上面杯子 = 主业利润，下面杯子 = 主业以外的收益；负数时杯口在水平线上，杯身往线下延续，浅色

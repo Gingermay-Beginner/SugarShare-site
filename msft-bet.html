@@ -112,8 +112,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <style>
 :root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#C3B6DE,#62577F)}
 .sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
-.split{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:center}
-.split svg{width:100%;max-width:330px;height:auto;display:block;margin:0 auto}
+.cupnote svg{width:100%;max-width:440px;height:auto;display:block;margin:8px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
 .lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
 .lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
 .lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
@@ -185,13 +186,10 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <h2>赌 OpenAI：最大的客户靠不靠得住</h2>
     <p>企业已经跟微软签下、还没交付的合同，到 2026 年 9 月底有 $6,770 亿，比一年前多 73%。去年 12 月底这个数是 $6,250 亿，微软当时说，其中约 45% 来自 OpenAI 一家：</p>
   </div></div>
-  <div class="panel split"><div id="rpo"></div>
-    <div>
-      <div class="tiny">2025 年 12 月底，还没交付的合同一共 $6,250 亿：</div>
-      <div class="lg"><i style="background:var(--ms)"></i><div><b>约 $2,810 亿</b><span class="small">来自 OpenAI（约 45%）</span></div></div>
-      <div class="lg"><i style="background:var(--sugar)"></i><div><b>约 $3,440 亿</b><span class="small">来自其他各种客户（约 55%）</span></div></div>
-      <p class="tiny" style="margin:8px 0 0">那个季度，OpenAI 跟微软新签了 $2,500 亿的 Azure 云服务。</p>
-    </div>
+  <div class="panel cupnote">
+    <div class="tiny">2025 年 12 月底，还没交付的合同一共 $6,250 亿：</div>
+    <div id="rpo"></div>
+    <p class="tiny" style="margin:8px 0 0">那个季度，OpenAI 跟微软新签了 $2,500 亿的 Azure 云服务。</p>
   </div>
   <div class="two">
     <div><h4>好的一面</h4><p>订单多，说明未来几年的收入有着落。微软也投资了 OpenAI，OpenAI 做得好，微软的投资也跟着值钱。</p></div>
@@ -288,8 +286,8 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
 // 未交付合同：一杯两层，OpenAI 约 45%
 {
   const top=30,bot=236,a=2810,o=3440,shape=cupD(24,176,top,40,160,bot,16),ha=(bot-top)*a/(a+o);
-  const lbl=(y,v,t)=>{const xe=176-16*(y-top)/(bot-top);return `<line x1="${(xe+4).toFixed(1)}" x2="196" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)"/><text x="202" y="${(y+1).toFixed(1)}" font-size="15" font-weight="800" fill="var(--ink)">${v}</text><text x="202" y="${(y+19).toFixed(1)}" font-size="13" fill="var(--ink2)">${t}</text>`};
-  document.getElementById('rpo').innerHTML=`<svg viewBox="0 10 330 240" role="img" aria-label="2025 年 12 月底未交付合同 $6,250 亿：上层 OpenAI 约 $2,810 亿，下层其他客户约 $3,440 亿"><defs><clipPath id="rc"><path d="${shape}"/></clipPath></defs><path d="${shape}" fill="var(--glass)"/><g clip-path="url(#rc)"><rect class="lay" x="0" y="${(top+ha).toFixed(1)}" width="200" height="${(bot-top-ha).toFixed(1)}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.3s" x="0" y="${top}" width="200" height="${ha.toFixed(1)}" fill="var(--ms)"/></g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top)}${lbl(top+ha/2,'约 $2,810 亿','OpenAI')}${lbl((top+ha+bot)/2,'约 $3,440 亿','其他客户')}</svg>`;
+  const lbl=(y,v,t)=>{const xe=176-16*(y-top)/(bot-top);return `<line x1="${(xe+4).toFixed(1)}" x2="196" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)"/><text x="202" y="${(y+1).toFixed(1)}" font-size="15" font-weight="800" fill="var(--ink)">${v}</text>${t.map((l,k)=>`<text x="202" y="${(y+20+k*18).toFixed(1)}" font-size="14" fill="var(--ink2)">${l}</text>`).join('')}`};
+  document.getElementById('rpo').innerHTML=`<svg viewBox="0 10 440 240" role="img" aria-label="2025 年 12 月底未交付合同 $6,250 亿：上层 OpenAI 约 $2,810 亿，下层其他客户约 $3,440 亿"><defs><clipPath id="rc"><path d="${shape}"/></clipPath></defs><path d="${shape}" fill="var(--glass)"/><g clip-path="url(#rc)"><rect class="lay" x="0" y="${(top+ha).toFixed(1)}" width="200" height="${(bot-top-ha).toFixed(1)}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.3s" x="0" y="${top}" width="200" height="${ha.toFixed(1)}" fill="var(--ms)"/></g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top)}${lbl(top+ha/2,'约 $2,810 亿',["来自 OpenAI（约 45%）"])}${lbl((top+ha+bot)/2,'约 $3,440 亿',["来自其他各种客户（约 55%）"])}</svg>`;
 }
 
 // 两季对比：收进来的现金 vs 花在机器机房上的钱，同一比例
