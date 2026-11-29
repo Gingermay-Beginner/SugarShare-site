@@ -2,6 +2,7 @@
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
+.srow2{display:flex;gap:8px;align-items:center;margin:12px 0 4px}.srow2 .search{flex:1;min-width:0;margin:0}.seg.vseg{flex:none;margin:0}.seg.vseg button{flex:none;display:flex;align-items:center;gap:5px;padding:9px 11px}.vseg svg{width:16px;height:16px}@media (max-width:440px){.vseg .lbl{display:none}}
 </style></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1770,7 +1771,7 @@ function mktOf(id){const m=CARDS[id].mkt||"";return m.indexOf("美股")===0?"us"
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lv],[data-lm]");if(!b)return;if(b.dataset.lv){learnView=b.dataset.lv;try{localStorage.setItem("sugarshare-lv",learnView)}catch(_){}}else{learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}}renderLearnList()});
 function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
-  $("#learnHead").innerHTML=`<h1>像选奶茶一样看公司</h1>${searchBoxHTML()}<div class="seg" role="group" aria-label="看法"><button data-lv="cards" aria-pressed="${learnView==="cards"}">卡片</button><button data-lv="map" aria-pressed="${learnView==="map"}">地图</button></div>`;
+  $("#learnHead").innerHTML=`<h1>像选奶茶一样看公司</h1>${(()=>{const sb=searchBoxHTML(),i=sb.indexOf('<div id="searchOut"');return `<div class="srow2">${sb.slice(0,i)}<div class="seg vseg" role="group" aria-label="看法"><button data-lv="cards" aria-label="卡片" aria-pressed="${learnView==="cards"}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="lbl">卡片</span></button><button data-lv="map" aria-label="地图" aria-pressed="${learnView==="map"}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="10" height="11" rx="2.5"/><rect x="15" y="3" width="6" height="6" rx="2"/><rect x="15" y="11" width="6" height="10" rx="2"/><rect x="3" y="16" width="10" height="5" rx="2"/></svg><span class="lbl">地图</span></button></div></div>${sb.slice(i)}`})()}`;
   const map=learnView==="map";$("#learnMap").hidden=!map;if(map){$("#cards").innerHTML="";drawMap();renderSearchOut();return}
   $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="市场"><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">港股</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">A 股</button><button data-lm="us" aria-pressed="${learnMkt==="us"}">美股</button></div><div class="list-grid">${CARD_ORDER.filter(id=>mktOf(id)===learnMkt).map(id=>{const k=CARDS[id];const sc=stepCount(id);
     return `<a class="lc" href="#c-${id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
@@ -1929,7 +1930,7 @@ $("#cards").addEventListener("click",e=>{
   if(o&&!o.disabled){const id=o.closest("[data-q]").dataset.q,k=CARDS[id],i=quizStep[id]||0,q=k.quiz[i],j=+o.dataset.i;const fb=o.closest(".qbody").querySelector(".fb");
     if(j===q[2]){o.classList.add("right");o.closest(".opts").querySelectorAll(".opt").forEach(b=>b.disabled=true);fb.textContent=q[3];
       setTimeout(()=>{if(i<2){quizStep[id]=i+1;const qb=document.querySelector(`[data-q="${id}"] .qbody`);if(qb)qb.innerHTML=quizHTML(id)}
-        else{S.understood.push(id);S.candies+=3;addLog(k.name+"这杯封口了，看懂了",3);save();toast(`${k.name}这杯封口了！+3 颗珍珠`);const y=scrollY;renderCardDetail(id);scrollTo(0,y)}},900)}
+        else{S.understood.push(id);recSeal(id);S.candies+=3;addLog(k.name+"这杯封口了，看懂了",3);save();toast(`${k.name}这杯封口了！+3 颗珍珠`);const y=scrollY;renderCardDetail(id);scrollTo(0,y)}},900)}
     else{o.classList.add("wrong");o.disabled=true;fb.textContent="再想想，答案就藏在上面的五段里。"}}
   const a=e.target.closest("[data-add]");if(a)addToJar(a.dataset.add);
   const n=e.target.closest("[data-nav]");if(n)go(n.dataset.nav);
@@ -1949,7 +1950,11 @@ $("#learnHead").addEventListener("click",e=>{
 
 /* ---------------- 我的奶茶架 ---------------- */
 let pendingDrop=0;
-function addToJar(id){if(S.items.some(i=>i.id===id))return;S.items.push({id,weeks:0,path:[100]});addLog(ALL[id].name+"放上了奶茶架",0);save();toast("放好了，陪它几周看看");go("jar")}
+const PX={amzn:["$254.12","2026-11-27"],cost:["$1,097.81","2026-11-27"],googl:["$274.96","2026-11-27"],meta:["$628.96","2026-11-27"],msft:["$492.85","2026-11-27"],nvda:["$149.30","2026-11-25"],tencent:["HK$352.00","2026-11-27"]};
+function fd(iso){const [y,m,d]=iso.split("-");return `${y} 年 ${+m} 月 ${+d} 日`}
+function sealLine(id){const r=(S.sealedAt||{})[id];if(!r)return "";return `${fd(r.d)} 封口`+(r.px?` · 当时页面上的股价 ${r.px[0]}（${fd(r.px[1])}收盘）`:"")}
+function recSeal(id){S.sealedAt=S.sealedAt||{};if(!S.sealedAt[id]){const t=new Date();S.sealedAt[id]={d:`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`,px:PX[id]||null}}}
+function addToJar(id){if(S.items.some(i=>i.id===id))return;S.items.push({id,weeks:0,path:[100]});addLog(ALL[id].name+"放上了奶茶架",0);save();toast("放好了");go("jar")}
 function drawShelf(){
   const its=S.items;const slots=Math.max(3,Math.ceil(its.length/3)*3);let html="";
   for(let i=0;i<slots;i++){const it=its[i];
@@ -1968,7 +1973,7 @@ function renderJar(){
   drawShelf();
   $("#holds").innerHTML=S.items.length?S.items.map(it=>{const c=ALL[it.id];const v=it.path[it.path.length-1];
     return `<div class="hold"><div class="logo" style="background:${logoColor(it.id)}">${esc(c.name[0])}</div>
-      <div class="meta"><b>${esc(c.name)}</b>${esc(c.sec)}</div>
+      <div class="meta"><b>${esc(c.name)}</b>${esc(sealLine(it.id)||c.sec)}</div>
       <div class="x"><button class="linkbtn" data-out="${it.id}">拿下来</button></div></div>`}).join("")
     :`<div class="empty">架子上还没有奶茶。<br>去 <a href="#learn" style="color:var(--accent);font-weight:700">图解卡</a> 做完一杯并封口，就能放上来。</div>`;
   $("#log").innerHTML=S.log.length?S.log.slice(0,12).map(l=>`<li>${esc(l.t)}${l.n?` <b>+${l.n}</b>`:""}</li>`).join(""):`<li>第一杯封口的时候，第一批珍珠就来了。</li>`;

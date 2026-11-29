@@ -2,11 +2,12 @@
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
+.srow2{display:flex;gap:8px;align-items:center;margin:12px 0 4px}.srow2 .search{flex:1;min-width:0;margin:0}.seg.vseg{flex:none;margin:0}.seg.vseg button{flex:none;display:flex;align-items:center;gap:5px;padding:9px 11px}.vseg svg{width:16px;height:16px}@media (max-width:440px){.vseg .lbl{display:none}}
 </style></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;500;600&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
 /* Layout: one phone-width column, mini-program feel — sticky top bar, scrolling view, fixed disclaimer + tab bar at the bottom */
 :root{
@@ -18,9 +19,9 @@
   --ok-soft:#F1E7D6; --up:#C97770; --down:#7F9C8C; --down-ink:#4F6B5E;
   --glass:rgba(255,253,249,.65); --glass-line:#DCD2C4;
   --shadow:0 4px 18px rgba(74,66,59,.07);
-  --f-display:"Noto Serif SC","Songti SC","STSong",serif;
-  --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  --f-num:"Manrope","Noto Sans SC",system-ui,sans-serif;
+  --f-display:Newsreader,"Noto Serif SC","Songti SC","STSong",serif;
+  --f-body:Manrope,"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --f-num:"Manrope",Manrope,"Noto Sans SC",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#221F1C; --surface:#2A2623; --surface-2:#34302C; --ink:#F3EEE6; --ink-2:#B5ACA2; --line:#403A35;
@@ -358,6 +359,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* lang:css */.tb-right{display:flex;align-items:center;gap:8px;min-width:0}.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;font-size:12.5px;font-weight:700;line-height:1}.lang a,.lang span{display:grid;place-items:center;min-width:30px;padding:6px 8px;border-radius:999px;color:var(--ink-2);text-decoration:none}.lang span[aria-current]{background:var(--accent);color:var(--surface)}@media (max-width:440px){.brand span{display:none}}.brand b{white-space:nowrap}@media (max-width:360px){.chip{padding:5px 9px}.brand b{font-size:17px}.brand svg{width:42px;height:42px;margin:-6px -5px -6px -7px}.topbar{gap:8px}}/* lang:css-end */
+h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-.005em}
 </style>
 
 <header class="titlebar wrap" id="titleBar" hidden>
@@ -3932,7 +3934,7 @@ function searchCompanies(raw){
 let searchQ="";
 const SEARCH_IC=`<svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5" fill="currentColor"/><circle cx="10.5" cy="10.5" r="4.2" fill="var(--surface)"/><path d="m16.2 16.2 5 5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>`;
 function searchBoxHTML(){
-  return `<div class="search" role="search">${SEARCH_IC}<input id="coSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search companies: name or ticker" aria-label="Search companies: name or ticker" value="${esc(searchQ)}"><button class="s-clear" id="coClear" aria-label="Clear search"${searchQ?"":" hidden"}>×</button></div><div id="searchOut" aria-live="polite"></div>`;
+  return `<div class="search" role="search">${SEARCH_IC}<input id="coSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search name or ticker" aria-label="Search companies: name or ticker" value="${esc(searchQ)}"><button class="s-clear" id="coClear" aria-label="Clear search"${searchQ?"":" hidden"}>×</button></div><div id="searchOut" aria-live="polite"></div>`;
 }
 function wantBtn(name){const on=wanted(name);return `<button class="want" data-want="${esc(name)}" aria-pressed="${on}">${on?"Want it ✓":"I want this cup"}</button>`}
 function searchRow(it){
@@ -3963,7 +3965,7 @@ function mktOf(id){const m=CARDS[id].mkt||"";return m.indexOf("US")===0?"us":m.i
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lv],[data-lm]");if(!b)return;if(b.dataset.lv){learnView=b.dataset.lv;try{localStorage.setItem("sugarshare-lv",learnView)}catch(_){}}else{learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}}renderLearnList()});
 function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
-  $("#learnHead").innerHTML=`<h1>Read companies like you pick boba</h1>${searchBoxHTML()}<div class="seg" role="group" aria-label="View"><button data-lv="cards" aria-pressed="${learnView==="cards"}">Cards</button><button data-lv="map" aria-pressed="${learnView==="map"}">Map</button></div>`;
+  $("#learnHead").innerHTML=`<h1>Read companies like you pick boba</h1>${(()=>{const sb=searchBoxHTML(),i=sb.indexOf('<div id="searchOut"');return `<div class="srow2">${sb.slice(0,i)}<div class="seg vseg" role="group" aria-label="View"><button data-lv="cards" aria-label="Cards" aria-pressed="${learnView==="cards"}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span class="lbl">Cards</span></button><button data-lv="map" aria-label="Map" aria-pressed="${learnView==="map"}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="10" height="11" rx="2.5"/><rect x="15" y="3" width="6" height="6" rx="2"/><rect x="15" y="11" width="6" height="10" rx="2"/><rect x="3" y="16" width="10" height="5" rx="2"/></svg><span class="lbl">Map</span></button></div></div>${sb.slice(i)}`})()}`;
   const map=learnView==="map";$("#learnMap").hidden=!map;if(map){$("#cards").innerHTML="";drawMap();renderSearchOut();return}
   $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="Market"><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">Hong Kong</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">China A</button><button data-lm="us" aria-pressed="${learnMkt==="us"}">US</button></div><div class="list-grid">${CARD_ORDER.filter(id=>mktOf(id)===learnMkt).map(id=>{const k=CARDS[id];const sc=stepCount(id);
     return `<a class="lc" href="#c-${id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
@@ -4123,7 +4125,7 @@ $("#cards").addEventListener("click",e=>{
   if(o&&!o.disabled){const id=o.closest("[data-q]").dataset.q,k=CARDS[id],i=quizStep[id]||0,q=k.quiz[i],j=+o.dataset.i;const fb=o.closest(".qbody").querySelector(".fb");
     if(j===q[2]){o.classList.add("right");o.closest(".opts").querySelectorAll(".opt").forEach(b=>b.disabled=true);fb.textContent=q[3];
       setTimeout(()=>{if(i<2){quizStep[id]=i+1;const qb=document.querySelector(`[data-q="${id}"] .qbody`);if(qb)qb.innerHTML=quizHTML(id)}
-        else{S.understood.push(id);S.candies+=3;addLog("Sealed the "+k.name+" cup",3);save();toast(`${k.name} cup sealed! +3 pearls`);const y=scrollY;renderCardDetail(id);scrollTo(0,y)}},900)}
+        else{S.understood.push(id);recSeal(id);S.candies+=3;addLog("Sealed the "+k.name+" cup",3);save();toast(`${k.name} cup sealed! +3 pearls`);const y=scrollY;renderCardDetail(id);scrollTo(0,y)}},900)}
     else{o.classList.add("wrong");o.disabled=true;fb.textContent="Think again. The answer is in the five parts above."}}
   const a=e.target.closest("[data-add]");if(a)addToJar(a.dataset.add);
   const n=e.target.closest("[data-nav]");if(n)go(n.dataset.nav);
@@ -4143,7 +4145,11 @@ $("#learnHead").addEventListener("click",e=>{
 
 /* ---------------- 我的奶茶架 ---------------- */
 let pendingDrop=0;
-function addToJar(id){if(S.items.some(i=>i.id===id))return;S.items.push({id,weeks:0,path:[100]});addLog("Put "+ALL[id].name+" on the shelf",0);save();toast("On the shelf. Keep it company for a few weeks.");go("jar")}
+const PX={amzn:["$254.12","2026-11-27"],cost:["$1,097.81","2026-11-27"],googl:["$274.96","2026-11-27"],meta:["$628.96","2026-11-27"],msft:["$492.85","2026-11-27"],nvda:["$149.30","2026-11-25"],tencent:["HK$352.00","2026-11-27"]};
+function fd(iso){return new Date(iso+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}
+function sealLine(id){const r=(S.sealedAt||{})[id];if(!r)return "";return `Sealed ${fd(r.d)}`+(r.px?` · Price on the page then: ${r.px[0]} (close, ${fd(r.px[1])})`:"")}
+function recSeal(id){S.sealedAt=S.sealedAt||{};if(!S.sealedAt[id]){const t=new Date();S.sealedAt[id]={d:`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`,px:PX[id]||null}}}
+function addToJar(id){if(S.items.some(i=>i.id===id))return;S.items.push({id,weeks:0,path:[100]});addLog("Put "+ALL[id].name+" on the shelf",0);save();toast("On the shelf");go("jar")}
 function drawShelf(){
   const its=S.items;const slots=Math.max(3,Math.ceil(its.length/3)*3);let html="";
   for(let i=0;i<slots;i++){const it=its[i];
@@ -4162,7 +4168,7 @@ function renderJar(){
   drawShelf();
   $("#holds").innerHTML=S.items.length?S.items.map(it=>{const c=ALL[it.id];const v=it.path[it.path.length-1];
     return `<div class="hold"><div class="logo" style="background:${logoColor(it.id)}">${esc(c.name[0])}</div>
-      <div class="meta"><b>${esc(c.name)}</b>${esc(c.sec)}</div>
+      <div class="meta"><b>${esc(c.name)}</b>${esc(sealLine(it.id)||c.sec)}</div>
       <div class="x"><button class="linkbtn" data-out="${it.id}">Take it down</button></div></div>`}).join("")
     :`<div class="empty">No milk tea on the shelf yet.<br>Make and seal a cup in <a href="#learn" style="color:var(--accent);font-weight:700">Cards</a> to put it here.</div>`;
   $("#log").innerHTML=S.log.length?S.log.slice(0,12).map(l=>`<li>${esc(l.t)}${l.n?` <b>+${l.n}</b>`:""}</li>`).join(""):`<li>Your first pearls arrive when you seal your first cup.</li>`;
