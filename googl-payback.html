@@ -292,7 +292,7 @@ makeStraws(document.getElementById('cmpStraws'),[
   document.getElementById('splitCup').innerHTML=`<svg viewBox="0 10 200 240" role="img" aria-label="一杯利润：下层主业 $1,570 亿，上层股票账面涨价等 $1,307 亿"><defs><clipPath id="sc"><path d="${shape}"/></clipPath></defs><path d="${shape}" fill="var(--glass)"/><g clip-path="url(#sc)"><rect class="lay" x="0" y="${(bot-hc).toFixed(1)}" width="200" height="${hc.toFixed(1)}" fill="var(--sugar)"/><rect class="lay" style="animation-delay:.3s" x="0" y="${top}" width="200" height="${(bot-hc-top).toFixed(1)}" fill="var(--inv)"/></g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top)}<text x="100" y="${(bot-hc/2+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">主业</text><text x="100" y="${((top+bot-hc)/2+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">股票涨价等</text></svg>`;
 }
 
-// 四个季度：上面杯子 = 主业利润，下面条 = 主业以外的收益（可正可负）
+// 四个季度：上面杯子 = 主业利润，下面杯子 = 主业以外的收益；负数时杯口在水平线上，杯身往线下延续，浅色
 {
   const Q=document.getElementById('qtr');
   const D=[['2025 Q4',359,32],['2026 Q1',397,377],['2026 Q2',408,980],['2026 Q3',406,-82]];
@@ -309,7 +309,7 @@ makeStraws(document.getElementById('cmpStraws'),[
       if(v>=0){const y2=zero-bh,sh=cupD(x,x+bw,y2,x+tp,x+bw-tp,zero,Math.min(8,bw*.16,bh/2));
         s+=`<path d="${sh}" fill="var(--inv)"/>${rim(x,x+bw,y2,3)}<text x="${cx}" y="${(y2-9).toFixed(1)}" text-anchor="middle" font-size="${narrow?12:13}" font-weight="800" fill="var(--ink)">$${v} 亿</text>`}
       else{const sh=cupD(x,x+bw,zero,x+tp,x+bw-tp,zero+bh,Math.min(8,bw*.16,bh/2));
-        s+=`<path d="${sh}" fill="var(--rose2)"/><text x="${cx}" y="${(zero+bh+17).toFixed(1)}" text-anchor="middle" font-size="${narrow?12:13}" font-weight="800" fill="var(--roseInk)">亏 $${-v} 亿</text>`}
+        s+=`<path d="${sh}" fill="var(--rose2)" opacity=".55"/>${rim(x,x+bw,zero,3)}<text x="${cx}" y="${(zero+bh+17).toFixed(1)}" text-anchor="middle" font-size="${narrow?12:13}" font-weight="800" fill="var(--roseInk)">亏 $${-v} 亿</text>`}
     });
     s=`<line x1="${ml}" x2="${W-mr}" y1="${cupBase}" y2="${cupBase}" stroke="var(--line)"/><line x1="${ml}" x2="${W-mr}" y1="${zero}" y2="${zero}" stroke="var(--ink2)" stroke-width="1"/>`+s;
     Q.innerHTML=`<svg role="img" aria-label="四个季度主业利润约 $359 亿到 $408 亿；主业以外收益分别为 $32 亿、$377 亿、$980 亿、亏 $82 亿">${s}</svg>`;
