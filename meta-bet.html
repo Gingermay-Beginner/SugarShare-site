@@ -136,6 +136,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .two h4{margin:0 0 6px;font-size:15px}
 .two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
 .believe{display:grid;gap:10px;margin-top:14px}
 .believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
@@ -202,9 +203,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>你不用判断价格，只用判断这三件事你信不信</h2>
   <div class="believe">
-    <div><i style="background:var(--sugar)">1</i><span>用户不再大涨，广告也能靠更准、更贵继续多赚，官司不会再拖后腿。</span></div>
-    <div><i style="background:var(--mt)">2</i><span>一年一千多亿美元砸在 AI 上，能换回更多的广告收入和新的赚钱产品。</span></div>
-    <div><i style="background:var(--rose2)">3</i><span>Reality Labs 一年比一年亏得少。</span></div>
+    <div><i style="background:var(--sugar)">1</i><span>用户不再大涨，广告也能靠更准、更贵继续多赚，官司不会再拖后腿。</span><div class="bv" data-kind="pair" data-cap="每天用 Meta 家 App 的人只多了 3%，广告要靠更准、更贵来多赚。" data-c="var(--mt)" data-a="35.3" data-b="36.4" data-ca="var(--mt2)" data-fa="35.3 亿" data-fb="36.4 亿" data-la="一年前" data-lb="今年 9 月"></div></div>
+    <div><i style="background:var(--mt)">2</i><span>一年一千多亿美元砸在 AI 上，能换回更多的广告收入和新的赚钱产品。</span><div class="bv" data-kind="pair" data-cap="7 到 9 月，花在 AI 机房上的钱第一次比收进来的现金多。" data-c="var(--mt)" data-a="327.9" data-b="349.1" data-ca="var(--mt2)" data-fa="$327.9 亿" data-fb="$349.1 亿" data-la="收进来的" data-lb="花出去的"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>Reality Labs 一年比一年亏得少。</span><div class="bv" data-kind="pair" data-cap="Reality Labs 今年预计亏 $180 亿到 $190 亿，明年降到约 $150 亿。" data-c="var(--mt)" data-a="185" data-b="150" data-ca="var(--mt2)" data-fa="约 $185 亿" data-fb="约 $150 亿" data-la="今年" data-lb="明年预计" data-neg="ab"></div></div>
   </div>
   <p style="margin-top:16px">三件事都成立，今天的价格就说得通；有一件掉链子，其他两件就得做得更好来补。看新闻时，可以对照着看它说的是哪一件。</p>
   <p class="tiny">$1,450 亿、$830 亿、$620 亿、75% 等是根据公开数字的简化计算；明年净赚 ≈ $628.96 ÷ 19.35 × 25.6 亿股。9% 是假设的，换成 8%，需要的利润约 $1,290 亿；换成 10%，约 $1,610 亿。</p>
@@ -300,3 +301,4 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
 }
 }
 </script>
+<script src="./believe-viz.js"></script>

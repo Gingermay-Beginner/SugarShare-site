@@ -136,6 +136,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .two h4{margin:0 0 6px;font-size:15px}
 .two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
 .believe{display:grid;gap:10px;margin-top:14px}
 .believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
@@ -205,9 +206,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>你不用判断价格，只用判断这三件事你信不信</h2>
   <div class="believe">
-    <div><i style="background:var(--am)">1</i><span>AI 公司对云服务的需求会持续几年，AWS 每年还能涨三四成，签下的大单能顺利变成收入。</span></div>
-    <div><i style="background:var(--sugar)">2</i><span>网购越做越省钱，广告继续快速长大，零售这一块的利润还能再变厚。</span></div>
-    <div><i style="background:var(--rose2)">3</i><span>一年 $2,000 多亿的机房投入，几年后能赚回来，现金重新变成正的。</span></div>
+    <div><i style="background:var(--am)">1</i><span>AI 公司对云服务的需求会持续几年，AWS 每年还能涨三四成，签下的大单能顺利变成收入。</span><div class="bv" data-kind="pair" data-cap="AWS 客户签下、还没用完的单子，9 个月涨了一倍多。" data-c="var(--am)" data-a="2440" data-b="5780" data-ca="var(--am2)" data-fa="$2,440 亿" data-fb="$5,780 亿" data-la="去年底" data-lb="今年 9 月"></div></div>
+    <div><i style="background:var(--sugar)">2</i><span>网购越做越省钱，广告继续快速长大，零售这一块的利润还能再变厚。</span><div class="bv" data-kind="pair" data-cap="北美网购每卖 $100，赚到的利润从 $4.5 变成 $7.7。" data-c="var(--am)" data-a="4.5" data-b="7.7" data-ca="var(--am2)" data-fa="$4.5" data-fb="$7.7" data-la="一年前" data-lb="现在"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>一年 $2,000 多亿的机房投入，几年后能赚回来，现金重新变成正的。</span><div class="bv" data-kind="pair" data-cap="过去 12 个月，花在机房上的钱比做生意收进来的现金多 $424 亿。" data-c="var(--am)" data-a="1683" data-b="2107" data-ca="var(--am2)" data-fa="$1,683 亿" data-fb="$2,107 亿" data-la="收进来的" data-lb="花出去的"></div></div>
   </div>
   <p style="margin-top:16px">三件事都成立，今天的价格就说得通；有一件掉链子，其他两件就得做得更好来补。看新闻时，可以对照着看它说的是哪一件。</p>
   <p class="tiny">$2,480 亿、$1,070 亿、$1,410 亿、2.3 倍等是根据公开数字的简化计算；明年净赚 ≈ $254.12 ÷ 25.69 × 108.1 亿股。9% 是假设的，换成 8%，需要的利润约 $2,200 亿；换成 10%，约 $2,750 亿。</p>
@@ -299,3 +300,4 @@ pair(document.getElementById('ads'),[['一年前',646],['现在',780]],v=>'$'+v+
 }
 }
 </script>
+<script src="./believe-viz.js"></script>

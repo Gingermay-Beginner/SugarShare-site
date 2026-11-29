@@ -137,6 +137,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .two h4{margin:0 0 6px;font-size:15px}
 .two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
 .believe{display:grid;gap:10px;margin-top:14px}
 .believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
@@ -210,9 +211,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>你不用判断价格，只用判断这三件事你信不信</h2>
   <div class="believe">
-    <div><i style="background:var(--sugar)">1</i><span>Azure 云还能好几年保持很快的增长，企业也愿意为 Copilot 这类 AI 工具付钱。</span></div>
-    <div><i style="background:var(--ms)">2</i><span>OpenAI 这个大客户能一直付得起钱、一直用微软的云。</span></div>
-    <div><i style="background:var(--rose2)">3</i><span>一年一千多亿美元的投入，将来能换回更多的利润。</span></div>
+    <div><i style="background:var(--sugar)">1</i><span>Azure 云还能好几年保持很快的增长，企业也愿意为 Copilot 这类 AI 工具付钱。</span><div class="bv" data-kind="pair" data-cap="利润要从明年预估的约 $1,540 亿涨到约 $3,290 亿，差的这一大块主要得靠云来补。" data-c="var(--ms)" data-a="1540" data-b="3290" data-ca="var(--ms2)" data-fa="$1,540 亿" data-fb="$3,290 亿" data-la="明年预估" data-lb="需要的"></div></div>
+    <div><i style="background:var(--ms)">2</i><span>OpenAI 这个大客户能一直付得起钱、一直用微软的云。</span><div class="bv" data-kind="grid" data-cap="还没交付的合同 $6,250 亿里，约 45% 来自 OpenAI。" data-c="var(--ms)" data-v="45"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>一年一千多亿美元的投入，将来能换回更多的利润。</span><div class="bv" data-kind="grid" data-cap="过去 12 个月收进来的现金 $1,959 亿，约 69% 花在了机器和机房上。" data-c="var(--ms)" data-v="69.4"></div></div>
   </div>
   <p style="margin-top:16px">三件事都成立，今天的价格就说得通；有一件掉链子，其他两件就得做得更好来补。看新闻时，可以对照着看它说的是哪一件。</p>
   <p class="tiny">$3,290 亿、$1,540 亿、$1,750 亿、$2,810 亿、$3,440 亿等是根据公开数字的简化计算；9% 是假设的，换成 8%，需要的利润约 $2,930 亿；换成 10%，约 $3,660 亿。</p>
@@ -305,3 +306,4 @@ const pairs=(id,G,A,B,aria)=>{const E=document.getElementById(id);RO(E,()=>{
 pairs('cash',[['2025 年 7–9 月',451,194,'剩 $257 亿'],['2026 年 7–9 月',580,394,'剩 $186 亿']],['var(--sugar2)','收进来的现金'],['var(--rose2)','花在机器和机房上'],'2025 年 7 到 9 月收进来的现金 $451 亿，花在机器机房上 $194 亿，剩 $257 亿；2026 年 7 到 9 月收进来约 $580 亿，花掉 $394 亿，剩 $186 亿');
 }
 </script>
+<script src="./believe-viz.js"></script>

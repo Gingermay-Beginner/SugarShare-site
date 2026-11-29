@@ -136,6 +136,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .two h4{margin:0 0 6px;font-size:15px}
 .two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
 .believe{display:grid;gap:10px;margin-top:14px}
 .believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
@@ -205,9 +206,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>You don’t have to judge the price, just whether you believe these three things</h2>
   <div class="believe">
-    <div><i style="background:var(--am)">1</i><span>AI companies keep needing cloud services for years, AWS keeps growing 30–40% a year, and the big signed deals turn into revenue.</span></div>
-    <div><i style="background:var(--sugar)">2</i><span>Online shopping keeps getting cheaper to run, ads keep growing fast, and retail profit gets thicker still.</span></div>
-    <div><i style="background:var(--rose2)">3</i><span>Over $200B a year spent on data centres earns itself back within a few years, and cash turns positive again.</span></div>
+    <div><i style="background:var(--am)">1</i><span>AI companies keep needing cloud services for years, AWS keeps growing 30–40% a year, and the big signed deals turn into revenue.</span><div class="bv" data-kind="pair" data-cap="AWS contracts signed but not yet used more than doubled in nine months." data-c="var(--am)" data-a="2440" data-b="5780" data-ca="var(--am2)" data-fa="$244B" data-fb="$578B" data-la="End 2025" data-lb="Sep 2026"></div></div>
+    <div><i style="background:var(--sugar)">2</i><span>Online shopping keeps getting cheaper to run, ads keep growing fast, and retail profit gets thicker still.</span><div class="bv" data-kind="pair" data-cap="For every $100 of North American online sales, profit rose from $4.50 to $7.70." data-c="var(--am)" data-a="4.5" data-b="7.7" data-ca="var(--am2)" data-fa="$4.50" data-fb="$7.70" data-la="Year ago" data-lb="Now"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>Over $200B a year spent on data centres earns itself back within a few years, and cash turns positive again.</span><div class="bv" data-kind="pair" data-cap="Over the last 12 months, spending on data centers was $42.4B more than the cash the business brought in." data-c="var(--am)" data-a="1683" data-b="2107" data-ca="var(--am2)" data-fa="$168.3B" data-fb="$210.7B" data-la="Cash in" data-lb="Spent"></div></div>
   </div>
   <p style="margin-top:16px">If all three hold, today’s price makes sense. If one slips, the other two have to do even better to make up for it. When you read the news, check which of the three it is about.</p>
   <p class="tiny">$248B, $107B, $141B, 2.3 times and similar figures are simplified calculations from public numbers. Next year’s earnings ≈ $254.12 ÷ 25.69 × 10.81B shares. The 9% is an assumption: at 8%, the profit needed is about $220B; at 10%, about $275B.</p>
@@ -299,3 +300,4 @@ pair(document.getElementById('ads'),[['A year earlier',64.6],['Now',78]],v=>'$'+
 }
 }
 </script>
+<script src="../believe-viz.js"></script>

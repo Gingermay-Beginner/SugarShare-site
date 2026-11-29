@@ -136,6 +136,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .two h4{margin:0 0 6px;font-size:15px}
 .two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
 .believe{display:grid;gap:10px;margin-top:14px}
 .believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
@@ -205,9 +206,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>You don’t have to judge the price, just whether you believe these three things</h2>
   <div class="believe">
-    <div><i style="background:var(--sugar)">1</i><span>Games in China and ads in WeChat keep earning steadily, and overseas games stop sliding.</span></div>
-    <div><i style="background:var(--tc)">2</i><span>The money poured into AI these two years turns into revenue from cloud, ads and new products, instead of weighing on profit for good.</span></div>
-    <div><i style="background:var(--rose2)">3</i><span>Once the spending peak passes, cash builds up again, and buybacks and dividends come back with it.</span></div>
+    <div><i style="background:var(--sugar)">1</i><span>Games in China and ads in WeChat keep earning steadily, and overseas games stop sliding.</span><div class="bv" data-kind="pair" data-cap="Ad revenue grew 19% in July to September, faster than the company as a whole." data-c="var(--tc)" data-a="361.8" data-b="430.5" data-ca="var(--tc2)" data-fa="¥36.2B" data-fb="¥43.1B" data-la="Q3 2025" data-lb="Q3 2026"></div></div>
+    <div><i style="background:var(--tc)">2</i><span>The money poured into AI these two years turns into revenue from cloud, ads and new products, instead of weighing on profit for good.</span><div class="bv" data-kind="pair" data-cap="Quarterly spending on servers and data centers grew more than six-fold in a year." data-c="var(--tc)" data-a="130" data-b="814" data-ca="var(--tc2)" data-fa="¥13.0B" data-fb="¥81.4B" data-la="Q3 2025" data-lb="Q3 2026"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>Once the spending peak passes, cash builds up again, and buybacks and dividends come back with it.</span><div class="bv" data-kind="pair" data-cap="Net cash of ¥107.1B turned into ¥13.7B of net debt nine months later." data-c="var(--tc)" data-a="1071" data-b="137" data-ca="var(--tc2)" data-fa="¥107.1B" data-fb="owes ¥13.7B" data-la="End 2025" data-lb="Sep 2026" data-neg="b"></div></div>
   </div>
   <p style="margin-top:16px">Unlike the big US names, Tencent’s price today doesn’t bet on fast growth. As long as profit doesn’t fall, the price makes sense. If AI keeps costing money without earning any, and profit goes down, then 10 years isn’t cheap either. When you read the news, check which of the three it is about.</p>
   <p class="tiny">¥244B, ¥263B, ¥19B and similar figures are simplified calculations from public numbers. Next year’s earnings ≈ HK$34.2 × 8.99B shares × 0.856. The 9% is an assumption: at 8%, the profit needed is about ¥217B; at 10%, about ¥271B, close to next year’s forecast.</p>
@@ -309,3 +310,4 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
 }
 }
 </script>
+<script src="../believe-viz.js"></script>

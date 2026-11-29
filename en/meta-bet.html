@@ -136,6 +136,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .two h4{margin:0 0 6px;font-size:15px}
 .two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
 .believe{display:grid;gap:10px;margin-top:14px}
 .believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
@@ -202,9 +203,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>You don’t have to judge the price, just whether you believe these three things</h2>
   <div class="believe">
-    <div><i style="background:var(--sugar)">1</i><span>Even without many new users, ads keep earning more by being better targeted and pricier, and lawsuits stop holding it back.</span></div>
-    <div><i style="background:var(--mt)">2</i><span>More than $100B a year spent on AI brings back more ad revenue and new products that make money.</span></div>
-    <div><i style="background:var(--rose2)">3</i><span>Reality Labs loses less every year.</span></div>
+    <div><i style="background:var(--sugar)">1</i><span>Even without many new users, ads keep earning more by being better targeted and pricier, and lawsuits stop holding it back.</span><div class="bv" data-kind="pair" data-cap="Daily users of Meta’s apps grew only 3%, so ads have to earn more by being better targeted and pricier." data-c="var(--mt)" data-a="35.3" data-b="36.4" data-ca="var(--mt2)" data-fa="3.53B" data-fb="3.64B" data-la="A year ago" data-lb="Sep 2026"></div></div>
+    <div><i style="background:var(--mt)">2</i><span>More than $100B a year spent on AI brings back more ad revenue and new products that make money.</span><div class="bv" data-kind="pair" data-cap="In July to September, spending on AI data centers was more than the cash brought in for the first time." data-c="var(--mt)" data-a="327.9" data-b="349.1" data-ca="var(--mt2)" data-fa="$32.8B" data-fb="$34.9B" data-la="Cash in" data-lb="Spent"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>Reality Labs loses less every year.</span><div class="bv" data-kind="pair" data-cap="Reality Labs expects to lose $18B to $19B this year, falling to about $15B next year." data-c="var(--mt)" data-a="185" data-b="150" data-ca="var(--mt2)" data-fa="~$18.5B" data-fb="~$15B" data-la="This year" data-lb="Next year" data-neg="ab"></div></div>
   </div>
   <p style="margin-top:16px">If all three hold, today’s price makes sense. If one slips, the other two have to do even better to make up for it. When you read the news, check which of the three it is about.</p>
   <p class="tiny">$145B, $83B, $62B, 75% and similar figures are simplified calculations from public numbers; next year’s earnings ≈ $628.96 ÷ 19.35 × 2.56 billion shares. The 9% is an assumption: at 8%, the profit needed is about $129B; at 10%, about $161B.</p>
@@ -300,3 +301,4 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
 }
 }
 </script>
+<script src="../believe-viz.js"></script>

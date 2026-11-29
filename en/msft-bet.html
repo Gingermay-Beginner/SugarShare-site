@@ -137,6 +137,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .two h4{margin:0 0 6px;font-size:15px}
 .two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
 .believe{display:grid;gap:10px;margin-top:14px}
 .believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
@@ -210,9 +211,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>You don’t have to judge the price, just whether you believe these three things</h2>
   <div class="believe">
-    <div><i style="background:var(--sugar)">1</i><span>The Azure cloud keeps growing fast for several more years, and businesses are willing to pay for AI tools like Copilot.</span></div>
-    <div><i style="background:var(--ms)">2</i><span>OpenAI, the big customer, can keep paying and keeps using Microsoft’s cloud.</span></div>
-    <div><i style="background:var(--rose2)">3</i><span>Spending of more than $100B a year turns into more profit in the future.</span></div>
+    <div><i style="background:var(--sugar)">1</i><span>The Azure cloud keeps growing fast for several more years, and businesses are willing to pay for AI tools like Copilot.</span><div class="bv" data-kind="pair" data-cap="Profit has to grow from next year’s forecast of about $154B to about $329B, and most of that gap has to come from the cloud." data-c="var(--ms)" data-a="1540" data-b="3290" data-ca="var(--ms2)" data-fa="$154B" data-fb="$329B" data-la="Next year" data-lb="Needed"></div></div>
+    <div><i style="background:var(--ms)">2</i><span>OpenAI, the big customer, can keep paying and keeps using Microsoft’s cloud.</span><div class="bv" data-kind="grid" data-cap="Of the $625B in contracts not yet delivered, about 45% is from OpenAI." data-c="var(--ms)" data-v="45"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>Spending of more than $100B a year turns into more profit in the future.</span><div class="bv" data-kind="grid" data-cap="Of the $195.9B in cash brought in over the last 12 months, about 69% went on machines and buildings." data-c="var(--ms)" data-v="69.4"></div></div>
   </div>
   <p style="margin-top:16px">If all three hold, today’s price makes sense. If one slips, the other two have to do even better to make up for it. When you read the news, check which of the three it is about.</p>
   <p class="tiny">$329B, $154B, $175B, $281B, $344B and similar figures are simplified calculations from public numbers. The 9% is an assumption: at 8%, the profit needed is about $293B; at 10%, about $366B.</p>
@@ -305,3 +306,4 @@ const pairs=(id,G,A,B,aria)=>{const E=document.getElementById(id);RO(E,()=>{
 pairs('cash',[['Jul–Sep 2025',451,194,'$25.7B left'],['Jul–Sep 2026',580,394,'$18.6B left']],['var(--sugar2)','Cash brought in'],['var(--rose2)','Spent on machines, buildings'],'July to September 2025: $45.1B of cash brought in, $19.4B spent on machines and buildings, $25.7B left; July to September 2026: about $58.0B brought in, $39.4B spent, $18.6B left');
 }
 </script>
+<script src="../believe-viz.js"></script>

@@ -136,6 +136,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .two h4{margin:0 0 6px;font-size:15px}
 .two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
 .believe{display:grid;gap:10px;margin-top:14px}
 .believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
@@ -210,9 +211,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>You don’t have to judge the price. Just decide whether you believe these three things</h2>
   <div class="believe">
-    <div><i style="background:var(--sugar)">1</i><span>In the AI era, people will still search on Google, and search ads will still earn more every year.</span></div>
-    <div><i style="background:var(--gg)">2</i><span>Cloud can keep growing fast and become more profitable as it grows.</span></div>
-    <div><i style="background:var(--rose2)">3</i><span>This year’s roughly $200B of spending will bring back more profit in the future.</span></div>
+    <div><i style="background:var(--sugar)">1</i><span>In the AI era, people will still search on Google, and search ads will still earn more every year.</span><div class="bv" data-kind="pair" data-cap="Search revenue grew only 12% in July to September, and the growth rate keeps shrinking." data-c="var(--gg)" data-a="565.6" data-b="633.5" data-ca="var(--gg2)" data-fa="$56.6B" data-fb="$63.4B" data-la="Q3 2025" data-lb="Q3 2026"></div></div>
+    <div><i style="background:var(--gg)">2</i><span>Cloud can keep growing fast and become more profitable as it grows.</span><div class="bv" data-kind="pair" data-cap="Cloud revenue more than doubled in July to September (up 103%)." data-c="var(--gg)" data-a="151.2" data-b="307" data-ca="var(--gg2)" data-fa="$15.1B" data-fb="$30.7B" data-la="Q3 2025" data-lb="Q3 2026"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>This year’s roughly $200B of spending will bring back more profit in the future.</span><div class="bv" data-kind="grid" data-cap="About 89% of the cash brought in over the last 12 months went on machines and buildings, leaving $19.7B." data-c="var(--gg)" data-v="89"></div></div>
   </div>
   <p style="margin-top:16px">If all three hold, today’s price makes sense. If one slips, the other two have to do even better to make up for it. When you read the news, check which of the three it’s talking about.</p>
   <p class="tiny">$304B, $169B, 80% and similar figures are simplified calculations from public numbers. The 9% is an assumption: at 8%, the profit needed is about $270B, and at 10%, about $338B.</p>
@@ -344,3 +345,4 @@ pairs('cash',[['2025 Q4',524,279,['$24.5B left']],['2026 Q1',458,357,['$10.1B le
 
 }
 </script>
+<script src="../believe-viz.js"></script>

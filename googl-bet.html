@@ -136,6 +136,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
 .two h4{margin:0 0 6px;font-size:15px}
 .two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
 .believe{display:grid;gap:10px;margin-top:14px}
 .believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
 .believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
@@ -210,9 +211,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <h2>你不用判断价格，只用判断这三件事你信不信</h2>
   <div class="believe">
-    <div><i style="background:var(--sugar)">1</i><span>AI 时代，大家还会在谷歌上搜索，搜索广告还能一年比一年多赚。</span></div>
-    <div><i style="background:var(--gg)">2</i><span>云还能保持很快的增长，而且越做越赚钱。</span></div>
-    <div><i style="background:var(--rose2)">3</i><span>今年两千亿美元左右的投入，将来能换回更多的利润。</span></div>
+    <div><i style="background:var(--sugar)">1</i><span>AI 时代，大家还会在谷歌上搜索，搜索广告还能一年比一年多赚。</span><div class="bv" data-kind="pair" data-cap="搜索收入 7 到 9 月只涨了 12%，涨幅一季比一季小。" data-c="var(--gg)" data-a="565.6" data-b="633.5" data-ca="var(--gg2)" data-fa="$566 亿" data-fb="$634 亿" data-la="去年 Q3" data-lb="今年 Q3"></div></div>
+    <div><i style="background:var(--gg)">2</i><span>云还能保持很快的增长，而且越做越赚钱。</span><div class="bv" data-kind="pair" data-cap="云收入 7 到 9 月翻了一倍多（涨 103%）。" data-c="var(--gg)" data-a="151.2" data-b="307" data-ca="var(--gg2)" data-fa="$151 亿" data-fb="$307 亿" data-la="去年 Q3" data-lb="今年 Q3"></div></div>
+    <div><i style="background:var(--rose2)">3</i><span>今年两千亿美元左右的投入，将来能换回更多的利润。</span><div class="bv" data-kind="grid" data-cap="过去 12 个月收进来的现金，约 89% 花在了机器和机房上，只剩 $197 亿。" data-c="var(--gg)" data-v="89"></div></div>
   </div>
   <p style="margin-top:16px">三件事都成立，今天的价格就说得通；有一件掉链子，其他两件就得做得更好来补。看新闻时，可以对照着看它说的是哪一件。</p>
   <p class="tiny">$3,040 亿、$1,690 亿、八成等是根据公开数字的简化计算；9% 是假设的，换成 8%，需要的利润约 $2,700 亿；换成 10%，约 $3,380 亿。</p>
@@ -344,3 +345,4 @@ pairs('cash',[['2025 Q4',524,279,['剩 $245 亿']],['2026 Q1',458,357,['剩 $101
 
 }
 </script>
+<script src="./believe-viz.js"></script>
