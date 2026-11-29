@@ -295,7 +295,7 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
 const pairs=(id,G,A,B,aria)=>{const E=document.getElementById(id);RO(E,()=>{
   const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/G.length,bw=Math.min(72,cw*.3),gap=n?4:8,max=Math.max(...G.map(g=>Math.max(g[1],g[2]))),base=H-44,sc=(base-56)/max;
   const f=v=>'$'+(v/10).toFixed(1)+'B';
-  let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="${A[0]}"/><text x="${ml+18}" y="13">${A[1]}</text><rect x="${ml+(n?110:130)}" y="2" width="12" height="12" rx="2" fill="${B[0]}"/><text x="${ml+(n?128:148)}" y="13">${B[1]}</text></g>`;
+  let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="${A[0]}"/><text x="${ml+18}" y="13">${A[1]}</text><rect x="${ml+(n?124:130)}" y="2" width="12" height="12" rx="2" fill="${B[0]}"/><text x="${ml+(n?142:148)}" y="13">${B[1]}</text></g>`;
   G.forEach((g,i)=>{const c=ml+i*cw+cw/2;
     [[g[1],A,c-bw-gap/2],[g[2],B,c+gap/2]].forEach(([v,C,x])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(7,bw*.14,h/2));
       s+=`<path d="${sh}" fill="${C[0]}"/>${rim(x,x+bw,y,3)}<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?11.5:13}" font-weight="800" fill="var(--ink)">${f(v)}</text>`});

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../meta-bet.html"><link rel="alternate" hreflang="en" href="./meta-bet.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>Meta · What the price bets on</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}.iwrap{position:relative}.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}.ipop li b{font-weight:700}
+
+html{scroll-behavior:smooth}
+/* VOICE everyday learning, calm and premium (SugarShare brand)
+   IDEA what today’s price assumes: three bets, each shown with cups
+   PICTURE three cups side by side filling layer by layer; every later section has its own drawing
+   COLOUR warm paper ground, cocoa ink, caramel sugar, rose for Meta, mist blue for market
+   TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
+   LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:2px;background:var(--surface2);--c:var(--pearlNv)}
+.coins.sp i{--c:var(--pearlSp)}
+.coins i.on{background:var(--c)}
+.coins i.half{background:linear-gradient(90deg,var(--c) var(--f),var(--surface2) var(--f))}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>
+:root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#E6DFEE,#4A4459)}
+.sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
+.lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
+.lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--ink2)}
+.coins.gg i{--c:var(--pearlGg)}
+.snav li.off a,.snav li.off span{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#A79B8F,#7D746B)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,48px);max-width:560px;margin:24px auto 0;align-items:end;text-align:center}
+.need svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.need b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.2}
+.need span{font-size:13.5px;color:var(--ink2);line-height:1.4;display:block}
+.bet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.bet .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:20px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
+.two h4{margin:0 0 6px;font-size:15px}
+.two p{font-size:14px;margin:0}
+.believe{display:grid;gap:10px;margin-top:14px}
+.believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}.stat span{font-size:13.5px;color:var(--ink2)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+:root{--pearlMt:light-dark(#C27D86,#D9969E);--mt:light-dark(#D99AA0,#B98389);--mt2:light-dark(#E8BFC3,#8E676B);--mtInk:light-dark(#9E5A62,#E8B3B8)}
+</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-meta" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>Meta · What the price bets on</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+<style>.snav{max-width:760px;margin:0 auto;padding:14px 16px 4px}.snav ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}.snav li{border:1.5px solid light-dark(#E2DACD,#403A35);border-radius:10px;background:light-dark(#FFFDF9,#2A2623);text-align:center}.snav li.now{border-color:light-dark(#7A5F4B,#D9BFA8);background:light-dark(#EFE6DC,#3D342D)}.snav a{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#4A423B,#F3EEE6);text-decoration:none}.snav a:focus-visible{outline:2px solid light-dark(#7A5F4B,#D9BFA8);outline-offset:3px;border-radius:8px}@media(max-width:420px){.snav a{padding:7px 4px;font-size:13px}}</style><nav class="snav" aria-label="Three steps for this cup"><ol><li><a href="./index.html#c-meta">Know the company</a></li><li><a href="./meta-payback.html">Is it pricey?</a></li><li class=now><a href="./meta-bet.html" aria-current=page>What the price bets on</a></li></ol></nav>
+
+<section class="band hero"><div class="wrap">
+  <h1>What does the price bet on?</h1>
+  <p class="lead">“<a href="./meta-payback.html" style="color:var(--accent)">Is it pricey?</a>” found that Meta takes about 19 years to earn back, about 8 years more than a company that doesn’t grow. This page looks at <b>what people paying today’s price are quietly assuming.</b></p>
+  <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Meta’s profit to grow from next year’s forecast of about <b class="num">$83B</b> to about <b class="num">$145B</b> a year, <b>about 75% more</b>, and to stay there year after year.</p>
+  <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or say whether it’s pricey or cheap. It is not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How the profit it needs is worked out</h2>
+  <p><b>Price</b>: at the closing price of $628.96 on Nov 27, 2026, buying all of Meta costs about $1.61T.</p>
+  <p><b>The return you want</b>: money invested elsewhere can earn about 9% a year over the long run (to see why, read the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this $1.61T should also bring back 9% a year.</p>
+  <p><b>Profit needed</b>: $1.61T × 9% ≈ <b>$145B earned a year</b>. Next year’s forecast is about $83B, about $62B short.</p>
+  <p>Where would the missing part come from? First, look at who earns Meta’s profit today.</p>
+  <div class="panel"><div class="fig" id="seg" style="min-height:330px"></div>
+  <p class="tiny" style="margin:6px 0 0">Operating income before tax, July to September 2026. “Apps” means Facebook, Instagram, WhatsApp and Messenger, and the $9.89B settlement is counted here too. Below the line is the money lost by Reality Labs, which makes VR headsets and AI glasses. Subtract one from the other and you get the whole company’s $12.99B.</p></div>
+  <p style="margin-top:14px">Almost all the money is made by ads in the apps, while a hardware unit keeps losing money. So the price is really a bet on three things: <b>whether ads keep growing fast, whether the money poured into AI comes back, and whether Reality Labs loses less.</b></p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--sugar)">1</div><div>
+    <h2>Bet on ads: can they keep growing this fast?</h2>
+    <p>Almost all of Meta’s revenue is ads. Compared with the same quarter a year before, revenue has grown more than 20% every quarter:</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="ads" style="min-height:290px"></div></div>
+  <div class="two">
+    <div><h4>What supports it</h4><p>In July to September, ads were shown 10% more often than a year earlier and the average price per ad rose 14%: advertisers are willing to pay more. Meta expects October to December revenue of $73B to $76B, 22% to 27% more than a year earlier.</p></div>
+    <div><h4>What to watch</h4><p>3.64 billion people use Meta’s apps every day, only 3% more than a year ago, so there isn’t much room for many more users. Lawsuits cost money too: the settlement could cost up to about $18.59B, and on Oct 21 a New Mexico judge ordered Meta to pay $25B.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--mt)">2</div><div>
+    <h2>Bet on AI: will the money poured in come back?</h2>
+    <p>Meta is building AI data centers on a huge scale. For each quarter, on the left is the cash the business brought in, on the right the money spent on machines and buildings:</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="cash" style="min-height:300px"></div></div>
+  <p style="margin-top:14px">In July to September this year, it spent more than it brought in for the first time. Meta plans to spend $135B to $145B in total this year and says it will “continue investing aggressively” next year. Its long-term debt rose from $58.7B at the end of last year to $80.9B, and it has 15% fewer employees than a year ago.</p>
+  <p>This money buys two things: ads that are better targeted and sell for more, and new AI products such as Muse, a personal AI assistant launched in August that more than 10 million people in the US and Canada have signed up for. Muse needs a lot of computing power, and Meta says it plans to make it more than 10 times more efficient to run next year, so it can make money once revenue is at scale.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--rose2)">3</div><div>
+    <h2>Bet on Reality Labs: can it lose less?</h2>
+    <p>Reality Labs makes VR headsets and AI glasses and loses money every quarter. Below the line is the money lost each quarter:</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="rl" style="min-height:260px"></div></div>
+  <p style="margin-top:14px">Meta expects this unit to lose $18B to $19B this year, less than last year, and about $15B next year. Every dollar it stops losing goes straight into the company’s profit.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>You don’t have to judge the price, just whether you believe these three things</h2>
+  <div class="believe">
+    <div><i style="background:var(--sugar)">1</i><span>Even without many new users, ads keep earning more by being better targeted and pricier, and lawsuits stop holding it back.</span></div>
+    <div><i style="background:var(--mt)">2</i><span>More than $100B a year spent on AI brings back more ad revenue and new products that make money.</span></div>
+    <div><i style="background:var(--rose2)">3</i><span>Reality Labs loses less every year.</span></div>
+  </div>
+  <p style="margin-top:16px">If all three hold, today’s price makes sense. If one slips, the other two have to do even better to make up for it. When you read the news, check which of the three it is about.</p>
+  <p class="tiny">$145B, $83B, $62B, 75% and similar figures are simplified calculations from public numbers; next year’s earnings ≈ $628.96 ÷ 19.35 × 2.56 billion shares. The 9% is an assumption: at 8%, the profit needed is about $129B; at 10%, about $161B.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="text-align:center">
+  <a id="stepBack" href="./index.html#c-meta" style="display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← Back to the Meta cup</a>
+</div></section>
+<script>
+document.getElementById('stepBack').addEventListener('click',()=>{try{const K='tangguan-v4',S=JSON.parse(localStorage.getItem(K)||'{}');S.steps=S.steps||{};S.steps.meta=Object.assign({},S.steps.meta,{bet:true});localStorage.setItem(K,JSON.stringify(S))}catch(e){}});
+</script>
+<section class="band alt"><div class="wrap foot">
+  <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">Data sources</h3>
+  <ul>
+    <li>Share price $628.96 (close on Nov 27, 2026), market value $1.61T, forward P/E 19.35, 2.56 billion shares: <a href="https://stockanalysis.com/stocks/meta/statistics/">stockanalysis, viewed Nov 28, 2026</a></li>
+    <li>July to September 2026: revenue up 26%, apps operating income $17.12B, Reality Labs loss $4.13B, company operating income $12.99B, the $9.89B settlement charge and settlement of up to about $18.59B, ad impressions up 10%, price per ad up 14%, 3.64 billion daily users (up 3%), 15% fewer employees, long-term debt $80.9B ($58.7B at the end of last year), operating cash flow and capital spending, Q4 revenue outlook $73B to $76B, full-year capital spending $135B to $145B, Reality Labs losses of $18B to $19B this year and about $15B next year: <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx">Meta Q3 2026 results, Oct 21, 2026</a></li>
+    <li>Revenue growth, operating cash flow, capital spending and Reality Labs losses for the three earlier quarters: Meta results for <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx">Q4 2025</a>, <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-First-Quarter-2026-Results/default.aspx">Q1 2026</a> and <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Second-Quarter-2026-Results/default.aspx">Q2 2026</a></li>
+    <li>Muse above 10 million accounts, the plan to make it 10 times more efficient, the $25B New Mexico ruling: <a href="https://www.clickondetroit.com/business/2026/10/21/meta-q3-revenue-tops-estimates-and-zuckerberg-says-muse-accounts-have-topped-10-million/">Associated Press (via ClickOnDetroit), Oct 21, 2026</a></li>
+  </ul>
+  <p>This page is for learning only and is not investment advice.</p>
+</div></section>
+
+<script>
+{
+const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
+  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
+const rim=(x0,x1,y,w,c)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c||'var(--ink2)'}" stroke-width="${w||3}" stroke-linecap="round"/>`;
+const RO=(el,f)=>new ResizeObserver(f).observe(el);
+
+{
+  const N=document.getElementById('need'),MAX=1450,bot=236,k=16/190,Y=v=>bot-190*v/MAX;
+  const mk=(v,lab,sub,gap)=>{const top=Y(v),L=40-(bot-top)*k,R=160+(bot-top)*k,s=cupD(L,R,top,40,160,bot,14),yb=Y(830),id='nd'+(gap?1:0);
+    let g=`<clipPath id="${id}"><path d="${s}"/></clipPath><g clip-path="url(#${id})"><rect class="lay" x="0" y="${yb.toFixed(1)}" width="200" height="${(bot-yb).toFixed(1)}" fill="var(--mt)"/>`;
+    if(gap)g+=`<rect class="lay" style="animation-delay:.3s" x="0" y="${top.toFixed(1)}" width="200" height="${(yb-top).toFixed(1)}" fill="var(--mt2)" opacity=".55"/>`;
+    g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
+    if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mtInk)">About</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--mtInk)">$62B short</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$83B</text>`;
+    return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
+  N.innerHTML=mk(830,'$83B','Next year’s forecast earnings',0)+mk(1450,'$145B','Yearly earnings today’s price needs',1);
+}
+
+// 7–9 月：应用在水平线上，Reality Labs 的亏损沿同一杯身延续到线下
+{
+  const E=document.getElementById('seg');
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,bw=Math.min(140,W*.36),x=Math.max(10,(W-bw-18-(n?118:170))/2),top=40,sc=(H-96)/(171.2+41.3),base=top+171.2*sc,bot=base+41.3*sc;
+    const sh=cupD(x,x+bw,top,x+bw*.08,x+bw*.92,bot,Math.min(10,bw*.12)),lx=x+bw+18,fs=n?12:13.5,fb=n?14:16;
+    const lab=(yl,yt,v,t,c)=>`<line x1="${x+bw+3}" x2="${lx-6}" y1="${yl}" y2="${yt-7}" stroke="var(--ink2)"/><text x="${lx}" y="${yt-2}" font-size="${fb}" font-weight="800" fill="${c||'var(--ink)'}">${v}</text><text x="${lx}" y="${yt+16}" font-size="${fs}" fill="var(--ink2)">${t}</text>`;
+    let s=`<line x1="${x-14}" x2="${x+bw+14}" y1="${base}" y2="${base}" stroke="var(--ink)" stroke-width="1.5"/><clipPath id="sgc"><path d="${sh}"/></clipPath><g clip-path="url(#sgc)"><rect class="lay" x="${x-2}" y="${top}" width="${bw+4}" height="${base-top}" fill="var(--mt)"/><rect x="${x-2}" y="${base}" width="${bw+4}" height="${bot-base+2}" fill="var(--rose2)" opacity=".5"/></g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
+    s+=lab((top+base)/2,(top+base)/2+4,'$17.12B','Apps: Facebook, Instagram…')+lab((base+bot)/2,base+26,'Loss $4.13B','Reality Labs','var(--roseInk)');
+    s+=`<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">$17.12B<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> the part that earns</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="Operating income for July to September 2026: apps $17.12B above the line, Reality Labs loss of $4.13B below the line, company total $12.99B">${s}</svg>`});
+}
+
+// 收入涨幅：杯高 = 比去年同一季涨了多少；最后一杯浅色 = Meta 给的预计
+{
+  const E=document.getElementById('ads'),D=[['2025 Q4',24],['2026 Q1',33],['2026 Q2',28],['2026 Q3',26],['2026 Q4',27,'Expected 22–27%']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(78,cw*.56),base=H-36,sc=(base-40)/33;let s='';
+    D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,y=base-h,f=!!d[2],sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,h/2));
+      s+=`<path d="${sh}" fill="var(--mt)" opacity="${f?.35:1}"/><g opacity="${f?.5:1}">${rim(x,x+bw,y,3)}</g><text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="${f?(n?11.5:13):(n?16:22)}" font-weight="800" fill="${f?'var(--ink2)':'var(--ink)'}">${f?(n?'Expected':d[2]):'↑'+d[1]+'%'}</text>`;
+      if(f&&n)s+=`<text x="${c}" y="${(y+14).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink2)">22–27%</text>`;
+      s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?11.5:13.5}" font-weight="700" fill="${f?'var(--ink2)':'var(--ink)'}">${n?d[0].replace('20',''):d[0]}</text>`;
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="Meta revenue growth from the same quarter a year earlier: Q4 2025 24%, Q1 2026 33%, Q2 2026 28%, Q3 2026 26%, Q4 2026 expected 22% to 27%">${s}</svg>`});
+}
+
+// 每季两杯同一比例：收进来的现金 vs 花在机器机房上
+{
+  const E=document.getElementById('cash'),G=[['2025 Q4',362.1,221.4,'$14.08B left'],['2026 Q1',322.3,198.4,'$12.39B left'],['2026 Q2',318.6,310.8,'$0.78B left'],['2026 Q3',327.9,349.1,'$2.12B short','var(--roseInk)']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/G.length,bw=Math.min(54,cw*.36),gap=n?3:6,base=H-(n?66:44),sc=(base-52)/362.1;
+    const f=v=>'$'+(v/10).toFixed(2)+'B';
+    let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="var(--sugar2)"/><text x="${ml+18}" y="13">Cash brought in</text><rect x="${ml+(n?124:130)}" y="2" width="12" height="12" rx="2" fill="var(--rose2)"/><text x="${ml+(n?142:148)}" y="13">Spent on machines, buildings</text></g>`;
+    G.forEach((g,i)=>{const c=ml+i*cw+cw/2;
+      [[g[1],'var(--sugar2)',c-bw-gap/2],[g[2],'var(--rose2)',c+gap/2]].forEach(([v,C,x])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(7,bw*.14,h/2));
+        s+=`<path d="${sh}" fill="${C}"/>${rim(x,x+bw,y,3)}`+(n?'':`<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${f(v)}</text>`)});
+      s+=`<text x="${c}" y="${base+18}" text-anchor="middle" font-size="${n?11.5:13}" fill="var(--ink2)">${n?g[0].replace('20',''):g[0]}</text>`;
+      if(n)s+=`<text x="${c}" y="${base+34}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${f(g[1])}</text><text x="${c}" y="${base+48}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">${f(g[2])}</text>`;
+      s+=`<text x="${c}" y="${base+(n?64:36)}" text-anchor="middle" font-size="${n?11.5:13.5}" font-weight="800" fill="${g[4]||'var(--ink)'}">${g[3]}</text>`;
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="Cash brought in vs spent on machines and buildings each quarter: ${G.map(g=>g[0]+' '+f(g[1])+' vs '+f(g[2])+', '+g[3]).join('; ')}">${s}</svg>`});
+}
+
+// Reality Labs：每季亏损，画在水平线下
+{
+  const E=document.getElementById('rl'),D=[['2025 Q4',60.2],['2026 Q1',40.3],['2026 Q2',46.2],['2026 Q3',41.3]];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(78,cw*.56),zero=34,sc=(H-zero-40)/60.2;let s='';
+    D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,sh=cupD(x,x+bw,zero,x+bw*.07,x+bw*.93,zero+h,Math.min(8,bw*.14,h/2));
+      s+=`<path d="${sh}" fill="var(--rose2)" opacity=".7"/>${rim(x,x+bw,zero,3)}<text x="${c}" y="${(zero+h+18).toFixed(1)}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="800" fill="var(--roseInk)">Loss $${(d[1]/10).toFixed(2)}B</text>`;
+      s+=`<text x="${c}" y="${zero-12}" text-anchor="middle" font-size="${n?11.5:13}" font-weight="700" fill="var(--ink)">${n?d[0].replace('20',''):d[0]}</text>`;
+    });
+    s=`<line x1="${ml}" x2="${W-8}" y1="${zero}" y2="${zero}" stroke="var(--ink)" stroke-width="1.5"/>`+s;
+    E.innerHTML=`<svg role="img" aria-label="Reality Labs losses by quarter: Q4 2025 $6.02B, Q1 2026 $4.03B, Q2 2026 $4.62B, Q3 2026 $4.13B">${s}</svg>`});
+}
+}
+</script>
