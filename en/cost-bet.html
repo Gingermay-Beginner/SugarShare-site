@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../cost-bet.html"><link rel="alternate" hreflang="en" href="./cost-bet.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>Costco · What the price bets on</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}.iwrap{position:relative}.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}.ipop li b{font-weight:700}
+
+html{scroll-behavior:smooth}
+/* VOICE everyday learning, calm and premium (SugarShare brand)
+   IDEA what today’s price assumes: three bets, each shown with cups
+   PICTURE three cups side by side filling layer by layer; every later section has its own drawing
+   COLOUR warm paper ground, cocoa ink, caramel sugar, lake blue for Costco, mist blue for market
+   TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
+   LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:2px;background:var(--surface2);--c:var(--pearlNv)}
+.coins.sp i{--c:var(--pearlSp)}
+.coins i.on{background:var(--c)}
+.coins i.half{background:linear-gradient(90deg,var(--c) var(--f),var(--surface2) var(--f))}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>
+:root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#E6DFEE,#4A4459)}
+.sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
+.lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
+.lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--ink2)}
+.coins.gg i{--c:var(--pearlGg)}
+.snav li.off a,.snav li.off span{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#A79B8F,#7D746B)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,48px);max-width:560px;margin:24px auto 0;align-items:end;text-align:center}
+.need svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.need b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.2}
+.need span{font-size:13.5px;color:var(--ink2);line-height:1.4;display:block}
+.bet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.bet .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:20px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
+.two h4{margin:0 0 6px;font-size:15px}
+.two p{font-size:14px;margin:0}
+.believe{display:grid;gap:10px;margin-top:14px}
+.believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}.stat span{font-size:13.5px;color:var(--ink2)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,48px);max-width:560px;margin:24px auto 0;align-items:end;text-align:center}
+.need svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.need b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.2}
+.need span{font-size:13.5px;color:var(--ink2);line-height:1.4;display:block}
+.bet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.bet .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:20px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
+.two h4{margin:0 0 6px;font-size:15px}
+.two p{font-size:14px;margin:0}
+.believe{display:grid;gap:10px;margin-top:14px}
+.believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}.stat span{font-size:13.5px;color:var(--ink2)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+:root{--pearlCo:light-dark(#5E93A8,#85B5C8);--co:light-dark(#86AFC0,#6E95A6);--co2:light-dark(#C9DEE6,#3E5A66);--coInk:light-dark(#2F5E70,#C2DEEA)}
+</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-cost" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>Costco · What the price bets on</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+<style>.snav{max-width:760px;margin:0 auto;padding:14px 16px 4px}.snav ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}.snav li{border:1.5px solid light-dark(#E2DACD,#403A35);border-radius:10px;background:light-dark(#FFFDF9,#2A2623);text-align:center}.snav li.now{border-color:light-dark(#7A5F4B,#D9BFA8);background:light-dark(#EFE6DC,#3D342D)}.snav a{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#4A423B,#F3EEE6);text-decoration:none}.snav a:focus-visible{outline:2px solid light-dark(#7A5F4B,#D9BFA8);outline-offset:3px;border-radius:8px}@media(max-width:420px){.snav a{padding:7px 4px;font-size:13px}}</style><nav class="snav" aria-label="Three steps for this cup"><ol><li><a href="./index.html#c-cost">Know the company</a></li><li><a href="./cost-payback.html">Is it pricey?</a></li><li class=now><a href="./cost-bet.html" aria-current=page>What the price bets on</a></li></ol></nav>
+
+<section class="band hero"><div class="wrap">
+  <h1>What does the price bet on?</h1>
+  <p class="lead">“<a href="./cost-payback.html" style="color:var(--accent)">Is it pricey?</a>” found that Costco takes about 48 years to pay back, about 37 years more than a company that doesn’t grow. This page looks at <b>what people paying today’s price are quietly assuming.</b></p>
+  <div class="panel" style="margin-top:24px"><div class="need" id="need" style="margin-top:0"></div></div>
+  <p style="max-width:none;text-align:center;margin:18px auto 0;font-size:17px">Today’s price needs Costco’s profit to grow from about <b class="num">$10.1B</b> forecast for next year to about <b class="num">$43.8B</b> a year, <b>about 4.3 times as much</b>, and to stay there year after year.</p>
+  <p class="tiny" style="text-align:center;margin:10px auto 0">This page doesn’t predict the share price or say whether it’s pricey or cheap. It is not advice to buy or sell. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How the profit it needs is worked out</h2>
+  <p><b>The price</b>: at the closing price of $1,097.81 on Nov 27, 2026, buying all of Costco costs about $486.5B.</p>
+  <p><b>The return you want</b>: money invested elsewhere can earn roughly 9% a year over the long run (for why, see the <a href="./discount.html" style="color:var(--accent)">quick lesson “Future money gets a discount”</a>). So this $486.5B should also bring back 9% a year.</p>
+  <p><b>The profit it needs</b>: $486.5B × 9% ≈ <b>$43.8B of earnings a year</b>. Next year’s forecast is about $10.1B, about $33.7B short.</p>
+  <p>Where would the missing piece come from? First, look at how Costco earns its profit today.</p>
+  <div class="panel"><div class="fig" id="seg" style="min-height:330px"></div>
+  <p class="tiny" style="margin:6px 0 0">Operating income before tax for fiscal 2026 (to Aug 30, 2026), $11.69B in all. Left from selling goods = the margin on goods minus store, staff and other running costs.</p></div>
+  <p style="margin-top:14px">Membership fees are only 2% of revenue, but equal half of operating income; about $300B of goods sold earns the other half. So the price is really betting on three things: <b>whether members keep growing, whether stores keep opening, and whether thin margins keep bringing shoppers back.</b></p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--co)">1</div><div>
+    <h2>Betting on members: will there keep being more?</h2>
+    <p>Members pay a yearly fee before they shop. The more members there are and the more renew, the steadier this half of the profit:</p>
+  </div></div>
+  <div class="stat">
+    <div><b class="num">84.1M</b><span>Paid members (end of August 2026), up 3.8% from a year earlier</span></div>
+    <div><b class="num">89.8%</b><span>Worldwide renewal rate; 92.3% in the US and Canada</span></div>
+  </div>
+  <div class="two">
+    <div><h4>What supports it</h4><p>Executive members, who pay a higher fee, number 42.3 million, up 9.4% in a year, faster than members overall. They get more cash back the more they buy, so they come more often.</p></div>
+    <div><h4>What to watch</h4><p>The fee went up in September 2024, so membership fees rose 11% in fiscal 2026. By June to August, that boost had mostly run out and fees were up only 7.3% on a year earlier. Until the next increase, growth has to come from more members and upgrades to Executive.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--sugar)">2</div><div>
+    <h2>Betting on stores: will they keep opening?</h2>
+    <p>Each new warehouse brings in members nearby, and existing stores need to sell more each year:</p>
+  </div></div>
+  <div class="stat">
+    <div><b class="num">939</b><span>Warehouses (end of August 2026), 25 more than a year earlier</span></div>
+    <div><b class="num">6.6%</b><span>How much more existing stores sold (fiscal 2026, excluding gas and exchange rates)</span></div>
+  </div>
+  <p style="margin-top:16px">Costco plans about 28 more next year and about 30 a year after that, and expects to spend about $7.5B in fiscal 2027 on new stores and upgrades (about $6.4B in fiscal 2026). Online sales passed $33B in fiscal 2026, up about 20%. In October alone, existing stores sold 7.3% more, excluding gas and exchange rates.</p>
+  <p>Still, 30 a year is only about 3% of today’s stores, so growth from new stores is steady but not fast.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="n" style="background:var(--rose2)">3</div><div>
+    <h2>Betting on thin margins: will they keep shoppers coming back?</h2>
+    <p>Costco earns almost nothing on the goods it sells. In fiscal 2026, for every $100 of goods sold:</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="p100" style="min-height:300px"></div></div>
+  <p style="margin-top:14px">Its approach is to pass savings on to members. Costco says most of the US tariffs refunded this year went into lower prices rather than profit. Members who feel they get a good deal come more often and renew; but it also means profit from selling goods is unlikely to suddenly get thicker.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>You don’t have to judge the price, just whether you believe these three things</h2>
+  <div class="believe">
+    <div><i style="background:var(--co)">1</i><span>Members keep growing a few percent a year, about 90% renew, and more of them upgrade to Executive.</span></div>
+    <div><i style="background:var(--sugar)">2</i><span>About 30 new warehouses open each year, and existing stores and online sell more every year.</span></div>
+    <div><i style="background:var(--rose2)">3</i><span>Savings keep going to members, and thin margins keep winning loyal repeat shoppers.</span></div>
+  </div>
+  <p style="margin-top:16px">Even if all three hold and profit grows 10% a year, reaching the 4.3 times today’s price needs takes about 15 years. Today’s price amounts to believing it can grow this steadily for 15 years or more. When you read the news, check which of the three it is about.</p>
+  <p class="tiny">$43.8B, $10.1B, $33.7B, 4.3 times, 15 years and similar figures are simplified calculations from public numbers. Next year’s earnings ≈ $1,097.81 ÷ 48.18 × 443.1M shares. 15 years = how long 10% a year takes to reach 4.3 times. The 9% is an assumption: at 8%, the profit needed is about $38.9B; at 10%, about $48.6B.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="text-align:center">
+  <a id="stepBack" href="./index.html#c-cost" style="display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← Back to the Costco cup</a>
+</div></section>
+<script>
+document.getElementById('stepBack').addEventListener('click',()=>{try{const K='tangguan-v4',S=JSON.parse(localStorage.getItem(K)||'{}');S.steps=S.steps||{};S.steps.cost=Object.assign({},S.steps.cost,{bet:true});localStorage.setItem(K,JSON.stringify(S))}catch(e){}});
+</script>
+<section class="band alt"><div class="wrap foot">
+  <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">Data sources</h3>
+  <ul>
+    <li>Share price $1,097.81 (close on Nov 27, 2026), market value $486.5B, forward P/E 48.18, 443.1M shares: <a href="https://stockanalysis.com/stocks/cost/statistics/">stockanalysis, updated Nov 28, 2026</a></li>
+    <li>Fiscal 2026 operating income $11.69B, membership fees $5.91B, net sales $297.25B, merchandise costs $264.28B, selling, general and administrative costs $27.19B: <a href="https://stockanalysis.com/stocks/cost/financials/?p=annual">stockanalysis annual financials</a></li>
+    <li>84.1M paid members (up 3.8%), 42.3M Executive members (up 9.4%), renewal rates (89.8% worldwide, 92.3% in the US and Canada), 939 warehouses, Q4 membership fees up 7.3%, full-year comparable sales up 6.6% excluding gas and exchange rates: <a href="https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results/default.aspx">Costco Q4 and fiscal 2026 results, Sept 24, 2026</a></li>
+    <li>Fee increase in September 2024, about 28 net new warehouses planned next year and about 30 a year after, fiscal 2027 capital spending of about $7.5B (about $6.4B in fiscal 2026), online sales over $33B up about 20%, most refunded tariffs used to cut prices: <a href="https://www.fool.com/earnings/call-transcripts/2026/09/29/costco-cost-q4-2026-earnings-call-transcript/">Costco Q4 fiscal 2026 earnings call transcript</a></li>
+    <li>October 2026 comparable sales up 7.3% excluding gas and exchange rates: <a href="https://www.globenewswire.com/news-release/2026/11/04/3395861/0/en/index.html">Costco October sales release, Nov 4, 2026</a></li>
+  </ul>
+  <p>For every $100 of goods: goods = merchandise costs ÷ net sales; running costs = SG&amp;A ÷ net sales; what is left is before tax. This page is for learning only and is not investment advice.</p>
+</div></section>
+
+<script>
+{
+const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
+  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
+const rim=(x0,x1,y,w,c)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c||'var(--ink2)'}" stroke-width="${w||3}" stroke-linecap="round"/>`;
+const RO=(el,f)=>new ResizeObserver(f).observe(el);
+
+{
+  const N=document.getElementById('need'),MAX=43.8,bot=236,k=16/190,Y=v=>bot-190*v/MAX;
+  const mk=(v,lab,sub,gap)=>{const top=Y(v),L=40-(bot-top)*k,R=160+(bot-top)*k,s=cupD(L,R,top,40,160,bot,14),yb=Y(10.1),id='nd'+(gap?1:0);
+    let g=`<clipPath id="${id}"><path d="${s}"/></clipPath><g clip-path="url(#${id})"><rect class="lay" x="0" y="${yb.toFixed(1)}" width="200" height="${(bot-yb).toFixed(1)}" fill="var(--co)"/>`;
+    if(gap)g+=`<rect class="lay" style="animation-delay:.3s" x="0" y="${top.toFixed(1)}" width="200" height="${(yb-top).toFixed(1)}" fill="var(--co2)" opacity=".55"/>`;
+    g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
+    if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--coInk)">Still short</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--coInk)">~$33.7B</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$10.1B</text>`;
+    return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}">${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
+  N.innerHTML=mk(10.1,'$10.1B','Next year’s forecast earnings',0)+mk(43.8,'$43.8B','Yearly earnings today’s price needs',1);
+}
+
+// Fiscal 2026 operating income: one layered cup, fees at the bottom, goods on top
+{
+  const E=document.getElementById('seg'),L=[['Membership fees','2% of revenue',5.907,'var(--co)'],['Left from goods','98% of revenue',5.778,'var(--sugar)']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,bw=Math.min(140,W*.36),x=Math.max(10,(W-bw-18-(n?140:180))/2),top=40,base=H-14,tot=11.685,sc=(base-top)/tot;
+    const sh=cupD(x,x+bw,top,x+bw*.08,x+bw*.92,base,Math.min(10,bw*.12)),lx=x+bw+18,fs=n?11.5:13,fb=n?13.5:15.5;
+    let s=`<clipPath id="sgc"><path d="${sh}"/></clipPath><g clip-path="url(#sgc)">`,y=base,labs='';
+    L.forEach((l,i)=>{const h=l[2]*sc,y0=y-h,ym=y0+h/2;s+=`<rect class="lay" style="animation-delay:${(i*.12).toFixed(2)}s" x="${x-2}" y="${y0.toFixed(1)}" width="${bw+4}" height="${(h+.6).toFixed(1)}" fill="${l[3]}"/>`;
+      labs+=`<line x1="${x+bw+3}" x2="${lx-6}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="var(--ink2)"/><text x="${lx}" y="${(ym-2).toFixed(1)}" font-size="${fb}" font-weight="800" fill="var(--ink)">$${l[2].toFixed(2)}B<tspan font-size="${fs}" font-weight="700"> ${l[0]}</tspan></text><text x="${lx}" y="${(ym+15).toFixed(1)}" font-size="${fs}" fill="var(--ink2)">${l[1]}</text>`;y=y0});
+    s+=`</g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}${labs}<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">$11.69B<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> operating income in a year</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="Fiscal 2026 operating income $11.69B: membership fees $5.91B, only 2% of revenue; left from selling goods $5.78B, from 98% of revenue">${s}</svg>`});
+}
+
+// Every $100 of goods sold: one layered cup, bottom to top: goods, running costs, what's left
+{
+  const E=document.getElementById('p100'),L=[['goods',88.9,'var(--sugar2)'],['stores, staff etc.',9.2,'var(--rose2)'],['left',1.9,'var(--co)']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<420,bw=Math.min(120,W*.36),x=Math.max(10,(W-bw-18-(n?120:140))/2),top=36,base=H-12,sc=(base-top)/100;
+    const sh=cupD(x,x+bw,top,x+bw*.08,x+bw*.92,base,Math.min(10,bw*.12)),lx=x+bw+16,fs=n?12:13,fb=n?14:16;
+    let s=`<clipPath id="pc2"><path d="${sh}"/></clipPath><g clip-path="url(#pc2)">`,y=base,labs='';
+    const ym=[(base+base-88.9*sc)/2+5,top+40,top+8];
+    L.forEach((l,i)=>{const h=l[1]*sc,y0=y-h;s+=`<rect class="lay" style="animation-delay:${(i*.12).toFixed(2)}s" x="${x-2}" y="${y0.toFixed(1)}" width="${bw+4}" height="${(h+.6).toFixed(1)}" fill="${l[2]}"/>`;
+      labs+=`<line x1="${x+bw+3}" x2="${lx-5}" y1="${(y0+h/2).toFixed(1)}" y2="${(ym[i]-5).toFixed(1)}" stroke="var(--ink2)"/><text x="${lx}" y="${ym[i].toFixed(1)}" font-size="${fb}" font-weight="800" fill="${i==2?'var(--coInk)':'var(--ink)'}">$${l[1]}<tspan font-size="${fs}" font-weight="700" fill="var(--ink2)"> ${l[0]}</tspan></text>`;y=y0});
+    s+=`</g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}${labs}<text x="${x}" y="${top-14}" font-size="${fb}" font-weight="800" fill="var(--ink)">$100<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> of goods sold</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="Fiscal 2026, every $100 of goods sold: $88.9 for the goods, $9.2 for stores, staff and other costs, about $1.9 left">${s}</svg>`});
+}
+}
+</script>
