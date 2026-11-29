@@ -171,7 +171,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p class="lead" style="margin:0 0 10px">「<a href="./googl-bet.html" style="color:var(--accent)">这个价在赌什么</a>」说，今天的价格在赌三件事：搜索、云、花钱。</p>
   <h1>三件事，每季各看一个数</h1>
   <p class="lead">会不会成真，糖分不替你回答。这一页把每件事拆到一个每季都会公布、普通人也查得到的数，告诉你去哪儿找、多少算在轨道上。你自己勾：达标、没达标，或者看不懂。看不懂也是一个答案。</p>
-  <div class="panel" style="margin-top:22px"><div class="fig" id="hero" style="min-height:270px"></div></div>
+  <div class="panel" style="margin-top:22px"><div class="fig" id="hero" style="min-height:290px"></div></div>
   <p class="tiny" style="text-align:center;margin:10px auto 0">都是 2026 年三季度（截至 9 月 30 日）的数，谷歌 10 月 28 日公布。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
 </div></section>
 
@@ -270,12 +270,12 @@ row('c3',[{v:114,top:'↑114%',name:'花在机器机房上',sub:'$239.5 亿 → 
 // 首屏：三件事各一个数，跟及格线并排
 {
   const E=document.getElementById('hero'),G=[['搜索','涨幅',12,10,'↑12%','10%','var(--gg)','达标'],['云','多收进来的钱',155.5,129.8,'$155.5 亿','$129.8 亿','var(--gg)','领先'],['花钱','涨幅',103,114,'↑103%','↑114%','var(--gg)','差一点']];
-  const L=[['谷歌','及格线'],['谷歌云','亚马逊'],['云收入','花钱']];
-  new ResizeObserver(()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,cw=(W-8)/3,bw=Math.min(46,cw*.24),gp=Math.max(6,(n?54:68)-bw),base=H-(n?86:76);let s=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
-    G.forEach((g,i)=>{const c=4+i*cw+cw/2,max=Math.max(g[2],g[3]),sc=(base-40)/max;
+  const L=[['谷歌','及格线'],['谷歌云','亚马逊 AWS'],['云收入','花钱']];
+  new ResizeObserver(()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,pd=n?18:4,cw=(W-4-pd)/3,bw=Math.min(46,cw*.24),gp=Math.max(6,(n?54:Math.min(120,cw*.4))-bw),tw=t=>[...t].reduce((w,ch)=>w+(/[\u4e00-\u9fff]/.test(ch)?1:.56),0)*(n?10.5:12),sl=L.flat().some(t=>tw(t)>bw+gp-8),dy=sl?34:0,base=H-(n?86:76)-dy;let s=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    G.forEach((g,i)=>{const c=pd+i*cw+cw/2,max=Math.max(g[2],g[3]),sc=(base-40)/max;
       [[g[3],'var(--mist)',1,c-gp/2-bw,g[5],L[i][1]],[g[2],g[6],1,c+gp/2,g[4],L[i][0]]].forEach(([v,f,op,x,t,nm])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(6,bw*.14));
-        s+=`<path d="${sh}" fill="${f}" opacity="${op}"/><g opacity="${op<1?.5:1}">${rim(x,x+bw,y,2.5)}</g><text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?10.5:12.5}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">${t}</text><text x="${x+bw/2}" y="${base+15}" text-anchor="middle" font-size="${n?10.5:12}" fill="var(--ink2)">${nm}</text>`});
-      s+=`<text x="${c}" y="${base+38}" text-anchor="middle" font-size="${n?13.5:15}" font-weight="800" fill="var(--ink)">${g[0]}${n?'':`<tspan font-size="12" font-weight="400" fill="var(--ink2)"> ${g[1]}</tspan>`}</text>${n?`<text x="${c}" y="${base+53}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${g[1]}</text>`:''}<text x="${c}" y="${base+(n?71:58)}" text-anchor="middle" font-size="${n?12:13}" font-weight="800" fill="${ACC}">${g[7]}</text>`});
+        s+=`<path d="${sh}" fill="${f}" opacity="${op}"/><g opacity="${op<1?.5:1}">${rim(x,x+bw,y,2.5)}</g><text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?10.5:12.5}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">${t}</text>${sl?`<text transform="translate(${(x+bw/2+4).toFixed(1)} ${base+12}) rotate(-35)" text-anchor="end" font-size="${n?10.5:12}" fill="var(--ink2)">${nm}</text>`:`<text x="${x+bw/2}" y="${base+15}" text-anchor="middle" font-size="${n?10.5:12}" fill="var(--ink2)">${nm}</text>`}`});
+      s+=`<text x="${c}" y="${base+38+dy}" text-anchor="middle" font-size="${n?13.5:15}" font-weight="800" fill="var(--ink)">${g[0]}${n?'':`<tspan font-size="12" font-weight="400" fill="var(--ink2)"> ${g[1]}</tspan>`}</text>${n?`<text x="${c}" y="${base+53+dy}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${g[1]}</text>`:''}<text x="${c}" y="${base+(n?71:58)+dy}" text-anchor="middle" font-size="${n?12:13}" font-weight="800" fill="${ACC}">${g[7]}</text>`});
     E.innerHTML=`<svg role="img" aria-label="三件事最新一季：搜索涨 12%，及格线 10%；谷歌云多收进来 $155.5 亿，亚马逊 AWS $129.8 亿；云收入涨 103%，花钱涨 114%">${s}</svg>`}).observe(E);
 }
 // 三个勾选：只存在读者自己的浏览器里
