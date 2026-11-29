@@ -229,7 +229,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <div>
       <h3>要留心的地方：钱都拿去盖机房了</h3>
       <div class="panel" style="margin-top:12px"><div class="fig" id="spend" style="min-height:300px"></div>
-      <p class="tiny" style="margin:4px 0 0">过去 12 个月。收进来的减去花掉的，就是真正剩下的现金（自由现金流）。</p></div>
+      <p class="tiny" style="margin:4px 0 0">过去 12 个月。顶上那一薄层，就是真正剩下的现金（自由现金流）。</p></div>
     </div>
   </div>
   <p style="margin-top:18px">做生意收进来的现金，几乎都花在了 AI 数据中心上，剩下的 $197 亿，跟 $3.38 万亿的市值比非常少。这些投入以后能不能变成更多利润，就是这杯价格里装着的期待。</p>
@@ -337,16 +337,20 @@ coins('coinGg',5.0);coins('coinSp',5.8);
   }).observe(G);
 }
 
-// 过去 12 个月：收进来的现金、花在机器机房上的、剩下的
+// 过去 12 个月：一整杯 = 收进来的现金，底层 = 花在机器机房上，顶层 = 剩下的
 {
-  const E=document.getElementById('spend'),D=[['收进来的现金',1795,'var(--sugar2)'],['花在机器机房上',1598,'var(--rose2)'],['剩下的现金',197,'var(--sugar)']];
+  const E=document.getElementById('spend');
   new ResizeObserver(()=>{
-    const W=E.clientWidth,H=E.clientHeight,ml=6,cw=(W-12)/3,base=H-30,sc=(base-50)/1795,bw=Math.min(64,cw*.55),n=W<420;
-    let s='';
-    D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,y=base-h,tp=bw*.07,sh=cupD(x,x+bw,y,x+tp,x+bw-tp,base,Math.min(8,bw*.16,h/2));
-      s+=`<path d="${sh}" fill="${d[2]}"/>${rim(x,x+bw,y,3)}<text x="${c}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${n?11.5:13}" font-weight="800" fill="var(--ink)">$${d[1].toLocaleString()} 亿</text><text x="${c}" y="${H-8}" text-anchor="middle" font-size="${n?11.5:13.5}" font-weight="700" fill="var(--ink)">${d[0]}</text>`});
-    s+=`<line x1="${ml}" x2="${W-6}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
-    E.innerHTML=`<svg role="img" aria-label="过去 12 个月收进来的现金 $1,795 亿，花在机器机房上 $1,598 亿，剩下 $197 亿">${s}</svg>`;
+    const W=E.clientWidth,H=E.clientHeight,n=W<420,bw=Math.min(120,W*.34),x=n?12:Math.max(16,W*.12),top=34,base=H-14,ch=base-top;
+    const tot=1795,sp=1598,hs=ch*sp/tot,yS=base-hs,tp=bw*.07,sh=cupD(x,x+bw,top,x+tp,x+bw-tp,base,Math.min(10,bw*.12));
+    const lx=x+bw+18,fs=n?12:13.5,fb=n?14:16;
+    const lab=(y,v,t,c)=>`<line x1="${x+bw+4}" x2="${lx-6}" y1="${y-7}" y2="${y-7}" stroke="var(--ink2)"/><text x="${lx}" y="${y-2}" font-size="${fb}" font-weight="800" fill="${c||'var(--ink)'}">$${v} 亿</text><text x="${lx}" y="${y+16}" font-size="${fs}" fill="var(--ink2)">${t}</text>`;
+    let s=`<clipPath id="spc"><path d="${sh}"/></clipPath><g clip-path="url(#spc)"><rect class="lay" x="${x-2}" y="${yS}" width="${bw+4}" height="${hs+2}" fill="var(--rose2)"/><rect class="lay" style="animation-delay:.25s" x="${x-2}" y="${top}" width="${bw+4}" height="${yS-top}" fill="var(--sugar)"/></g>`;
+    s+=`<path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}`;
+    s+=`<text x="${x}" y="${top-12}" font-size="${fb}" font-weight="800" fill="var(--ink)">$1,795 亿<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> 收进来的现金</tspan></text>`;
+    s+=lab((top+yS)/2+4,197,'剩下的现金')+lab(yS+hs/2,'1,598','花在机器机房上');
+    s+=`<text x="${x+bw/2}" y="${H}" text-anchor="middle" font-size="${fs}" fill="var(--ink2)"></text>`;
+    E.innerHTML=`<svg role="img" aria-label="一杯 = 过去 12 个月收进来的现金 $1,795 亿：底层 $1,598 亿花在机器机房上，顶上一薄层 $197 亿是剩下的现金">${s}</svg>`;
   }).observe(E);
 }
 }
