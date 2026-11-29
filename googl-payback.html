@@ -136,6 +136,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <div class="straws" id="heroStraws"></div>
   <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlGg);border-radius:50%"></i>谷歌</span><span><i style="background:var(--pearlGg);opacity:.4;border-radius:50%"></i>谷歌，账面数字</span><span>一颗<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="珍珠"></i>= 1 年</span></div>
   <p class="tiny" style="text-align:center;margin:8px auto 0">谷歌按 2026 年 11 月 27 日收盘价 $274.96 算；美股大盘指标普 500，用的是 11 月 20 日的数据。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
+  <details class="tiny pekind" style="max-width:640px;margin:10px auto 0;text-align:left"><summary style="cursor:pointer;text-align:center">软件上的「静态」「滚动」「动态」市盈率，跟这里的哪个对得上？</summary><ul style="margin:8px 0 0;padding-left:18px"><li><b>静态市盈率</b>：用上一个完整财年的净赚。</li><li><b>滚动市盈率（TTM）</b>：用最近 12 个月的净赚，大多数软件默认显示这个。本页「过去 12 个月」就是它。</li><li><b>动态市盈率</b>：用预计的净赚。有的软件用分析师对明年的预估，有的把今年已公布的几个季度折成一整年，所以不同软件的数可能不一样。本页「按明年预估」用的是分析师对明年的预估（英文叫 forward P/E，也叫预测市盈率）。</li></ul></details>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -282,7 +283,7 @@ const makeStraws=(HS,SR,MAX)=>{
 };
 makeStraws(document.getElementById('heroStraws'),[
   {y:17.1,who:'美股大盘',how:'标普 500，按明年预估',t:'sp',v:'17'},
-  {y:20,who:'谷歌',how:'按明年预估',t:'gg',v:'20'},
+  {y:20,who:'谷歌',how:'按明年预估（预测市盈率）',t:'gg',v:'20'},
   {y:14.3,who:'谷歌，账面数字',how:'按过去 12 个月，含股票涨价',t:'hy',v:'14'}],24);
 const CMP=[
   {y:11,who:'不增长的公司',how:'尺子：约 10 到 12.5 年',t:'ru',v:'11'},

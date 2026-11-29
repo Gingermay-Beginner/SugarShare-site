@@ -118,6 +118,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <div class="straws" id="heroStraws"></div>
   <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlNv);border-radius:50%"></i>英伟达</span><span>一颗<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="珍珠"></i>= 1 年</span></div>
   <p class="tiny" style="text-align:center;margin:8px auto 0">英伟达按 2026 年 11 月 25 日收盘价 $149.30 算；美股大盘指标普 500，用的是 11 月 20 日的数据。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
+  <details class="tiny pekind" style="max-width:640px;margin:10px auto 0;text-align:left"><summary style="cursor:pointer;text-align:center">软件上的「静态」「滚动」「动态」市盈率，跟这里的哪个对得上？</summary><ul style="margin:8px 0 0;padding-left:18px"><li><b>静态市盈率</b>：用上一个完整财年的净赚。</li><li><b>滚动市盈率（TTM）</b>：用最近 12 个月的净赚，大多数软件默认显示这个。本页「过去 12 个月」就是它。</li><li><b>动态市盈率</b>：用预计的净赚。有的软件用分析师对明年的预估，有的把今年已公布的几个季度折成一整年，所以不同软件的数可能不一样。本页「按明年预估」用的是分析师对明年的预估（英文叫 forward P/E，也叫预测市盈率）。</li></ul></details>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -285,7 +286,7 @@ const cup=(years,o={})=>{
   ${ticks}</svg>`;
 };
 const card=(y,who,how,tone,shown,maxY)=>`<div class="cupcard">${cup(y,{tone,anim:true,label:who,maxY})}<div class="yr" style="color:${tone==='sp'?'var(--ink)':'var(--roseInk)'}">${shown}<small> 年</small></div><div class="who">${who}</div><div class="how">${how}</div></div>`;
-const SR=[{y:22.9,who:'美股大盘',how:'标普 500，按过去 12 个月',t:'sp',v:'23'},{y:16,who:'英伟达',how:'按过去 12 个月',t:'nv',v:'16'}];
+const SR=[{y:22.9,who:'美股大盘',how:'标普 500，按过去 12 个月',t:'sp',v:'23'},{y:16,who:'英伟达',how:'按过去 12 个月（滚动市盈率 TTM）',t:'nv',v:'16'}];
 const makeStraws=(HS,SR,MAX)=>{
 HS.innerHTML=SR.map((r,i)=>`<div class="srow"><div class="slab"><b>${r.who}</b><span>${r.how}</span></div><div class="sfig" data-i="${i}"></div><div class="sval ${r.t}">${r.v}<small> 年</small></div></div>`).join('')+'<div class="srow"><div class="slab"></div><div class="sfig axis"></div><div></div></div>';
 const drawHS=()=>{

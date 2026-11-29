@@ -140,6 +140,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <div class="straws" id="heroStraws"></div>
   <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>US market</span><span><i style="background:var(--pearlMt);border-radius:50%"></i>Meta</span><span><i style="background:var(--pearlMt);opacity:.4;border-radius:50%"></i>Meta, last 12 months</span><span>One<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="pearl"></i>= 1 year</span></div>
   <p class="tiny" style="text-align:center;margin:8px auto 0">Meta uses its closing price of $628.96 on Nov 27, 2026. The US market means the S&P 500, using data from Nov 20. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
+  <details class="tiny pekind" style="max-width:640px;margin:10px auto 0;text-align:left"><summary style="cursor:pointer;text-align:center">Which P/E in your stock app matches the ones here?</summary><ul style="margin:8px 0 0;padding-left:18px"><li><b>Trailing (TTM) P/E</b>: uses earnings over the last 12 months. Most apps show this by default. “Last 12 months” on this page is this one.</li><li><b>Forward P/E</b>: uses analysts’ forecast of next year’s earnings. “Next year’s forecast” on this page is this one.</li><li>Some apps, especially Chinese ones, also show a “static” P/E (last full fiscal year) and a “dynamic” P/E (often this year’s reported quarters scaled up to a full year), so their numbers can differ.</li></ul></details>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -278,7 +279,7 @@ const makeStraws=(HS,SR,MAX)=>{
 };
 makeStraws(document.getElementById('heroStraws'),[
   {y:17.1,who:'US market',how:'S&P 500, next year’s forecast',t:'sp',v:'17'},
-  {y:19.35,who:'Meta',how:'Next year’s forecast',t:'mt',v:'19'},
+  {y:19.35,who:'Meta',how:'Next year’s forecast (forward P/E)',t:'mt',v:'19'},
   {y:21.45,who:'Meta, last 12 months',how:'The figure stock apps show',t:'hy',v:'21'}],25);
 const CMP=[
   {y:11,who:'No-growth company',how:'Yardstick: about 10 to 12.5 years',t:'ru',v:'11'},
