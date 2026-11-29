@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../meta-check.html"><link rel="alternate" hreflang="en" href="./meta-check.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>Meta · Checking the bets</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;500;600&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}.iwrap{position:relative}.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}.ipop li b{font-weight:700}
+
+html{scroll-behavior:smooth}
+/* VOICE everyday learning, calm and premium (SugarShare brand)
+   IDEA what today’s price assumes: three bets, each shown with cups
+   PICTURE three cups side by side filling layer by layer; every later section has its own drawing
+   COLOUR warm paper ground, cocoa ink, caramel sugar, lavender for Google, mist blue for market
+   TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
+   LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 Manrope,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:Newsreader,"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:Manrope,"Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:Manrope,'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:2px;background:var(--surface2);--c:var(--pearlNv)}
+.coins.sp i{--c:var(--pearlSp)}
+.coins i.on{background:var(--c)}
+.coins i.half{background:linear-gradient(90deg,var(--c) var(--f),var(--surface2) var(--f))}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:Manrope,"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:Newsreader,"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>
+:root{--pearlGg:light-dark(#9C7F68,#B8997F);--gg:light-dark(#B89C84,#9C8270);--gg2:light-dark(#DCCBBE,#7A6656);--ggInk:light-dark(#6E5442,#E3CDBB);--inv:light-dark(#C3B6DE,#62577F)}
+.sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
+.lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
+.lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--ink2)}
+.coins.gg i{--c:var(--pearlGg)}
+.snav li.off a,.snav li.off span{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#A79B8F,#7D746B)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,4vw,48px);max-width:560px;margin:24px auto 0;align-items:end;text-align:center}
+.need svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.need b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,4vw,32px);font-weight:800;line-height:1.2}
+.need span{font-size:13.5px;color:var(--ink2);line-height:1.4;display:block}
+.bet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.bet .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:20px;color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.two>div{border-radius:14px;padding:14px 16px;background:var(--surface2)}
+.two h4{margin:0 0 6px;font-size:15px}
+.two p{font-size:14px;margin:0}
+.bv{grid-column:2;display:flex;gap:12px;align-items:center;margin-top:4px}.bv svg{flex:none}.bv .tiny{margin:0}
+.believe{display:grid;gap:10px;margin-top:14px}
+.believe>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.believe i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:Manrope;font-weight:800;font-size:14px}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}.stat span{font-size:13.5px;color:var(--ink2)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.ladder{display:grid;gap:0}
+.ladder>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.ladder>div:first-child{border-top:0}
+.ladder .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:17px;color:var(--ink)}
+.ladder b{display:block}
+.ladder span{font-size:14px;color:var(--ink2)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.how>div{background:var(--surface2);border-radius:14px;padding:12px 14px;font-size:14px}
+.how b{display:block;font-size:13px;color:var(--ink2);font-weight:700;margin-bottom:2px}
+.vote{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.vote>span{font-weight:700;margin-right:4px}@media(max-width:460px){.vote>span{flex-basis:100%}}
+.vote button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+.vote button:hover,.vote button:focus-visible{border-color:var(--accent);outline:none}
+.vote button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.bet{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.bet .bn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:20px;color:var(--ink)}
+#tally{font-size:17px;margin:0}
+@media(max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>:root{--nv:light-dark(#B89C84,#9C8270);--nv2:light-dark(#DCCBBE,#7A6656);--nvInk:light-dark(#6E5442,#E3CDBB)}h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-.005em}
+</style>
+<style>:root{--nv:light-dark(#B89C84,#9C8270);--nv2:light-dark(#DCCBBE,#7A6656);--nvInk:light-dark(#6E5442,#E3CDBB);--mt:light-dark(#B89C84,#9C8270);--mt2:light-dark(#DCCBBE,#7A6656);--mtInk:light-dark(#6E5442,#E3CDBB);--pearlPeer:light-dark(#8F98A3,#7A828C);--blueLn:light-dark(#5E7183,#A9BBCB);--evenLn:light-dark(#86699E,#C3B1DA)}
+.how.four{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:820px){.how.four{grid-template-columns:minmax(0,1fr)}}
+.key i.ln{height:3px;vertical-align:3px;border-radius:2px}</style>
+<header class="tbar"><div><a id="tbBack" href="./meta-bet.html" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>Meta · Checking the bets</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+
+<section class="band hero"><div class="wrap">
+  <p class="lead" style="margin:0 0 10px"><a href="./meta-bet.html" style="color:var(--accent)">What the price bets on</a> found that Meta's price rests on two things: whether ads can keep growing fast, and whether the money poured into AI comes back. Other things, like Reality Labs losing a bit less, turn out to be small. They're <a href="#small" style="color:var(--accent)">further down</a>.</p>
+  <h1>Two bets, one number each quarter</h1>
+  <p class="lead">Whether they come true is not something Boba Shares answers for you. This page breaks each bet down to one number that is published every quarter and that anyone can look up, then shows where to find it and what to compare it with. You tick: on track, off track, or can't tell. "Can't tell" is an answer too.</p>
+  <div class="panel" style="margin-top:22px"><div class="fig" id="hero" style="min-height:300px"></div></div>
+  <p class="tiny iwrap" style="text-align:center;margin:10px auto 0">Meta: July to September 2026 (published October 21). Price: close on November 27, 2026. Where the 10% comes from<button type="button" class="ib" aria-expanded="false" aria-controls="why10a" aria-label="Where the 10% comes from"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.15" fill="currentColor"/><path d="M10 9v5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See sources ↓</a><span class="ipop" id="why10a" hidden style="text-align:left">Today's price (at the same 9% yearly return as on What the price bets on) needs Meta's yearly profit to grow from the analysts’ forecast of about $83B for next year to about $145B, roughly 75% more. If Meta keeps the same share of every $100 it sells, revenue has to grow about 75% too. Assume it gets there in 6 years and that is about 10% a year: 10% a year for 6 years is about 1.77 times. The 6 years is an assumption: in 4 years it would take about 15% a year, in 8 years about 7%.</span></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Where evidence comes from, most reliable first</h2>
+  <div class="panel ladder">
+    <div><div class="n" style="background:var(--mt)">1</div><div><b>The company's own quarterly numbers, and whether it does what it says</b><span>Figures in earnings reports are audited and carry legal responsibility, so they are the most reliable. Every quarter Meta forecasts next quarter's revenue and updates how much it plans to spend on data centres this year, so you can check it a quarter later.</span></div></div>
+    <div><div class="n" style="background:var(--sugar)">2</div><div><b>Peers' numbers</b><span>Google Search and Amazon's ads compete with Meta for the same advertisers. Microsoft and Google are also spending heavily on AI data centres. They all report every quarter, so you can compare who grows faster and who spends more.</span></div></div>
+    <div><div class="n" style="background:var(--surface2)">3</div><div><b>Signals you can see around you</b><span>How much time you and the people around you spend on Instagram and Facebook, and how many ads you see. News about how many people use Meta's AI assistant. Scattered, so treat them as small signals.</span></div></div>
+    <div><div class="n" style="background:var(--surface2);color:var(--ink2)">4</div><div><b>Analysts' expectations, for reference only</b><span>"Missed expectations" means it fell short of analysts' guesses, not that the company got worse. Worth a look, but don't use it as the bar.</span></div></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="bet"><div class="bn" style="background:var(--sugar)">1</div><div>
+    <h2 id="ads" style="scroll-margin-top:72px">Ads: how much Meta's revenue grew against the same quarter last year</h2>
+    <p class="iwrap">Almost all of Meta's revenue is ads ($63.1B of the $64.6B from July to September), so revenue growth is ad growth. Every quarter this year grew more than 25%, but since the 33% of January to March, each quarter has been a little slower. As long as growth stays above 10%<button type="button" class="ib" aria-expanded="false" aria-controls="why10b" aria-label="Where the 10% comes from"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.15" fill="currentColor"/><path d="M10 9v5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>, ads are heading where the price needs them. Below 10%, the price stops adding up.<span class="ipop" id="why10b" hidden>The price needs Meta's yearly profit to grow from about $83B to about $145B, roughly 75% more. With the same share of every $100 kept, revenue has to grow about 75% too; over an assumed 6 years that is about 10% a year. In 4 years it would take about 15% a year, in 8 years about 7%.</span></p>
+  </div></div>
+  <div class="panel"><div class="fig" id="c1" style="min-height:300px"></div>
+    <div class="key"><span><i style="background:var(--mt)"></i>Meta's revenue growth on the same quarter last year</span><span><i style="background:var(--pearlPeer)"></i>Peers, same quarter</span><span><i class="ln" style="background:var(--roseInk)"></i>Implied by the price: revenue has to grow at least about 10% a year</span><span><i class="ln" style="background:var(--blueLn)"></i>Meta's own average over the past two years: 22%</span></div></div>
+  <div class="how">
+    <div><b>Where to find it</b>The first line of Meta's quarterly earnings release, "Revenue", with the growth on the same quarter last year written right after it (there's an "Advertising" line underneath too).</div>
+    <div><b>Did they do what they said</b>Meta forecasts next quarter's revenue every quarter. This year: January to March forecast $53.5B to $56.5B, actual $56.3B; April to June forecast $58B to $61B, actual $60.8B; July to September forecast $61B to $64B, actual $64.6B, above the range. October to December is forecast at $73B to $76B. Landing in that range or above means they did what they said.</div>
+    <div><b>Signals around you</b>Meta says from July to September ad impressions grew 10% and the average price per ad rose 14%. Advertisers paying more is a good sign. But daily users grew only 3%, so from here growth has to come mostly from better-targeted, pricier ads.</div>
+  </div>
+  <div class="vote" data-k="a"><span>Latest quarter, you think:</span><button type="button" data-v="y">On track</button><button type="button" data-v="n">Off track</button><button type="button" data-v="q">Can't tell</button></div>
+  <h3 style="margin-top:22px">Common yardsticks, different readings</h3>
+  <div class="how four" style="margin-top:8px">
+    <div><b>Against the price: about 10%</b>The price needs revenue about 75% higher than now; over an assumed 6 years that is about 10% a year. July to September grew 26%: <strong>on track</strong>.</div>
+    <div><b>Against the past: about 22%</b>Revenue grew about 22% in both 2024 and 2025. July to September grew 26%: <strong>above average</strong>.</div>
+    <div><b>Against peers: ahead</b>In the same quarter Google Search revenue grew 12% and Amazon's ads 12%. Meta grew 26%: <strong>more than twice as fast</strong>.</div>
+    <div><b>Direction only: slowing</b>33%, 28%, 26%, and 22% to 27% forecast for October to December. Still far above 10%, but once it drops under 22%, it's slower than its own normal.</div>
+  </div>
+  <p class="tiny" style="margin-top:10px">Using revenue growth for profit growth is a simplification: it assumes Meta keeps the same share of every $100. Amazon's ad growth is at constant currency and looks low for July to September because its big sale moved to April to June. The 6 years is an assumption.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="bet"><div class="bn" style="background:var(--mt)">2</div><div>
+    <h2 id="capex" style="scroll-margin-top:72px">Spending: of every $100 of cash coming in, how much goes into data centres</h2>
+    <p>The price doesn't care how much Meta spends. It cares how much more Meta earns once the spending is done. From July to September, for every $100 of cash coming in, Meta spent $106 on machines and AI data centres, the first time it spent more than it took in. The gap came from borrowing and cash on hand: long-term debt went from $58.7B at the end of last year to $80.9B. In the same quarter revenue grew 26% but operating profit fell 37% (including a one-off $9.89B legal settlement charge). If this number drops back under $100 while revenue in the first bet keeps growing above 10%, the money is coming back. If it stays above $100 while revenue slows, be careful.</p>
+  </div></div>
+  <div class="panel"><div class="fig" id="c2" style="min-height:300px"></div>
+    <div class="key"><span><i style="background:var(--mt)"></i>Of every $100 of cash Meta takes in, how much goes on machines and data centres</span><span><i style="background:var(--pearlPeer)"></i>Peers, July to September 2026</span><span><i class="ln" style="background:var(--evenLn)"></i>Spending equals cash coming in: $100</span><span><i class="ln" style="background:var(--blueLn)"></i>Meta's own average over the past two years: $53</span></div></div>
+  <div class="how">
+    <div><b>Where to find it</b>Both numbers are near the top of Meta's quarterly release: "Cash flow from operating activities" is cash coming in, and "Capital expenditures, including principal payments on finance leases" is the spending on machines and data centres. Divide the second by the first.</div>
+    <div><b>Did they do what they said</b>Meta's plan for this year started at $115B to $135B, moved to $125B to $145B in April, $130B to $145B in July and $135B to $145B in October, each time a little higher. It spent $85.8B in the first three quarters, so $49.2B to $59.2B from October to December lands in the range. For next year it has only said it will "continue investing aggressively", with no number yet.</div>
+    <div><b>Signals around you</b>News of Meta announcing new data centres or new debt means it's still adding. Its AI assistant Muse launched in August and has passed 10 million sign-ups in the US and Canada. When it starts charging, and how much, is a sign of the money coming back.</div>
+  </div>
+  <div class="vote" data-k="m"><span>Latest quarter, you think:</span><button type="button" data-v="y">On track</button><button type="button" data-v="n">Off track</button><button type="button" data-v="q">Can't tell</button></div>
+  <h3 style="margin-top:22px">Common yardsticks</h3>
+  <div class="how four" style="margin-top:8px">
+    <div><b>Against the price: see bet 1</b>There's no separate number implied by the price here. The spending has to turn into the ad revenue in the first bet, so only when the first bet is on track is the money coming back.</div>
+    <div><b>Against the past: about $53</b>Of every $100 coming in, Meta spent $43 in 2024 and $62 in 2025, about $53 on average. July to September was $106: <strong>twice the average</strong>.</div>
+    <div><b>Against peers: in the middle</b>In the same quarter Microsoft spent $68 of every $100 and Google $122. Meta's $106: <strong>heavier than Microsoft, lighter than Google</strong>.</div>
+    <div><b>Direction only: still rising</b>$61, $62, $98, $106, higher every quarter. When it starts to fall while revenue doesn't slow, that's a sign of things turning.</div>
+  </div>
+  <p class="tiny" style="margin-top:10px">Microsoft: $39.4B spent on machines and data centres from July to September 2026, divided by about $58B of cash coming in over the same period. Google: $51.4B divided by $42.3B. Companies count "spending on machines and data centres" slightly differently (Meta includes leased data centres), so read it as rough.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2 id="small" style="scroll-margin-top:72px">Everything else barely moves the price</h2>
+  <p>The third thing people often mention is Reality Labs losing a bit less. Meta expects it to lose $18B to $19B this year and about $15B next year, about $3.5B less. That sounds like a lot, but the profit the price needs is still about $62B short, and this covers only about 6% of it (before tax, even less after).</p>
+  <div class="panel"><div class="fig" id="c3" style="min-height:240px"></div></div>
+  <p style="margin-top:14px">The lawsuits are the same story: the $25B a New Mexico judge ordered Meta to pay in October is one-off money, about 1.6% of the $1.61T market value. So Meta's price is mostly a bet on the two things above. Everything else added together barely moves it.</p>
+  <p class="small muted">If you want to keep an eye on Reality Labs anyway: the operating loss on the "Reality Labs" line of Meta's release. It lost $12.8B in the first three quarters, so $5.2B to $6.2B from October to December lands inside the full-year forecast.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Your quarter</h2>
+  <div class="panel"><p id="tally"></p>
+  <p class="small" style="margin:8px 0 0">If both are on track, today's price makes sense. If one is off track, the other has to do better to make up for it. A bet you ticked "can't tell" is the one to look at a little more next quarter. Meta usually reports about a month after each quarter ends: late January, late April, late July and late October.</p></div>
+  <h3 id="extra" style="margin-top:22px;scroll-margin-top:72px">Beyond the two bets, worth watching</h3>
+  <div class="how" style="margin-top:8px;grid-template-columns:minmax(0,1fr)">
+    <div><b>The shopkeeper: not a number</b>Mark Zuckerberg holds most of Meta's voting power, so how much it spends is largely his call. There's no quarterly number for that. The closest are the two "did they do what they said" checks above: whether the revenue forecasts are met, and whether the spending plan keeps getting raised.</div>
+  </div>
+  <p class="small" style="margin-top:14px;color:var(--ink2)">For where this method comes from, see the card "<a href="./track.html" style="color:var(--accent)">Tracking a company: numbers you can check each quarter, three yardsticks</a>". This page doesn't predict whether the bets come true or say whether to buy or sell, and it isn't investment advice. Your ticks are stored only in your own browser.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="text-align:center">
+  <a href="./meta-bet.html" style="display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">← Back to what the price bets on</a>
+</div></section>
+
+<section class="band alt"><div class="wrap foot">
+  <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">Sources</h3>
+  <ul>
+    <li>Meta July to September 2026: revenue $64.6B (up 26%), advertising $63.1B, operating profit down 37%, legal charge $9.89B, operating cash flow $32.79B, spending on machines and data centres $34.91B, ad impressions up 10%, price per ad up 14%, daily users up 3%, October to December revenue forecast $73B to $76B, full-year spending plan $135B to $145B, Reality Labs losses of $18B to $19B this year and about $15B next year, "continue investing aggressively" next year: <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx">Meta third quarter 2026 results, October 21, 2026</a></li>
+    <li>January to March revenue $56.3B (up 33%) and the April to June forecast, spending plan raised to $125B to $145B (from $115B to $135B): <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-First-Quarter-2026-Results/default.aspx">Meta first quarter 2026 results, April 29</a>; April to June revenue $60.8B (up 28%), operating cash flow $31.86B, spending $31.08B, the July to September forecast, plan narrowed to $130B to $145B: <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Second-Quarter-2026-Results/default.aspx">second quarter results, July 29</a></li>
+    <li>2025 revenue $201.0B (up 22%), operating cash flow $115.8B, spending on machines and data centres $72.2B; 2024 revenue growth 22%, operating cash flow $91.3B, spending $39.2B; the January to March forecast: <a href="https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/default.aspx">Meta fourth quarter and full year 2025 results, January 28, 2026</a></li>
+    <li>October to December 2025 revenue growth of 24%, that quarter's cash in and spending, long-term debt, Reality Labs losses for the first three quarters, Muse passing 10 million sign-ups, the $25B New Mexico verdict, the $145B the price needs and the analysts' $83B: see the sources at the bottom of <a href="./meta-bet.html">What the price bets on</a></li>
+    <li>Google July to September: Search revenue up 12%, operating cash flow $42.3B, spending on machines and data centres $51.4B: see the sources on <a href="./googl-check.html">Google · Checking the bets</a> and <a href="./googl-bet.html">Google · What the price bets on</a>. Amazon July to September ads up 12% at constant currency: see <a href="./amzn-bet.html">Amazon · What the price bets on</a>. Microsoft July to September operating cash flow about $58B and spending $39.4B: see <a href="./msft-bet.html">Microsoft · What the price bets on</a></li>
+  </ul>
+  <p><b>Where the yardsticks come from</b>: these are common ways to compare, not an agreed standard. Comparing against the price is "reverse DCF": working back from today's share price to the growth the market assumes. Alfred Rappaport and Michael Mauboussin's <i>Expectations Investing</i> is about exactly this. Comparing against the company's own past is the most basic thing analysts do. Comparing against peers shows who runs the same business better. Direction only looks at whether things are getting better or worse, not the level.</p>
+  <p>Growth rates, spending per $100, two-year averages and the October to December figures are simplified calculations from the numbers above; the 10% assumes 6 years; about 6% is $3.5B ÷ $62B. This page is for learning only and is not investment advice.</p>
+</div></section>
+
+<script>
+{
+const P={
+"hg":[["Ads","Revenue growth",26,10,"↑26%","10%","On track"],["Spending","Spent per $100 of cash in",106,53,"$106","$53","Twice the average"]],
+"hn":[["Meta","Price needs"],["Meta","2-year\naverage"]],
+"ha":"The two bets, latest quarter: Meta revenue up 26%, the price needs about 10%; of every $100 of cash coming in, $106 went into data centres, against a two-year average of about $53",
+"c1":[{"v":12,"top":"↑12%","name":"Google Search","sn":"GOOG","sub":"2026 Q3","ss":"Search","peer":1},{"v":12,"top":"↑12%","name":"Amazon ads","sn":"AMZN","sub":"2026 Q3","ss":"ads","peer":1},
+ {"v":24,"top":"↑24%","name":"2025 Q4","sn":"25Q4","wide":1,"sub":""},{"v":33,"top":"↑33%","name":"2026 Q1","sn":"Q1","sub":""},{"v":28,"top":"↑28%","name":"2026 Q2","sn":"Q2","sub":""},{"v":26,"top":"↑26%","name":"2026 Q3","sn":"Q3","sub":""},{"v":24.5,"top":"22–27%","tn":"22–27","name":"2026 Q4","sn":"Q4","sub":"Meta forecast","ss":"forecast","op":0.55}],
+"l1":[["Implied by the price 10%",10,"var(--roseInk)","10%"],["2-year average 22%",22,"var(--blueLn)","22%"]],
+"a1":"Meta's revenue growth on the same quarter last year: 24% in Q4 2025, 33% in Q1 2026, 28% in Q2, 26% in Q3, and 22% to 27% forecast for Q4; in the same quarter Google Search grew 12% and Amazon's ads 12%; the price implies about 10% a year and Meta's two-year average is about 22%",
+"c2":[{"v":68,"top":"$68","name":"Microsoft","sn":"MSFT","sub":"Jul–Sep","ss":"","peer":1},{"v":122,"top":"$122","name":"Google","sn":"GOOG","sub":"Jul–Sep","ss":"","peer":1},
+ {"v":61,"top":"$61","name":"2025 Q4","sn":"25Q4","wide":1,"sub":""},{"v":62,"top":"$62","name":"2026 Q1","sn":"Q1","sub":""},{"v":98,"top":"$98","name":"2026 Q2","sn":"Q2","sub":""},{"v":106,"top":"$106","name":"2026 Q3","sn":"Q3","sub":""}],
+"l2":[["Spending = cash in\n$100",100,"var(--evenLn)","$100"],["2-year average $53",53,"var(--blueLn)","$53"]],
+"a2":"Of every $100 of cash Meta takes in, how much goes on machines and data centres: $61 in Q4 2025, $62 in Q1 2026, $98 in Q2, $106 in Q3; Microsoft $68 and Google $122 in the same quarter; Meta's two-year average about $53",
+"c3":[{"v":35,"top":"$3.5B","name":"Reality Labs","sn":"RL","sub":"smaller loss next year","ss":"less loss","fill":"var(--mt)"},{"v":620,"top":"$62B","name":"Profit the price needs","sn":"Still short","sub":"still short, every year","ss":"per year","fill":"var(--mt2)"}],
+"a3":"Reality Labs is expected to lose about $3.5B less next year; the profit the price needs is still about $62B short",
+"names":{"a":"ads","m":"spending"},"t0":"Tick one answer for each bet above and they add up here.","lang":"en"};
+const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
+  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
+const rim=(x0,x1,y,w)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)" stroke-width="${w||3}" stroke-linecap="round"/>`;
+// 一排同一比例的杯子 + 几条参考线：同行（peer）在左、灰蓝实心；Meta 在右、可可色；浅色 = 公司预告。每条参考线一个颜色，线尾数字跟着线的颜色
+const lines=(id,D0,L,aria)=>{const E=document.getElementById(id);new ResizeObserver(()=>{
+  const W=E.clientWidth,n=W<460,D=n?D0.filter(d=>!d.wide):D0,H=E.clientHeight,mr=n?38:Math.min(170,W*.2),ml=4,np=D.filter(d=>d.peer).length,gapN=np?.5:0,cw=(W-ml-mr)/(D.length+gapN),bw=Math.min(66,cw*.56),base=H-(n?64:48),max=Math.max(...D.map(d=>d.v),...L.map(l=>l[1]))*1.08,sc=(base-34)/max;
+  let s=`<line x1="${ml}" x2="${W-mr+6}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+  D.forEach((d,i)=>{const c=ml+(i+(i>=np?gapN:0)+.5)*cw,x=c-bw/2,h=d.v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,h/2)),op=d.op||1,f=d.fill||(d.peer?'var(--pearlPeer)':'var(--mt)');
+    s+=`<path d="${sh}" fill="${f}" opacity="${op}"/><g opacity="${op<1?.5:1}">${rim(x,x+bw,y,n?2.2:3)}</g><text x="${c}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="${n?10.5:14.5}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">${n?(d.tn||d.top).replace('↑',''):d.top}</text>`;
+    s+=`<text x="${c}" y="${base+18}" text-anchor="middle" font-size="${n?(cw<38?9.5:10.5):13}" font-weight="700" fill="var(--ink)">${n&&d.sn?d.sn:d.name}</text><text x="${c}" y="${base+34}" text-anchor="middle" font-size="${n?10:12}" fill="var(--ink2)">${n&&d.ss!==undefined?d.ss:(d.sub||'')}</text>`});
+  L.forEach(([lab,v,col,short])=>{const y=base-v*sc;s+=`<line x1="${ml}" x2="${W-mr+6}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="2"/>`;
+    const t=n?short:lab;String(t).split('\n').forEach((tl,j,a)=>{s+=`<text x="${W-mr+11}" y="${(y+4-(a.length-1)*7+j*14).toFixed(1)}" font-size="${n?11:12.5}" font-weight="700" fill="${col}">${tl}</text>`})});
+  E.innerHTML=`<svg role="img" aria-label="${aria}">${s}</svg>`}).observe(E)};
+// 首屏：每件事两杯并排，拿来比的在左（灰蓝），Meta 在右（可可色）
+const pairs=(id,G,L,aria)=>{const E=document.getElementById(id);new ResizeObserver(()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,cw=(W-8)/G.length,bw=Math.min(54,cw*.22),gp=Math.max(10,Math.min(110,cw*.36)-bw),base=H-(n?92:78);let s=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    G.forEach((g,i)=>{const c=4+i*cw+cw/2,max=Math.max(g[2],g[3]),sc=(base-40)/max;
+      [[g[3],g[7]||'var(--mist)',c-gp/2-bw,g[5],L[i][1]],[g[2],'var(--mt)',c+gp/2,g[4],L[i][0]]].forEach(([v,f,x,t,nm])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(6,bw*.14,h/2));
+        s+=`<path d="${sh}" fill="${f}"/>${rim(x,x+bw,y,2.5)}<text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?11:13}" font-weight="800" fill="var(--ink)">${t}</text>${String(nm).split('\n').map((tl,j)=>`<text x="${x+bw/2}" y="${base+15+j*13}" text-anchor="middle" font-size="${n?10.5:12}" fill="var(--ink2)">${tl}</text>`).join('')}`});
+      s+=`<text x="${c}" y="${base+(n?50:46)}" text-anchor="middle" font-size="${n?13.5:15}" font-weight="800" fill="var(--ink)">${g[0]}</text><text x="${c}" y="${base+(n?65:62)}" text-anchor="middle" font-size="${n?10.5:12}" fill="var(--ink2)">${g[1]}</text><text x="${c}" y="${base+(n?82:78)}" text-anchor="middle" font-size="${n?12:13}" font-weight="800" fill="var(--mtInk)">${g[6]}</text>`});
+    E.innerHTML=`<svg role="img" aria-label="${aria}">${s}</svg>`}).observe(E)};
+pairs('hero',P.hg,P.hn,P.ha);
+lines('c1',P.c1,P.l1,P.a1);
+lines('c2',P.c2,P.l2,P.a2);
+lines('c3',P.c3,[],P.a3);
+// 勾选：只存在读者自己的浏览器里
+{
+  const K='sugarshare-check-meta';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+  const T=document.getElementById('tally'),names=P.names,zh=P.lang==='zh',N=Object.keys(names).length;
+  const paint=()=>{document.querySelectorAll('.vote').forEach(v=>v.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',S[v.dataset.k]===b.dataset.v)));
+    const pick=a=>Object.keys(names).filter(k=>S[k]===a).map(k=>names[k]),y=pick('y'),no=pick('n'),q=pick('q'),left=N-y.length-no.length-q.length;
+    T.innerHTML=left===N?P.t0:zh?`达标 <b>${y.length}</b> 件${y.length?'（'+y.join('、')+'）':''}，没达标 <b>${no.length}</b> 件${no.length?'（'+no.join('、')+'）':''}，看不懂 <b>${q.length}</b> 件${q.length?'（'+q.join('、')+'）':''}${left?'，还有 '+left+' 件没勾':''}。`:`On track: <b>${y.length}</b>${y.length?' ('+y.join(', ')+')':''}. Off track: <b>${no.length}</b>${no.length?' ('+no.join(', ')+')':''}. Can't tell: <b>${q.length}</b>${q.length?' ('+q.join(', ')+')':''}.${left?' '+left+' still to tick.':''}`};
+  document.querySelectorAll('.vote').forEach(v=>v.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[v.dataset.k]=S[v.dataset.k]===b.dataset.v?undefined:b.dataset.v;try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}paint()}));
+  paint();
+}
+}
+</script>
+
+<script>(()=>{const hov=matchMedia("(hover:hover)").matches,all=[];document.querySelectorAll(".ib").forEach(b=>{const p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;const o={b,p,pinned:false,set(v){p.hidden=!v;b.setAttribute("aria-expanded",v)}};all.push(o);b.addEventListener("click",e=>{e.stopPropagation();const v=!o.pinned;all.forEach(x=>{x.pinned=false;x.set(false)});o.pinned=v;o.set(v)});if(hov){b.addEventListener("mouseenter",()=>o.set(true));b.addEventListener("mouseleave",()=>{if(!o.pinned)o.set(false)})}});const close=()=>all.forEach(x=>{x.pinned=false;x.set(false)});document.addEventListener("click",e=>{if(!all.some(x=>x.p.contains(e.target)))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});})();</script>
+
