@@ -171,7 +171,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p class="lead" style="margin:0 0 10px"><a href="./googl-bet.html" style="color:var(--accent)">What the price bets on</a> found that today's price bets on three things: search, cloud and spending.</p>
   <h1>Three bets, one number each quarter</h1>
   <p class="lead">Whether they come true is not something SugarShare answers for you. This page breaks each bet down to one number that is published every quarter and that anyone can look up, then shows where to find it and what counts as on track. You tick it yourself: on track, off track, or can't tell. Can't tell is an answer too.</p>
-  <div class="panel" style="margin-top:22px"><div class="fig" id="hero" style="min-height:250px"></div></div>
+  <div class="panel" style="margin-top:22px"><div class="fig" id="hero" style="min-height:270px"></div></div>
   <p class="tiny" style="text-align:center;margin:10px auto 0">All figures are for Q3 2026 (to September 30), published by Google on October 28. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See sources ↓</a></p>
 </div></section>
 
@@ -263,18 +263,18 @@ const row=(id,D,aria)=>{const E=document.getElementById(id);new ResizeObserver((
     s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="700" fill="var(--ink)">${d.name}</text>${(n&&(d.sub||'').includes('→')?d.sub.split(' → ').map((t,j)=>(j?'→ ':'')+t):[d.sub||'']).map((t,j)=>`<text x="${c}" y="${base+35+j*15}" text-anchor="middle" font-size="${n?11:12}" fill="var(--ink2)">${t}</text>`).join('')}`;});
   E.innerHTML=`<svg role="img" aria-label="${aria}">${s}</svg>`}).observe(E)};
 const ACC='var(--ggInk)';
-row('c1',[{v:19,top:'↑19%',name:'2026 Q1',sub:'$50.70B → $60.40B',fill:'var(--gg)'},{v:17,top:'↑17%',name:'2026 Q2',sub:'$54.19B → $63.27B',fill:'var(--gg)'},{v:12,top:'↑12%',name:'2026 Q3',sub:'$56.57B → $63.35B',fill:'var(--gg)'},{v:10,top:'10%',name:'Pass line',sub:'SugarShare pick',fill:'var(--mist)'}],'Search revenue growth on the same quarter last year: Q1 19%, Q2 17%, Q3 12%; pass line 10%');
+row('c1',[{v:19,top:'↑19%',name:'2026 Q1',sub:'$50.70B → $60.40B',fill:'var(--gg)'},{v:17,top:'↑17%',name:'2026 Q2',sub:'$54.19B → $63.27B',fill:'var(--gg)'},{v:12,top:'↑12%',name:'2026 Q3',sub:'$56.57B → $63.35B',fill:'var(--gg)'},{v:10,top:'10%',name:'Pass line',sub:'set by SugarShare',fill:'var(--mist)'}],'Search revenue growth on the same quarter last year: Q1 19%, Q2 17%, Q3 12%; pass line 10%');
 row('c2',[{v:155.5,top:'$15.55B',name:'Google Cloud',sub:'↑103%',fill:'var(--gg)'},{v:129.8,top:'$12.98B',name:'Amazon AWS',sub:'↑39%',fill:'var(--mist)'},{v:107.8,top:'$10.78B',name:'Microsoft Azure',sub:'↑48%',fill:'var(--mist)'}],'Revenue added in Q3 2026 on a year earlier: Google Cloud $15.55B, Amazon AWS $12.98B, Microsoft Azure $10.78B');
 row('c3',[{v:114,top:'↑114%',name:'Data-centre spending',sub:'$23.95B → $51.36B',fill:'var(--mist)'},{v:103,top:'↑103%',name:'Cloud revenue',sub:'$15.16B → $30.71B',fill:'var(--gg)'}],'Q3 2026 on a year earlier: data-centre spending up 114%, cloud revenue up 103%');
 // hero: one number per bet beside its benchmark
 {
-  const E=document.getElementById('hero'),G=[['Search','growth',12,10,'↑12%','10%','var(--gg)','On track'],['Cloud','revenue added',155.5,129.8,'$15.55B','$12.98B','var(--gg)','Ahead'],['Spending','cloud growth',103,114,'↑103%','↑114%','var(--gg)','Just short']];
-  const L=[['latest quarter','10% pass line'],['Google Cloud','AWS, the biggest rival'],['cloud revenue','spending growth']];
-  new ResizeObserver(()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,cw=(W-8)/3,bw=Math.min(46,cw*.24),gp=Math.max(6,(n?54:68)-bw),base=H-(n?66:58);let s=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+  const E=document.getElementById('hero'),G=[['Search','growth',12,10,'↑12%','10%','var(--gg)','On track'],['Cloud','revenue added',155.5,129.8,'$15.55B','$12.98B','var(--gg)','Ahead'],['Spending','growth',103,114,'↑103%','↑114%','var(--gg)','Just short']];
+  const L=[['Google','Pass line'],['Google','AWS'],['Cloud','Spending']];
+  new ResizeObserver(()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,cw=(W-8)/3,bw=Math.min(46,cw*.24),gp=Math.max(6,(n?54:68)-bw),base=H-(n?86:76);let s=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
     G.forEach((g,i)=>{const c=4+i*cw+cw/2,max=Math.max(g[2],g[3]),sc=(base-40)/max;
-      [[g[2],g[6],1,c-gp/2-bw,g[4]],[g[3],'var(--mist)',1,c+gp/2,g[5]]].forEach(([v,f,op,x,t])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(6,bw*.14));
-        s+=`<path d="${sh}" fill="${f}" opacity="${op}"/><g opacity="${op<1?.5:1}">${rim(x,x+bw,y,2.5)}</g><text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?10.5:12.5}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">${t}</text>`});
-      s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?13.5:15}" font-weight="800" fill="var(--ink)">${g[0]}</text><text x="${c}" y="${base+36}" text-anchor="middle" font-size="${n?10.5:12}" fill="var(--ink2)">${n?g[1]:L[i][0]+' vs '+L[i][1]}</text><text x="${c}" y="${base+(n?52:53)}" text-anchor="middle" font-size="${n?12:13}" font-weight="800" fill="${ACC}">${g[7]}</text>`});
+      [[g[2],g[6],1,c-gp/2-bw,g[4],L[i][0]],[g[3],'var(--mist)',1,c+gp/2,g[5],L[i][1]]].forEach(([v,f,op,x,t,nm])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(6,bw*.14));
+        s+=`<path d="${sh}" fill="${f}" opacity="${op}"/><g opacity="${op<1?.5:1}">${rim(x,x+bw,y,2.5)}</g><text x="${x+bw/2}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="${n?10.5:12.5}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">${t}</text><text x="${x+bw/2}" y="${base+15}" text-anchor="middle" font-size="${n?10.5:12}" fill="var(--ink2)">${nm}</text>`});
+      s+=`<text x="${c}" y="${base+38}" text-anchor="middle" font-size="${n?13.5:15}" font-weight="800" fill="var(--ink)">${g[0]}${n?'':`<tspan font-size="12" font-weight="400" fill="var(--ink2)"> ${g[1]}</tspan>`}</text>${n?`<text x="${c}" y="${base+53}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${g[1]}</text>`:''}<text x="${c}" y="${base+(n?71:58)}" text-anchor="middle" font-size="${n?12:13}" font-weight="800" fill="${ACC}">${g[7]}</text>`});
     E.innerHTML=`<svg role="img" aria-label="Three bets, latest quarter: search up 12% vs a 10% pass line; Google Cloud added $15.55B vs Amazon AWS $12.98B; cloud revenue up 103% vs spending up 114%">${s}</svg>`}).observe(E);
 }
 // three ticks, stored only in the reader's browser
