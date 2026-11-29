@@ -186,10 +186,10 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   </div></div>
   <div class="panel"><div class="fig" id="cloud" style="min-height:290px"></div></div>
   <div class="grid2" style="margin-top:14px">
-    <div class="panel"><h3>利润为什么多了两倍</h3><div class="fig" id="cloudPf" style="min-height:300px"></div>
+    <div class="panel"><h3>利润为什么多了两倍</h3><div class="fig" id="cloudPf" style="min-height:330px"></div>
       <p class="tiny" style="margin:6px 0 0">三季度，交税前。收入翻了一倍，每收 $100 留下的利润又从 $23.7 变成 $36.2，两样一乘，利润从 $35.9 亿变成 $111.2 亿。</p></div>
-    <div class="panel"><h3>已经签下的订单，够做约 4 年</h3><div class="fig" id="cloudBk" style="min-height:300px"></div>
-      <p class="tiny" style="margin:6px 0 0">6 月底的数。按今年三季度一季做 $307.1 亿的速度，一年约做 $1,228 亿，这些订单要做大约 4 年。谷歌预计其中约一半两年内变成收入。</p></div>
+    <div class="panel"><h3>已经签下的订单，够做约 4 年</h3><div class="fig" id="cloudBk" style="min-height:330px"></div>
+      <p class="tiny" style="margin:6px 0 0">6 月底的数。一排 4 颗是一年，按今年三季度的速度，这些订单要做大约 4 年。谷歌预计其中约一半两年内变成收入。</p></div>
   </div>
   <p style="margin-top:14px">要补上那 $1,350 亿的差距，云得继续这样长好几年。手里的订单说明需求还在，接下来要看的是它能不能一直保持这么高的利润。</p>
 </div></section>
@@ -316,20 +316,23 @@ growth('cloud',[['2026 Q1',63,122.6,200.3],['2026 Q2',82,136.2,247.7],['2026 Q3'
     s+=`<g font-size="12" fill="var(--ink2)"><rect x="4" y="${H-12}" width="11" height="11" rx="2" fill="var(--gg)"/><text x="20" y="${H-2}">其中的利润</text><rect x="96" y="${H-12}" width="11" height="11" rx="2" fill="var(--gg)" opacity=".35"/><text x="112" y="${H-2}">花掉的成本</text></g>`;
     E.innerHTML=`<svg role="img" aria-label="云一季收入从 $151.6 亿到 $307.1 亿，其中利润从 $35.9 亿到 $111.2 亿，每 $100 留下从 $23.7 到 $36.2">${s}</svg>`});
 }
-// 云的未完成订单：一杯 $5,140 亿，按现在一季做 $307.1 亿的速度分年：每 4 季一层 = 一年
+// 云的未完成订单：一颗珍珠 = 一季的云收入 $307.1 亿；杯里约 16.7 颗，每排 4 颗 = 一年
 {
   const E=document.getElementById('cloudBk');
-  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<380,bw=Math.min(110,W*.36),top=40,base=H-14,x=Math.max(8,(W-bw-16-(n?84:96))/2),sh=cupD(x,x+bw,top,x+bw*.07,x+bw*.93,base,Math.min(10,bw*.12));
-    const tot=5140,yr=307.1*4,ly=(base-top)*yr/tot,lx=x+bw+16;
-    let g='',lab='';for(let k=0,y=base;y>top+.5;k++,y-=ly){const t=Math.max(top,y-ly),full=y-ly>=top-.5;
-      g+=`<rect class="lay" style="animation-delay:${(k*.12).toFixed(2)}s" x="${x-2}" y="${t.toFixed(1)}" width="${bw+4}" height="${(y-t-1.5).toFixed(1)}" fill="var(--gg)" opacity="${k%2?.4:.9}"/>`;
-      for(let q=1;q<4&&full;q++)g+=`<line x1="${x}" x2="${x+bw}" y1="${(y-ly*q/4).toFixed(1)}" y2="${(y-ly*q/4).toFixed(1)}" stroke="var(--surface)" stroke-width=".8" opacity=".7"/>`;
-      if(full)lab+=`<text x="${lx}" y="${((y+t)/2+5).toFixed(1)}" font-size="${n?12.5:13.5}" font-weight="700" fill="var(--ink)">第 ${k+1} 年</text>`;
-      else lab+=`<text x="${lx}" y="${((y+t)/2+4).toFixed(1)}" font-size="${n?11:12}" fill="var(--ink2)">再多一点</text>`;}
-    let s=`<clipPath id="bk"><path d="${sh}"/></clipPath><g clip-path="url(#bk)">${g}</g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}${lab}`;
-    s+=`<text x="${x}" y="${top-14}" font-size="${n?14:16}" font-weight="800" fill="var(--ink)">$5,140 亿<tspan font-size="${n?11.5:12.5}" font-weight="400" fill="var(--ink2)"> 还没做完的订单</tspan></text>`;
-    E.innerHTML=`<svg role="img" aria-label="云的未完成订单 $5,140 亿，按现在每季 $307.1 亿的速度，大约要做 4 年">${s}</svg>`});
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<380,N=5140/307.1,rows=Math.ceil(N/4);
+    const bot=H-46,top=40,r=Math.min(16,(bot-top-8)/(rows*2+.6)/1.06),d=2*r*1.06,bw=4*d+16,lw=n?62:72,x=Math.max(8,(W-bw-14-lw)/2),sh=cupD(x,x+bw,bot-rows*d-10,x+6,x+bw-6,bot,Math.min(10,r)),ct=bot-rows*d-10;
+    let p='',lab='',k=0;
+    for(let row=0;row<rows;row++){const cy=bot-6-r-row*d;
+      for(let c=0;c<4&&k<N;c++,k++){const cx=x+8+d/2+c*d,f=Math.min(1,N-k);
+        if(f<1)p+=`<clipPath id="pk"><rect x="${(cx-r).toFixed(1)}" y="0" width="${(2*r*f).toFixed(1)}" height="999"/></clipPath><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="var(--gg)" opacity=".3"/><g clip-path="url(#pk)"><circle class="pop" style="animation-delay:${(k*.04).toFixed(2)}s" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="var(--pearlGg)"/></g>`;
+        else p+=`<circle class="pop" style="animation-delay:${(k*.04).toFixed(2)}s" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="var(--pearlGg)"/>`;}
+      lab+=`<text x="${x+bw+14}" y="${(cy+5).toFixed(1)}" font-size="${n?12.5:13.5}" font-weight="700" fill="${row<4?'var(--ink)':'var(--ink2)'}">${row<4?'第 '+(row+1)+' 年':'再多一点'}</text>`;}
+    let s=`<path d="${sh}" fill="var(--glass)"/>${p}<path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,ct,3)}${lab}`;
+    s+=`<text x="${x}" y="${ct-14}" font-size="${n?14:16}" font-weight="800" fill="var(--ink)">$5,140 亿<tspan font-size="${n?11.5:12.5}" font-weight="400" fill="var(--ink2)"> 还没做完的订单</tspan></text>`;
+    const ky=H-14;s+=`<circle cx="${x+r*.6}" cy="${ky-5}" r="${Math.min(r,8)}" fill="var(--pearlGg)"/><text x="${x+r*.6+14}" y="${ky}" font-size="${n?12:13}" fill="var(--ink2)">一颗 = 一季的云收入 <tspan font-weight="800" fill="var(--ink)">$307.1 亿</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="云的未完成订单 $5,140 亿，约 16.7 颗珍珠，一颗是一季的云收入 $307.1 亿，每排 4 颗是一年，大约要做 4 年">${s}</svg>`});
 }
+
 
 
 pairs('cash',[['2025 Q4',524,279,['剩 $245 亿']],['2026 Q1',458,357,['剩 $101 亿']],['2026 Q2',391,449,['倒贴 $58 亿','var(--roseInk)']],['2026 Q3',423,514,['倒贴 $91 亿','var(--roseInk)']]],['var(--sugar2)',1,'收进来的现金'],['var(--rose2)',1,'花在机器和机房上'],0,'每季收进来的现金对花在机器和机房上的钱');
