@@ -417,7 +417,7 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
   </section>
 
   <section id="v-compare" class="wrap" hidden>
-    <a class="back" href="#learn">‹ Cards</a>
+    <a class="back" href="#learn">‹ Companies</a>
     <h1>Compare companies</h1>
     <fieldset class="compare-picker">
       <legend>Pick 2–3 companies</legend>
@@ -453,7 +453,7 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
 <nav class="bottom" aria-label="Main navigation">
   <div class="disc" id="disc"><span>For learning · Sample prices · Not investment advice</span><button type="button" id="discX" onclick="document.body.classList.add('disc-off');try{localStorage.setItem('sugarshare-disc-off','1')}catch(e){}" aria-label="Close notice">✕</button></div>
   <div class="tabs">
-    <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 6.5 15.4 1.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="5.5" width="16" height="3.5" rx="1.75"/><path d="M6 8h12v12a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 20z"/><circle cx="10" cy="18.5" r="1.4" fill="var(--surface)"/><circle cx="14" cy="18.5" r="1.4" fill="var(--surface)"/></svg>Cards</a>
+    <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 6.5 15.4 1.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="5.5" width="16" height="3.5" rx="1.75"/><path d="M6 8h12v12a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 20z"/><circle cx="10" cy="18.5" r="1.4" fill="var(--surface)"/><circle cx="14" cy="18.5" r="1.4" fill="var(--surface)"/></svg>Companies</a>
     <a href="#know" data-v="know"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z"/><rect x="9" y="19.5" width="6" height="2.5" rx="1.25"/></svg>Basics</a>
     <a href="#jar" data-v="jar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 2.5h11A1.5 1.5 0 0 1 19 4v17.2a.6.6 0 0 1-.95.49L12 17.3l-6.05 4.39A.6.6 0 0 1 5 21.2V4a1.5 1.5 0 0 1 1.5-1.5z"/></svg>Shelf</a>
   </div>
@@ -4169,7 +4169,7 @@ function renderJar(){
     return `<div class="hold"><div class="logo" style="background:${logoColor(it.id)}">${esc(c.name[0])}</div>
       <div class="meta"><b>${esc(c.name)}</b>${esc(sealLine(it.id)||c.sec)}</div>
       <div class="x"><button class="linkbtn" data-out="${it.id}">Take it down</button></div></div>`}).join("")
-    :`<div class="empty">No milk tea on the shelf yet.<br>Make and seal a cup in <a href="#learn" style="color:var(--accent);font-weight:700">Cards</a> to put it here.</div>`;
+    :`<div class="empty">No milk tea on the shelf yet.<br>Make and seal a cup in <a href="#learn" style="color:var(--accent);font-weight:700">Companies</a> to put it here.</div>`;
   $("#log").innerHTML=S.log.length?S.log.slice(0,12).map(l=>`<li>${esc(l.t)}${l.n?` <b>+${l.n}</b>`:""}</li>`).join(""):`<li>Your first pearls arrive when you seal your first cup.</li>`;
 }
 function weekStep(){

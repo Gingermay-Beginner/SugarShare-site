@@ -416,7 +416,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
   </section>
 
   <section id="v-compare" class="wrap" hidden>
-    <a class="back" href="#learn">‹ 图解卡</a>
+    <a class="back" href="#learn">‹ 公司</a>
     <h1>公司对比</h1>
     <fieldset class="compare-picker">
       <legend>选 2–3 家公司</legend>
@@ -452,7 +452,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 <nav class="bottom" aria-label="主导航">
   <div class="disc" id="disc"><span>仅供学习 · 示例数据，非实时行情 · 不构成任何投资建议</span><button type="button" id="discX" onclick="document.body.classList.add('disc-off');try{localStorage.setItem('sugarshare-disc-off','1')}catch(e){}" aria-label="关闭提示">✕</button></div>
   <div class="tabs">
-    <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 6.5 15.4 1.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="5.5" width="16" height="3.5" rx="1.75"/><path d="M6 8h12v12a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 20z"/><circle cx="10" cy="18.5" r="1.4" fill="var(--surface)"/><circle cx="14" cy="18.5" r="1.4" fill="var(--surface)"/></svg>图解卡</a>
+    <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 6.5 15.4 1.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="5.5" width="16" height="3.5" rx="1.75"/><path d="M6 8h12v12a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 20z"/><circle cx="10" cy="18.5" r="1.4" fill="var(--surface)"/><circle cx="14" cy="18.5" r="1.4" fill="var(--surface)"/></svg>公司</a>
     <a href="#know" data-v="know"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2z"/><rect x="9" y="19.5" width="6" height="2.5" rx="1.25"/></svg>小知识</a>
     <a href="#jar" data-v="jar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 2.5h11A1.5 1.5 0 0 1 19 4v17.2a.6.6 0 0 1-.95.49L12 17.3l-6.05 4.39A.6.6 0 0 1 5 21.2V4a1.5 1.5 0 0 1 1.5-1.5z"/></svg>奶茶架</a>
   </div>
@@ -1974,7 +1974,7 @@ function renderJar(){
     return `<div class="hold"><div class="logo" style="background:${logoColor(it.id)}">${esc(c.name[0])}</div>
       <div class="meta"><b>${esc(c.name)}</b>${esc(sealLine(it.id)||c.sec)}</div>
       <div class="x"><button class="linkbtn" data-out="${it.id}">拿下来</button></div></div>`}).join("")
-    :`<div class="empty">架子上还没有奶茶。<br>去 <a href="#learn" style="color:var(--accent);font-weight:700">图解卡</a> 做完一杯并封口，就能放上来。</div>`;
+    :`<div class="empty">架子上还没有奶茶。<br>去 <a href="#learn" style="color:var(--accent);font-weight:700">公司</a> 做完一杯并封口，就能放上来。</div>`;
   $("#log").innerHTML=S.log.length?S.log.slice(0,12).map(l=>`<li>${esc(l.t)}${l.n?` <b>+${l.n}</b>`:""}</li>`).join(""):`<li>第一杯封口的时候，第一批珍珠就来了。</li>`;
 }
 function weekStep(){
