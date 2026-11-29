@@ -171,8 +171,8 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     </div>
   </div>
   <h3 style="margin-top:30px">主业很稳，股票涨跌却像过山车</h3>
-  <p>下面每个杯子是一个季度的主业利润，杯子下面的条是同一季度主业以外的收益。主业每季都稳稳赚约 $360 亿到 $410 亿；主业以外的，二季度一下子多了 $980 亿，三季度又倒亏 $82 亿。</p>
-  <div class="panel"><div class="fig" id="qtr" style="min-height:330px"></div></div>
+  <p>上排每个杯子是一个季度的主业利润，下排是同一季度主业以外的收益，两排按同一个比例画。主业每季都稳稳赚约 $360 亿到 $410 亿；主业以外的，二季度一下子多了 $980 亿，三季度又倒亏 $82 亿。</p>
+  <div class="panel"><div class="fig" id="qtr" style="min-height:560px"></div></div>
   <p style="margin-top:14px">今年三季度，谷歌主业利润比去年同期涨了 30%，每股净赚却从 $2.87 降到 $2.12，就是因为手里的股票跌了。只看净赚，会以为谷歌变差了；只看过去 12 个月的净赚，又会以为谷歌很便宜。两种看法都被这块收益带偏了。</p>
   <p class="tiny">谷歌手里最大的一笔股票是 SpaceX，9 月底值约 $752 亿。财报没有说前两季的收益具体来自哪几家公司。</p>
 </div></section>
@@ -302,15 +302,18 @@ makeStraws(document.getElementById('cmpStraws'),[
   const D=[['2025 Q4',359,32],['2026 Q1',397,377],['2026 Q2',408,980],['2026 Q3',406,-82]];
   const draw=()=>{
     const W=Q.clientWidth,H=Q.clientHeight,ml=8,mr=8,narrow=W<460,cw=(W-ml-mr)/D.length,bw=Math.min(78,cw*.6);
-    const cupTop=40,cupBase=150,cs=(cupBase-cupTop)/410,zero=300,bs=(zero-205)/980;
+    // 两排杯子用同一个比例：1 亿美元 = cs 像素
+    const cs=(H-170)/(410+980+82),cupBase=46+410*cs,zero=cupBase+56+980*cs;
     let s=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="var(--sugar)"/><text x="${ml+18}" y="13">主业利润</text><rect x="${ml+96}" y="2" width="12" height="12" rx="2" fill="var(--inv)" stroke="var(--ink2)" stroke-width=".6"/><text x="${ml+114}" y="13">主业以外（股票涨跌等）</text></g>`;
     D.forEach((d,i)=>{
       const x=ml+i*cw+(cw-bw)/2,cx=x+bw/2,h=d[1]*cs,y=cupBase-h,tp=bw*.07,shape=cupD(x,x+bw,y,x+tp,x+bw-tp,cupBase,Math.min(8,bw*.16));
       s+=`<path d="${shape}" fill="var(--sugar)"/>${rim(x,x+bw,y,3)}<text x="${cx}" y="${y-9}" text-anchor="middle" font-size="${narrow?12:13}" font-weight="800" fill="var(--ink)">$${d[1]} 亿</text>`;
       s+=`<text x="${cx}" y="${cupBase+19}" text-anchor="middle" font-size="${narrow?11:13}" fill="var(--ink2)">${narrow?d[0].replace('20',''):d[0]}</text>`;
-      const v=d[2],bh=Math.abs(v)*bs,by=v>=0?zero-bh:zero;
-      s+=`<rect x="${x+bw*.15}" y="${by.toFixed(1)}" width="${bw*.7}" height="${Math.max(bh,1.5).toFixed(1)}" rx="3" fill="var(--inv)" stroke="var(--ink2)" stroke-width=".8"/>`;
-      s+=`<text x="${cx}" y="${v>=0?(by-6).toFixed(1):(zero+bh+15).toFixed(1)}" text-anchor="middle" font-size="${narrow?12:13}" font-weight="800" fill="${v<0?'var(--roseInk)':'var(--ink)'}">${v<0?'−':''}$${Math.abs(v)} 亿</text>`;
+      const v=d[2],bh=Math.abs(v)*cs;
+      if(v>=0){const y2=zero-bh,sh=cupD(x,x+bw,y2,x+tp,x+bw-tp,zero,Math.min(8,bw*.16,bh/2));
+        s+=`<path d="${sh}" fill="var(--inv)"/>${rim(x,x+bw,y2,3)}<text x="${cx}" y="${(y2-9).toFixed(1)}" text-anchor="middle" font-size="${narrow?12:13}" font-weight="800" fill="var(--ink)">$${v} 亿</text>`}
+      else{const sh=cupD(x,x+bw,zero,x+tp,x+bw-tp,zero+bh,Math.min(8,bw*.16,bh/2));
+        s+=`<path d="${sh}" fill="var(--rose2)"/><text x="${cx}" y="${(zero+bh+17).toFixed(1)}" text-anchor="middle" font-size="${narrow?12:13}" font-weight="800" fill="var(--roseInk)">亏 $${-v} 亿</text>`}
     });
     s+=`<line x1="${ml}" x2="${W-mr}" y1="${cupBase}" y2="${cupBase}" stroke="var(--line)"/><line x1="${ml}" x2="${W-mr}" y1="${zero}" y2="${zero}" stroke="var(--ink2)" stroke-width="1"/>`;
     Q.innerHTML=`<svg role="img" aria-label="四个季度主业利润约 $359 亿到 $408 亿；主业以外收益分别为 $32 亿、$377 亿、$980 亿、亏 $82 亿">${s}</svg>`;
