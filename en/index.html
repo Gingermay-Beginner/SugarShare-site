@@ -3940,7 +3940,7 @@ function renderSearchOut(){
 const quizStep={};
 function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
-  $("#learnHead").innerHTML=`<h1>Every company is a cup of milk tea</h1><p class="sub">Learn its tea base, toppings, sugar and cup size. Each part you understand adds something to the cup. Answer 3 final questions correctly to seal it, and then it can go on your milk tea shelf. Sealed so far: <b>${n}</b> of ${CARD_ORDER.length} cups.</p>${searchBoxHTML()}<div class="tools"><a class="btn ghost compare-link" href="#compare">Compare companies</a></div>`;
+  $("#learnHead").innerHTML=`<h1>Read companies like you pick boba</h1><p class="sub">Learn its tea base, toppings, sugar and cup size. Each part you understand adds something to the cup. Answer 3 final questions correctly to seal it, and then it can go on your milk tea shelf. Sealed so far: <b>${n}</b> of ${CARD_ORDER.length} cups.</p>${searchBoxHTML()}<div class="tools"><a class="btn ghost compare-link" href="#compare">Compare companies</a></div>`;
   $("#cards").innerHTML=`<div class="list-grid">${CARD_ORDER.map(id=>{const k=CARDS[id];const sc=stepCount(id);
     return `<a class="lc" href="#c-${id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
       <span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Sealed. Got it":sc?`Step ${sc} of 6`:"Not started"}</span></a>`}).join("")}</div>`;
