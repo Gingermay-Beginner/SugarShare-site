@@ -139,7 +139,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>Tencent takes about 10 years to earn back</h1>
   <p class="lead">Based on next year’s forecast, Tencent takes about 10 years to earn back. That’s close to the Hong Kong market’s average over the past ten years, and a little faster than a company whose profit stops growing (about 11 years). Using the profit in its reports for the last 12 months, it’s about 11.5 years.</p>
   <div class="straws" id="heroStraws"></div>
-  <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>Hong Kong market</span><span><i style="background:var(--pearlTc);border-radius:50%"></i>Tencent</span><span><i style="background:var(--pearlTc);opacity:.4;border-radius:50%"></i>Tencent, last 12 months</span><span>One<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="pearl"></i>= 1 year</span></div>
+  <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>Hong Kong market</span><span><i style="background:var(--pearlTc);border-radius:50%"></i>Tencent · next year’s forecast</span><span><i style="background:var(--pearlTc);opacity:.4;border-radius:50%"></i>Tencent · last 12 months</span><span>One<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="pearl"></i>= 1 year</span></div>
   <p class="tiny" style="text-align:center;margin:8px auto 0">Tencent uses its closing price of HK$352.00 on Nov 27, 2026. The Hong Kong market means the Hang Seng Index, using its ten-year average based on next year’s forecasts. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
   <details class="tiny pekind" style="max-width:640px;margin:10px auto 0;text-align:left"><summary style="cursor:pointer;text-align:center">Which P/E in your stock app matches the ones here?</summary><ul style="margin:8px 0 0;padding-left:18px"><li><b>Trailing (TTM) P/E</b>: uses earnings over the last 12 months. Most apps show this by default. “Last 12 months” on this page is this one.</li><li><b>Forward P/E</b>: uses analysts’ forecast of next year’s earnings. “Next year’s forecast” on this page is this one.</li><li>Some apps, especially Chinese ones, also show a “static” P/E (last full fiscal year) and a “dynamic” P/E (often this year’s reported quarters scaled up to a full year), so their numbers can differ.</li></ul></details>
 </div></section>
@@ -286,7 +286,7 @@ const makeStraws=(HS,SR,MAX)=>{
 makeStraws(document.getElementById('heroStraws'),[
   {y:10.7,who:'Hong Kong market',how:'Hang Seng Index, ten-year average',t:'hs',v:'10.7'},
   {y:10.3,who:'Tencent',how:'Next year’s forecast (forward P/E)',t:'tc',v:'10'},
-  {y:11.5,who:'Tencent, last 12 months',how:'Reported profit',t:'hy',v:'11.5'}],15);
+  {y:11.5,who:'',how:'Last 12 months (trailing P/E, TTM), reported profit',t:'hy',v:'11.5'}],15);
 const CMP=[
   {y:11,who:'No-growth company',how:'Yardstick: about 10 to 12.5 years',t:'ru',v:'11'},
   {y:10.7,who:'Hong Kong market',how:'Hang Seng Index, ten-year average',t:'hs',v:'10.7'},

@@ -139,7 +139,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <h1>腾讯这杯，大约 10 年回本</h1>
   <p class="lead">按明年的预估，腾讯约 10 年回本，跟港股大盘过去十年的平均差不多，比一家利润不再增长的公司（约 11 年）还快一点。按过去 12 个月财报上的利润算，约 11.5 年。</p>
   <div class="straws" id="heroStraws"></div>
-  <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>港股大盘</span><span><i style="background:var(--pearlTc);border-radius:50%"></i>腾讯</span><span><i style="background:var(--pearlTc);opacity:.4;border-radius:50%"></i>腾讯，过去 12 个月</span><span>一颗<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="珍珠"></i>= 1 年</span></div>
+  <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>港股大盘</span><span><i style="background:var(--pearlTc);border-radius:50%"></i>腾讯 · 明年预估</span><span><i style="background:var(--pearlTc);opacity:.4;border-radius:50%"></i>腾讯 · 过去 12 个月</span><span>一颗<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="珍珠"></i>= 1 年</span></div>
   <p class="tiny" style="text-align:center;margin:8px auto 0">腾讯按 2026 年 11 月 27 日收盘价 HK$352.00 算；港股大盘指恒生指数，用的是过去十年按明年预估的平均数。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
   <details class="tiny pekind" style="max-width:640px;margin:10px auto 0;text-align:left"><summary style="cursor:pointer;text-align:center">软件上的「静态」「滚动」「动态」市盈率，跟这里的哪个对得上？</summary><ul style="margin:8px 0 0;padding-left:18px"><li><b>静态市盈率</b>：用上一个完整财年的净赚。</li><li><b>滚动市盈率（TTM）</b>：用最近 12 个月的净赚，大多数软件默认显示这个。本页「过去 12 个月」就是它。</li><li><b>动态市盈率</b>：用预计的净赚。有的软件用分析师对明年的预估，有的把今年已公布的几个季度折成一整年，所以不同软件的数可能不一样。本页「按明年预估」用的是分析师对明年的预估（英文叫 forward P/E，也叫预测市盈率）。</li></ul></details>
 </div></section>
@@ -286,7 +286,7 @@ const makeStraws=(HS,SR,MAX)=>{
 makeStraws(document.getElementById('heroStraws'),[
   {y:10.7,who:'港股大盘',how:'恒生指数，过去十年平均',t:'hs',v:'10.7'},
   {y:10.3,who:'腾讯',how:'按明年预估（预测/动态市盈率）',t:'tc',v:'10'},
-  {y:11.5,who:'腾讯，过去 12 个月',how:'按财报上的利润',t:'hy',v:'11.5'}],15);
+  {y:11.5,who:'',how:'过去 12 个月（滚动市盈率 TTM），按财报上的利润',t:'hy',v:'11.5'}],15);
 const CMP=[
   {y:11,who:'不增长的公司',how:'尺子：约 10 到 12.5 年',t:'ru',v:'11'},
   {y:10.7,who:'港股大盘',how:'恒生指数，十年平均',t:'hs',v:'10.7'},
