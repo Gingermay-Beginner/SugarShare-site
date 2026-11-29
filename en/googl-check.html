@@ -197,7 +197,13 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <div><b>Analyst expectations (reference only)</b>The market expected about $65.0B for Q3; the actual figure was $63.35B.</div>
   </div>
   <div class="vote" data-k="s"><span>Latest quarter, you think:</span><button type="button" data-v="y">On track</button><button type="button" data-v="n">Off track</button><button type="button" data-v="q">Can't tell</button></div>
-  <p class="tiny" style="margin-top:10px">The 10% comes from today's price: it needs Google's profit about 80% above next year's forecast. If that takes 6 years, profit has to grow about 10% a year. The 6 years is an assumption: 5 years means about 12.5%, 8 years about 7.6%. Using profit growth as the bar for search is a simplification.</p>
+  <h3 style="margin-top:22px">Three common yardsticks, three readings</h3>
+  <div class="how" style="margin-top:8px">
+    <div><b>Against the price: 10%</b>The price needs Google's profit about 80% above next year's forecast. If that takes 6 years, it has to grow about 10% a year; 5 years means about 12.5%, 8 years about 7.6%. Q3 at 12%: <strong>on track</strong>.</div>
+    <div><b>Against Google's own past: about 11%</b>Search revenue grew 8% in 2023 and about 13% in both 2024 and 2025, an average of about 11%. Q3 at 12%: <strong>a little above average</strong>.</div>
+    <div><b>Direction only: still slowing</b>19%, 17%, 12%: slower each quarter, and not yet levelling off. Back to 12% or more next quarter would mean it has.</div>
+  </div>
+  <p class="tiny" style="margin-top:10px">Using profit growth as the bar for search revenue is a simplification; the 6 years is an assumption.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -246,8 +252,10 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
     <li>Google's quarterly search growth (19%, 17%, 12%), Q3 cloud revenue of $30.71B against $15.16B a year earlier, Q3 spending on machines and data centres of $51.36B against $23.95B a year earlier, $132B for the first three quarters: <a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/2026q3-alphabet-earnings-release.pdf">Alphabet Q3 2026 earnings release, October 28</a>; quarterly search growth, the CFO's comment on the base, cloud backlog: <a href="https://www.stocktitan.net/articles/alphabet-q3-2026-earnings-google-cloud-doubles-search-slows">StockTitan, October 28, 2026</a></li>
     <li>Amazon AWS Q3 revenue $45.98B, a year earlier $33.01B; Microsoft Azure Q3 revenue $33.17B, a year earlier $22.38B (on Microsoft's September 2026 restated basis): <a href="https://www.stocktitan.net/articles/aws-vs-azure-vs-google-cloud-q3-2026-google-cloud-added-most-sales">StockTitan, October 29, 2026</a>, consistent with <a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262298399-amazon-microsoft-alphabet-cloud-business-performance-comparison-google-cloud-tradingkey">TradingKey, November 10, 2026</a></li>
     <li>Search revenue expectation of about $65.0B: <a href="https://investinglive.com/stocks/alphabet-q3-google-cloud-revenue-jumps-103-but-search-and-ad-sales-miss-forecasts/">investingLive</a>; 2026 capex plan of $195B to $205B: <a href="https://www.hl.co.uk/shares/share-research/alphabet-q3-results-search-miss-overshadows-cloud-strength">Hargreaves Lansdown, October 29, 2026</a></li>
+  <li>Google search revenue for 2022 to 2024 of $162.45B, $175.03B and $198.08B: <a href="https://abc.xyz/assets/77/51/9841ad5c4fbe85b4440c47a4df8d/goog-10-k-2024.pdf">Alphabet 2024 annual report</a>; 2025 at $224.5B: <a href="https://finance.yahoo.com/markets/stocks/articles/google-search-generates-615-million-150854702.html">24/7 Wall St. (via Yahoo), April 12, 2026</a></li>
   </ul>
-  <p>Added revenue, growth rates and the $63B to $73B range are simple calculations from the figures above; the 10% pass line assumes 6 years. This page is for learning only and is not investment advice.</p>
+  <p><b>Where the three yardsticks come from</b>: these are three common ways to compare, not an agreed standard. Comparing with the price is reverse DCF: working back from today's share price to the growth the market assumes. Alfred Rappaport and Michael Mauboussin's <i>Expectations Investing</i> is a book about this method. Comparing with the company's own past is the most basic analyst habit: is growth speeding up or slowing down? Direction only looks at the change in growth: many fund managers watch whether things are getting better or worse rather than the absolute number.</p>
+  <p>Added revenue, growth rates and the $63B to $73B range are simple calculations from the figures above; the 10% line assumes 6 years; the three-year average is the mean of the 2023 to 2025 yearly growth rates. This page is for learning only and is not investment advice.</p>
 </div></section>
 <script>
 {
@@ -260,16 +268,16 @@ const row=(id,D,aria)=>{const E=document.getElementById(id);new ResizeObserver((
   let s=`<line x1="${ox}" x2="${ox+cw*D.length}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
   D.forEach((d,i)=>{const c=ox+i*cw+cw/2,x=c-bw/2,h=d.v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,h/2)),op=d.op||1;
     s+=`<path d="${sh}" fill="${d.fill}" opacity="${op}"/><g opacity="${op<1?.5:1}">${rim(x,x+bw,y,3)}</g><text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="${n?14:16}" font-weight="800" fill="${op<1?'var(--ink2)':'var(--ink)'}">${d.top}</text>`;
-    s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="700" fill="var(--ink)">${d.name}</text>${(n&&(d.sub||'').includes('→')?d.sub.split(' → ').map((t,j)=>(j?'→ ':'')+t):[d.sub||'']).map((t,j)=>`<text x="${c}" y="${base+35+j*15}" text-anchor="middle" font-size="${n?11:12}" fill="var(--ink2)">${t}</text>`).join('')}`;});
+    s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="700" fill="var(--ink)">${d.name}</text>${(n&&(d.sub||'').includes('→')?(cw<75?[d.sub.split(' → ')[1]]:d.sub.split(' → ').map((t,j)=>(j?'→ ':'')+t)):[d.sub||'']).map((t,j)=>`<text x="${c}" y="${base+35+j*15}" text-anchor="middle" font-size="${n?11:12}" fill="var(--ink2)">${t}</text>`).join('')}`;});
   E.innerHTML=`<svg role="img" aria-label="${aria}">${s}</svg>`}).observe(E)};
 const ACC='var(--ggInk)';
-row('c1',[{v:10,top:'10%',name:'Pass line',sub:'from the price',fill:'var(--mist)'},{v:19,top:'↑19%',name:'2026 Q1',sub:'$50.70B → $60.40B',fill:'var(--gg)'},{v:17,top:'↑17%',name:'2026 Q2',sub:'$54.19B → $63.27B',fill:'var(--gg)'},{v:12,top:'↑12%',name:'2026 Q3',sub:'$56.57B → $63.35B',fill:'var(--gg)'}],'Search revenue growth on the same quarter last year: Q1 19%, Q2 17%, Q3 12%; pass line 10%');
+row('c1',[{v:10,top:'10%',name:'Price',sub:'6-yr case',fill:'var(--mist)'},{v:11.3,top:'11%',name:'History',sub:'3-yr avg',fill:'var(--mist)'},{v:19,top:'↑19%',name:'2026 Q1',sub:'$50.70B → $60.40B',fill:'var(--gg)'},{v:17,top:'↑17%',name:'2026 Q2',sub:'$54.19B → $63.27B',fill:'var(--gg)'},{v:12,top:'↑12%',name:'2026 Q3',sub:'$56.57B → $63.35B',fill:'var(--gg)'}],'Search revenue growth on the same quarter last year: Q1 19%, Q2 17%, Q3 12%; price needs 10%, three-year average about 11%');
 row('c2',[{v:129.8,top:'$12.98B',name:'Amazon AWS',sub:'↑39%',fill:'var(--mist)'},{v:107.8,top:'$10.78B',name:'Microsoft Azure',sub:'↑48%',fill:'var(--mist)'},{v:155.5,top:'$15.55B',name:'Google Cloud',sub:'↑103%',fill:'var(--gg)'}],'Revenue added in Q3 2026 on a year earlier: Google Cloud $15.55B, Amazon AWS $12.98B, Microsoft Azure $10.78B');
 row('c3',[{v:114,top:'↑114%',name:'Data-centre spending',sub:'$23.95B → $51.36B',fill:'var(--mist)'},{v:103,top:'↑103%',name:'Cloud revenue',sub:'$15.16B → $30.71B',fill:'var(--gg)'}],'Q3 2026 on a year earlier: data-centre spending up 114%, cloud revenue up 103%');
 // hero: one number per bet beside its benchmark
 {
   const E=document.getElementById('hero'),G=[['Search','growth',12,10,'↑12%','10%','var(--gg)','On track'],['Cloud','revenue added',155.5,129.8,'$15.55B','$12.98B','var(--gg)','Ahead'],['Spending','growth',103,114,'↑103%','↑114%','var(--gg)','Just short']];
-  const L=[['Google','Pass line'],['Google Cloud','Amazon AWS'],['Cloud','Spending']];
+  const L=[['Google','Price needs'],['Google Cloud','Amazon AWS'],['Cloud','Spending']];
   new ResizeObserver(()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,pd=n?18:4,cw=(W-4-pd)/3,bw=Math.min(46,cw*.24),gp=Math.max(6,(n?54:Math.min(120,cw*.4))-bw),tw=t=>[...t].reduce((w,ch)=>w+(/[\u4e00-\u9fff]/.test(ch)?1:.56),0)*(n?10.5:12),sl=L.flat().some(t=>tw(t)>bw+gp-8),dy=sl?34:0,base=H-(n?86:76)-dy;let s=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
     G.forEach((g,i)=>{const c=pd+i*cw+cw/2,max=Math.max(g[2],g[3]),sc=(base-40)/max;
       [[g[3],'var(--mist)',1,c-gp/2-bw,g[5],L[i][1]],[g[2],g[6],1,c+gp/2,g[4],L[i][0]]].forEach(([v,f,op,x,t,nm])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(6,bw*.14));
