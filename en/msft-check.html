@@ -166,6 +166,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <header class="tbar"><div><a id="tbBack" href="./msft-bet.html" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>Microsoft · Checking the bets</b><span></span></div></header>
 <script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
 
+
 <section class="band hero"><div class="wrap">
   <p class="lead" style="margin:0 0 10px"><a href="./msft-bet.html" style="color:var(--accent)">What the price bets on</a> found that today's price bets on three things: Azure cloud, OpenAI and spending.</p>
   <h1>Three bets, one number each quarter</h1>
@@ -264,7 +265,7 @@ row('c3',[{v:103,top:'↑103%',name:'Machines and buildings',sub:'$19.4B → $39
 // hero: one number per bet beside its benchmark
 {
   const E=document.getElementById('hero'),G=[['Azure','growth',48,13.5,'↑48%','13.5%','var(--ms)','Far above'],['OpenAI','contracts to deliver',677,678,'$677B','$678B','var(--ms)','Flat'],['Spending','growth',48,103,'↑48%','↑103%','var(--ms)','Well behind']];
-  const L=[['Azure','Price needs'],['This qtr','Last qtr'],['Azure rev.','Spending']];
+  const L=[['Azure','Needed'],['This qtr','Last qtr'],['Azure rev.','Spending']];
   new ResizeObserver(()=>{const W=E.clientWidth,H=E.clientHeight,n=W<460,pd=n?18:4,cw=(W-4-pd)/3,bw=Math.min(46,cw*.24),gp=Math.max(6,(n?54:Math.min(120,cw*.4))-bw),tw=t=>[...t].reduce((w,ch)=>w+(/[\u4e00-\u9fff]/.test(ch)?1:.56),0)*(n?10.5:12),sl=L.flat().some(t=>tw(t)>bw+gp-8),dy=sl?34:0,base=H-(n?86:76)-dy;let s=`<line x1="4" x2="${W-4}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
     G.forEach((g,i)=>{const c=pd+i*cw+cw/2,max=Math.max(g[2],g[3]),sc=(base-40)/max;
       [[g[3],'var(--mist)',1,c-gp/2-bw,g[5],L[i][1]],[g[2],g[6],1,c+gp/2,g[4],L[i][0]]].forEach(([v,f,op,x,t,nm])=>{const h=v*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(6,bw*.14));
