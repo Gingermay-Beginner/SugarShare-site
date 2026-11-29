@@ -24,7 +24,7 @@ html{scroll-behavior:smooth}
 --lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .alt{background:var(--milk)}
 .wrap{max-width:1120px;margin:0 auto}
@@ -43,7 +43,7 @@ p{margin:0 0 12px;max-width:68ch}
 .cupcard{text-align:center}
 .cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
 .cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
-.cupcard .yr small{font-size:15px;font-weight:600;font-family:"Noto Sans SC"}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"PingFang SC","Noto Sans SC"}
 .cupcard .who{font-weight:700;font-size:15px}
 .cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
 .straws{display:grid;gap:6px;margin-top:28px}
@@ -51,7 +51,7 @@ p{margin:0 0 12px;max-width:68ch}
 .srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
 .slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
 .sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
-.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:"PingFang SC","Noto Sans SC"}.sval.nv{color:var(--roseInk)}
 @media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
 .key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
 .key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
@@ -90,7 +90,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 .ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
 .tool svg{width:96px;height:72px}
-.tag{font-size:12.5px;font-weight:500;font-family:"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag{font-size:12.5px;font-weight:500;font-family:"PingFang SC","Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
 .tag.rec{background:var(--rose);color:#3b2326}
 .phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
 .phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
