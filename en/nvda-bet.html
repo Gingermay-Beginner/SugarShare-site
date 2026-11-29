@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../nvda-bet.html"><link rel="alternate" hreflang="en" href="./nvda-bet.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>NVIDIA · What the price bets on</title>
+<style>
+:root{color-scheme:light;--bg:#f5f1ea;--surface:#fffdf9;--surface-2:#ede7dd;--ink:#4a423b;--ink-2:#766a5e;--line:#e2dacd;--accent:#7a5f4b;--accent-soft:#efe6dc;--btn:#6e6357;--rose:#d99aa0;--tea:#dcc59c;--sage:#a7b08c;--mist:#b5c0c9;--shadow:0 4px 18px rgba(74,66,59,.07);--body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--display:"Noto Serif SC","Songti SC","STSong",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+main{max-width:480px;margin:auto;padding:14px 16px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header strong{font:800 23px/1 var(--display);letter-spacing:.08em}.wordmark{display:flex;gap:8px;align-items:center}.wordmark small{font-size:.82rem}
+.meta,small{color:var(--ink-2);font-size:.875rem}.ticker{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.back-link{display:inline-block;margin-top:12px;color:var(--accent);font-size:.875rem}
+.sheet{display:grid;gap:14px;margin-top:14px}.sheet section{background:var(--surface);border-radius:12px;box-shadow:var(--shadow);padding:18px}
+h1,h2{font-weight:800;line-height:1.32;margin:0 0 12px;font-size:1.35rem}p{margin:0 0 12px}
+.step{display:inline-block;font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 .875rem/1.5 var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+button:hover{background:var(--accent-soft)}button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}button[aria-pressed=true]:hover{background:var(--accent)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:var(--accent)}[hidden]{display:none!important}
+.box{background:var(--surface-2);border-radius:10px;padding:12px;margin:12px 0}
+.box>small{display:block;margin-bottom:8px}
+.row{margin-bottom:10px}.row:last-child{margin-bottom:0}.row.gap{margin-top:16px}
+.row-label{display:flex;justify-content:space-between;align-items:baseline;gap:2px 10px;flex-wrap:wrap;font-size:.875rem}
+.row-label b{color:var(--accent);font-variant-numeric:tabular-nums}
+.track{height:16px;background:var(--line);border-radius:4px;margin-top:4px;overflow:hidden}
+.track span{display:block;height:100%;width:var(--value);background:var(--sage);border-radius:4px;transition:width .25s}
+.track.gold span{background:var(--tea)}.track.rose span{background:var(--rose)}.track.ink span{background:var(--accent)}.track.mist span{background:var(--mist)}
+.track.est span{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.45) 6px 12px)}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:stretch;margin:12px 0}
+.chain div{background:var(--surface-2);border-radius:10px;padding:10px 8px;text-align:center;font-size:.875rem;line-height:1.4}
+.chain div b{display:block;font-size:1rem;color:var(--accent)}
+.chain i{align-self:center;font-style:normal;font-weight:800;color:var(--ink-2)}
+.ask{font-weight:700;margin:14px 0 8px}
+.verdict{font-size:1.05rem;font-weight:800;line-height:1.55;margin:14px 0 6px}
+.verdict em{font-style:normal;color:var(--accent);font-size:1.25rem}
+.note{color:var(--ink-2);font-size:.875rem}
+.lock{background:var(--accent-soft);border-radius:10px;padding:10px 12px;font-size:.875rem}
+.saved{margin-top:12px;color:var(--accent);font-weight:700}.saved:empty{display:none}
+ul.says{margin:0 0 12px;padding-left:1.2em}ul.says li{margin-bottom:6px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-size:.875rem}details p{font-size:.875rem;margin-top:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:.78rem;font-variant-numeric:tabular-nums;margin:12px 0}
+.tbl th,.tbl td{padding:6px 1px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left;white-space:normal;color:var(--ink-2);font-weight:400;padding-right:6px}
+.tbl thead th{color:var(--ink-2);font-weight:700}.tbl tr.sum td{font-weight:800;color:var(--accent);border-bottom:0}.tbl tr.sum td:first-child{color:var(--accent)}
+.pair{margin-bottom:12px}.pair:last-child{margin-bottom:0}.pair .track{height:12px;margin-top:3px}
+.fixed{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.fixed div{background:var(--surface-2);border-radius:10px;padding:10px;font-size:.875rem;line-height:1.45}.fixed b{display:block;color:var(--accent);font-size:1.15rem}
+.steps{list-style:none;margin:0 0 12px;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 12px 34px}.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:.85rem;display:grid;place-items:center}.steps b{color:var(--accent)}
+.chain.four{grid-template-columns:1fr auto 1fr auto 1fr}.eq{background:var(--accent-soft);border-radius:10px;padding:10px 12px;text-align:center;font-weight:800;margin:0 0 12px}.eq b{color:var(--accent)}
+@media(max-width:420px){.tbl{font-size:.7rem}.tbl th:first-child,.tbl td:first-child{max-width:74px}}
+@media(max-width:380px){.wordmark small{display:none}.sheet section{padding:14px}.chain{grid-template-columns:1fr}.chain i{justify-self:center}}
+</style>
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.snav,.tbar>div{max-width:480px!important}</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-nvda" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>NVIDIA · What the price bets on</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+<style>.snav{max-width:760px;margin:0 auto;padding:14px 16px 4px}.snav ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}.snav li{border:1.5px solid light-dark(#E2DACD,#403A35);border-radius:10px;background:light-dark(#FFFDF9,#2A2623);text-align:center}.snav li.now{border-color:light-dark(#7A5F4B,#D9BFA8);background:light-dark(#EFE6DC,#3D342D)}.snav a{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#4A423B,#F3EEE6);text-decoration:none}.snav a:focus-visible{outline:2px solid light-dark(#7A5F4B,#D9BFA8);outline-offset:3px;border-radius:8px}@media(max-width:420px){.snav a{padding:7px 4px;font-size:13px}}</style><nav class="snav" aria-label="Three steps for this cup"><ol><li><a href="./index.html#c-nvda">Know the company</a></li><li><a href="./nvda-payback.html">Is it pricey?</a></li><li class=now><a href="./nvda-bet.html" aria-current=page>What the price bets on</a></li></ol></nav>
+<main>
+<article class="sheet">
+
+<section>
+<h1>What does this price bet on?</h1>
+<p>“Know the company” looked at what’s inside this cup of milk tea. “<a href="./nvda-payback.html">Is it pricey?</a>” looked at how many years it takes to earn the price back. This page asks: <b>what numbers is someone quietly agreeing to when they pay today’s price?</b></p>
+<p>First we’ll use a milk tea shop to make the idea clear, then look at NVIDIA with the same four steps.</p>
+<p class="note">This page doesn’t predict the stock price or say whether it’s expensive or cheap. It isn’t advice to buy or sell.</p>
+</section>
+
+<section>
+<span class="step">Start with a milk tea shop</span>
+<h2>The asking price is ¥1M. What is that price saying?</h2>
+<ol class="steps">
+<li><b>The price</b>: someone offers to sell you a whole milk tea shop for ¥1M.</li>
+<li><b>The return you want</b>: money invested elsewhere can earn roughly 9% a year over the long run. So you want this ¥1M to bring back 9% a year too.</li>
+<li><b>The profit needed</b>: ¥1M × 9% = the shop has to make <b>¥90,000</b> of net profit a year, every year. If it can’t, the price is too high.</li>
+<li><b>Where the profit comes from</b>: three numbers multiplied together.</li>
+</ol>
+<div class="chain" aria-label="The milk tea shop’s profit">
+<div><b>¥1M</b>milk tea the town drinks in a year</div><i>×</i>
+<div><b>30%</b>of it bought at this shop</div><i>×</i>
+<div><b>¥30</b>kept from every ¥100 sold</div>
+</div>
+<p class="eq">= <b>¥90,000</b> of net profit a year</p>
+<p>So the ¥1M asking price is really saying three things: people in town will keep drinking this much milk tea, this shop will keep 30% of it, and it will keep ¥30 of every ¥100.</p>
+<p><b>You don’t have to judge the price. You only have to judge whether you believe these three numbers.</b></p>
+</section>
+
+<section>
+<span class="step">NVIDIA · the same four steps</span>
+<h2>About $3.60T. What is that price saying?</h2>
+<ol class="steps">
+<li><b>The price</b>: at today’s share price, buying all of NVIDIA costs about <b>$3.60T</b>.</li>
+<li><b>The return you want</b>: to keep it simple, we use 9% a year, the same as the milk tea shop. 9% is roughly the number people often use for the whole US market. NVIDIA’s stock swings much more than the market, so many estimates ask more of it, about 10% to 13% a year. <a href="./discount.html">Why apply a discount?</a><br><span class="choices" data-dial="r" aria-label="Return you want" style="margin-top:8px"><button data-v="0.09" aria-pressed="true">9% a year</button><button data-v="0.12">12% a year</button></span></li>
+<li><b>The profit needed</b>: <span id="needLine"></span>Over the past 12 months, it made about $226.3B.</li>
+<li><b>Where the profit comes from</b>: again, three numbers multiplied together. For now, the last two are filled in as they are today.</li>
+</ol>
+<div class="chain" aria-label="NVIDIA’s profit">
+<div><b>?</b>what the world spends on AI chips in a year</div><i>×</i>
+<div><b>75%</b>of it going to NVIDIA</div><i>×</i>
+<div><b>$63</b>kept from every $100 sold</div>
+</div>
+<p class="eq" id="eqLine"></p>
+<p id="backLine"></p>
+<p class="verdict" id="mainVerdict" aria-live="polite"></p>
+<p class="note">The 75% share is the middle of outside, unofficial estimates (70% to 80%). There is no official number. “Keeps $63 of every $100” is the whole company’s net profit ÷ revenue over the past 12 months. We use the whole company’s profit margin as a stand-in for the AI chip business, and it may include investment gains.</p>
+</section>
+
+<section>
+<span class="step">Put it next to the forecasts</span>
+<h2 id="cmpTitle"></h2>
+<div class="box"><small>What the world spends on AI chips in a year · same yardstick · gray-blue hatching is a forecast, dark is what today’s price needs</small><div id="cmpChart"></div></div>
+<ul class="says" id="cmpSays"></ul>
+<p class="note"><b>This conclusion is very sensitive to “the return you want”.</b> At 9%, the market the price needs is smaller than next year’s forecast. At 12%, it’s bigger than next year’s forecast. You can switch between them in step 2 above.</p>
+<p id="cmpAsk"></p>
+<p class="note">“Past 12 months” is worked back from NVIDIA’s data center revenue of $334.1B ÷ 75%, leaving out other businesses such as gaming graphics cards. “Next year’s forecast” comes from analysts’ estimate of NVIDIA’s profit next year (worked back from about 9.5 years to earn it back) ÷ 63% ÷ 75%. Both it and “what today’s price needs” treat all of NVIDIA’s profit as coming from AI chips (the data center business is over 90% of revenue). The “2030 forecast” comes from AMD’s CEO, who sells chips herself.</p>
+</section>
+
+<section>
+<span class="step">Change the other two numbers</span>
+<h2>What if NVIDIA can’t hold on to today’s share and profit?</h2>
+<p>Above, we assumed the share and the profit margin stay the same as today forever. As rivals multiply and big customers make their own chips, these two numbers could shrink. If they shrink, the same price needs a bigger market.</p>
+<p class="ask">NVIDIA’s share</p>
+<div class="choices" data-dial="sh" aria-label="Share assumption"><button data-v="0.75" aria-pressed="true">75% (same as today)</button><button data-v="0.6">60%</button><button data-v="0.5">50%</button></div>
+<p class="ask">Kept from every $100 of revenue</p>
+<div class="choices" data-dial="mg" aria-label="Profit margin assumption"><button data-v="62.5" aria-pressed="true">About $63 (same as today)</button><button data-v="55">$55</button><button data-v="50">$50</button></div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<div class="box"><small>Same yardstick</small><div id="whatIf"></div></div>
+<details><summary>See how these three numbers moved in the past</summary>
+<p class="ask">The market: what the big customers spend</p>
+<div class="box"><small>Yearly capital spending of Microsoft, Google, Amazon and Meta combined · hatching is company guidance that hasn’t happened yet</small><div id="capexChart"></div></div>
+<p class="note">Approximate figures, from a third-party roundup of each company’s financial reports. Capital spending isn’t only chips. It also covers buildings, power and land.</p>
+<p class="ask">The share: big customers are making their own chips</p>
+<div class="box"><small>AI-related revenue · same yardstick · hatching is company guidance</small><div id="shareChart"></div></div>
+<p class="note">For NVIDIA this is data center revenue. For Broadcom it is AI chip revenue (it builds custom chips for big customers). The two companies’ fiscal years start and end at different times, so only compare the size.</p>
+<p class="ask">What’s kept: profit margin’s ups and downs</p>
+<div class="box"><small>Net profit kept from every $100 of revenue · by fiscal year (each ends in late January)</small><div id="marginChart"></div></div>
+<p class="note">GAAP net profit ÷ revenue. The past 12 months may include non-operating items such as investment gains, which push the number up a bit.</p>
+</details>
+<details><summary>How others forecast 2030</summary>
+<ul class="says note">
+<li>NVIDIA management (August 2025 earnings call): by around 2030, the world will spend $3T to $4T a year on AI infrastructure. <a href="https://s201.q4cdn.com/141608511/files/doc_financials/2026/q2/NVDA-Q2-2026-Earnings-Call-27-August-2025-5_00-PM-ET.pdf">Source</a></li>
+<li>AMD CEO Lisa Su (July 2026): the data center AI chip market will be over $1.4T in 2030. <a href="https://www.nextplatform.com/compute/2026/07/24/the-money-amd-is-chasing-with-its-rackscale-ai-system-roadmaps/5278510">Source</a></li>
+<li>Research firm Dell’Oro (August 2026): global data center capital spending will be over $3T in 2030. <a href="https://www.delloro.com/news/ai-buildout-maintains-momentum-as-data-center-capex-surpasses-3-trillion-by-2030/">Source</a></li>
+</ul>
+<p>Each one counts something different, and two of them sell chips themselves. In 2024, one firm forecast the 2025 AI chip market at about $92B. It actually came in above $200B. Forecasts can miss in either direction.</p>
+</details>
+<details><summary>How much does “every year” matter?</summary>
+<p id="growNote"></p>
+<p id="growRange"></p>
+</details>
+</section>
+
+<section>
+<h2>Last step: what do you think?</h2>
+<p id="beliefQ"></p>
+<div class="choices" id="stance" aria-label="Your view"><button data-s="会更多">Higher</button><button data-s="差不多">About the same</button><button data-s="会更少">Lower</button><button data-s="不确定">Not sure</button></div>
+<p class="saved" id="saved" role="status"></p>
+<p class="note" style="margin-top:14px">There’s no right answer, and your answer doesn’t say where the price will go. Write down your view and come back in a few quarters to check it against new data. That’s more useful than guessing whether it goes up or down today.</p>
+</section>
+
+<section style="text-align:center">
+<a id="stepNext" href="./index.html#c-nvda" style="display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">Done, back to the NVIDIA cup →</a>
+</section>
+
+<section>
+<details><summary>Dates, definitions and sources</summary>
+<p><b>Price and years to earn it back</b>: closing price on Nov 25, 2026 of $149.30 × about 24.1B shares gives an estimated market value of about $3.60T. Earnings per share over the past 12 months were $9.31 (GAAP), about 16 years to earn it back. The S&amp;P 500’s trailing P/E of 25.4× and forward P/E of 18.3× are from <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf">FactSet Earnings Insight (Nov 13, 2026)</a>. NVIDIA’s forward P/E of about 9× to 10× is an analyst estimate, measured the same way as on the <a href="./nvda-payback.html">valuation page</a>.</p>
+<p><b>NVIDIA</b>: over the past 12 months (through Oct 25, 2026), revenue was about $361.8B, data center revenue about $334.1B, and GAAP net profit $226.257B. Net profit in the latest quarter was $65.287B. <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">FY2027 Q3</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026">FY2026 full year</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025">FY2025 full year</a> · <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581024000028/q4fy24cfocommentary.htm">FY2023, FY2024</a> · <a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2022">FY2022</a></p>
+<p><b>Capital spending of the four companies</b>: 2023 to 2025 are approximate figures from third-party roundups of financial reports. 2026 is the sum of each company’s full-year guidance, still to be checked against each report. <a href="https://platformonomics.com/2026/02/follow-the-capex-2025-retrospective/">Platformonomics</a> · <a href="https://www.omnicalculator.com/insights/technology/four-tech-giants-spent-13-trillion-dollars-since-2023">Omni Calculator</a></p>
+<p><b>Broadcom</b>: AI chip revenue was about $20B in FY2025, with FY2026 guidance of $58B. <a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2025">FY2025 release</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000076/avgo-08022026x8kxex99.htm">August 2026 release</a></p>
+<p><b>Teaching assumptions</b>: the 9% or 12% yearly return, profit staying flat forever, and NVIDIA’s 75% share are all set up to explain the idea. They aren’t facts, and they aren’t any firm’s forecast. The milk tea shop is a made-up example.</p>
+<p>Numbers are rounded. For understanding companies only. Not investment advice.</p>
+</details>
+</section>
+
+</article>
+</main>
+<script>
+// ---- Facts and estimates (sources at the bottom of the page). Amounts in units of 100M USD (亿美元), shown as $B ----
+const CAP = 149.30 * 241;          // estimated market value, same as the valuation page
+const REV = 3618, PROFIT = 2262.57;
+const MARGIN_NOW = PROFIT / REV * 100;   // ≈ 62.5
+const SHARE_NOW = 0.75;            // middle of unofficial estimates
+const DC_REV = 3341;               // data center revenue, past 12 months
+const MK_NOW = DC_REV / SHARE_NOW; // ≈ 4,450, AI chip market
+const MK_NEXT = CAP / 9.5 / (MARGIN_NOW / 100) / SHARE_NOW;   // from next year's profit estimate (about 9.5 years to earn it back) ≈ 8,100
+const MK_2030 = 14000;             // AMD forecast
+const capex = [["2023", 1500], ["2024", 2500], ["2025", 3760], ["2026 (guidance)", 7300, "est"]];
+const share = [
+  ["NVIDIA · FY2025", 1152, "ink"], ["NVIDIA · FY2026", 1937, "ink"], ["NVIDIA · past 12 months", 3341, "ink"],
+  ["Broadcom AI chips · FY2025", 200, "gold"], ["Broadcom AI chips · FY2026 (guidance)", 580, "gold est"]
+];
+const margin = [["FY2022", 36], ["FY2023", 16], ["FY2024", 49], ["FY2025", 56], ["FY2026", 56], ["Past 12 months", 63]];
+
+const $ = s => document.querySelector(s);
+const B = (n, step) => "$" + (Math.round(n / step) * step / 10).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "B";
+const b50 = n => B(n, 50), b10 = n => B(n, 10);
+const yi = n => "about " + b50(n);
+const yi1 = n => B(n, 1);
+const pct = n => Math.round(n * 100) + "%";
+const LBL = { "会更多": "Higher", "差不多": "About the same", "会更少": "Lower", "不确定": "Not sure" };
+const lbl = s => LBL[s] || s;
+
+function bars(el, rows, max, show) {
+  $(el).innerHTML = rows.map(([label, value, cls, rowCls]) =>
+    '<div class="row ' + (rowCls || "") + '"><div class="row-label"><span>' + label + '</span><b>' + show(value) +
+    '</b></div><div class="track ' + (cls || "") + '" aria-hidden="true" style="--value:' +
+    Math.min(100, value / max * 100) + '%"><span></span></div></div>').join("");
+}
+bars("#capexChart", capex, 7300, yi1);
+bars("#shareChart", share, 3341, yi1);
+bars("#marginChart", margin.map(r => [r[0], r[1], "rose"]), 100, v => "$" + v);
+const cmp = need => [["Past 12 months", MK_NOW, "gold"], ["What today’s price needs", need, "ink"],
+  ["Next year’s forecast", MK_NEXT, "mist est"], ["2030 forecast", MK_2030, "mist est"]];
+
+// ---- Your assumptions ----
+const pick = { r: 0.09, sh: 0.75, mg: 62.5 };
+const mg = () => pick.mg === 62.5 ? MARGIN_NOW : pick.mg;
+const profitNeed = () => CAP * pick.r;                       // yearly profit today's price needs
+const need = () => profitNeed() / (mg() / 100) / pick.sh;
+const needBase = () => profitNeed() / (MARGIN_NOW / 100) / SHARE_NOW;   // with share and margin as today
+const KEY = "tangguan-v4";            // same local save as the home page
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function store(S) { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } }
+
+const vs = (a, b) => Math.abs(a / b - 1) < 0.05 ? "about the same as" : a < b ? pct(1 - a / b) + " less than" : pct(a / b - 1) + " more than";
+function render() {
+  const rp = Math.round(pick.r * 100) + "%", pn = profitNeed(), nb = needBase();
+  $("#needLine").innerHTML = "$3.60T × " + rp + " = net profit of <b>about " + b10(pn) + "</b> a year, every year. ";
+  $("#eqLine").innerHTML = "= <b>" + b10(pn) + "</b> of net profit a year";
+  $("#backLine").innerHTML = "Working backward: " + b10(pn) + " ÷ 63% ÷ 75% ≈ <b>" + b50(nb) + "</b>.";
+  $("#mainVerdict").innerHTML = "So at a " + rp + " return, today’s price is saying: the world spends <em>" + yi(nb) + "</em> a year on AI chips, and keeps it up.";
+  $("#cmpTitle").textContent = b50(nb) + ": a lot or a little?";
+  bars("#cmpChart", cmp(nb), Math.max(MK_2030, nb), b50);
+  $("#cmpSays").innerHTML = "<li>That’s <b>" + vs(nb, MK_NOW) + "</b> the past 12 months: the price believes AI spending will climb further.</li>" +
+    (nb < MK_NEXT * 0.95
+      ? "<li>That’s <b>" + vs(nb, MK_NEXT) + "</b> next year’s forecast, and about <b>" + pct(nb / MK_2030) + "</b> of the 2030 forecast: the price doesn’t believe numbers as big as the forecasts will last for the long run.</li>"
+      : "<li>That’s <b>" + vs(nb, MK_NEXT) + "</b> next year’s forecast, and about <b>" + pct(nb / MK_2030) + "</b> of the 2030 forecast: the price needs AI spending to reach next year’s forecast and stay above it, but not to get as high as the 2030 forecast.</li>");
+  $("#cmpAsk").innerHTML = "<b>This is the number for you to judge: in the long run, will the world spend more or less than " + b50(nb) + " a year on AI chips?</b>";
+  const g = 0.03, pg = CAP * (pick.r - g), ng = pg / (MARGIN_NOW / 100) / SHARE_NOW;
+  $("#growNote").innerHTML = "Above, we assumed profit never grows or shrinks. If instead “profit grows 3% a year along with the economy”, less profit is needed at the start: $3.60T × (" + rp + " − 3%) ≈ " +
+    b10(pg) + ", which points to a market of " + yi(ng) + ".";
+  $("#growRange").innerHTML = "So the fuller version is: at a " + rp + " return, today’s price needs the AI chip market to stay between <b>" + b50(ng) + " and " + b50(nb) +
+    "</b> a year in the long run, depending on whether you think it keeps growing. Next year’s forecast is about $810B.";
+  const n = need(), same = pick.sh === 0.75 && pick.mg === 62.5;
+  $("#verdict").innerHTML = (same ? "Share and profit the same as today: " : "A " + pct(pick.sh) + " share, keeping $" + Math.round(mg()) + " of every $100: ") +
+    "at a " + rp + " return, today’s price needs the world to spend <em>" + yi(n) + "</em> a year on AI chips, " + vs(n, MK_NEXT) + " next year’s forecast.";
+  bars("#whatIf", cmp(n), Math.max(MK_2030, n), b50);
+  $("#beliefQ").innerHTML = "At a " + rp + " return, today’s price is saying: <b>the world spends " + yi(n) + " a year on AI chips, NVIDIA takes " + pct(pick.sh) +
+    " of it, keeps $" + Math.round(mg()) + " of every $100, and all of this holds.</b> In the long run, you think the world’s yearly spending on AI chips will be:";
+  document.querySelectorAll("#stance button").forEach(b => b.removeAttribute("aria-pressed"));
+  $("#saved").textContent = "";
+}
+
+document.querySelectorAll("[data-dial]").forEach(group => {
+  const buttons = [...group.querySelectorAll("button")];
+  buttons.forEach(b => b.addEventListener("click", () => {
+    buttons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    pick[group.dataset.dial] = Number(b.dataset.v);
+    render();
+  }));
+});
+
+document.querySelectorAll("#stance button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#stance button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  const S = load();
+  S.beliefs = S.beliefs || {};
+  S.beliefs.nvda = Object.assign({ stance: b.dataset.s, market: Math.round(need()), at: new Date().toLocaleDateString("sv") }, pick);
+  $("#saved").textContent = store(S) ? "Saved: “" + lbl(b.dataset.s) + "”. You’ll see it on the card." : "You picked “" + lbl(b.dataset.s) + "”. This device can’t save it, so just keep it in mind.";
+}));
+
+// Step 3 of 3: clicking "Done" marks it complete, same as the valuation page
+$("#stepNext").addEventListener("click", () => { const S = load(); S.steps = S.steps || {}; S.steps.nvda = Object.assign({}, S.steps.nvda, { bet: true }); store(S); });
+
+// Restore last choices
+(function () {
+  const S = load(), prev = S.beliefs && S.beliefs.nvda;
+  if (prev) {
+    ["r", "sh", "mg"].forEach(k => {
+      const btn = [...document.querySelectorAll('[data-dial="' + k + '"] button')].find(x => Number(x.dataset.v) === prev[k]);
+      if (!btn) return;
+      btn.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+      pick[k] = prev[k];
+    });
+  }
+  render();
+  if (prev) {
+    const btn = document.querySelector('#stance button[data-s="' + prev.stance + '"]');
+    if (btn) { btn.setAttribute("aria-pressed", "true"); $("#saved").textContent = "Last time (" + prev.at + ") you picked “" + lbl(prev.stance) + "”."; }
+  }
+})();
+</script>
+</html>

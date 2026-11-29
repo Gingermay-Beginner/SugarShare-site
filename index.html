@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="./index.html"><link rel="alternate" hreflang="en" href="./en/index.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="zh",other="./en/";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end --><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>糖分看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -352,6 +352,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 @keyframes drop{from{transform:translateY(-140px);opacity:0}to{transform:none;opacity:1}}
 .candy.new{animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* lang:css */.tb-right{display:flex;align-items:center;gap:8px;min-width:0}.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;font-size:12.5px;font-weight:700;line-height:1}.lang a,.lang span{display:grid;place-items:center;min-width:30px;padding:6px 8px;border-radius:999px;color:var(--ink-2);text-decoration:none}.lang span[aria-current]{background:var(--accent);color:var(--surface)}@media (max-width:470px){.brand span{display:none}}/* lang:css-end */
 </style>
 
 <div class="app">
@@ -366,7 +367,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 <path d="M0 88L46 80L62 86L120 68V120H0Z" fill="#D99AA0"/>
 <circle cx="47" cy="98" r="3.6" fill="#A09487"/><circle cx="59" cy="93.5" r="3.6" fill="#A09487"/><circle cx="71" cy="97.5" r="3.6" fill="#A09487"/>
 </g><path d="M30 40H90L82.94 98Q82 106 74 106H46Q38 106 37.06 98Z" fill="none" stroke="#A09487" stroke-width="2.6" stroke-linejoin="round"/></svg><b>糖分</b><span>先看懂，再持有</span></div>
-    <span class="chip" id="dayChip">示例行情</span>
+    <!-- lang:toggle --><div class="tb-right"><span class="chip" id="dayChip">示例行情</span><div class="lang" role="group" aria-label="语言"><span aria-current="true" lang="zh-CN">中</span><a href="./en/index.html" data-lang="en" lang="en" aria-label="Switch to English">EN</a></div></div><script>document.querySelectorAll(".lang a[data-lang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("sugarshare-lang",a.dataset.lang)}catch(e){}a.href=a.getAttribute("href").split("#")[0]+location.hash})});</script><!-- lang:toggle-end -->
   </header>
 
   <header class="titlebar wrap" id="titleBar" hidden>

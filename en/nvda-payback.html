@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../nvda-payback.html"><link rel="alternate" hreflang="en" href="./nvda-payback.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>NVIDIA · Is it pricey?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}.iwrap{position:relative}.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}.ipop li b{font-weight:700}
+
+html{scroll-behavior:smooth}
+/* VOICE everyday learning, calm and premium (SugarShare brand)
+   IDEA cup = price of the whole shop; each year’s earnings = one layer poured in; layers to fill it = years to earn it back
+   PICTURE three cups side by side filling layer by layer; every later section has its own drawing
+   COLOUR warm paper ground, cocoa ink, caramel sugar, rose for NVIDIA, mist blue for market
+   TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
+   LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:2px;background:var(--surface2);--c:var(--pearlNv)}
+.coins.sp i{--c:var(--pearlSp)}
+.coins i.on{background:var(--c)}
+.coins i.half{background:linear-gradient(90deg,var(--c) var(--f),var(--surface2) var(--f))}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-nvda" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>NVIDIA · Is it pricey?</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+<style>.snav{max-width:760px;margin:0 auto;padding:14px 16px 4px}.snav ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}.snav li{border:1.5px solid light-dark(#E2DACD,#403A35);border-radius:10px;background:light-dark(#FFFDF9,#2A2623);text-align:center}.snav li.now{border-color:light-dark(#7A5F4B,#D9BFA8);background:light-dark(#EFE6DC,#3D342D)}.snav a{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#4A423B,#F3EEE6);text-decoration:none}.snav a:focus-visible{outline:2px solid light-dark(#7A5F4B,#D9BFA8);outline-offset:3px;border-radius:8px}@media(max-width:420px){.snav a{padding:7px 4px;font-size:13px}}</style><nav class="snav" aria-label="Three steps for this cup"><ol><li><a href="./index.html#c-nvda">Know the company</a></li><li class=now><a href="./nvda-payback.html" aria-current=page>Is it pricey?</a></li><li><a href="./nvda-bet.html">What the price bets on</a></li></ol></nav>
+<section class="band hero"><div class="wrap">
+  <p class="lead" style="margin:0 0 10px">The price of one share can’t tell you whether a stock is pricey. What matters is this: if you bought the whole shop, how many years would its yearly earnings take to pay you back? When you buy a shop, you’re buying all the money it will earn in the years ahead, so the price is many times one year’s earnings.</p>
+  <h1>NVIDIA takes about 16 years to earn back</h1>
+  <div class="straws" id="heroStraws"></div>
+  <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>US market</span><span><i style="background:var(--pearlNv);border-radius:50%"></i>NVIDIA</span><span>One<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="pearl"></i>= 1 year</span></div>
+  <p class="tiny" style="text-align:center;margin:8px auto 0">NVIDIA uses its closing price of $149.30 on Nov 25, 2026. The US market means the S&P 500, using data from Nov 20. <a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">See data sources ↓</a></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Whether it’s pricey comes down to one division</h2>
+  <p>The share price is what one share costs, and on its own it can’t tell you whether the stock is pricey. First multiply the share price by the number of shares to get the <b>market value</b>, which is the price of buying the whole shop. Then divide the market value by what the company earns in a year (called net income in financial reports) to get the <b>Years to earn it back</b>. That number is the P/E ratio, which is what this page means by “valuation”.</p>
+  <p style="margin:22px 0 0;font-size:17px;font-weight:700;color:var(--ink)">① First, what it costs to buy the whole shop</p>
+  <div class="eq" style="margin-top:8px">
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="26" fill="var(--sugar)" stroke="var(--accent)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="var(--accent)">$</text></svg><b class="num">$149.30</b><span>Share price</span></div>
+    <div class="op">×</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><g stroke="var(--accent)" stroke-width="2"><rect x="16" y="18" width="40" height="28" rx="4" fill="var(--surface2)"/><rect x="20" y="26" width="40" height="28" rx="4" fill="var(--glass)"/><rect x="24" y="34" width="40" height="28" rx="4" fill="var(--milk)"/></g><line x1="30" x2="56" y1="44" y2="44" stroke="var(--ink2)" stroke-width="2"/><line x1="30" x2="48" y1="52" y2="52" stroke="var(--ink2)" stroke-width="2"/></svg><b class="num">≈ 24.1B shares</b><span>Number of shares</span></div>
+    <div class="op">=</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="var(--accent)">$3.6T</text></g></svg><b class="num">$3.6T</b><span>market value<br>(buy the whole shop)</span></div>
+  </div>
+  <p style="margin:30px 0 0;font-size:17px;font-weight:700;color:var(--ink)">② Then, years to earn it back, worked out two ways</p>
+  <div class="iwrap">
+  <p class="tiny" style="margin:18px 0 0;color:var(--ink2)"><span style="display:inline-block;background:var(--sugar);color:var(--ink);border-radius:999px;padding:2px 12px;font-weight:700;margin-right:8px">Whole shop</span>Market value ÷ a year’s earnings<button type="button" class="ib" id="ibCo" aria-expanded="false" aria-controls="whyCo" aria-label="When to use this way"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.15" fill="currentColor"/><path d="M10 9v5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></p>
+  <div class="ipop" id="whyCo" hidden><b>When do you use the whole shop?</b><ul><li><b>When you look at the company as a business: </b>what it costs to buy the whole shop and how much it earns a year are clear at a glance.</li><li><b>When the company isn’t listed yet, or is being bought: </b>there’s no “one share” to look at, so you can only use the whole shop.</li><li><b>When comparing companies of very different sizes: </b>a $10 share isn’t necessarily cheaper than a $500 share, because the two companies have different numbers of shares. Using the whole shop isn’t affected by the share count.</li></ul></div>
+  </div>
+  <div class="eq" style="margin-top:8px">
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="var(--accent)">$3.6T</text></g></svg><b class="num">$3.6T</b><span>market value<br>(buy the whole shop)</span></div>
+    <div class="op">÷</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="var(--rose)" stroke="var(--ink2)" stroke-width="2"><ellipse cx="38" cy="62" rx="24" ry="8"/><ellipse cx="38" cy="52" rx="24" ry="8"/><ellipse cx="38" cy="42" rx="24" ry="8"/><ellipse cx="38" cy="32" rx="24" ry="8"/><ellipse cx="38" cy="22" rx="24" ry="8" fill="var(--rose2)"/></g></svg><b class="num">$226.3B</b><span>Earned in a year<br>(last 12 months)</span></div>
+    <div class="op">=</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 52 Z" fill="var(--rose)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><b class="num">≈ 16 years</b><span>Years to earn it back<br>(P/E ratio)</span></div>
+  </div>
+  <div class="iwrap">
+  <p class="tiny" style="margin:18px 0 0;color:var(--ink2)"><span style="display:inline-block;background:var(--sugar);color:var(--ink);border-radius:999px;padding:2px 12px;font-weight:700;margin-right:8px">One share</span>Share price ÷ yearly earnings per share<button type="button" class="ib" id="ibSh" aria-expanded="false" aria-controls="whySh" aria-label="When to use this way"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.15" fill="currentColor"/><path d="M10 9v5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></p>
+  <div class="ipop" id="whySh" hidden><b>This is how stock apps calculate P/E</b><p style="margin:6px 0 0">Share price ÷ yearly earnings per share. Different apps may mean different things by “a year”: some use the last 12 months (trailing, TTM), some the last full fiscal year (static), and some analysts’ forecast for next year (forward). Check which one you’re looking at.</p></div>
+  </div>
+  <div class="eq" style="margin-top:8px">
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="26" fill="var(--sugar)" stroke="var(--accent)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="var(--accent)">$</text></svg><b class="num">$149.30</b><span>Share price<br>(one share)</span></div>
+    <div class="op">÷</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><g stroke="var(--ink2)" stroke-width="2"><path d="M14 38 V46 A24 8 0 0 0 62 46 V38" fill="var(--rose)"/><ellipse cx="38" cy="38" rx="24" ry="8" fill="var(--rose2)"/></g></svg><b class="num">$9.31</b><span>Yearly earnings per share<br>(EPS)</span></div>
+    <div class="op">=</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 52 Z" fill="var(--rose)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><b class="num">≈ 16 years</b><span>Years to earn it back<br>(P/E ratio)</span></div>
+  </div>
+  <p style="margin:16px 0 0">Both ways use the price. One looks at the whole shop and the other at one share, and they give the same answer.</p>
+  <p class="tiny" style="margin:10px 0 0">Share price is the Nov 25, 2026 close of $149.30. Yearly earnings per share of $9.31 = $1.76 in Q4 of fiscal 2026 + $7.55 in the first three quarters of fiscal 2027, on a GAAP basis.</p>
+  <div class="grid2" style="margin-top:28px;align-items:center"><div>  <h3>Flip it around: for every $100 you pay, how many dollars come back a year</h3>
+  <p class="small">16 years to earn it back can also be said as: for every $100 you pay, the company earns about 100 ÷ 16 ≈ $6.2 for you each year. Both describe the same number. One talks about "how many years", the other about "how much each year". The second is more like interest on savings, so it’s easy to compare with familiar things (such as interest on a one-year bank deposit or a government bond).</p>
+    </div><div class="panel">
+      <div class="tiny" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>NVIDIA vs the US market (last 12 months)</span><span>One square<i style="display:inline-block;width:11px;height:11px;background:var(--surface2);border-radius:2px;margin:0 4px;vertical-align:-1px"></i>= $1</span></div>
+      <div class="coinrow">
+        <div><div class="coins" id="coinNv"></div><b class="num" style="color:var(--roseInk)">$6.2</b><div class="tiny">NVIDIA (100 ÷ 16)</div></div>
+        <div><div class="coins sp" id="coinSp"></div><b class="num">$4.4</b><div class="tiny">US market (100 ÷ 22.9)</div></div>
+      </div>
+      <p class="tiny" style="margin-top:10px">This is called the earnings yield. Most of the profit stays inside the company and doesn’t actually land in your hands.</p>
+    </div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>With market value unchanged, the more it earns a year, the faster it earns back its price</h2>
+  
+  <div class="panel calc">
+    <div>
+      <div class="tiny">Suppose that from now on, each year it earns this much compared with the past year</div>
+      <div class="num" style="font-size:28px;font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px"><span id="mult">1.0×</span><span style="color:var(--ink2);font-weight:600;font-size:22px">→ about <span id="years" style="color:var(--roseInk);font-size:28px;font-weight:800">16</span> years to earn it back</span></div>
+      <input type="range" id="slider" min="0.5" max="2.5" step="0.05" value="1" aria-label="Future profit multiple">
+      <div class="presets" id="presets">
+        <button data-m="0.5">Profit halves</button>
+        <button data-m="1" aria-pressed="true">Same as before</button>
+        <button data-m="1.7">Analysts’ forecast for next year</button>
+        <button data-m="2.2">Keeps soaring</button>
+      </div>
+      <p class="small" id="calcNote" style="margin:6px 0 0"></p>
+    </div>
+    <div><div id="calcCup"></div><p class="tiny" style="text-align:center;margin:6px auto 0;max-width:none"><i style="display:inline-block;width:12px;height:12px;background:var(--pearlNv);border-radius:50%;margin:0 4px 0 0;vertical-align:-1px" aria-label="One pearl"></i>= one year’s earnings</p></div>
+  </div>
+  <p class="tiny" style="margin-top:12px">“Analysts’ forecast for next year” is worked backward: based on analysts’ forecast earnings for next year, it takes about 8.9 and about 10 years to earn back (forward P/E of 8.9 and about 10). That means next year’s earnings are expected to be 1.6 to 1.8 times the last 12 months, and we use 1.7 here. This ignores the time value of money and is only meant to build intuition.</p>
+  <h3 style="margin-top:30px">Why do analysts expect it to earn so much more next year?</h3>
+  <p>Because NVIDIA’s earnings are growing fast: a year ago it earned $31.9B in a quarter, and in the latest quarter it earned $65.3B, double that. Each cup below is one quarter’s revenue, and the rose part is the earnings within it.</p>
+  <div class="panel"><div class="fig" id="rev"></div></div>
+  <p class="tiny" style="margin-top:10px">FY27 Q1 is worked backward from the total for the first three quarters, so it’s approximate. FY27 Q4 is the company’s guidance (one extra week, and assuming no data center revenue from China), with gross margin guided down to 71% to 72%. NVIDIA’s fiscal year runs about a year ahead of the calendar year.</p>
+  <p style="margin-top:14px">When you see a P/E ratio, first ask: which year’s earnings is it based on? Next year’s earnings are only a forecast and may not happen.</p>
+  <p class="small" style="margin-top:8px">In stock apps, each kind has its own name. Based on the last 12 months, it’s the <b>trailing P/E</b> (TTM), which is this page’s 16 years. Based on analysts’ forecast for next year, it’s the <b>forward P/E</b>, which is this page’s 9 to 10 years. Based on the last full fiscal year, it’s the <b>static P/E</b>。</p>
+</div></section>
+
+
+<section class="band"><div class="wrap">
+  <h2>The other thing that changes the years: market value</h2>
+  <p>Market value is what it costs to buy the whole company: <b>market value = share price × number of shares</b>. The number of shares barely changed over two months. What changed was the share price: it fell from about $239 in early October to $149.30 on Nov 25, so market value dropped from about $5.77T to about $3.6T. Over the same period, a year’s earnings actually rose from $192.9B to $226.3B.</p>
+  <div class="panel"><div class="grid2"><div><h3>Step 1: work out market value</h3><div class="scroll"><table class="ftab"><thead><tr><th></th><th>Share price</th><th></th><th>Number of shares</th><th></th><th>market value</th></tr></thead><tbody><tr><td class="when">Early Oct</td><td class="num">≈ $239</td><td class="">×</td><td class="num">≈ 24.1B shares</td><td class="">=</td><td class="num">$5.77T</td></tr><tr><td class="when">Nov 25</td><td class="num hl">$149.30 ↓</td><td class="">×</td><td class="num">≈ 24.1B shares</td><td class="">=</td><td class="num hl">$3.6T ↓</td></tr></tbody></table></div></div><div><h3>Step 2: work out years to earn it back</h3><div class="scroll"><table class="ftab"><thead><tr><th></th><th>market value</th><th></th><th>Earned in a year</th><th></th><th>Years</th></tr></thead><tbody><tr><td class="when">Early Oct</td><td class="num">$5.77T</td><td class="">÷</td><td class="num">$192.9B</td><td class="">=</td><td class="num">≈ 30 years</td></tr><tr><td class="when">Nov 25</td><td class="num hl">$3.6T ↓</td><td class="">÷</td><td class="num">$226.3B ↑</td><td class="">=</td><td class="num">16 years</td></tr></tbody></table></div></div></div>
+    <p class="tiny" style="margin:10px 0 0">Number of shares ≈ $3.60T ÷ $149.30. Early-October share price ≈ $5.77T ÷ number of shares (the 52-week high was $243.37). All approximate.</p></div>
+  <p style="margin-top:14px">So when a share price drops a lot, don’t rush to assume the company got worse. Check earnings first: if earnings haven’t fallen, only the price the market is willing to pay has. That’s NVIDIA’s situation: earnings are still rising, but the market won’t pay what it used to.</p>
+  <div class="panel" style="margin-top:22px"><div class="fig" id="thenCups" style="height:auto"></div>
+  <div class="key" style="justify-content:center;margin-top:6px"><span>Cup size = market value</span><span>Pearl size ≈ a year’s earnings</span><span>Number of pearls = years to earn it back</span></div></div>
+  <p style="margin-top:14px">The middle cup is a what-if that didn’t happen: market value still at $5.77T, with profit at today’s $226.3B, would take about 25.5 years. So rising profit only shortened the payback from 30 years to about 25.5. The rest of the drop to 16 years came from the fall in market value. Why did market value fall while profit rose? See “Why the market won’t pay more” below.</p>
+  <p class="tiny" style="text-align:center;margin:10px auto 0;max-width:none">The 30 years in early October is a rough illustration: peak market value ÷ earnings for the four quarters through July 2026. Cup area is drawn in proportion to market value. Number of pearls × pearl size = market value, so all three cups are exactly full, and pearl size is roughly proportional to earnings.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Why the market won’t pay more</h2>
+  <div class="grid2">
+    <div class="panel">
+      <div class="warn"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="var(--surface2)"/><circle cx="26" cy="20" r="8" fill="var(--lav)"/><path d="M12 42 Q26 26 40 42 Z" fill="var(--lav)"/><path d="M18 11 L22 6 L26 11 L30 6 L34 11 Z" fill="var(--sugar)"/></svg><div><b>Will the shopkeeper change?</b><br><span class="small">In November, CEO Jensen Huang resigned and then returned. When results were released, CFO Colette Kress was interim CEO, and the board reinstated Huang on Nov 23.</span></div></div>
+      <div class="warn"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="var(--surface2)"/><rect x="14" y="20" width="24" height="20" rx="3" fill="var(--mist)"/><path d="M12 20 L26 10 L40 20 Z" fill="var(--accent)"/><path d="M10 44 L42 10" stroke="var(--roseInk)" stroke-width="3" stroke-linecap="round"/></svg><div><b>The China branch is closed for now</b><br><span class="small">Because of export limits, next quarter’s guidance already assumes zero data center revenue from China.</span></div></div>
+      <div class="warn"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="var(--surface2)"/><rect x="12" y="28" width="8" height="12" rx="2" fill="var(--sugar)"/><rect x="22" y="20" width="8" height="20" rx="2" fill="var(--sugar)"/><rect x="32" y="14" width="8" height="26" rx="2" fill="var(--sugar)" opacity=".4"/></svg><div><b>Will big customers keep placing big orders?</b><br><span class="small">The pace of data center building, how fast customers can raise money, and US political changes.</span></div></div>
+      <div class="warn"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="var(--surface2)"/><path d="M10 18 L22 18 L20 40 L12 40 Z" fill="var(--rose)"/><path d="M30 18 L42 18 L40 40 L32 40 Z" fill="var(--mist)"/></svg><div><b>Others are starting to brew their own tea base</b><br><span class="small">Big tech companies are designing their own AI chips, which could take away orders.</span></div></div>
+    </div>
+    <div class="panel">
+      <h3>The market’s worry: is today’s profit the peak?</h3>
+      <div class="fig" id="cycle" style="min-height:220px"></div>
+      <p class="small" style="margin-top:8px">NVIDIA usually isn’t seen as a typical cyclical stock, but the chip industry has always had ups and downs: profits shoot up when customers order all at once, then fall back when orders slow. NVIDIA has had years when profit dropped sharply. The market is now debating whether the big AI data center orders are also just one "peak". Peter Lynch warned that if profit is at the peak, the years to earn it back look the shortest, because market value has already been discounted for "not earning this much later". So "only 9 to 10 years seems cheap" and "worried profit has peaked, so only willing to pay this much" are two ways to read the same number. The chart is an illustration, not NVIDIA’s real curve.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 style="font-size:20px;color:var(--ink2)">Note: based on next year’s earnings, NVIDIA takes only 9 to 10 years to earn back</h2>
+  <p>The 16 years above is based on earnings over the last 12 months. Keep market value at today’s $3.6T but use analysts’ forecast for next year’s earnings (expected to be much higher), and NVIDIA takes about 9 to 10 years. That’s roughly the price of a company that <b>stops growing from next year</b>: it earns the forecast amount next year and then exactly that every year after. Note the starting point is next year, not the past year (using the past year gives the 16 years above).</p>
+    <div class="panel">
+      <h3>Why? Because future money gets a discount</h3>
+      <div class="dcf" id="dcf"></div>
+      <div class="tiny" style="display:flex;justify-content:space-between"><span>Next year</span><span>In 20 years</span></div>
+      <p class="small" style="margin-top:10px">Suppose investors want about 9% a year. Then $1 next year is worth about $0.92 today, and money further out is worth even less. What a company is worth today is all its future yearly earnings, discounted back to today and added up. If profit never rises or falls, adding up every year’s discounted money makes a company worth about 11 years of earnings, or about 11 years to earn it back. The 9% is an assumption: at 8% it’s about 12.5 years, and at 10% about 10 years. On next year’s forecast, NVIDIA takes 9 to 10 years, about the same as this yardstick or even a little lower. Today’s price only pays for a company that stops growing from next year. If it keeps growing after that, this price is low. The market not paying more shows people don’t really believe it will.</p>
+      <p class="small" style="margin:6px 0 0"><a href="./discount.html" style="color:var(--accent)">Want the details? Quick lesson: “Future money gets a discount” →</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="text-align:center">
+  
+  <a id="stepNext" href="./nvda-bet.html" style="display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">Next: What the price bets on →</a>
+</div></section>
+<script>
+document.getElementById('stepNext').addEventListener('click',()=>{try{const K='tangguan-v4',S=JSON.parse(localStorage.getItem(K)||'{}');S.steps=S.steps||{};S.steps.nvda=Object.assign({},S.steps.nvda,{price:true});localStorage.setItem(K,JSON.stringify(S))}catch(e){}});
+</script>
+<section class="band alt"><div class="wrap foot">
+  <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">Data sources</h3>
+  <ul>
+    <li>NVIDIA’s fiscal 2027 Q3 results (published Nov 17, 2026, for the quarter ending Oct 25): <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm">SEC filing</a></li>
+    <li>NVIDIA’s fiscal 2026 Q4 and full-year results (Feb 25, 2026): <a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026">NVIDIA investor relations</a></li>
+    <li>Share price $149.30, market value $3.60T, 52-week range, forward P/E of about 10: <a href="https://www.fool.com/investing/2026/11/26/these-2-ai-chip-stocks-are-down-36-to-39-from-their-highs-here-s-what-history-says-happens-next/">Motley Fool, Nov 26, 2026</a></li>
+    <li>Early-October peak market value of $5.77T, forward P/E of 8.9 (Gary Black), five concerns (Gene Munster): <a href="https://stocktwits.com/news-articles/markets/equity/nvidia-s-market-cap-falls-below-microsoft-s-analyst-flags-five-overhangs-for-nvda-stock/cNbx4KZR9Z3">Stocktwits, Nov 25, 2026</a></li>
+    <li>Years for the US market (S&P 500) to earn back its price: about 22.9 on the last 12 months, about 17.1 on next year’s forecast (5-year average of the forward figure 19.8, 10-year average 19.1): <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026A.pdf">FactSet (a US financial data company) weekly report, Nov 20, 2026</a></li>
+  </ul>
+  <p>16 years, 30 years, $6.2, 1.6 to 1.8 times, about 11 years and similar figures are simplified calculations from the numbers above. This page is for learning only and is not investment advice.</p>
+</div></section>
+
+<script>
+{
+// cup shape matches the first cup on “Know the company”: flat rim, no lid or straw, wider at the top, rounded bottom corners
+const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
+  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
+const rim=(x0,x1,y,w)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)" stroke-width="${w||3}" stroke-linecap="round"/>`;
+let uid=0;
+const cup=(years,o={})=>{
+  const maxY=o.fixed?years:(o.maxY||20),Hm=190,bot=236,ch=Math.min(years,maxY)/maxY*Hm,top=bot-ch,id='c'+(uid++),k=16/Hm;
+  const xl=y=>40-(bot-y)*k,xr=y=>160+(bot-y)*k,L=xl(top),Rr=xr(top),mid=(L+Rr)/2;
+  const tone=o.tone||'nv',c1=tone==='sp'?'var(--mist)':'var(--rose)',c2=tone==='sp'?'var(--mist2)':'var(--rose2)';
+  const yrs=Math.min(years,maxY),lh=Hm/maxY,full=Math.floor(yrs),frac=yrs-full;
+  let lays='';
+  for(let i=0;i<Math.ceil(yrs);i++){
+    const h=i<full?lh:frac*lh,y=bot-(i*lh)-h;
+    lays+=`<rect class="${o.anim?'lay':''}" style="animation-delay:${(i*.06).toFixed(2)}s" x="0" y="${y.toFixed(1)}" width="200" height="${Math.max(h-.8,.5).toFixed(1)}" fill="${i%2?c2:c1}"/>`;
+  }
+  let ticks='';
+  for(let i=5;i<yrs;i+=5){const y=bot-i*lh,a=xl(y);ticks+=`<line x1="${a-8}" x2="${a-2}" y1="${y}" y2="${y}" stroke="var(--ink2)"/><text x="${a-11}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink2)">${i}</text>`}
+  const shape=cupD(L,Rr,top,40,160,bot,14);
+  return `<svg viewBox="-12 0 212 250" role="img" aria-label="${o.label||''}fills up in about ${years.toFixed(1)} years">
+  <defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs>
+  <path d="${shape}" fill="var(--glass)"/>
+  <g clip-path="url(#${id})">${lays}</g>
+  <path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,Rr,top)}
+  ${ticks}</svg>`;
+};
+const card=(y,who,how,tone,shown,maxY)=>`<div class="cupcard">${cup(y,{tone,anim:true,label:who,maxY})}<div class="yr" style="color:${tone==='sp'?'var(--ink)':'var(--roseInk)'}">${shown}<small> yrs</small></div><div class="who">${who}</div><div class="how">${how}</div></div>`;
+const SR=[{y:22.9,who:'US market',how:'S&P 500, last 12 months',t:'sp',v:'23'},{y:16,who:'NVIDIA',how:'Last 12 months',t:'nv',v:'16'}];
+const makeStraws=(HS,SR,MAX)=>{
+HS.innerHTML=SR.map((r,i)=>`<div class="srow"><div class="slab"><b>${r.who}</b><span>${r.how}</span></div><div class="sfig" data-i="${i}"></div><div class="sval ${r.t}">${r.v}<small> yrs</small></div></div>`).join('')+'<div class="srow"><div class="slab"></div><div class="sfig axis"></div><div></div></div>';
+const drawHS=()=>{
+  HS.querySelectorAll('.sfig').forEach(el=>{
+    const W=el.clientWidth,H=el.clientHeight,ml=10,mr=16,u=(W-ml-mr)/MAX;
+    if(el.classList.contains('axis')){let t='';for(let k=0;k<=MAX;k+=(W<420?10:5)){const x=ml+k*u;t+=`<line x1="${x}" x2="${x}" y1="2" y2="8" stroke="var(--ink2)"/><text x="${x}" y="24" text-anchor="middle" font-size="12" fill="var(--ink2)">${k}${k?' yrs':''}</text>`}el.innerHTML=`<svg><line x1="${ml}" x2="${W-mr}" y1="2" y2="2" stroke="var(--line)"/>${t}</svg>`;return}
+    const r0=SR[+el.dataset.i],r=Math.max(2.5,Math.min(13,u/2-.6)),sh=2*r+8,sy=(H-sh)/2,cy=H/2,ex=ml+(r0.y%1?Math.floor(r0.y)*u+u/2+1:r0.y*u)+5;
+    const tube='var(--glass)',pc=r0.t==='sp'?'var(--pearlSp)':'var(--pearlNv)';
+    let g='';const cid=HS.id+el.dataset.i;for(let i=0;i<Math.ceil(r0.y);i++){const f=Math.min(1,r0.y-i),x=ml+i*u+u/2+1,rr=r,cl=f<1?` clip-path="url(#${cid})"`:'';if(f<1)g+=`<defs><clipPath id="${cid}"><rect x="${(ml+i*u).toFixed(1)}" y="0" width="${(u/2+1).toFixed(1)}" height="${H}"/></clipPath></defs>`;g+=`<g${cl}><circle class="pop" style="animation-delay:${(i*.05).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy}" r="${rr.toFixed(1)}" fill="${pc}"/></g>`}
+    el.innerHTML=`<svg><path d="M${ml} ${sy} L${ex+6} ${sy} L${ex} ${sy+sh} L${ml} ${sy+sh} Z" fill="${tube}" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>${g}</svg>`;
+  });
+};
+new ResizeObserver(drawHS).observe(HS);};
+makeStraws(document.getElementById('heroStraws'),SR,27);
+{
+  const TC=document.getElementById('thenCups');
+  const CUPS=[{when:'Early Oct',price:57700,profit:1929,y:30,v:'≈30 yrs'},{when:'What if',price:57700,profit:2263,y:25.5,v:'≈25.5 yrs',hypo:1},{when:'Nov 25',price:36000,profit:2263,y:16,v:'16 yrs'}];
+  const BH=190,BT=152,BB=120;
+  const pack=(c,s,r,fill)=>{const H=BH*s,tw=BT*s,bw=BB*s,y=c.y,full=Math.floor(y+1e-9),frac=y-full,n=full+(frac>.05?1:0),d=2*r+1,ps=[];
+    const half=yy=>(bw+(tw-bw)*(yy/H))/2;let row=0;const rows=[];
+    while(ps.length<n&&row<60){const cy=r+2+row*d,hw=half(cy-r)-r-1.5,cnt=Math.min(n-ps.length,Math.max(1,Math.floor(2*hw/d)+1));rows.push(cnt);for(let q=0;q<cnt;q++)ps.push(0);row++}
+    const top=row?(row-1)*d+2*r+2:0,step=fill&&row>1?Math.max(d,(H-8-2*r-2)/(row-1)):d,out=[];
+    rows.forEach((cnt,ri)=>{const w=(cnt-1)*d;for(let q=0;q<cnt;q++)out.push({x:-w/2+q*d,y:r+2+ri*step,h:1})});
+    if(frac>.05)out[n-1].h=.5;return {ps:out,top,H};};
+  const hexPack=(c,s,r)=>{const H=BH*s,tw=BT*s,bw=BB*s,y=c.y,full=Math.floor(y+1e-9),frac=y-full,n=full+(frac>.05?1:0),d=2*r+1.5,dy=d*.866,ps=[];
+    const half=yy=>(bw+(tw-bw)*(yy/H))/2;let row=0,cy=0;
+    while(ps.length<n&&row<80){cy=r+2+row*dy;const hw=half(Math.max(0,cy-r))-r-3,o=(row%2)*d/2,xs=[];
+      for(let k=-40;k<=40;k++){const x=o+k*d;if(Math.abs(x)<=hw+1e-6)xs.push(x)}
+      if(!xs.length)xs.push(0);xs.sort((a,b)=>Math.abs(a)-Math.abs(b)||a-b);const take=xs.slice(0,n-ps.length).sort((a,b)=>a-b);
+      take.forEach(x=>ps.push({x,y:cy,h:1}));row++}
+    if(frac>.05&&ps.length)ps[ps.length-1].h=.5;return {ps,top:cy+r+2,H}};
+  const best=(c,S)=>{const f=(fn)=>{let lo=1,hi=60;for(let it=0;it<30;it++){const r=(lo+hi)/2,p=fn(c,S,r);p.top<=p.H-8?lo=r:hi=r}return lo};const rg=f(pack),rh=f(hexPack);return {r:rg,hex:0}};
+  const drawT=()=>{
+    const W=TC.clientWidth,narrow=W<560,gap=narrow?10:44;
+    const sBig=Math.min(1,(W-2*gap)/3/(BT+18)),sc=CUPS.map(c=>sBig*Math.sqrt(c.price/57700));
+    const RR=CUPS.map((c,i)=>best(c,sc[i]));
+    const colW=(BT+18)*sBig,totalW=colW*3+gap*2,ox=(W-totalW)/2,lidH=4,topPad=10,Hs=BH*sBig+lidH+topPad,labH=narrow?84:62,fs=narrow?11.5:12.5;
+    let s='';
+    CUPS.forEach((c,i)=>{
+      const S=sc[i],H=BH*S,tw=BT*S,bw=BB*S,cx=ox+colW/2+i*(colW+gap),base=topPad+lidH+BH*sBig,top=base-H,r=RR[i].r,P=RR[i].hex?hexPack(c,S,r):pack(c,S,r,1),hy=c.hypo;
+      const shape=cupD(cx-tw/2,cx+tw/2,top,cx-bw/2,cx+bw/2,base,12*S);
+      s+=`<path d="${shape}" fill="${hy?'none':'var(--glass)'}"/>`;
+      P.ps.forEach((p,j)=>{const px=cx+p.x,py=base-p.y,id='tc'+i+'_'+j;s+=`<clipPath id="${id}"><rect x="${(px-r-1).toFixed(1)}" y="0" width="${(2*r*p.h+1).toFixed(1)}" height="999"/></clipPath><g clip-path="url(#${id})">`+(hy?`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="var(--pearlHy)" opacity=".55"/>`:`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="var(--pearlNv)"/>`)+`</g>`});
+      s+=`<path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5" ${hy?'opacity=".35"':''}/><g ${hy?'opacity=".35"':''}>${rim(cx-tw/2,cx+tw/2,top)}</g>`;
+            const col=hy?'var(--ink2)':'var(--ink)',p1=`Market value $${(c.price/10000).toFixed(2).replace(/0$/,'')}T${hy?' (no drop)':''}`,p2=`Earnings $${(c.profit/10).toFixed(1)}B${hy?' (already up)':''}`,title=hy?'If value hadn’t dropped':c.when;
+      s+=narrow?`<text x="${cx}" y="${base+19}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${col}">${title}</text><text x="${cx}" y="${base+38}" text-anchor="middle" font-size="15" font-weight="800" fill="${col}">${c.v}</text><text x="${cx}" y="${base+56}" text-anchor="middle" font-size="${fs}" fill="var(--ink2)">${p1}</text><text x="${cx}" y="${base+72}" text-anchor="middle" font-size="${fs}" fill="var(--ink2)">${p2}</text>`
+        :`<text x="${cx}" y="${base+22}" text-anchor="middle" font-size="15" font-weight="800" fill="${col}">${title} · ${c.v}</text><text x="${cx}" y="${base+42}" text-anchor="middle" font-size="${fs}" fill="var(--ink2)">${p1}</text><text x="${cx}" y="${base+58}" text-anchor="middle" font-size="${fs}" fill="var(--ink2)">${p2}</text>`;
+    });
+    TC.innerHTML=`<svg width="${W}" height="${Hs+labH}" viewBox="0 0 ${W} ${Hs+labH}" role="img" aria-label="Three cups of pearls: early October, a big cup of about 30 small pearls; if market value hadn’t dropped but profit had risen, a big cup of about 25.5 larger pearls; Nov 25, a small cup of 16 large pearls">${s}</svg>`;
+  };
+  new ResizeObserver(drawT).observe(TC);
+}
+
+const coins=(el,v)=>{let h='';const f=Math.round((v%1)*100);for(let i=0;i<100;i++)h+=i<Math.floor(v)?'<i class="on"></i>':(i<v?`<i class="half" style="--f:${f}%"></i>`:'<i></i>');document.getElementById(el).innerHTML=h};
+coins('coinNv',6.2);coins('coinSp',4.4);
+
+const D=document.getElementById('dcf');
+const drawD=()=>{const W=D.clientWidth,n=20,gap=5,base=Math.min(40,(W-gap*(n-1))/n*1.15);let h='';for(let i=1;i<=n;i++){const s=base*Math.pow(1/1.09,i);h+=`<i style="width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;opacity:${(1-i*.025).toFixed(2)}"></i>`}D.innerHTML=h};
+new ResizeObserver(drawD).observe(D);
+
+const R=document.getElementById('rev');
+const rev=[['FY26 Q3',570,319],['FY26 Q4',681,430],['FY27 Q1',816,583],['FY27 Q2',962,597],['FY27 Q3',1158,653],['FY27 Q4',1300,null]];
+const drawR=()=>{
+  const W=R.clientWidth,H=R.clientHeight,ml=8,mr=8,mt=26,mb=40,cw=(W-ml-mr)/rev.length,bw=Math.min(70,cw*.62),sc=(H-mt-mb)/1300;
+  let s='';
+  rev.forEach((r,i)=>{
+    const x=ml+i*cw+(cw-bw)/2,h=r[1]*sc,y=H-mb-h,g=r[2]===null,b0=H-mb,tp=bw*.07,cid='rv'+i;
+    // each bar is drawn as a milk tea cup: a line for the rim, slightly tapered body, rounded bottom corners
+    const shape=cupD(x,x+bw,y,x+tp,x+bw-tp,b0,Math.min(8,bw*.16));
+    if(g)s+=`<g opacity=".5"><path d="${shape}" fill="var(--sugar)"/><line x1="${x-3}" x2="${x+bw+3}" y1="${y}" y2="${y}" stroke="var(--sugar)" stroke-width="3.5" stroke-linecap="round"/></g>`;
+    else s+=`<clipPath id="${cid}"><path d="${shape}"/></clipPath><path d="${shape}" fill="var(--sugar)"/><line x1="${x-3}" x2="${x+bw+3}" y1="${y}" y2="${y}" stroke="var(--sugar)" stroke-width="3.5" stroke-linecap="round"/>`;
+    if(!g){const nh=r[2]*sc;s+=`<rect x="${x-1}" y="${H-mb-nh}" width="${bw+2}" height="${nh+1}" fill="var(--rose)" clip-path="url(#${cid})"/>`;
+      if(W>460)s+=`<text x="${x+bw/2}" y="${H-mb-nh/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#3b2326">$${(r[2]/10).toFixed(1)}B</text>`}
+    s+=`<text x="${g?Math.min(x+bw/2,W-mr-38):x+bw/2}" y="${y-8}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">$${(r[1]/10).toFixed(1)}B${g?' guidance':''}</text>`;
+    s+=`<text x="${x+bw/2}" y="${H-mb+20}" text-anchor="middle" font-size="${W<460?11:13}" fill="var(--ink2)">${W<460?r[0].replace('FY','').replace(' ',''):r[0]}</text>`;
+  });
+  s+=`<line x1="${ml}" x2="${W-mr}" y1="${H-mb}" y2="${H-mb}" stroke="var(--line)"/>`;
+  s+=`<g font-size="13" fill="var(--ink2)"><rect x="${ml}" y="2" width="12" height="12" rx="2" fill="var(--sugar)"/><text x="${ml+18}" y="13">Revenue</text><rect x="${ml+70}" y="2" width="12" height="12" rx="2" fill="var(--rose)"/><text x="${ml+88}" y="13">Earnings within it</text></g>`;
+  R.innerHTML=`<svg>${s}</svg>`;
+};
+new ResizeObserver(drawR).observe(R);
+
+const Cy=document.getElementById('cycle');
+const drawC=()=>{
+  const W=Cy.clientWidth,H=Cy.clientHeight,m=20,n=60;let p1='',p2='';
+  for(let i=0;i<=n;i++){const t=i/n,x=m+t*(W-2*m),e=Math.sin(t*Math.PI),y1=H-34-e*(H-80),y2=46+e*(H-110)*.8;p1+=(i?'L':'M')+x.toFixed(1)+' '+y1.toFixed(1);p2+=(i?'L':'M')+x.toFixed(1)+' '+y2.toFixed(1)}
+  const cx=W/2;
+  Cy.innerHTML=`<svg><path d="${p1}" fill="none" stroke="var(--rose)" stroke-width="4" stroke-linecap="round"/><path d="${p2}" fill="none" stroke="var(--mist)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="46" r="6" fill="var(--roseInk)"/><text x="${cx+12}" y="40" font-size="13" fill="var(--ink)">Profit at the peak</text>
+  <text x="${m}" y="${H-34-(H-80)*.15-10}" font-size="13" fill="var(--roseInk)" font-weight="700">Profit</text>
+  <text x="${W-m}" y="40" text-anchor="end" font-size="13" fill="var(--ink2)" font-weight="700">P/E</text>
+  <text x="${cx}" y="${46+(H-110)*.8+22}" text-anchor="middle" font-size="13" fill="var(--ink2)">P/E at the bottom</text></svg>`;
+};
+new ResizeObserver(drawC).observe(Cy);
+
+const layout=(years,m)=>{
+  const top=46,bot=236,k=16/190,xl=y=>40-(bot-y)*k,xr=y=>160+(bot-y)*k,H=bot-top-8;
+  const full=Math.floor(years+1e-9),frac=years-full,n=full+(frac>.05?1:0);
+  const rowsFor=(r,step)=>{const d=2*r+1.5,rows=[];let row=0,c=0;while(c<n&&row<80){const cy=bot-3-r-row*step,L=xl(cy)+r+3,R=xr(cy)-r-3,off=row%2?d/2:0;const cnt=Math.min(n-c,Math.max(1,Math.floor((R-L-off)/d)+1));rows.push(cnt);c+=cnt;row++}return rows};
+  let lo=3,hi=70;
+  for(let it=0;it<30;it++){const r=(lo+hi)/2,rows=rowsFor(r,(2*r+1.5)*.88);const h=2*r+(rows.length-1)*(2*r+1.5)*.88;if(h<=H)lo=r;else hi=r}
+  const r=lo,d=2*r+1.5,rows=rowsFor(r,d*.88),step=rows.length>1?Math.min(d,(H-2*r)/(rows.length-1)):0;
+  const ps=[];rows.forEach((cnt,ri)=>{const cy=bot-3-r-ri*step,L=xl(cy)+r+3,R=xr(cy)-r-3,w=(cnt-1)*d,x0=(L+R-w)/2;for(let q=0;q<cnt;q++)ps.push({x:x0+q*d,y:cy,r,h:1})});
+  if(frac>.05)ps[n-1].h=.5;
+  return ps;
+};
+let PC=null,cur=[],anim=0;
+const pcInit=el=>{
+  const top=46,bot=236,shape=cupD(24,176,top,40,160,bot,16);
+  el.innerHTML=`<svg viewBox="-12 30 212 214" role="img" aria-label="Cup of pearls"><path d="${shape}" fill="var(--glass)"/><g id="pg"></g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top,3.5)}</svg>`;
+  PC=el.querySelector('#pg');
+};
+const pcPaint=ps=>{
+  PC.innerHTML=ps.filter(p=>p.r>.3).map((p,i)=>{const cw=(2*p.r*p.h).toFixed(1);return `<clipPath id="pk${i}"><rect x="${(p.x-p.r-1).toFixed(1)}" y="0" width="${(+cw+1).toFixed(1)}" height="300"/></clipPath><g clip-path="url(#pk${i})"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="var(--pearlNv)"/></g>`}).join('');
+};
+const pcTo=(years,m)=>{
+  const tgt=layout(years,m),from=cur.slice(),N=Math.max(tgt.length,from.length);
+  const pairs=[];
+  for(let i=0;i<N;i++){
+    const a=from[i],b=tgt[i];
+    if(a&&b)pairs.push([a,b]);
+    else if(b)pairs.push([{...b,r:0},b]);
+    else{const t=tgt[i%tgt.length]||a;pairs.push([a,{x:t.x,y:t.y,r:0,h:1}])}
+  }
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),D=reduce?0:420,id=++anim;
+  const ease=t=>1-Math.pow(1-t,3);
+  const step=now=>{
+    if(id!==anim)return;
+    const t=D?Math.min(1,(now-t0)/D):1,e=ease(t);
+    cur=pairs.map(([a,b])=>({x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,r:a.r+(b.r-a.r)*e,h:a.h+(b.h-a.h)*e}));
+    pcPaint(cur);
+    if(t<1)requestAnimationFrame(step);else cur=tgt;
+  };
+  requestAnimationFrame(step);
+};
+const PRICE=36000,PROFIT=2263;
+const s=document.getElementById('slider'),Y=document.getElementById('years'),M=document.getElementById('mult'),C=document.getElementById('calcCup'),N=document.getElementById('calcNote'),P=document.getElementById('presets');
+const draw=()=>{
+  const m=+s.value,y=PRICE/(PROFIT*m);
+  M.textContent=m.toFixed(2).replace(/0$/,'')+'×';
+  Y.textContent=y<10?y.toFixed(1):Math.round(y);
+  if(!PC)pcInit(C);pcTo(y,m);
+  const past=Math.abs(m-1)<.01,base=past?22.9:17.1,lab=past?'the market’s about 23 years based on the last 12 months':'the market’s about 17 years based on next year’s forecast';N.textContent=y>base*1.1?`Slower than ${lab}.`:y>=base*.9?`About the same as ${lab}.`:y>=base*.6?`Faster than ${lab}.`:`Much faster than ${lab}, provided it really earns this much every year from now on.`;
+  P.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.m-m)<.01));
+};
+s.addEventListener('input',draw);
+P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.value=b.dataset.m;draw()});
+draw();
+}
+</script>
+
+<script>(()=>{const hov=matchMedia("(hover:hover)").matches,all=[];document.querySelectorAll(".ib").forEach(b=>{const p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;const o={b,p,pinned:false,set(v){p.hidden=!v;b.setAttribute("aria-expanded",v)}};all.push(o);b.addEventListener("click",e=>{e.stopPropagation();const v=!o.pinned;all.forEach(x=>{x.pinned=false;x.set(false)});o.pinned=v;o.set(v)});if(hov){b.addEventListener("mouseenter",()=>o.set(true));b.addEventListener("mouseleave",()=>{if(!o.pinned)o.set(false)})}});const close=()=>all.forEach(x=>{x.pinned=false;x.set(false)});document.addEventListener("click",e=>{if(!all.some(x=>x.p.contains(e.target)))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});})();</script>

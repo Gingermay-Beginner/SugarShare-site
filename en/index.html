@@ -1,0 +1,4076 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../index.html"><link rel="alternate" hreflang="en" href="./index.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end --><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SugarShare</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Layout: one phone-width column, mini-program feel — sticky top bar, scrolling view, fixed disclaimer + tab bar at the bottom */
+:root{
+  /* 糖分品牌 v5：米纸底 + 金茶线条 + 草莓/抹茶配料，见 tangfen-brand/brand-board.html */
+  --bg:#F5F1EA; --surface:#FFFDF9; --surface-2:#EDE7DD; --ink:#4A423B; --ink-2:#766A5E; --line:#E2DACD;
+  --accent:#7A5F4B; --accent-soft:#EFE6DC; --grape:#A09487; --kincha:#A09487; --btn:#7A5F4B;
+  --tile-ink:#4A423B;
+  --c1:#D99AA0; --c2:#DCC59C; --c3:#A7B08C; --c4:#B5C0C9; --c5:#BDB4D0; --milk:#FBF8F2;
+  --ok-soft:#F1E7D6; --up:#C97770; --down:#7F9C8C; --down-ink:#4F6B5E;
+  --glass:rgba(255,253,249,.65); --glass-line:#DCD2C4;
+  --shadow:0 4px 18px rgba(74,66,59,.07);
+  --f-display:"Noto Serif SC","Songti SC","STSong",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --f-num:"Manrope","Noto Sans SC",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#221F1C; --surface:#2A2623; --surface-2:#34302C; --ink:#F3EEE6; --ink-2:#B5ACA2; --line:#403A35;
+  --accent:#D9BFA8; --accent-soft:#3D342D; --grape:#C2B6A8; --kincha:#C2B6A8; --btn:#D9BFA8;
+  --ok-soft:#3A3229; --down-ink:#A9C2B5;
+  --glass:rgba(255,255,255,.05); --glass-line:#4A433C; --shadow:0 4px 18px rgba(0,0,0,.35); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#221F1C; --surface:#2A2623; --surface-2:#34302C; --ink:#F3EEE6; --ink-2:#B5ACA2; --line:#403A35;
+  --accent:#D9BFA8; --accent-soft:#3D342D; --grape:#C2B6A8; --kincha:#C2B6A8; --btn:#D9BFA8;
+  --ok-soft:#3A3229; --down-ink:#A9C2B5;
+  --glass:rgba(255,255,255,.05); --glass-line:#4A433C; --shadow:0 4px 18px rgba(0,0,0,.35); color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--grape);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.titlebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding-block:0}
+.titlebar h1{margin:0;text-align:center;font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titlebar .tb-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:999px;color:var(--ink);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.titlebar .tb-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.titlebar .tb-btn svg{width:22px;height:22px}
+.titlebar .tb-r{justify-self:end}.titlebar .tb-r svg{width:19px;height:19px}
+body.in-card .topbar{display:none}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:8px}
+.brand svg{width:30px;height:30px;flex:none}
+.brand b{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.01em;color:var(--ink)}
+.brand span{font-size:12px;color:var(--ink-2)}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
+
+h1{font-size:20px;line-height:1.35;margin:4px 0 4px;text-wrap:balance}
+h2{font-size:17px;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--ink-2);font-size:13px;margin:0}
+
+/* ---------- map ---------- */
+.seg{display:flex;background:var(--surface-2);border-radius:999px;padding:3px;gap:3px;margin:12px 0 10px}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:7px 8px;font-size:13px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.map{position:relative;width:100%;border-radius:10px;overflow:hidden;background:var(--bg)}
+.grp-label{position:absolute;font-size:11px;font-weight:700;color:var(--ink-2);padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.5px}
+.tile{position:absolute;border:0;border-radius:8px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--tile-ink);overflow:hidden;transition:background-color .5s ease,transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .n{font-weight:700;line-height:1.15;word-break:keep-all}
+.tile .p{font-family:var(--f-num);font-weight:500;opacity:.85;line-height:1.2}
+.tile.has-card::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(74,66,59,.35)}
+.tile.has-card.lv::after{background:var(--accent);box-shadow:0 0 0 2px #fff}
+.legend{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.scale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);font-family:var(--f-num)}
+.scale .bar{flex:1;height:10px;border-radius:999px;background:linear-gradient(90deg,#7F9C8C,#C9D5CD,#ECE7E2,#E9C3BE,#C97770)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink-2)}
+.keys i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:500;letter-spacing:.04em;font-size:14px;background:var(--btn);color:var(--surface)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:13.5px;color:var(--ink-2)}
+.tip b{color:var(--ink)}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(34,31,28,.35);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:480px;margin:0 auto;background:var(--surface);border-radius:16px 22px 0 0;
+  padding:10px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));
+  transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.9,.3,1);max-height:82vh;overflow:auto}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.co-head{display:flex;gap:12px;align-items:center}
+.logo{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:20px;color:var(--tile-ink);flex:none}
+.co-head h2{margin:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:14px 0;font-size:14px}
+.kv dt{color:var(--ink-2)} .kv dd{margin:0;min-width:0}
+.today{border-radius:10px;padding:12px 14px;background:var(--surface-2);font-size:14px}
+.today .big{font-family:var(--f-num);font-size:22px;font-weight:600}
+
+/* ---------- learn cards ---------- */
+.cards{display:flex;flex-direction:column;gap:16px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card-top{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 12px;padding:0;list-style:none;counter-reset:st}
+.steps li{position:relative;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;text-align:center;font-size:13px;line-height:1.35;color:var(--ink-2);background:var(--surface)}
+.steps li b{display:block;font-size:14px;color:var(--ink)}
+.steps li small{display:block;font-size:11.5px;margin-top:2px}
+.steps li .no{font-family:Manrope,sans-serif;font-weight:800;font-size:12px;color:var(--ink-2)}
+.steps li.done .no,.steps li.now .no{color:var(--accent)}
+.steps li.now{border-color:var(--accent);background:var(--accent-soft)}
+.steps a{color:inherit;text-decoration:none;display:block}
+.steps a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.next{display:flex;justify-content:flex-end;margin-top:14px}
+.next a{display:inline-block;background:var(--btn);color:var(--surface);border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none;font-size:14px}
+@media(max-width:420px){.steps li{padding:7px 8px}.steps li b{font-size:13px}}
+
+.card .one{font-size:15px;margin:6px 0 14px}
+.pie-row{display:flex;gap:14px;align-items:center}
+.pie-row svg{flex:none;width:132px;height:132px}
+.pie-legend{display:flex;flex-direction:column;gap:6px;font-size:13px;min-width:0;flex:1}
+.pie-legend div{display:flex;gap:6px;align-items:flex-start}
+.pie-legend i{width:10px;height:10px;border-radius:3px;flex:none;margin-top:5px}
+.pie-legend em{font-style:normal;font-family:var(--f-num);font-weight:600;margin-left:auto;padding-left:6px}
+.src{font-size:11.5px;color:var(--ink-2);margin:8px 0 0}
+.three{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:10px}
+.three li{display:flex;gap:10px;font-size:14.5px}
+.three li span{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--f-num);font-weight:600;display:grid;place-items:center;font-size:13px;margin-top:1px}
+.risk{margin-top:14px;border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--c2) 22%,var(--surface));font-size:14px}
+.risk b{display:block;font-size:13px;margin-bottom:2px}
+.quiz{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.quiz p{margin:0 0 10px;font-weight:700;font-size:14.5px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:left;font-size:14px}
+.opt.right{border-color:var(--accent);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--line);opacity:.55}
+.fb{font-size:13.5px;margin:10px 0 0;color:var(--ink-2)}
+.done-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+
+/* ---------- card template ---------- */
+.list-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.lc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-width:0}
+.lc-top{min-height:50px;overflow-wrap:anywhere}
+.lc b{font-size:16px}
+.logo.sm{width:38px;height:38px;font-size:16px;border-radius:11px}
+.tag{font-size:11px;font-weight:500;border-radius:6px;padding:1px 6px;background:var(--surface-2);color:var(--ink-2);vertical-align:3px;white-space:nowrap}
+.st{font-size:12px;color:var(--accent);font-weight:700;margin-top:auto}
+.st.ok{color:var(--accent)}
+.back{display:inline-block;color:var(--ink-2);text-decoration:none;padding:6px 0 2px;font-size:14px}
+.sec{margin-top:22px}
+.sec h3,.qh{font-size:16px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.h-ic{width:22px;height:22px;flex:none}
+.sec h3 span{width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--surface);font-family:var(--f-num);font-size:13px;display:grid;place-items:center;flex:none}
+.scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:10px}
+.sc{border-radius:10px;padding:10px 8px;font-size:13px;line-height:1.45;color:var(--tile-ink);min-width:0}
+.sc small{display:block;font-size:11px;font-weight:700;opacity:.7;margin-bottom:2px}
+.sc0{background:#F3E1DF}.sc1{background:#F3E9D6}.sc2{background:#E8E4EE}
+.stack{display:flex;height:34px;border-radius:12px;overflow:hidden;gap:2px}
+.stack div{display:grid;place-items:center;font-family:var(--f-num);font-weight:600;color:var(--tile-ink);font-size:14px;min-width:0}
+.stack-k{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-2);margin-top:8px}
+.stack-k i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.stack-k b{color:var(--ink)}
+.note{font-size:13.5px;color:var(--ink-2);margin:8px 0 0;line-height:1.6}
+.grow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mb{background:var(--surface-2);border-radius:10px;padding:8px 8px 2px;min-width:0}
+.mb svg{width:100%;height:auto;display:block}
+.mb-t{font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;padding:0 2px}
+.mb-t b{font-size:11px;border-radius:999px;padding:0 7px}
+.mb-t b.up{background:var(--accent-soft);color:var(--accent)}
+.mb-t b.dn{background:color-mix(in srgb,var(--down) 18%,var(--surface));color:var(--down-ink)}
+.risk .rtag{display:inline-block;background:var(--c2);color:var(--tile-ink);font-weight:700;font-size:12px;border-radius:6px;padding:0 7px;margin-right:6px}
+.moat{margin-top:10px;border-radius:10px;padding:12px 14px;background:var(--ok-soft);font-size:14px}
+.moat b{display:block;font-size:13px;margin-bottom:2px}
+.qprog{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12px;color:var(--ink-2)}
+.qprog i{width:26px;height:6px;border-radius:9px;background:var(--line)}
+.qprog i.ok{background:var(--kincha)}.qprog i.now{background:var(--accent)}
+.qprog span{margin-left:4px}
+.qq{margin:0 0 10px;font-weight:700;font-size:14.5px}
+.passed{border-radius:10px;padding:10px 14px;background:var(--ok-soft);font-size:13.5px}
+.passed b{display:block;font-size:14.5px}
+.share{margin-top:12px;border-radius:10px;padding:16px;background:linear-gradient(135deg,#F3E6DE,#EDE7DD);color:var(--tile-ink)}
+.share-h{font-weight:700;font-size:15px;margin-bottom:6px}
+.share ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.share-f{margin-top:10px;font-family:var(--f-display);font-size:14px;letter-spacing:.1em;color:#7A5F4B;text-align:right}
+
+/* ---------- sweetness ---------- */
+.sweet{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:12px;padding:10px 14px}
+.sweet .cup{flex:none}
+.sw-main{min-width:0;flex:1}
+.sw-now{font-size:13px;color:var(--ink-2)}
+.sw-now b{font-family:var(--f-display);font-weight:700;font-size:20px;color:var(--accent);margin-left:2px}
+.sw-steps{display:flex;gap:4px;margin:4px 0}
+.sw-steps span{flex:1;text-align:center;font-size:11px;border-radius:999px;padding:1px 0;background:var(--surface);color:var(--ink-2)}
+.sw-steps span.on{background:var(--accent);color:var(--surface);font-weight:700}
+.sw-hint{font-size:12px;color:var(--ink-2)}
+.lc-sw{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-top:auto}
+.lc-sw .full{color:var(--accent)}
+.chkwrap{margin-top:12px}
+.chk{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.chk-q{font-size:14px;font-weight:700;margin-bottom:8px}
+.chk-q span{display:inline-block;font-size:11px;background:#E8E4EE;color:var(--tile-ink);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.chk-o{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;text-align:left;max-width:100%}
+.pill.wrong{opacity:.5;text-decoration:line-through}
+.chk .fb{margin-top:6px}
+.chk.done{border-style:solid;border-color:transparent;background:var(--ok-soft);font-size:13px;color:var(--ink-2)}
+.chk.done b{color:var(--accent);margin-right:6px}
+.locked{border-radius:10px;padding:12px 14px;background:var(--surface-2);font-size:13.5px;color:var(--ink-2)}
+.tile .sw{position:absolute;top:3px;right:3px;font-size:10px;line-height:1.5;background:#fff;color:#7A5F4B;border-radius:6px;padding:0 4px;font-weight:700}
+
+/* ---------- milk tea ---------- */
+.make{display:flex;gap:14px;align-items:center;background:var(--surface-2);border-radius:10px;padding:12px 14px}
+.make .cupsvg{flex:none}
+.recipe{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.rc-h{font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.rc-h span{font-family:var(--f-num);font-size:12px;color:var(--accent)}
+.rc{display:flex;gap:8px;font-size:12.5px;color:var(--ink-2);align-items:baseline}
+.rc i{font-style:normal;flex:none;width:58px;border-radius:6px;text-align:center;font-size:11px;background:var(--surface);padding:0 2px}
+.rc span{min-width:0}
+.rc.on{color:var(--ink)}
+.rc.on i{background:var(--accent);color:var(--surface);font-weight:700}
+.layers-row{display:flex;gap:14px;align-items:stretch}
+.layers{width:86px;flex:none;height:170px;display:flex;flex-direction:column-reverse;border:2px solid var(--ink-2);border-top-width:0;border-radius:0 0 18px 18px;overflow:hidden;gap:2px;background:var(--surface)}
+.layers div{min-height:6px}
+.layer-k{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:13px}
+.layer-k div{display:flex;gap:6px;align-items:flex-start}
+.layer-k i{width:12px;height:12px;border-radius:4px;flex:none;margin-top:4px}
+.layer-k em{font-style:normal;font-family:var(--f-num);font-weight:600;margin-left:auto;padding-left:6px}
+.bands{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:6px}
+.band{border-radius:10px;padding:5px 2px;text-align:center;background:var(--surface-2);font-size:12px;color:var(--ink-2);min-width:0}
+.band b{display:block;font-size:12.5px;color:var(--ink)}
+.band small{font-size:10.5px}
+.band.on{background:var(--accent);color:var(--surface)}
+.band.on b{color:var(--surface)}
+.band-chk .bands{margin-top:0}
+button.band{border:1.5px solid var(--line);font:inherit;font-size:12px;cursor:pointer}
+button.band.wrong{opacity:.45;text-decoration:none}
+.lc > .cupsvg{display:block;align-self:center;flex:none;max-width:100%;height:auto;margin:0 0 4px}
+.lc-sw{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-top:auto}
+.lc-sw.full{color:var(--accent)}
+.share-top{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.share-tags{font-size:12.5px;opacity:.8;margin-top:2px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;margin-top:14px;padding:0 4px}
+.slot{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:11.5px;color:var(--ink-2);border-bottom:8px solid var(--c1);border-radius:0 0 4px 4px;padding-bottom:8px;min-width:0}
+.slot b{font-size:13.5px;color:var(--ink);margin-top:2px}
+.ghost-cup{width:56px;height:84px;margin:18px 0 6px;border:2px solid var(--line);border-top:0;border-radius:0 0 14px 14px;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+.empty-slot span{margin-bottom:2px}
+.cmp{margin-top:10px}
+.count{text-align:center;margin-top:14px}
+
+.coins-row{display:flex;gap:16px;align-items:center}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;width:150px;flex:none}
+.coins i{aspect-ratio:1;border-radius:3px;display:block}
+.coins i.co,.ck.co i{background:color-mix(in srgb,var(--ink-2) 22%,var(--surface))}
+.coins i.ex,.ck.ex i{background:var(--c4)}
+.coins i.pr,.ck.pr i{background:var(--c2)}
+.coin-k{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-2)}
+.ck i{width:12px;height:12px;border-radius:3px;flex:none;margin-top:5px}
+.ck b{font-family:var(--f-num);font-size:18px;color:var(--ink)}
+.ck span{display:block;font-size:12.5px;line-height:1.4}
+.ck.pr b{font-size:26px;color:color-mix(in srgb,var(--c2) 45%,var(--ink))}
+/* ---------- jar ---------- */
+.jar-box{display:flex;flex-direction:column;align-items:center;margin-top:8px}
+.jar-svg{width:min(260px,72vw);height:auto;max-width:100%}
+.count{font-family:var(--f-num);font-weight:700;font-size:30px;color:var(--accent);line-height:1}
+.count small{font-family:var(--f-body);font-size:13px;color:var(--ink-2);margin-left:4px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-size:12px;color:var(--ink-2)}
+.rule b{display:block;font-family:var(--f-num);font-size:18px;color:var(--ink)}
+.holds{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.hold{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.hold .logo{width:40px;height:40px;font-size:16px;border-radius:12px}
+.hold .meta{min-width:0;font-size:12.5px;color:var(--ink-2)}
+.hold .meta b{display:block;color:var(--ink);font-size:15px}
+.hold svg{width:84px;height:34px}
+.hold .x{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:8px}
+.linkbtn{border:0;background:none;color:var(--ink-2);text-decoration:underline;font-size:12px;padding:2px}
+.log{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.log li{background:var(--surface-2);border-radius:12px;padding:8px 12px}
+.log li b{font-family:var(--f-num);color:var(--accent)}
+.empty{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--ink-2);font-size:14px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;border-radius:999px;padding:1px 8px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+section[hidden]{display:none}
+.sec-title{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+
+.compare-link{display:inline-block;text-decoration:none}
+.app:has(#v-compare:not([hidden])){max-width:900px}
+.compare-picker{border:0;margin:14px 0;padding:0;min-width:0}
+.compare-picker legend{font-weight:700;margin-bottom:8px}
+.compare-options{display:flex;flex-wrap:wrap;gap:8px}
+.compare-options label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:6px 10px;cursor:pointer;font-size:13px}
+.compare-options label:has(:checked){background:var(--accent-soft);border-color:var(--accent)}
+.compare-options label:has(:disabled){opacity:.55;cursor:default}
+.compare-heading{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--compare-topbar,0px));z-index:4;background:var(--bg);padding:6px 0}
+.compare-heading-scroll{overflow-x:hidden}
+.compare-scroll{overflow-x:auto;padding-bottom:6px}
+.compare-growth{font-size:18px}
+.compare-revenue{display:flex;flex-direction:column}
+.compare-revenue .compare-value{margin-bottom:8px}
+.compare-cell.compare-revenue .mb{display:flex;flex:1;flex-direction:column;justify-content:space-between;margin-top:0}
+.compare-table{display:grid;grid-template-columns:repeat(var(--companies),minmax(205px,1fr));gap:10px;min-width:calc(var(--companies)*215px - 10px);align-items:stretch}
+.compare-table h2{grid-column:1/-1;margin:10px 0 0}
+.compare-company,.compare-cell{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.compare-company a{color:var(--accent);font-weight:700;text-decoration:none}
+.compare-cell .layers{width:48px}.compare-cell .layers-row{gap:8px}
+.compare-cell .layer-k{font-size:12px}.compare-cell .layer-k em{white-space:nowrap}
+.compare-cell .coins-row{flex-direction:column;align-items:flex-start;gap:10px}
+.compare-cell .coin-k{gap:5px}.compare-cell .ck b{font-size:15px}
+.compare-cell .mb{margin-top:8px}
+.compare-value{font-family:var(--f-num);font-weight:700;display:block;margin-top:3px}
+.compare-empty{margin-top:12px}
+
+/* ---------- search ---------- */
+.search{position:relative;margin:12px 0 4px}
+.search svg.s-ic{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--grape);pointer-events:none}
+.search input{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:11px 40px 11px 40px;font:inherit;font-size:15px;box-shadow:var(--shadow);-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--ink-2);opacity:.8}
+.search input:focus{outline:2px solid var(--grape);outline-offset:1px}
+.search input::-webkit-search-cancel-button{display:none}
+.search .s-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;width:32px;height:32px;border-radius:50%;color:var(--ink-2);font-size:18px;line-height:1}
+.s-hint{font-size:12.5px;color:var(--ink-2);margin:6px 2px 0}
+.s-hint button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:2px 10px;margin:4px 4px 0 0;font-size:12.5px;color:var(--ink)}
+.s-res{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.sr{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-decoration:none;color:var(--ink);min-width:0}
+.sr .logo{width:38px;height:38px;font-size:16px;border-radius:11px;flex:none}
+.sr .sr-m{flex:1;min-width:0}
+.sr .sr-m b{font-size:15px}
+.sr .sr-m small{display:block;color:var(--ink-2);font-size:12.5px;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr .sr-r{flex:none;font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.sr .sr-r.mute{color:var(--ink-2);font-weight:500}
+.sr .want{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink);white-space:nowrap;flex:none}
+.want[aria-pressed="true"]{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:700}
+.sr.none{flex-direction:column;align-items:stretch;gap:8px}
+.sr.none p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.sr.none .want{align-self:flex-start;padding:7px 14px}
+.s-wants{font-size:12.5px;color:var(--ink-2);margin:8px 2px 0}
+.s-wants b{color:var(--ink);font-weight:500}
+.back-row{display:flex;justify-content:space-between;align-items:center}
+.back-row .s-link{display:inline-flex;align-items:center;gap:5px;color:var(--ink-2);text-decoration:none;font-size:13.5px;padding:6px 0 2px}
+.back-row .s-link svg{width:15px;height:15px}
+
+/* ---------- bottom ---------- */
+body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.disc{max-width:480px;margin:0 auto;font-size:11px;color:var(--ink-2);text-align:center;padding:5px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.tabs{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding:2px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--ink-2);font-size:12px;padding:6px 0;border-radius:12px}
+.tabs a svg{width:24px;height:24px}
+.tabs a[aria-current="page"]{color:var(--accent);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@keyframes drop{from{transform:translateY(-140px);opacity:0}to{transform:none;opacity:1}}
+.candy.new{animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* lang:css */.tb-right{display:flex;align-items:center;gap:8px;min-width:0}.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;font-size:12.5px;font-weight:700;line-height:1}.lang a,.lang span{display:grid;place-items:center;min-width:30px;padding:6px 8px;border-radius:999px;color:var(--ink-2);text-decoration:none}.lang span[aria-current]{background:var(--accent);color:var(--surface)}@media (max-width:470px){.brand span{display:none}}/* lang:css-end */
+</style>
+
+<div class="app">
+  <header class="topbar wrap">
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true">
+<defs><clipPath id="brandlogo"><path d="M30 40H90L82.94 98Q82 106 74 106H46Q38 106 37.06 98Z"/></clipPath></defs>
+<rect x="62" y="4" width="4.5" height="22" transform="rotate(14 64 15)" fill="#A09487"/>
+<path d="M24 38.5H96Q97 38.5 97 37V35.5Q97 34 95.5 34H89A29 17 0 0 0 31 34H24.5Q23 34 23 35.5V37Q23 38.5 24.5 38.5Z" fill="#A09487"/>
+<g clip-path="url(#brandlogo)">
+<rect x="0" y="38" width="120" height="70" fill="#A7B08C"/>
+<path d="M0 66L46 58L62 64L120 46V120H0Z" fill="#FBF8F2"/>
+<path d="M0 88L46 80L62 86L120 68V120H0Z" fill="#D99AA0"/>
+<circle cx="47" cy="98" r="3.6" fill="#A09487"/><circle cx="59" cy="93.5" r="3.6" fill="#A09487"/><circle cx="71" cy="97.5" r="3.6" fill="#A09487"/>
+</g><path d="M30 40H90L82.94 98Q82 106 74 106H46Q38 106 37.06 98Z" fill="none" stroke="#A09487" stroke-width="2.6" stroke-linejoin="round"/></svg><b>SugarShare</b><span>Understand first, then hold</span></div>
+    <!-- lang:toggle --><div class="tb-right"><span class="chip" id="dayChip">Sample</span><div class="lang" role="group" aria-label="Language"><a href="../index.html" data-lang="zh" lang="zh-CN" aria-label="切换到中文">中</a><span aria-current="true" lang="en">EN</span></div></div><script>document.querySelectorAll(".lang a[data-lang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("sugarshare-lang",a.dataset.lang)}catch(e){}a.href=a.getAttribute("href").split("#")[0]+location.hash})});</script><!-- lang:toggle-end -->
+  </header>
+
+  <header class="titlebar wrap" id="titleBar" hidden>
+    <a class="tb-btn" id="tbBack" href="#learn" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a>
+    <h1 id="tbTitle"></h1>
+    <a class="tb-btn tb-r" href="#learn" data-focus-search aria-label="Search other companies"></a>
+  </header>
+
+  <!-- ============ MAP ============ -->
+  <section id="v-map" class="wrap">
+    <h1>How are these companies doing in the market today?</h1>
+    <p class="sub">Each block is a company. Tap one to see what it does.</p>
+    <div class="seg" role="group" aria-label="Map scope">
+      <button id="segCn" aria-pressed="true">Chinese companies around you</button>
+      <button id="segGl" aria-pressed="false">Familiar global names</button>
+    </div>
+    <div class="map" id="map" aria-label="Company map"></div>
+    <div class="legend">
+      <div class="scale"><span>Down 5%</span><div class="bar"></div><span>Up 5%</span></div>
+      <div class="keys">
+        <span><i style="background:#C97770"></i>Warm: price up today</span>
+        <span><i style="background:#7F9C8C"></i>Cool: price down today</span>
+        <span>The bigger the block, the “bigger” the company in the market</span>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="btn ghost" id="reroll">Try another day</button>
+      <a class="btn ghost compare-link" href="#compare">Compare companies</a>
+    </div>
+    <div class="tip"><b>Did you know?</b> Try a few more days. The colors keep changing, but the block sizes barely move. A single day’s ups and downs are like the weather. What a company is really like takes time to see. Blocks with a white dot can be made into a cup of milk tea, and once you seal one, its block shows “Got it”.</div>
+  </section>
+
+  <!-- ============ LEARN ============ -->
+  <section id="v-learn" class="wrap" hidden>
+    <div id="learnHead"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="v-compare" class="wrap" hidden>
+    <a class="back" href="#learn">‹ Cards</a>
+    <h1>Compare companies</h1>
+    <fieldset class="compare-picker">
+      <legend>Pick 2–3 companies</legend>
+      <div class="compare-options" id="compareOptions"></div>
+    </fieldset>
+    <p class="sub" id="compareStatus" role="status"></p>
+    <div id="compareResults"></div>
+  </section>
+
+  <!-- ============ JAR ============ -->
+  <section id="v-jar" class="wrap" hidden>
+    <h1>My milk tea shelf</h1>
+    <p class="sub"><b style="color:var(--accent)">Understand first, then hold.</b> There’s no money here, and nothing to buy or sell. A cup goes on the shelf only after you understand it and seal it. The longer it stays, the more pearls collect at the bottom.</p>
+    <div class="shelf" id="shelf"></div>
+    <p class="note cmp" id="cmpTip" hidden>Compare them side by side: which cup is sweeter (keeps more from every 100 of sales), and which is bigger (revenue growing faster)?</p>
+    <div class="count" id="count">0<small> pearls</small></div>
+    <div class="rules">
+      <div class="rule"><b>+3</b>Seal a cup you understand</div>
+      <div class="rule"><b>+1</b>Keep it for a week</div>
+      <div class="rule"><b>+2</b>Keep it through a down week</div>
+    </div>
+    <div class="sec-title"><h2>Cups on the shelf</h2><span class="sub" id="weekLbl"></span></div>
+    <div class="holds" id="holds"></div>
+    <div class="tools" style="margin-top:12px">
+      <button class="btn" id="ff1">Skip 1 week (simulated)</button>
+      <button class="btn ghost" id="ff4">Skip 1 month</button>
+    </div>
+    <div class="sec-title"><h2>Where your pearls came from</h2><button class="linkbtn" id="resetBtn">Start over</button></div>
+    <ul class="log" id="log"></ul>
+  </section>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Company intro"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<nav class="bottom" aria-label="Main navigation">
+  <div class="disc">For learning only · Sample data, not live prices · Not investment advice</div>
+  <div class="tabs">
+    <a href="#map" data-v="map"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="10" height="11" rx="2.5"/><rect x="15" y="3" width="6" height="6" rx="2"/><rect x="15" y="11" width="6" height="10" rx="2"/><rect x="3" y="16" width="10" height="5" rx="2"/></svg>Map</a>
+    <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 4.1A8.5 8.5 0 1 0 19.9 13H11z"/><path d="M13 2.1V11h8.9A9 9 0 0 0 13 2.1z"/></svg>Cards</a>
+    <a href="#jar" data-v="jar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 6.5 15.4 1.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="5.5" width="16" height="3.5" rx="1.75"/><path d="M6 8h12v12a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 20z"/><circle cx="10" cy="18.5" r="1.4" fill="var(--surface)"/><circle cx="14" cy="18.5" r="1.4" fill="var(--surface)"/></svg>Shelf</a>
+  </div>
+</nav>
+
+<script>
+(function(){
+"use strict";
+/* ---------------- data (sample data: sizes are rough, daily moves are simulated) ---------------- */
+// [id, name, size (100M CNY / 100M USD), today %, what it does, you may have seen, short name]
+const CN = {
+  "Food & drink":[
+    ["mt","Kweichow Moutai",19000,-0.8,"Brews and sells Moutai baijiu (Chinese liquor)","Feitian Moutai at banquets","Moutai"],
+    ["wly","Wuliangye",4800,-1.2,"A long-established baijiu maker from Sichuan","Wuliangye, Wuliangchun"],
+    ["nfsq","Nongfu Spring",4000,0.6,"Makes bottled water and drinks","Nongfu Spring water, Oriental Leaf tea","Nongfu"],
+    ["htwy","Haitian Flavouring",2500,0.3,"Makes soy sauce, oyster sauce and other seasonings","Haitian soy sauce in the kitchen","Haitian"],
+    ["yl","Yili",1800,0.9,"Makes milk, yogurt and infant formula","Ambrosial yogurt, Satine milk"],
+    ["mxbc","Mixue Group",1700,2.1,"Runs budget milk tea shops and sells ingredients to franchisees","Mixue, Lucky Cup coffee","Mixue"],
+    ["dp","Eastroc Beverage",1500,1.4,"Makes energy drinks","Eastroc Super Drink","Eastroc"],
+    ["yum","Yum China",1300,-0.4,"Runs KFC and Pizza Hut in China","KFC, Pizza Hut"],
+    ["qd","Tsingtao Brewery",900,-0.6,"Brews beer","Tsingtao, Laoshan beer","Tsingtao"]],
+  "Shopping":[
+    ["ali","Alibaba",22000,1.1,"Runs online shopping platforms and cloud computing","Taobao, Tmall, Xianyu"],
+    ["pdd","PDD",11000,-2.3,"Runs group-buying shopping platforms","Pinduoduo, Temu"],
+    ["meituan","Meituan",7000,-1.6,"Runs food delivery and local services","Meituan Delivery, Dianping"],
+    ["jd","JD.com",3500,0.4,"Runs online shopping with its own delivery network","JD app, JD Express"],
+    ["anta","Anta Sports",2300,0.7,"Makes sportswear and sneakers","Anta, FILA, Arc'teryx","Anta"],
+    ["mns","Miniso",500,3.2,"Runs budget lifestyle stores","Miniso"],
+    ["ply","Proya",400,-1.9,"Makes skincare","Proya serums"],
+    ["laopu","Laopu Gold",1300,1.5,"Makes handcrafted gold jewelry using traditional methods","Laopu Gold stores in high-end malls","Laopu"]],
+  "Getting around":[
+    ["catl","CATL",13000,0.5,"Makes batteries for electric cars","The batteries in lots of electric cars"],
+    ["byd","BYD",9500,1.8,"Makes electric cars and batteries","BYD Qin, Dolphin"],
+    ["ctrip","Trip.com",3200,0.2,"Runs a travel platform for booking hotels and flights","Ctrip, Qunar"],
+    ["li","Li Auto",1800,-3.1,"Makes large electric family cars","Li L6, L9"],
+    ["geely","Geely Auto",1600,2.6,"Makes gasoline and electric cars","Geely, Lynk & Co, Zeekr","Geely"],
+    ["xpeng","XPeng",1300,-2.2,"Makes smart electric cars","XPeng MONA"],
+    ["nio","NIO",700,-4.0,"Makes electric cars with swappable batteries","NIO battery swap stations"]],
+  "Fun & social":[
+    ["tencent","Tencent",40000,0.8,"Runs WeChat, games and payments","WeChat, Honor of Kings"],
+    ["netease","NetEase",5500,1.3,"Makes games and runs a music app","Eggy Party, NetEase Cloud Music"],
+    ["popmart","Pop Mart",3000,4.2,"Makes designer toys and blind boxes","LABUBU, MOLLY"],
+    ["ks","Kuaishou",2500,-0.9,"Runs a short video and livestream platform","Kuaishou app"],
+    ["tme","Tencent Music",2200,0.6,"Runs music apps and memberships","QQ Music, Kugou","TME"],
+    ["bili","Bilibili",700,-1.4,"Runs a video community","Bilibili app"],
+    ["mango","Mango Excellent Media",450,-0.3,"Makes variety shows and runs a video platform","Mango TV","Mango"]],
+  "Tech":[
+    ["xiaomi","Xiaomi",13000,2.4,"Makes phones, home appliances and electric cars","Xiaomi phones, SU7"],
+    ["smic","SMIC",6000,-1.1,"Manufactures chips for other companies","Hidden inside lots of electronics"],
+    ["hik","Hikvision",2500,-0.5,"Makes security cameras","Cameras in apartment complexes, EZVIZ"]],
+  "Home":[
+    ["midea","Midea",5500,0.4,"Makes air conditioners, fridges and small appliances","Midea air conditioners, Little Swan"],
+    ["gree","Gree",2500,-0.2,"Makes air conditioners","Gree air conditioners"],
+    ["haier","Haier Smart Home",2400,0.1,"Makes fridges and washing machines","Haier fridges, Casarte","Haier"]],
+  "Banks & insurance":[
+    ["cmb","China Merchants Bank",10000,0.3,"Savings, loans and credit cards","CMB credit cards","CMB"],
+    ["pingan","Ping An",9500,-0.7,"Sells insurance and also runs a bank","Ping An Insurance, Ping An Good Doctor"]]
+};
+const GL = {
+  "Magnificent Seven":[
+    ["nvda","NVIDIA",45000,1.9,"Makes AI chips and graphics cards","Gaming graphics cards, AI servers"],
+    ["aapl","Apple",40000,0.5,"Makes iPhone and Mac, and runs the App Store","iPhone, AirPods"],
+    ["msft","Microsoft",37000,0.8,"Makes Windows and Office, and runs cloud computing","Windows, Word, Excel"],
+    ["googl","Google",35000,1.2,"Runs Search, YouTube and Android, and makes its money from ads","Google Search, YouTube"],
+    ["amzn","Amazon",24000,-0.6,"Runs online shopping and cloud computing","Amazon, Kindle"],
+    ["meta","Meta",17000,-1.1,"Runs Facebook, Instagram and WhatsApp, and makes its money from ads","Instagram, WhatsApp"],
+    ["tsla","Tesla",14000,-3.4,"Makes electric cars and energy storage batteries","Model 3, Model Y"]],
+  "AI":[
+    ["ant","Anthropic",15000,0.7,"Develops AI models such as Claude and sells subscriptions and API access","Claude (Nasdaq: ANT)"]],
+  "Space & satellites":[
+    ["spcx","SpaceX",18000,1.0,"Launches rockets, runs Starlink satellite internet, and also runs AI services","Falcon 9, Starlink, Grok (Nasdaq: SPCX)"]],
+  "Conglomerates":[
+    ["brkb","Berkshire Hathaway",10500,-0.3,"Runs insurance, railroad and energy businesses, and invests in other companies","GEICO, BNSF (NYSE: BRK.B)","Berkshire"]],
+  "Tobacco":[
+    ["mo","Altria",1000,0.2,"Sells cigarettes and other tobacco and nicotine products in the US","Marlboro in the US (NYSE: MO)"]],
+  "Everyday life":[
+    ["cola","Coca-Cola",3000,0.1,"Makes sodas and other drinks","Coca-Cola, Sprite"],
+    ["mcd","McDonald's",2200,0.4,"Runs burger restaurants, many of them franchised","McDonald's"],
+    ["sbux","Starbucks",1000,-1.3,"Runs coffee shops","Starbucks lattes"],
+    ["nke","Nike",1000,-2.0,"Makes sportswear and sneakers","Air Force 1"]],
+  "Health care":[
+    ["unh","UnitedHealth",2800,0.5,"Sells health insurance and also runs medical care and pharmacy benefit services","UnitedHealthcare, Optum (NYSE: UNH)"]],
+  "Beauty & fashion":[
+    ["hermes","Hermès",2700,0.2,"Makes luxury leather goods and silk scarves","Scarves, handbags"],
+    ["loreal","L'Oréal",2300,-0.8,"Makes makeup and skincare","Lancôme, Kiehl's"]],
+  "Fun":[
+    ["dis","Disney",2000,1.0,"Makes films, runs theme parks and a streaming service","Disney theme parks"],
+    ["ntdo","Nintendo",900,2.7,"Makes game consoles and games","Switch, Mario"]]
+};
+
+const CARDS = {
+  "spcx": {
+    "name": "SpaceX",
+    "mkt": "US · SPCX",
+    "currency": "$",
+    "one": "SpaceX launches payloads for customers, sells satellite internet through Starlink, and also runs xAI and X.",
+    "scene": [
+      [
+        "Who pays",
+        "Homes and businesses that subscribe to satellite internet, government and commercial customers who buy launches, plus AI and advertising customers"
+      ],
+      [
+        "What they buy",
+        "Satellite internet access, payload launches, AI services and ads"
+      ],
+      [
+        "Where you see it",
+        "Starlink, Falcon 9 launches, Grok, X"
+      ]
+    ],
+    "payerOptions": [
+      "Viewers who only watch rocket livestreams",
+      "Suppliers that sell parts to SpaceX"
+    ],
+    "pieTitle": "2025 combined revenue was about $18.67B, split by the business segments in the IPO prospectus",
+    "pie": [
+      [
+        "Connectivity (mostly Starlink)",
+        61
+      ],
+      [
+        "Space",
+        21.9
+      ],
+      [
+        "AI (incl. xAI and X)",
+        17.1
+      ]
+    ],
+    "per100": [
+      50.6,
+      75.8,
+      -26.4
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "In 2025, every $100 of revenue came with about $26.4 of combined net loss. The 100-square grid shows what the total net spending was made of. The combined net loss and the Connectivity segment's operating profit are measured differently.",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      103.87,
+      140.15,
+      186.74
+    ],
+    "prof": [
+      -46.28,
+      7.91,
+      -49.37
+    ],
+    "growNote": "From 2023 to 2025, revenue grew about 34.1% a year on average. Past years are restated in the prospectus to include xAI and X. Revenue kept growing in 2025, but combined results swung from a net profit to a net loss.",
+    "risk": [
+      "Spending on R&D and infrastructure",
+      "Rocket development, satellite manufacturing and AI computing all need money up front. If the technology slips or paying demand falls short, that spending gets harder to earn back."
+    ],
+    "riskOptions": [
+      "Changes to satellite spectrum licenses",
+      "Business customers not renewing"
+    ],
+    "moat": "Its own rockets put its satellites into orbit, and the satellite network it has already built serves homes and businesses. Launch capacity and network size reinforce each other.",
+    "quiz": [
+      [
+        "Which part brought in the most revenue in 2025?",
+        [
+          "Space",
+          "Connectivity (mostly Starlink)",
+          "AI (incl. xAI and X)"
+        ],
+        1,
+        "Right. Connectivity was about 61%."
+      ],
+      [
+        "In 2025, how much combined net loss came with every $100 of revenue?",
+        [
+          "About $26.4",
+          "About $2.6",
+          "It made a combined profit"
+        ],
+        0,
+        "Right. About $26.4 of net loss, which puts it at No sugar by this card's scale."
+      ],
+      [
+        "Why do the past years in the chart include xAI and X?",
+        [
+          "The prospectus restated past results as if they were already combined",
+          "Their revenue all counts as rocket launch revenue",
+          "Past years are only used to estimate market value"
+        ],
+        0,
+        "Right. We follow the prospectus's restated, combined figures."
+      ]
+    ],
+    "three": [
+      "Its biggest source of revenue in 2025 was connectivity, mostly Starlink.",
+      "Every $100 of combined revenue came with about $26.4 of net loss.",
+      "Past revenue and net profit follow the prospectus's restated figures, which include xAI and X."
+    ],
+    "sources": [
+      [
+        "IPO prospectus",
+        "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm"
+      ]
+    ]
+  },
+  "aapl": {
+    "name": "Apple",
+    "mkt": "US · AAPL",
+    "currency": "$",
+    "one": "Consumer electronics and services. In fiscal 2026, iPhone was about 53% of revenue and services about 26%.",
+    "scene": [
+      [
+        "Who pays",
+        "People and businesses buying devices, and paying subscribers"
+      ],
+      [
+        "What they buy",
+        "Hardware, apps and digital services"
+      ],
+      [
+        "Where you see it",
+        "iPhone、Mac、App Store、iCloud"
+      ]
+    ],
+    "payerOptions": [
+      "Users who only use the free iCloud storage",
+      "Suppliers that deliver parts to Apple"
+    ],
+    "pieTitle": "Fiscal 2026 revenue was about $478.83B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "iPhone",
+        53
+      ],
+      [
+        "Services",
+        26
+      ],
+      [
+        "Mac",
+        8
+      ],
+      [
+        "Wearables, home and accessories",
+        7
+      ],
+      [
+        "iPad",
+        6
+      ]
+    ],
+    "per100": [
+      51.2,
+      21.2,
+      27.6
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $51.2 is the direct cost labeled below, $21.2 is other costs, expenses and adjustments, and $27.6 is net profit.",
+    "years": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "rev": [
+      3910.35,
+      4161.61,
+      4788.34
+    ],
+    "prof": [
+      937.36,
+      1120.1,
+      1321.75
+    ],
+    "growNote": "From fiscal 2024 to 2026, revenue grew about 10.7% a year on average. In fiscal 2026, iPhone was about 53% of revenue and services about 26%.",
+    "risk": [
+      "People upgrading their iPhones less often",
+      "iPhone brings in about half of revenue, so weaker upgrade demand hits total revenue."
+    ],
+    "riskOptions": [
+      "Subscribers canceling services",
+      "Rising supply chain costs"
+    ],
+    "moat": "Devices, accounts, photos and apps all work together inside Apple's world. Switching usually means moving your data and changing your habits.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "iPhone",
+          "Mac",
+          "Services"
+        ],
+        0,
+        "Right. iPhone is about 53%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $52.6",
+          "About $27.6",
+          "About $39.6"
+        ],
+        1,
+        "Right. About $27.6."
+      ],
+      [
+        "What does services revenue include?",
+        [
+          "Digital services such as iCloud",
+          "iPhone sales",
+          "Mac sales"
+        ],
+        0,
+        "Right. Digital services such as iCloud count as services."
+      ]
+    ],
+    "three": [
+      "It sells consumer electronics and services, and its biggest source of revenue is iPhone.",
+      "Out of every $100 of revenue, about $51.2 is the direct cost labeled below, $21.2 is other costs, expenses and adjustments, and $27.6 is net profit.",
+      "In fiscal 2026, iPhone was about 53% of revenue and services about 26%."
+    ],
+    "sources": [
+      [
+        "Fiscal 2026 annual report",
+        "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      ]
+    ]
+  },
+  "meta": {
+    "name": "Meta",
+    "mkt": "US · META",
+    "currency": "$",
+    "one": "Ads on social platforms. Revenue grew about 22% in 2025, while net profit dipped slightly, partly because of a higher income tax expense.",
+    "scene": [
+      [
+        "Who pays",
+        "Businesses buying ads, users of paid features, and people buying its hardware"
+      ],
+      [
+        "What they buy",
+        "Ad space, paid features and devices"
+      ],
+      [
+        "Where you see it",
+        "Instagram、Facebook、Quest"
+      ]
+    ],
+    "payerOptions": [
+      "Users who only scroll the free feed",
+      "Users who only send free messages"
+    ],
+    "pieTitle": "2025 revenue was about $200.97B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "Advertising",
+        97.6
+      ],
+      [
+        "Other app revenue",
+        1.3
+      ],
+      [
+        "Reality Labs",
+        1.1
+      ]
+    ],
+    "per100": [
+      18,
+      51.9,
+      30.1
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $18 is the direct cost labeled below, $51.9 is other costs, expenses and adjustments, and $30.1 is net profit.",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      1349.02,
+      1645.01,
+      2009.66
+    ],
+    "prof": [
+      390.98,
+      623.6,
+      604.58
+    ],
+    "growNote": "From 2023 to 2025, revenue grew about 22.1% a year on average. Revenue grew about 22% in 2025, while net profit dipped slightly, partly because of a higher income tax expense.",
+    "risk": [
+      "Limits on reaching people with ads",
+      "Changes to privacy rules and platform policies can make ads harder to measure and target."
+    ],
+    "riskOptions": [
+      "Weaker demand for VR headsets",
+      "Rising data center costs"
+    ],
+    "moat": "Friends, family and creators keep people coming back, and huge numbers of businesses already know how to use its ad tools.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "Advertising",
+          "Reality Labs",
+          "Other app revenue"
+        ],
+        0,
+        "Right. Advertising is about 97.6%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $55.1",
+          "About $30.1",
+          "About $42.1"
+        ],
+        1,
+        "Right. About $30.1."
+      ],
+      [
+        "Why separate the users from the people who pay?",
+        [
+          "Most users pay nothing, and advertisers pay to reach them",
+          "Users pay every time they open the app",
+          "Advertisers mainly buy VR headsets"
+        ],
+        0,
+        "Right. The platform's main paying customers are advertisers."
+      ]
+    ],
+    "three": [
+      "It sells ads on social platforms, and its biggest source of revenue is advertising.",
+      "Out of every $100 of revenue, about $18 is the direct cost labeled below, $51.9 is other costs, expenses and adjustments, and $30.1 is net profit.",
+      "Revenue grew about 22% in 2025, while net profit dipped slightly, partly because of a higher income tax expense."
+    ],
+    "sources": [
+      [
+        "2025 annual report",
+        "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+      ]
+    ]
+  },
+  "tsla": {
+    "name": "Tesla",
+    "mkt": "US · TSLA",
+    "currency": "$",
+    "one": "Electric cars and energy storage. In 2025, car revenue fell about 10% while energy storage revenue grew about 27%.",
+    "scene": [
+      [
+        "Who pays",
+        "People who buy or lease cars, and businesses and utilities that buy energy storage"
+      ],
+      [
+        "What they buy",
+        "Cars, energy storage, charging and after-sales service"
+      ],
+      [
+        "Where you see it",
+        "Model Y, Megapack, Superchargers"
+      ]
+    ],
+    "payerOptions": [
+      "Suppliers that sell battery materials to Tesla",
+      "Visitors who only browse the car pages"
+    ],
+    "pieTitle": "2025 revenue was about $94.83B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "Automotive",
+        73.3
+      ],
+      [
+        "Energy generation and storage",
+        13.5
+      ],
+      [
+        "Services and other",
+        13.2
+      ]
+    ],
+    "per100": [
+      82,
+      14,
+      4
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $82 is the direct cost labeled below, $14 is other costs, expenses and adjustments, and $4 is net profit.",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      967.73,
+      976.9,
+      948.27
+    ],
+    "prof": [
+      149.97,
+      70.91,
+      37.94
+    ],
+    "growNote": "From 2023 to 2025, revenue changed about -1% a year on average. In 2025, car revenue fell about 10% while energy storage revenue grew about 27%.",
+    "risk": [
+      "Price wars in cars",
+      "Price cuts or weaker sales can both squeeze revenue and profit from cars, which are still most of the business."
+    ],
+    "riskOptions": [
+      "Rising costs to maintain the charging network",
+      "Delays installing energy storage projects"
+    ],
+    "moat": "The cars already on the road, the charging network and the car software work together, which can lower everyday running costs for some owners.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "Services and other",
+          "Energy generation and storage",
+          "Automotive"
+        ],
+        2,
+        "Right. Automotive is about 73.3%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $4",
+          "About $16",
+          "About $29"
+        ],
+        0,
+        "Right. About $4."
+      ],
+      [
+        "Which business grew its revenue in 2025?",
+        [
+          "The car business as a whole",
+          "Car leasing",
+          "Energy generation and storage"
+        ],
+        2,
+        "Right. Energy generation and storage revenue grew about 27% from the year before."
+      ]
+    ],
+    "three": [
+      "It sells electric cars and energy storage, and its biggest source of revenue is cars.",
+      "Out of every $100 of revenue, about $82 is the direct cost labeled below, $14 is other costs, expenses and adjustments, and $4 is net profit.",
+      "In 2025, car revenue fell about 10% while energy storage revenue grew about 27%."
+    ],
+    "sources": [
+      [
+        "2025 annual report",
+        "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+      ]
+    ]
+  },
+  "ant": {
+    "name": "Anthropic",
+    "mkt": "US · ANT",
+    "currency": "$",
+    "one": "AI model services. Only the full years in the prospectus are compared. The 2025 GAAP net loss was about $41.97B, of which about $34.31B came from changes in the fair value of convertible notes and similar instruments.",
+    "scene": [
+      [
+        "Who pays",
+        "People with paid subscriptions, businesses buying Claude, and developers paying for the API by usage"
+      ],
+      [
+        "What they buy",
+        "Claude subscriptions and pay-as-you-go API calls"
+      ],
+      [
+        "Where you see it",
+        "Claude、Claude Code、Claude API"
+      ]
+    ],
+    "payerOptions": [
+      "Visitors who only use the free version of Claude",
+      "Cloud providers that charge for computing power"
+    ],
+    "pieTitle": "2025 revenue was about $4.59B, split by the regions in the prospectus",
+    "pie": [
+      [
+        "United States",
+        73.3
+      ],
+      [
+        "International",
+        26.7
+      ]
+    ],
+    "pieOther": "Other regions not listed separately",
+    "per100": [
+      60.5,
+      954.8,
+      -915.3
+    ],
+    "per100Labels": [
+      "Cost of serving customers",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Every $100 of revenue came with about $915.3 of GAAP net loss. The 100-square grid shows what the total net spending was made of. The loss includes changes in the fair value of financial instruments.",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      0.41,
+      3.86,
+      45.85
+    ],
+    "prof": [
+      -15.31,
+      -83.09,
+      -419.65
+    ],
+    "growNote": "From 2023 to 2025, revenue grew about 957.5% a year on average. Only the full years in the prospectus are compared. The 2025 GAAP net loss was about $41.97B, of which about $34.31B came from changes in the fair value of convertible notes and similar instruments.",
+    "risk": [
+      "Spending on computing power",
+      "Training and running models takes huge amounts of computing power. If usage or prices don't keep up with the cost, profits get squeezed."
+    ],
+    "riskOptions": [
+      "Individual subscribers canceling",
+      "Businesses taking longer to buy"
+    ],
+    "moat": "Once a business builds a model into its workflows, switching models can mean retesting quality, safety and cost.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "United States",
+          "Other regions not listed separately",
+          "International"
+        ],
+        0,
+        "Right. The United States is about 73.3%."
+      ],
+      [
+        "About how much GAAP net loss came with every $100 of revenue?",
+        [
+          "It's already profitable",
+          "About $915.3",
+          "About $10"
+        ],
+        1,
+        "Right. Every $100 of revenue came with about $915.3 of net loss."
+      ],
+      [
+        "Why are the revenue layers split by region?",
+        [
+          "The prospectus gives a regional split we can check",
+          "Subscriptions and API each make up half of revenue",
+          "Each region uses a different way of measuring profit"
+        ],
+        0,
+        "Right. This chart uses the reported US and international revenue to show which markets the money comes from."
+      ]
+    ],
+    "three": [
+      "It sells AI model services, and its biggest source of revenue is the United States.",
+      "Every $100 of revenue came with about $915.3 of GAAP net loss. The 100-square grid shows what the total net spending was made of. The loss includes changes in the fair value of financial instruments.",
+      "Only the full years in the prospectus are compared. The 2025 GAAP net loss was about $41.97B, of which about $34.31B came from changes in the fair value of convertible notes and similar instruments."
+    ],
+    "sources": [
+      [
+        "IPO prospectus",
+        "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
+      ]
+    ]
+  },
+  "brkb": {
+    "name": "Berkshire Hathaway",
+    "mkt": "US · BRK.B",
+    "currency": "$",
+    "one": "Insurance, railroads and many other businesses. 2025 revenue was close to the year before, while net profit fell. Changes in the value of its stock holdings count toward reported net profit, which can make profit swing more than revenue.",
+    "scene": [
+      [
+        "Who pays",
+        "Insurance customers, railroad freight customers, utility customers and customers of its other businesses"
+      ],
+      [
+        "What they buy",
+        "Insurance, freight, energy, and consumer and industrial products"
+      ],
+      [
+        "Where you see it",
+        "GEICO、BNSF、Berkshire Hathaway Energy"
+      ]
+    ],
+    "payerOptions": [
+      "Shareholders selling BRK.B on the stock market",
+      "People who only read the shareholder letter"
+    ],
+    "pieTitle": "2025 revenue was about $371.44B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "Goods and services from insurance and other segments",
+        53.7
+      ],
+      [
+        "Insurance premiums",
+        23.9
+      ],
+      [
+        "Railroad, utilities and energy",
+        13.4
+      ],
+      [
+        "Interest, dividends and other investment income",
+        6.3
+      ],
+      [
+        "Leasing",
+        2.7
+      ]
+    ],
+    "per100": [
+      43.1,
+      38.9,
+      18
+    ],
+    "per100Labels": [
+      "Cost of goods and services sold",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $43.1 is the direct cost labeled below, $38.9 is other costs, expenses and adjustments, and $18 is net profit.",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      3644.82,
+      3714.33,
+      3714.44
+    ],
+    "prof": [
+      962.23,
+      889.95,
+      669.68
+    ],
+    "growNote": "From 2023 to 2025, revenue grew about 1% a year on average. 2025 revenue was close to the year before, while net profit fell. Changes in the value of its stock holdings count toward reported net profit, which can make profit swing more than revenue.",
+    "risk": [
+      "Big disaster claims",
+      "A major disaster can bring a wave of insurance claims at once and cut insurance profit."
+    ],
+    "riskOptions": [
+      "Weaker demand at some retail businesses",
+      "Changes in rail freight demand"
+    ],
+    "moat": "Cash from very different businesses, such as insurance, railroads and utilities, can be moved around inside the group to wherever it's needed.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "Railroad, utilities and energy",
+          "Insurance premiums",
+          "Goods and services from insurance and other segments"
+        ],
+        2,
+        "Right. Goods and services from insurance and other segments are about 53.7%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $18",
+          "About $30",
+          "About $43"
+        ],
+        0,
+        "Right. About $18."
+      ],
+      [
+        "Why can reported net profit move in a different direction from revenue?",
+        [
+          "All premiums count straight as net profit",
+          "Railroad revenue only shows up in the share price",
+          "Changes in the value of investments also affect net profit"
+        ],
+        2,
+        "Right. Changes in the value of investments affect net profit, so the two don't always move together."
+      ]
+    ],
+    "three": [
+      "It runs insurance, railroads and many other businesses, and its biggest source of revenue is goods and services from insurance and other segments.",
+      "Out of every $100 of revenue, about $43.1 is the direct cost labeled below, $38.9 is other costs, expenses and adjustments, and $18 is net profit.",
+      "2025 revenue was close to the year before, while net profit fell. Changes in the value of its stock holdings count toward reported net profit, which can make profit swing more than revenue."
+    ],
+    "sources": [
+      [
+        "2025 annual report",
+        "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+      ]
+    ]
+  },
+  "mo": {
+    "name": "Altria",
+    "mkt": "US · MO",
+    "currency": "$",
+    "one": "Tobacco. In 2025, smokeable products such as cigarettes and cigars were about 88% of net revenue. E-vapor and other products were so small that they round to zero and aren't shown separately.",
+    "scene": [
+      [
+        "Who pays",
+        "US tobacco wholesalers and retailers"
+      ],
+      [
+        "What they buy",
+        "Cigarettes, cigars and oral nicotine products"
+      ],
+      [
+        "Where you see it",
+        "Tobacco shelves at US stores"
+      ]
+    ],
+    "payerOptions": [
+      "Suppliers that provide its packaging",
+      "Agencies that write tobacco rules"
+    ],
+    "pieTitle": "2025 revenue was about $23.28B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "Smokeable products",
+        88
+      ],
+      [
+        "Oral tobacco and nicotine products",
+        12
+      ]
+    ],
+    "pieOther": "E-vapor",
+    "per100": [
+      24,
+      46.2,
+      29.8
+    ],
+    "per100Labels": [
+      "Cost of sales (excise taxes counted separately)",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $24 is the direct cost labeled below, $46.2 is other costs, expenses and adjustments, and $29.8 is net profit.",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      244.83,
+      240.18,
+      232.79
+    ],
+    "prof": [
+      81.3,
+      112.64,
+      69.47
+    ],
+    "growNote": "From 2023 to 2025, revenue changed about -2.5% a year on average. In 2025, smokeable products such as cigarettes and cigars were about 88% of net revenue. E-vapor and other products were so small that they round to zero and aren't shown separately.",
+    "risk": [
+      "Falling cigarette sales and regulation",
+      "Smokeable products are most of revenue, so falling demand, taxes and new rules all affect results."
+    ],
+    "riskOptions": [
+      "Competition in oral nicotine products",
+      "Changes in inventory and shipping costs"
+    ],
+    "moat": "Long-established brands and an existing distribution network reach a huge number of stores, though it still faces falling demand and tight regulation.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "Smokeable products",
+          "E-vapor",
+          "Oral tobacco and nicotine products"
+        ],
+        0,
+        "Right. Smokeable products are about 88%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $54.8",
+          "About $29.8",
+          "About $41.8"
+        ],
+        1,
+        "Right. About $29.8."
+      ],
+      [
+        "Why keep an eye on cigarette sales?",
+        [
+          "Smokeable products still bring in most of the revenue",
+          "Oral products already bring in all of the revenue",
+          "Cigarette sales don't affect revenue"
+        ],
+        0,
+        "Right. Revenue is concentrated in smokeable products, so changes in sales volume move total revenue."
+      ]
+    ],
+    "three": [
+      "It sells tobacco, and its biggest source of revenue is smokeable products.",
+      "Out of every $100 of revenue, about $24 is the direct cost labeled below, $46.2 is other costs, expenses and adjustments, and $29.8 is net profit.",
+      "In 2025, smokeable products such as cigarettes and cigars were about 88% of net revenue. E-vapor and other products were so small that they round to zero and aren't shown separately."
+    ],
+    "sources": [
+      [
+        "2025 annual report",
+        "https://www.sec.gov/Archives/edgar/data/764180/000076418026000017/mo-20251231.htm"
+      ]
+    ]
+  },
+  "cola": {
+    "name": "Coca-Cola",
+    "mkt": "US · KO",
+    "currency": "$",
+    "one": "Drink concentrates and finished drinks. Net operating revenue was about $47.9B in 2025, and the concentrate business was about 59% of it.",
+    "scene": [
+      [
+        "Who pays",
+        "Bottling partners, plus retail and restaurant customers buying finished drinks"
+      ],
+      [
+        "What they buy",
+        "Drink concentrates, syrups and finished drinks"
+      ],
+      [
+        "Where you see it",
+        "Bottlers, supermarkets and restaurants"
+      ]
+    ],
+    "payerOptions": [
+      "Packaging makers that only supply empty bottles",
+      "Suppliers that repair drink coolers"
+    ],
+    "pieTitle": "2025 revenue was about $47.94B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "Concentrate operations",
+        59
+      ],
+      [
+        "Finished product operations",
+        41
+      ]
+    ],
+    "pieOther": "Corporate services",
+    "per100": [
+      38.4,
+      34.3,
+      27.3
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $38.4 is the direct cost labeled below, $34.3 is other costs, expenses and adjustments, and $27.3 is net profit.",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      457.54,
+      470.61,
+      479.41
+    ],
+    "prof": [
+      107.14,
+      106.31,
+      131.07
+    ],
+    "growNote": "From 2023 to 2025, revenue grew about 2.4% a year on average. Net operating revenue was about $47.9B in 2025, and the concentrate business was about 59% of it.",
+    "risk": [
+      "Changing drink tastes",
+      "If people drink fewer sugary drinks, the product lineup and sales volume have to adjust."
+    ],
+    "riskOptions": [
+      "Swings in currency exchange rates",
+      "Rising costs for aluminum cans and ingredients"
+    ],
+    "moat": "Famous brands plus a wide bottling and distribution network put its drinks in a huge number of stores.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "Finished product operations",
+          "Concentrate operations",
+          "Corporate services"
+        ],
+        1,
+        "Right. Concentrate operations are about 59%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $39.3",
+          "About $52.3",
+          "About $27.3"
+        ],
+        2,
+        "Right. About $27.3."
+      ],
+      [
+        "Why do bottling partners pay The Coca-Cola Company?",
+        [
+          "Partners only sell empty bottles to shoppers",
+          "Partners buy concentrate, then bottle and deliver the drinks",
+          "Partners charge the company an advertising subscription"
+        ],
+        1,
+        "Right. Partners turn the concentrate into finished drinks and sell them in local stores."
+      ]
+    ],
+    "three": [
+      "It sells drink concentrates and finished drinks, and its biggest source of revenue is concentrate.",
+      "Out of every $100 of revenue, about $38.4 is the direct cost labeled below, $34.3 is other costs, expenses and adjustments, and $27.3 is net profit.",
+      "Net operating revenue was about $47.9B in 2025, and the concentrate business was about 59% of it."
+    ],
+    "sources": [
+      [
+        "2025 annual report",
+        "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
+      ]
+    ]
+  },
+  "mcd": {
+    "name": "McDonald's",
+    "mkt": "US · MCD",
+    "currency": "$",
+    "one": "Company-run and franchised restaurants. In 2025, about 62% of the company's revenue came from franchised restaurants, including rent and royalties.",
+    "scene": [
+      [
+        "Who pays",
+        "Customers eating at company-run restaurants, and franchisees paying rent and royalties to the company"
+      ],
+      [
+        "What they buy",
+        "Meals, plus the right to use the brand and its way of running restaurants"
+      ],
+      [
+        "Where you see it",
+        "McDonald's company-run and franchised restaurants"
+      ]
+    ],
+    "payerOptions": [
+      "Suppliers selling ingredients to restaurants",
+      "Other shops renting space nearby"
+    ],
+    "pieTitle": "2025 revenue was about $26.89B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "Franchised restaurant revenue",
+        61.6
+      ],
+      [
+        "Company-run restaurant sales",
+        36
+      ],
+      [
+        "Other revenue",
+        2.4
+      ]
+    ],
+    "per100": [
+      40.5,
+      27.6,
+      31.9
+    ],
+    "per100Labels": [
+      "Company-run restaurant and franchised property costs",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $40.5 is the direct cost labeled below, $27.6 is other costs, expenses and adjustments, and $31.9 is net profit.",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      254.94,
+      259.2,
+      268.85
+    ],
+    "prof": [
+      84.69,
+      82.23,
+      85.63
+    ],
+    "growNote": "From 2023 to 2025, revenue grew about 2.7% a year on average. In 2025, about 62% of the company's revenue came from franchised restaurants, including rent and royalties.",
+    "risk": [
+      "Fewer customers coming in",
+      "Fewer visits cut restaurant sales, and can also cut the fees tied to franchised restaurants' sales."
+    ],
+    "riskOptions": [
+      "Rising ingredient costs",
+      "Rising upkeep costs at franchised restaurants"
+    ],
+    "moat": "A familiar brand, good restaurant locations and a standard way of running things let franchisees use the same system almost anywhere.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "Franchised restaurant revenue",
+          "Other revenue",
+          "Company-run restaurant sales"
+        ],
+        0,
+        "Right. Franchised restaurant revenue is about 61.6%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $56.9",
+          "About $31.9",
+          "About $43.9"
+        ],
+        1,
+        "Right. About $31.9."
+      ],
+      [
+        "How does a meal bought at a franchised restaurant become company revenue?",
+        [
+          "The company mainly collects rent and royalties",
+          "The company records the full price of every meal as its own sales",
+          "The company only records what was spent on ingredients"
+        ],
+        0,
+        "Right. The franchisee collects the meal price, and the company charges the franchisee fees under their agreement."
+      ]
+    ],
+    "three": [
+      "It runs company-owned and franchised restaurants, and its biggest source of revenue is franchised restaurants.",
+      "Out of every $100 of revenue, about $40.5 is the direct cost labeled below, $27.6 is other costs, expenses and adjustments, and $31.9 is net profit.",
+      "In 2025, about 62% of the company's revenue came from franchised restaurants, including rent and royalties."
+    ],
+    "sources": [
+      [
+        "2025 annual report",
+        "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+      ]
+    ]
+  },
+  "sbux": {
+    "name": "Starbucks",
+    "mkt": "US · SBUX",
+    "currency": "$",
+    "one": "Coffee shops and brand licensing. In fiscal 2026, company-operated stores were still its biggest source of revenue. Its China retail business moved to a licensed joint venture, which makes year-over-year comparisons of company-operated and licensed revenue less like-for-like.",
+    "scene": [
+      [
+        "Who pays",
+        "Customers buying drinks at company-operated stores, and partners running licensed stores"
+      ],
+      [
+        "What they buy",
+        "Drinks, food, the right to use the brand, and supplies"
+      ],
+      [
+        "Where you see it",
+        "Starbucks stores and packaged coffee in shops"
+      ]
+    ],
+    "payerOptions": [
+      "Farmers who grow coffee beans for the stores",
+      "Contractors who only fit out stores"
+    ],
+    "pieTitle": "Fiscal 2026 revenue was about $37.91B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "Company-operated stores",
+        81.6
+      ],
+      [
+        "Licensed stores",
+        12.2
+      ],
+      [
+        "Other channels",
+        6.2
+      ]
+    ],
+    "per100": [
+      32.3,
+      61,
+      6.7
+    ],
+    "per100Labels": [
+      "Product and distribution costs",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $32.3 is the direct cost labeled below, $61 is other costs, expenses and adjustments, and $6.7 is net profit.",
+    "years": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "rev": [
+      361.76199999999994,
+      371.844,
+      379.106
+    ],
+    "prof": [
+      37.609,
+      18.564,
+      25.267
+    ],
+    "growNote": "From fiscal 2024 to 2026, revenue grew about 2.4% a year on average. In fiscal 2026, company-operated stores were still its biggest source of revenue. Its China retail business moved to a licensed joint venture, which makes year-over-year comparisons of company-operated and licensed revenue less like-for-like.",
+    "risk": [
+      "Store staff and running costs",
+      "When customer visits grow more slowly than wages, rent and other store costs, profit gets squeezed."
+    ],
+    "riskOptions": [
+      "Rising coffee bean prices",
+      "Falling sales of packaged products"
+    ],
+    "moat": "Lots of stores and a rewards program keep customers familiar with its drinks and make it easier to bring regulars back.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "Company-operated stores",
+          "Other channels",
+          "Licensed stores"
+        ],
+        0,
+        "Right. Company-operated stores are about 81.6%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $31.7",
+          "About $6.7",
+          "About $18.7"
+        ],
+        1,
+        "Right. About $6.7."
+      ],
+      [
+        "How is Starbucks' revenue different from McDonald's?",
+        [
+          "Most of Starbucks' revenue comes from stores it runs itself",
+          "All of Starbucks' revenue is franchise rent",
+          "Starbucks doesn't sell drinks"
+        ],
+        0,
+        "Right. In fiscal 2026, about 82% of Starbucks' revenue came from company-operated stores."
+      ]
+    ],
+    "three": [
+      "It runs coffee shops and licenses its brand, and its biggest source of revenue is company-operated stores.",
+      "Out of every $100 of revenue, about $32.3 is the direct cost labeled below, $61 is other costs, expenses and adjustments, and $6.7 is net profit.",
+      "In fiscal 2026, company-operated stores were still its biggest source of revenue. Its China retail business moved to a licensed joint venture, which makes year-over-year comparisons of company-operated and licensed revenue less like-for-like."
+    ],
+    "sources": [
+      [
+        "Fiscal 2026 annual report",
+        "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm"
+      ]
+    ]
+  },
+  "nke": {
+    "name": "Nike",
+    "mkt": "US · NKE",
+    "currency": "$",
+    "one": "Sportswear and sneakers. Fiscal 2026 revenue was close to the year before but still below fiscal 2024. Footwear brings in about 64% of revenue.",
+    "scene": [
+      [
+        "Who pays",
+        "Wholesalers and retailers, plus shoppers buying from Nike's own stores and website"
+      ],
+      [
+        "What they buy",
+        "Sneakers, sportswear and accessories"
+      ],
+      [
+        "Where you see it",
+        "Sporting goods stores, Nike's website and Nike stores"
+      ]
+    ],
+    "payerOptions": [
+      "Factories that make the shoes and clothes",
+      "Companies that make in-store ads"
+    ],
+    "pieTitle": "Fiscal 2026 revenue was about $46.40B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "Nike brand footwear",
+        63.6
+      ],
+      [
+        "Nike brand apparel",
+        29
+      ],
+      [
+        "Equipment, Converse and other",
+        7.4
+      ]
+    ],
+    "per100": [
+      57.1,
+      36.2,
+      6.7
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $57.1 is the direct cost labeled below, $36.2 is other costs, expenses and adjustments, and $6.7 is net profit.",
+    "years": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "rev": [
+      513.62,
+      463.09,
+      463.98
+    ],
+    "prof": [
+      57,
+      32.19,
+      31.08
+    ],
+    "growNote": "From fiscal 2024 to 2026, revenue changed about -5% a year on average. Fiscal 2026 revenue was close to the year before but still below fiscal 2024. Footwear brings in about 64% of revenue.",
+    "risk": [
+      "Demand for its shoes, and unsold stock",
+      "When popular styles stop selling, leftover stock may have to be discounted, which cuts profit margins."
+    ],
+    "riskOptions": [
+      "Rising shipping costs",
+      "Changing prices for clothing materials"
+    ],
+    "moat": "Decades of brand recognition, athlete partnerships and store relationships help new shoes reach shoppers faster.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "Equipment, Converse and other",
+          "Nike brand apparel",
+          "Nike brand footwear"
+        ],
+        2,
+        "Right. Nike brand footwear is about 63.6%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $6.7",
+          "About $18.7",
+          "About $31.7"
+        ],
+        0,
+        "Right. About $6.7."
+      ],
+      [
+        "Why can too much unsold stock hurt profit?",
+        [
+          "More stock always pushes prices up",
+          "Customers automatically pay for the stock",
+          "It may need to be sold off at a discount"
+        ],
+        2,
+        "Right. Clearance discounts cut what each pair of shoes brings in."
+      ]
+    ],
+    "three": [
+      "It sells sportswear and sneakers, and its biggest source of revenue is Nike brand footwear.",
+      "Out of every $100 of revenue, about $57.1 is the direct cost labeled below, $36.2 is other costs, expenses and adjustments, and $6.7 is net profit.",
+      "Fiscal 2026 revenue was close to the year before but still below fiscal 2024. Footwear brings in about 64% of revenue."
+    ],
+    "sources": [
+      [
+        "Fiscal 2026 annual report",
+        "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm"
+      ]
+    ]
+  },
+  "dis": {
+    "name": "Disney",
+    "mkt": "US · DIS",
+    "currency": "$",
+    "one": "Entertainment, sports and experiences. Fiscal 2026 revenue was about $102.3B, and the Experiences segment earned more operating profit than Entertainment or Sports.",
+    "scene": [
+      [
+        "Who pays",
+        "Viewers paying for subscriptions and tickets, advertisers, and companies licensing its content and characters"
+      ],
+      [
+        "What they buy",
+        "Films, shows and sports, theme park and cruise experiences, and character licenses"
+      ],
+      [
+        "Where you see it",
+        "Disney+, ESPN, Disney theme parks"
+      ]
+    ],
+    "payerOptions": [
+      "Suppliers selling food to the parks",
+      "Contractors who only edit shows"
+    ],
+    "pieTitle": "Fiscal 2026 revenue was about $102.34B, split or grouped by the business categories in the annual report",
+    "pie": [
+      [
+        "Entertainment",
+        44.9
+      ],
+      [
+        "Experiences",
+        38.7
+      ],
+      [
+        "Sports",
+        16.4
+      ]
+    ],
+    "per100": [
+      62,
+      28.3,
+      9.7
+    ],
+    "per100Labels": [
+      "Cost of services and products",
+      "Other costs, expenses and adjustments (net)"
+    ],
+    "per100Note": "Out of every $100 of revenue, about $62 is the direct cost labeled below, $28.3 is other costs, expenses and adjustments, and $9.7 is net profit.",
+    "years": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "rev": [
+      913.61,
+      944.25,
+      1023.44
+    ],
+    "prof": [
+      49.72,
+      124.04,
+      98.99
+    ],
+    "growNote": "From fiscal 2024 to 2026, revenue grew about 5.8% a year on average. Fiscal 2026 revenue was about $102.3B, and the Experiences segment earned more operating profit than Entertainment or Sports.",
+    "risk": [
+      "Spending on content and sports rights",
+      "Films, shows and sports rights are usually paid for up front. If viewers and ad revenue fall short, that money is hard to earn back."
+    ],
+    "riskOptions": [
+      "Ups and downs in park attendance",
+      "Rising cruise operating costs"
+    ],
+    "moat": "One character or story can stretch across films, parks and merchandise, so characters built up over decades get reused in many businesses.",
+    "quiz": [
+      [
+        "Which part brings in the most revenue?",
+        [
+          "Entertainment",
+          "Sports",
+          "Experiences"
+        ],
+        0,
+        "Right. Entertainment is about 44.9%."
+      ],
+      [
+        "About how much net profit is left from every $100 of revenue?",
+        [
+          "About $34.7",
+          "About $9.7",
+          "About $21.7"
+        ],
+        1,
+        "Right. About $9.7."
+      ],
+      [
+        "What does the Experiences segment mainly sell?",
+        [
+          "Park tickets, hotel stays, cruises and similar experiences",
+          "Rights to broadcast sports",
+          "Disney+ subscriptions"
+        ],
+        0,
+        "Right. Parks, resorts and cruises belong to Experiences."
+      ]
+    ],
+    "three": [
+      "It sells entertainment, sports and experiences, and its biggest source of revenue is entertainment.",
+      "Out of every $100 of revenue, about $62 is the direct cost labeled below, $28.3 is other costs, expenses and adjustments, and $9.7 is net profit.",
+      "Fiscal 2026 revenue was about $102.3B, and the Experiences segment earned more operating profit than Entertainment or Sports."
+    ],
+    "sources": [
+      [
+        "Fiscal 2026 annual report",
+        "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm"
+      ]
+    ]
+  },
+  "amzn": {
+    "name": "Amazon",
+    "mkt": "US · AMZN",
+    "currency": "$",
+    "one": "Amazon sells goods itself, charges fees to sellers on its marketplace, and rents computing power and storage to businesses through AWS.",
+    "scene": [
+      [
+        "Who pays",
+        "Shoppers buying goods, sellers who run shops or buy ads on the marketplace, and organizations using AWS"
+      ],
+      [
+        "What they buy",
+        "Goods, delivery and ad services, and cloud computing and storage"
+      ],
+      [
+        "Where you see it",
+        "Amazon store, Prime, AWS"
+      ]
+    ],
+    "payerOptions": [
+      "Visitors who only compare prices and never order",
+      "Suppliers that only get paid by Amazon"
+    ],
+    "pieTitle": "2025 net sales were about $716.9B, grouped by the revenue categories in the annual report, with shares rounded",
+    "pie": [
+      [
+        "Online stores",
+        38
+      ],
+      [
+        "Third-party seller services",
+        24
+      ],
+      [
+        "AWS cloud services",
+        18
+      ],
+      [
+        "Ads and subscriptions",
+        16
+      ],
+      [
+        "Physical stores and other",
+        4
+      ]
+    ],
+    "per100": [
+      49.7,
+      39.5,
+      10.8
+    ],
+    "per100Labels": [
+      "Cost of sales",
+      "Other expenses and adjustments"
+    ],
+    "per100Note": "In 2025, out of every $100 of net sales, about $49.7 was cost of sales (including the goods themselves and some shipping), about $39.5 was other spending and adjustments (net), and about $10.8 was net profit. Net profit includes non-operating items.",
+    "years": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      4698.22,
+      5139.83,
+      5747.85,
+      6379.59,
+      7169.24
+    ],
+    "prof": [
+      333.64,
+      -27.22,
+      304.25,
+      592.48,
+      776.7
+    ],
+    "growNote": "From 2021 to 2025, revenue grew about 11.1% a year on average. In 2025, AWS was about 18% of total revenue but brought in about 57% of the group's operating profit.",
+    "risk": [
+      "Spending on cloud infrastructure",
+      "Data centers and chips have to be paid for ahead of time. If customer demand grows more slowly than the buildout, depreciation and running costs can drag down profit."
+    ],
+    "riskOptions": [
+      "Rising delivery costs for online shopping",
+      "Weaker demand for ads"
+    ],
+    "moat": "Lots of shoppers attract more sellers. More sellers mean more choice, which attracts more shoppers. Its warehouses and delivery network let it handle orders for huge numbers of sellers.",
+    "quiz": [
+      [
+        "Where did about 24% of Amazon's 2025 revenue come from?",
+        [
+          "Third-party seller services",
+          "AWS cloud services",
+          "Physical stores and other"
+        ],
+        0,
+        "Right. Third-party sellers pay commissions plus fees for storage, packing and delivery."
+      ],
+      [
+        "In 2025, about how much net profit was left from every $100 of net sales?",
+        [
+          "About $5",
+          "About $11",
+          "About $50"
+        ],
+        1,
+        "Right. About $10.8, which is 50% sugar on this card's scale."
+      ],
+      [
+        "AWS was about 18% of 2025 revenue. How much of the group's operating profit did it bring in?",
+        [
+          "About 18%",
+          "About 30%",
+          "More than half"
+        ],
+        2,
+        "Right. AWS brought in about 57% of the group's operating profit."
+      ]
+    ],
+    "three": [
+      "Amazon is a retailer, charges sellers for services, and sells cloud services through AWS.",
+      "In 2025, every $100 of net sales left about $10.8 of net profit.",
+      "AWS is about 18% of total revenue but brings in more than half of the group's operating profit."
+    ],
+    "sources": [
+      [
+        "2025 annual report",
+        "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+      ],
+      [
+        "2023 annual report",
+        "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000008/amzn-20231231.htm"
+      ]
+    ]
+  },
+  "googl": {
+    "name": "Google (Alphabet)",
+    "mkt": "US · GOOGL",
+    "currency": "$",
+    "one": "Google Search and YouTube help you find information and watch videos. Alphabet, the company behind them, makes most of its money from ads, and also sells cloud services and subscriptions.",
+    "scene": [
+      [
+        "Who pays",
+        "Businesses buying ad space, companies using Google Cloud, and paying subscribers"
+      ],
+      [
+        "What they buy",
+        "Ad views and clicks, cloud computing and storage, and video and AI subscriptions"
+      ],
+      [
+        "Where you see it",
+        "Google Search, YouTube, Google Cloud, Google One"
+      ]
+    ],
+    "payerOptions": [
+      "Users who only use free search and free videos",
+      "Website owners whose pages show up in search results"
+    ],
+    "pieTitle": "Alphabet's 2025 revenue was about $402.8B, split by the revenue categories in the annual report, with shares rounded",
+    "pie": [
+      [
+        "Search and other Google-owned ads",
+        56
+      ],
+      [
+        "Google Cloud",
+        15
+      ],
+      [
+        "Subscriptions, platforms and devices",
+        12
+      ],
+      [
+        "YouTube ads",
+        10
+      ],
+      [
+        "Network ads and other (net)",
+        7
+      ]
+    ],
+    "per100": [
+      40.3,
+      26.9,
+      32.8
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other expenses and adjustments"
+    ],
+    "per100Note": "In 2025, out of every $100 of revenue, about $40.3 was cost of revenue, including payments to partners for traffic, content licenses and data center depreciation. Other expenses and adjustments were about $26.9 (net), and net profit was about $32.8.",
+    "years": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      2576.37,
+      2828.36,
+      3073.94,
+      3500.18,
+      4028.36
+    ],
+    "prof": [
+      760.33,
+      599.72,
+      737.95,
+      1001.18,
+      1321.7
+    ],
+    "growNote": "From 2021 to 2025, revenue grew about 11.8% a year on average. Google Cloud revenue grew about 36% in 2025, while search and other Google-owned ads were still the biggest source of revenue.",
+    "risk": [
+      "Changing search habits",
+      "If people move to other search tools, or AI answers change how people click on ads, ad revenue could take a hit."
+    ],
+    "riskOptions": [
+      "Fewer subscribers",
+      "Falling cloud prices"
+    ],
+    "moat": "Lots of people are used to searching with Google. Huge numbers of businesses also advertise on it and can check whether their ads brought in customers.",
+    "quiz": [
+      [
+        "What was Alphabet's biggest source of revenue in 2025?",
+        [
+          "Search and other Google-owned ads",
+          "Google Cloud",
+          "YouTube ads"
+        ],
+        0,
+        "Right. It was about 56% of total revenue."
+      ],
+      [
+        "In 2025, about how much net profit was left from every $100 of revenue?",
+        [
+          "About $13",
+          "About $33",
+          "About $56"
+        ],
+        1,
+        "Right. About $33, which makes it Full sugar."
+      ],
+      [
+        "Why would people searching in a different way affect Alphabet?",
+        [
+          "It could change how often ads are seen and clicked",
+          "It would cancel every YouTube subscription at once",
+          "It would shut down cloud storage right away"
+        ],
+        0,
+        "Right. Search ads depend on people seeing them and clicking on them."
+      ]
+    ],
+    "three": [
+      "Search and other Google-owned ads bring in about 56% of revenue.",
+      "In 2025, every $100 of revenue left about $33 of net profit.",
+      "As search habits change, watch how it keeps its ad revenue going."
+    ],
+    "sources": [
+      [
+        "2025 annual report",
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+      ],
+      [
+        "2023 annual report",
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm"
+      ]
+    ]
+  },
+  "msft": {
+    "name": "Microsoft",
+    "mkt": "US · MSFT",
+    "currency": "$",
+    "one": "Microsoft sells Microsoft 365, Azure cloud services, Windows and Xbox. Businesses subscribe to its office software for their staff, and pay to run their apps on Azure.",
+    "scene": [
+      [
+        "Who pays",
+        "Businesses, schools, government agencies, and people buying software or games"
+      ],
+      [
+        "What they buy",
+        "Office subscriptions, cloud computing, Windows licenses and games"
+      ],
+      [
+        "Where you see it",
+        "Microsoft 365、Azure、Windows、Xbox"
+      ]
+    ],
+    "payerOptions": [
+      "Visitors who only use the free web version of Office",
+      "Visitors who only read free posts on LinkedIn"
+    ],
+    "pieTitle": "Microsoft's fiscal 2026 revenue was about $331.8B, split by the three business segments in the annual report",
+    "pie": [
+      [
+        "Productivity and Business Processes",
+        42.2
+      ],
+      [
+        "Intelligent Cloud",
+        41.5
+      ],
+      [
+        "More Personal Computing",
+        16.3
+      ]
+    ],
+    "per100": [
+      32.1,
+      27.6,
+      40.3
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other expenses and adjustments"
+    ],
+    "per100Note": "In fiscal 2026, out of every $100 of revenue, about $32.1 was cost of revenue, about $27.6 was other expenses and adjustments (net), and about $40.3 was net profit. Net profit includes non-operating items.",
+    "years": [
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "rev": [
+      1982.7,
+      2119.15,
+      2451.22,
+      2817.24,
+      3318.39
+    ],
+    "prof": [
+      727.38,
+      723.61,
+      881.36,
+      1018.32,
+      1337.49
+    ],
+    "growNote": "Microsoft's fiscal year ends in late June. From fiscal 2022 to 2026, revenue grew about 13.7% a year on average. Intelligent Cloud revenue grew about 30% in fiscal 2026.",
+    "risk": [
+      "Spending on AI infrastructure",
+      "Data centers and chips cost money up front. If customer usage grows more slowly than the buildout, depreciation and running costs can squeeze profit."
+    ],
+    "riskOptions": [
+      "Fewer office software renewals",
+      "Ups and downs in game sales"
+    ],
+    "moat": "Businesses often build their files, accounts, permissions and teamwork on Microsoft tools. Switching usually means moving data, resetting permissions and retraining staff.",
+    "quiz": [
+      [
+        "Which two of Microsoft's segments bring in the most similar revenue?",
+        [
+          "Productivity and Business Processes, and Intelligent Cloud",
+          "Intelligent Cloud, and More Personal Computing",
+          "Productivity and Business Processes, and More Personal Computing"
+        ],
+        0,
+        "Right. Each brings in about 42%."
+      ],
+      [
+        "In fiscal 2026, about how much net profit was left from every $100 of revenue?",
+        [
+          "About $16",
+          "About $32",
+          "About $40"
+        ],
+        2,
+        "Right. About $40, which makes it Full sugar."
+      ],
+      [
+        "Why could building more AI data centers also squeeze profit?",
+        [
+          "Depreciation and running costs still apply when capacity sits unused",
+          "Depreciation disappears as soon as they're built",
+          "Money spent on chips turns straight into revenue"
+        ],
+        0,
+        "Right. It needs enough customers using them to cover the extra cost."
+      ]
+    ],
+    "three": [
+      "The segment with its office and business software brings in about as much as Intelligent Cloud.",
+      "In fiscal 2026, every $100 of revenue left about $40 of net profit.",
+      "Watch whether spending on AI data centers turns into enough customer usage and revenue."
+    ],
+    "sources": [
+      [
+        "Fiscal 2026 annual report",
+        "https://www.microsoft.com/investor/reports/ar26/"
+      ],
+      [
+        "Fiscal 2023 annual report",
+        "https://www.microsoft.com/investor/reports/ar23/"
+      ]
+    ]
+  },
+  "unh": {
+    "name": "UnitedHealth",
+    "payerOptions": [
+      "People who only read free health tips",
+      "Hospitals and clinics that charge for care"
+    ],
+    "riskOptions": [
+      "Fewer visits to health information websites",
+      "Rising rent for clinic offices"
+    ],
+    "mkt": "US · UNH",
+    "currency": "$",
+    "one": "UnitedHealthcare sells health insurance. Optum provides medical care, pharmacy benefit management and health data services.",
+    "scene": [
+      [
+        "Who pays",
+        "Employers, individuals, government health programs, and insurers buying Optum's services"
+      ],
+      [
+        "What they buy",
+        "Health insurance, medical care and prescription drug services"
+      ],
+      [
+        "Where you see it",
+        "Employer health plans, Medicare Advantage, Optum clinics and pharmacy services"
+      ]
+    ],
+    "pieTitle": "2025 combined revenue was about $447.6B, split by the revenue lines in the annual report",
+    "pie": [
+      [
+        "Insurance premiums",
+        79
+      ],
+      [
+        "Product sales (mostly drug-related)",
+        12
+      ],
+      [
+        "Services",
+        8
+      ],
+      [
+        "Investment and other income",
+        1
+      ]
+    ],
+    "per100": [
+      81.5,
+      15.8,
+      2.7
+    ],
+    "per100Labels": [
+      "Medical and product costs",
+      "Other spending and adjustments"
+    ],
+    "per100Note": "Based on the 2025 annual report, out of every $100 of revenue, about $81.5 was medical and product costs, about $15.8 was other spending and adjustments (including operating costs, interest and taxes), and about $2.7 was net profit for common shareholders.",
+    "years": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      2875.97,
+      3241.62,
+      3716.22,
+      4002.78,
+      4475.67
+    ],
+    "prof": [
+      172.85,
+      201.2,
+      223.81,
+      144.05,
+      120.56
+    ],
+    "growNote": "From 2021 to 2025, revenue grew about 11.7% a year on average. 2025 revenue grew about 12%, yet net profit for common shareholders fell about 16%. Rising medical costs were one reason profit was squeezed.",
+    "risk": [
+      "Rising medical costs",
+      "If members see doctors or use medicine more than expected, or each visit costs more, medical costs can grow faster than premiums. Changes to how government health programs pay also affect revenue and profit."
+    ],
+    "moat": "It has a huge number of health plan members and a network of doctors, clinics and pharmacies. An employer thinking of switching plans has to check whether the doctors and medicines its staff rely on would still be covered.",
+    "quiz": [
+      [
+        "What is UnitedHealth's biggest source of revenue?",
+        [
+          "Insurance premiums",
+          "Product sales",
+          "Investment and other income"
+        ],
+        0,
+        "Right. Premiums were about 79% of 2025 combined revenue."
+      ],
+      [
+        "In 2025, about how much of every $100 of revenue was net profit for common shareholders?",
+        [
+          "About $2.7",
+          "About $27",
+          "About $79"
+        ],
+        0,
+        "Right. About $2.7, which makes it No sugar."
+      ],
+      [
+        "What happens if medical costs grow faster than premiums?",
+        [
+          "Profit may get squeezed",
+          "Profit is sure to go up",
+          "Costs have no effect on profit"
+        ],
+        0,
+        "Right. A health insurer uses premiums to pay for medical costs."
+      ]
+    ],
+    "three": [
+      "Most of UnitedHealth's revenue is insurance premiums, and Optum also runs medical and pharmacy services.",
+      "In 2025, every $100 of revenue left about $2.7 for common shareholders.",
+      "Revenue kept growing in 2025 but profit fell, so medical costs are the thing to watch."
+    ],
+    "sources": [
+      [
+        "2025 10-K",
+        "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+      ],
+      [
+        "2023 10-K",
+        "https://www.sec.gov/Archives/edgar/data/731766/000073176624000081/unh-20231231.htm"
+      ]
+    ]
+  },
+  "popmart": {
+    "name": "Pop Mart",
+    "mkt": "Hong Kong",
+    "one": "A company that makes designer toys and blind boxes. LABUBU is one of theirs.",
+    "scene": [
+      [
+        "Who buys",
+        "Young people, collectors, and more and more shoppers outside China"
+      ],
+      [
+        "What they buy",
+        "Blind boxes, plush keychains and figures"
+      ],
+      [
+        "Where they buy",
+        "Stores, vending machines (\"Robo Shops\") and online shops"
+      ]
+    ],
+    "pieTitle": "2024 revenue was about ¥13B, split by character",
+    "pie": [
+      [
+        "THE MONSTERS (LABUBU)",
+        23
+      ],
+      [
+        "MOLLY",
+        16
+      ],
+      [
+        "SKULLPANDA",
+        10
+      ],
+      [
+        "CRYBABY",
+        9
+      ],
+      [
+        "Other characters",
+        42
+      ]
+    ],
+    "per100": [
+      33,
+      43,
+      24
+    ],
+    "per100Note": "Take a ¥69 blind box (an example price): about ¥23 is the cost of making the toy, about ¥30 goes to stores, marketing, staff and taxes, and about ¥16 is left over as profit.",
+    "years": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "rev": [
+      25,
+      45,
+      46,
+      63,
+      130
+    ],
+    "prof": [
+      5.2,
+      8.5,
+      4.8,
+      10.8,
+      31.3
+    ],
+    "growNote": "Revenue grew more than fivefold in four years. Growth paused in 2022, then shot up in 2024 as LABUBU became a craze.",
+    "risk": [
+      "Depends on hit characters",
+      "It relies heavily on a few characters. If fans lose interest, revenue could drop fast."
+    ],
+    "moat": "It owns a set of characters it grew itself. Others can make blind boxes, but they can't make LABUBU.",
+    "quiz": [
+      [
+        "What matters most for Pop Mart to make money?",
+        [
+          "Lots of people love its characters",
+          "Its drinks taste good",
+          "It charges shipping fees"
+        ],
+        0,
+        "Right. Blind boxes and keychains only sell when the characters are popular."
+      ],
+      [
+        "If a blind box sells for ¥100, about how much is left over as profit?",
+        [
+          "About ¥5",
+          "About ¥24",
+          "About ¥80"
+        ],
+        1,
+        "Right. The toy itself is cheap to make. Stores and marketing cost a lot, and a little over a fifth is left at the end."
+      ],
+      [
+        "What would most likely make things worse?",
+        [
+          "LABUBU cools off and no new hit comes along",
+          "A very hot summer",
+          "Slower deliveries"
+        ],
+        0,
+        "Right. It depends on hits, so watch whether it keeps growing new characters."
+      ]
+    ],
+    "three": [
+      "Pop Mart makes money from characters it grew itself, and LABUBU is the hottest one right now.",
+      "If a blind box sells for ¥100, about ¥24 is left over as profit.",
+      "What it fears most is fans losing interest in its characters."
+    ],
+    "currency": "¥"
+  },
+  "mxbc": {
+    "name": "Mixue",
+    "mkt": "Hong Kong",
+    "one": "A company that runs budget milk tea shops. But most of its money doesn't come from what you pay for your drink.",
+    "scene": [
+      [
+        "Who buys",
+        "Franchise owners across China and overseas"
+      ],
+      [
+        "What they buy",
+        "Sugar, milk, jam, tea leaves, cups and equipment"
+      ],
+      [
+        "Where they buy",
+        "Mixue's own factories and warehouses, which ship to more than 40,000 stores"
+      ]
+    ],
+    "pieTitle": "2024 revenue was about ¥24.8B, split by source",
+    "pie": [
+      [
+        "Ingredients and packaging sold to franchise stores",
+        97
+      ],
+      [
+        "Franchise fees and related services",
+        3
+      ]
+    ],
+    "per100": [
+      68,
+      14,
+      18
+    ],
+    "per100Note": "When you buy a ¥4 lemonade, the money goes to the franchise store first. Mixue makes its money selling ingredients to the stores: out of every ¥100 of ingredients it sells them, about ¥68 is the cost of making those ingredients, and about ¥18 ends up as profit.",
+    "years": [
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "rev": [
+      104,
+      136,
+      203,
+      248
+    ],
+    "prof": [
+      19,
+      20,
+      32,
+      44.5
+    ],
+    "growNote": "As it opens more and more stores, revenue and profit have grown year after year.",
+    "risk": [
+      "Too many stores too close together",
+      "If stores are packed too close, franchisees steal each other's customers. A single food safety problem can also do a lot of damage."
+    ],
+    "moat": "It makes its own ingredients in huge volumes, which keeps costs very low. That's why a ¥4 lemonade can still make money.",
+    "quiz": [
+      [
+        "Where does most of Mixue Group's money come from?",
+        [
+          "Selling ingredients and equipment to franchise stores",
+          "Collecting what you pay for your milk tea",
+          "Selling ads"
+        ],
+        0,
+        "Right. It's really more like a supplier to tens of thousands of milk tea shops."
+      ],
+      [
+        "Why can its milk tea be so cheap?",
+        [
+          "It sells at a loss",
+          "It makes its own ingredients in huge volumes, so costs are low",
+          "It gets government subsidies"
+        ],
+        1,
+        "Right. Its size plus making its own ingredients is what's hardest to take away from it."
+      ],
+      [
+        "What would most likely make things worse?",
+        [
+          "Stores too close together stealing customers, or a food safety problem",
+          "Very cold weather",
+          "Mobile payment being too convenient"
+        ],
+        0,
+        "Right. The more stores it has, the more carefully it has to manage quality and spacing."
+      ]
+    ],
+    "three": [
+      "Mixue mostly makes money selling ingredients to tens of thousands of franchise stores, not from what you pay for your drink.",
+      "It makes its own ingredients in huge volumes, so its milk tea can be very cheap.",
+      "What it fears most is stores too close together stealing customers, or a food safety problem."
+    ],
+    "currency": "¥"
+  },
+  "laopu": {
+    "name": "Laopu Gold",
+    "mkt": "Hong Kong",
+    "one": "A company that makes handcrafted gold jewelry using traditional methods, with stores in high-end malls.",
+    "scene": [
+      [
+        "Who buys",
+        "Women with money to spend, and people buying gifts"
+      ],
+      [
+        "What they buy",
+        "Handcrafted gold jewelry, sold at a fixed price per piece"
+      ],
+      [
+        "Where they buy",
+        "Stores in high-end malls, plus online shops"
+      ]
+    ],
+    "pieTitle": "2024 revenue was about ¥8.5B, split by sales channel",
+    "pie": [
+      [
+        "Physical stores",
+        88
+      ],
+      [
+        "Online shops",
+        12
+      ]
+    ],
+    "per100": [
+      59,
+      24,
+      17
+    ],
+    "per100Note": "Take a ¥10,000 piece of gold jewelry (an example price): about ¥5,900 is the cost of the gold and the craftsmanship, about ¥2,400 goes to stores, staff and taxes, and about ¥1,700 is profit.",
+    "years": [
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "rev": [
+      13,
+      32,
+      85
+    ],
+    "prof": [
+      0.9,
+      4.2,
+      14.7
+    ],
+    "growNote": "It has grown extremely fast lately. Revenue grew more than sixfold in two years.",
+    "risk": [
+      "Gold price swings",
+      "When the gold price jumps around, both its costs and shoppers' willingness to buy change with it."
+    ],
+    "moat": "Traditional craftsmanship plus high-end stores let it sell at a fixed price per piece, instead of charging by the gram like ordinary gold shops.",
+    "quiz": [
+      [
+        "What's the biggest difference between Laopu Gold and an ordinary gold shop?",
+        [
+          "It only sells gold bars",
+          "It sells at a fixed price per piece, not by the gram",
+          "It only sells online"
+        ],
+        1,
+        "Right. Pricing by the piece lets it earn more than shops that sell by the gram."
+      ],
+      [
+        "Where does most of its revenue come from?",
+        [
+          "Stores in high-end malls",
+          "Stalls at street markets",
+          "Wholesale overseas"
+        ],
+        0,
+        "Right. Close to 90% of revenue comes from physical stores."
+      ],
+      [
+        "What would most likely make things worse?",
+        [
+          "Big swings in the gold price",
+          "Rainy days",
+          "Phones running out of battery"
+        ],
+        0,
+        "Right. Gold is its main cost, so when the gold price moves, profit moves with it."
+      ]
+    ],
+    "three": [
+      "Laopu Gold sells handcrafted gold jewelry at a fixed price per piece, not by the gram.",
+      "Its stores are in high-end malls, and around 90% of revenue comes from those stores.",
+      "What it fears most is big swings in the gold price."
+    ],
+    "currency": "¥"
+  },
+  "tencent": {
+    "name": "Tencent",
+    "mkt": "Hong Kong",
+    "one": "The company behind WeChat and lots of games. It also helps shops collect payments and helps brands advertise.",
+    "scene": [
+      [
+        "Who buys",
+        "Gamers, WeChat users, shops and brands"
+      ],
+      [
+        "What they buy",
+        "In-game items, memberships, payment services and ad space"
+      ],
+      [
+        "Where they buy",
+        "Inside apps like WeChat, QQ and Honor of Kings"
+      ]
+    ],
+    "pieTitle": "2024 revenue was about ¥660B, split by business",
+    "pie": [
+      [
+        "Games, memberships and other value-added services",
+        48
+      ],
+      [
+        "WeChat Pay, cloud and other business services",
+        32
+      ],
+      [
+        "Advertising",
+        18
+      ],
+      [
+        "Other",
+        2
+      ]
+    ],
+    "per100": [
+      47,
+      19,
+      34
+    ],
+    "per100Note": "Out of every ¥100 Tencent takes in, about ¥47 goes to servers, bandwidth, content licenses and similar costs, about ¥19 goes to R&D, marketing and taxes, and about ¥34 is left over (on an adjusted basis).",
+    "years": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "rev": [
+      4821,
+      5601,
+      5546,
+      6090,
+      6603
+    ],
+    "prof": [
+      1227,
+      1238,
+      1156,
+      1576,
+      2227
+    ],
+    "growNote": "Revenue paused in 2022, then kept growing. Profit has grown even faster in the last two years.",
+    "risk": [
+      "Government policy",
+      "Game revenue depends a lot on policy. When rules on gaming time for minors or the pace of new game approvals change, revenue rises and falls with them."
+    ],
+    "moat": "Over a billion people use WeChat every day, and all their friends are on it, so it's very hard for everyone to move somewhere else.",
+    "quiz": [
+      [
+        "Where does Tencent's biggest slice of revenue come from?",
+        [
+          "Ads in WeChat Moments",
+          "Games, memberships and other value-added services",
+          "Selling phones"
+        ],
+        1,
+        "Right. Games and memberships together are close to half. Ads are actually less than a fifth."
+      ],
+      [
+        "When you pay with WeChat Pay, who pays Tencent the fee?",
+        [
+          "You",
+          "The shop receiving the money",
+          "The bank"
+        ],
+        1,
+        "Right. The shop pays the fee. Each fee is tiny, but there are a huge number of payments."
+      ],
+      [
+        "Why is it so hard for anyone to take WeChat's place?",
+        [
+          "WeChat is the cheapest",
+          "All your friends are on it, so you can't move",
+          "Rules say you can only use WeChat"
+        ],
+        1,
+        "Right. Everyone uses it, and that's what's hardest to take away."
+      ]
+    ],
+    "three": [
+      "Tencent's biggest revenue is games and memberships. Ads are actually less than a fifth.",
+      "When you pay with WeChat Pay, the shop pays it a tiny fee.",
+      "What it fears most is changes to gaming policy. What it fears least is someone taking WeChat's place."
+    ],
+    "currency": "¥"
+  },
+  "xiaomi": {
+    "name": "Xiaomi",
+    "mkt": "Hong Kong",
+    "one": "A company that makes phones and home appliances, and now electric cars too.",
+    "scene": [
+      [
+        "Who buys",
+        "Ordinary families and young people"
+      ],
+      [
+        "What they buy",
+        "Phones, TVs, robot vacuums and electric cars"
+      ],
+      [
+        "Where they buy",
+        "Xiaomi stores, online shops, and apps and services on its phones"
+      ]
+    ],
+    "pieTitle": "2024 revenue was about ¥366B, split by business",
+    "pie": [
+      [
+        "Phones",
+        52
+      ],
+      [
+        "Home appliances and lifestyle products",
+        28
+      ],
+      [
+        "Internet services",
+        9
+      ],
+      [
+        "Electric cars and other new businesses",
+        9
+      ],
+      [
+        "Other",
+        2
+      ]
+    ],
+    "per100": [
+      79,
+      14,
+      7
+    ],
+    "per100Note": "Take a ¥2,000 phone (an example price): about ¥1,580 is parts and manufacturing, about ¥280 goes to R&D, marketing and taxes, and about ¥140 is profit.",
+    "years": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "rev": [
+      2459,
+      3283,
+      2800,
+      2710,
+      3659
+    ],
+    "prof": [
+      130,
+      220,
+      85,
+      193,
+      272
+    ],
+    "growNote": "Phone sales were weak for two years in the middle, so revenue went down. In 2024, with cars added, it started growing again.",
+    "risk": [
+      "Cars burn cash",
+      "Making cars costs a lot of money, and the phone market is fiercely competitive, with thin profits to begin with."
+    ],
+    "moat": "Phones, appliances and cars all connect in one Xiaomi system. The more Xiaomi things you have at home, the harder it is to switch.",
+    "quiz": [
+      [
+        "What is Xiaomi's biggest slice of revenue?",
+        [
+          "Electric cars",
+          "Phones",
+          "Ads"
+        ],
+        1,
+        "Right. Phones are still about half."
+      ],
+      [
+        "For every ¥100 of goods Xiaomi sells, about how much profit is left?",
+        [
+          "About ¥7",
+          "About ¥50",
+          "About ¥90"
+        ],
+        0,
+        "Right. Hardware has thin profits, which is why it cares so much about the internet services on its phones."
+      ],
+      [
+        "What would most likely make things worse?",
+        [
+          "Spending too much on cars while phones stop selling",
+          "Appliances lasting too long",
+          "Colder weather"
+        ],
+        0,
+        "Right. Cars are its biggest bet right now."
+      ]
+    ],
+    "three": [
+      "About half of Xiaomi's revenue comes from phones, and appliances and cars matter more and more.",
+      "Hardware has thin profits: out of every ¥100 of sales, only about ¥7 is left.",
+      "Its biggest bet is cars, and what it fears most is spending too much on them while sales stall."
+    ],
+    "currency": "¥"
+  },
+  "meituan": {
+    "name": "Meituan",
+    "mkt": "Hong Kong",
+    "one": "A platform for food delivery, group deals and hotel bookings.",
+    "scene": [
+      [
+        "Who buys",
+        "People who want a meal or a day out, plus restaurants and shops"
+      ],
+      [
+        "What they buy",
+        "Food delivery, group-deal vouchers, hotels and tickets, and ads for shops"
+      ],
+      [
+        "Where they buy",
+        "The Meituan and Dianping apps"
+      ]
+    ],
+    "pieTitle": "2024 revenue was about ¥338B, split by business",
+    "pie": [
+      [
+        "Core businesses: delivery, in-store deals, hotels and more",
+        74
+      ],
+      [
+        "New businesses: groceries, overseas and more",
+        26
+      ]
+    ],
+    "per100": [
+      62,
+      25,
+      13
+    ],
+    "per100Note": "Out of every ¥100 Meituan takes in (commissions from shops, delivery fees and ad fees), about ¥62 goes to delivery riders and service costs, about ¥25 goes to marketing, R&D and taxes, and about ¥13 is profit (on an adjusted basis).",
+    "years": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "rev": [
+      1148,
+      1791,
+      2200,
+      2768,
+      3376
+    ],
+    "prof": [
+      31,
+      -156,
+      28,
+      233,
+      438
+    ],
+    "growNote": "Revenue has grown every year. In 2021 it spent heavily on new businesses and made a loss, then profit slowly came back.",
+    "risk": [
+      "Price wars",
+      "Once a delivery price war starts, it spends much more on subsidies, which eats up profit."
+    ],
+    "moat": "Millions of shops and riders are on it. The more people use it, the more shops depend on it, and that network is very hard to replace.",
+    "quiz": [
+      [
+        "Where does most of Meituan's money come from?",
+        [
+          "Commissions, delivery fees and ad fees paid by shops",
+          "Selling groceries itself",
+          "Money paid by riders"
+        ],
+        0,
+        "Right. It earns money by connecting shops with customers and delivering for them."
+      ],
+      [
+        "Why did Meituan lose money in 2021?",
+        [
+          "Nobody ordered delivery",
+          "It spent a lot on new businesses",
+          "Riders went on strike"
+        ],
+        1,
+        "Right. Revenue was still growing, but it spent even more on new businesses."
+      ],
+      [
+        "What would most likely make things worse?",
+        [
+          "A food delivery price war",
+          "Everyone cooking at home",
+          "Rainy days"
+        ],
+        0,
+        "Right. A subsidy war eats straight into profit."
+      ]
+    ],
+    "three": [
+      "Meituan earns commissions, delivery fees and ad fees paid by shops.",
+      "It lost money in 2021 after spending too much on new businesses, and profit came back later.",
+      "What it fears most is a food delivery price war."
+    ],
+    "currency": "¥"
+  },
+  "byd": {
+    "name": "BYD",
+    "mkt": "China A-share",
+    "one": "A company that makes electric cars and batteries, and also makes phone parts for other brands.",
+    "scene": [
+      [
+        "Who buys",
+        "Families buying cars, taxi companies and buyers overseas"
+      ],
+      [
+        "What they buy",
+        "Electric cars, hybrids and batteries"
+      ],
+      [
+        "Where they buy",
+        "BYD showrooms, more and more of them overseas"
+      ]
+    ],
+    "pieTitle": "2024 revenue was about ¥777B, split by business",
+    "pie": [
+      [
+        "Cars and batteries",
+        79
+      ],
+      [
+        "Phone parts and assembly",
+        21
+      ]
+    ],
+    "per100": [
+      81,
+      14,
+      5
+    ],
+    "per100Note": "Take a ¥100,000 car (an example price): about ¥81,000 is batteries, steel and manufacturing, about ¥14,000 goes to R&D, sales and taxes, and about ¥5,000 is profit.",
+    "years": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "rev": [
+      1566,
+      2161,
+      4241,
+      6023,
+      7771
+    ],
+    "prof": [
+      42,
+      30,
+      166,
+      300,
+      403
+    ],
+    "growNote": "After its electric cars took off, revenue grew almost fivefold in four years, and profit grew with it.",
+    "risk": [
+      "Price wars",
+      "The car industry is in a fierce price war, and price cuts make already thin profits even thinner."
+    ],
+    "moat": "It makes its own batteries, chips and motors, so its costs are lower than many rivals'.",
+    "quiz": [
+      [
+        "Where does most of BYD's revenue come from?",
+        [
+          "Selling cars and batteries",
+          "Selling phones",
+          "Collecting parking fees"
+        ],
+        0,
+        "Right. Cars and batteries are close to 80%."
+      ],
+      [
+        "For every ¥100 of sales, about how much profit is left?",
+        [
+          "About ¥5",
+          "About ¥40",
+          "About ¥80"
+        ],
+        0,
+        "Right. Making cars is expensive and profits are thin, so it makes money by selling a lot."
+      ],
+      [
+        "Why can it sell its cars fairly cheaply?",
+        [
+          "It makes batteries and other parts itself",
+          "It doesn't pay taxes",
+          "It doesn't do R&D"
+        ],
+        0,
+        "Right. Making the key parts itself keeps costs lower."
+      ]
+    ],
+    "three": [
+      "Close to 80% of BYD's revenue comes from selling cars and batteries.",
+      "Car profits are thin: out of every ¥100 of sales, only about ¥5 is left.",
+      "It can be cheap because it makes batteries and other parts itself. What it fears most is a price war."
+    ],
+    "currency": "¥"
+  },
+  "mt": {
+    "name": "Kweichow Moutai",
+    "mkt": "China A-share",
+    "one": "A company that brews and sells baijiu (Chinese liquor) in Maotai town, Guizhou.",
+    "scene": [
+      [
+        "Who buys",
+        "People giving gifts at holidays and hosting banquets"
+      ],
+      [
+        "What they buy",
+        "Feitian Moutai and its other liquor lines"
+      ],
+      [
+        "Where they buy",
+        "Distributors, official stores and the i-Moutai app"
+      ]
+    ],
+    "pieTitle": "2024 revenue was about ¥174B, split by product",
+    "pie": [
+      [
+        "Moutai liquor (Feitian and others)",
+        84
+      ],
+      [
+        "Series liquors (such as Moutai 1935)",
+        14
+      ],
+      [
+        "Other",
+        2
+      ]
+    ],
+    "per100": [
+      8,
+      42,
+      50
+    ],
+    "per100Note": "Take a ¥1,499 bottle of Feitian (the suggested retail price): about ¥120 is the cost of brewing and packaging, about ¥640 goes to taxes and other expenses, and about ¥740 is profit.",
+    "years": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "rev": [
+      980,
+      1095,
+      1276,
+      1506,
+      1741
+    ],
+    "prof": [
+      467,
+      525,
+      627,
+      747,
+      862
+    ],
+    "growNote": "Revenue and profit grow steadily every year. Not fast, but they rarely go backward.",
+    "risk": [
+      "Changing demand",
+      "If fewer people drink baijiu, gift-giving habits change, or liquor prices fall, growth will slow."
+    ],
+    "moat": "The water and soil of Maotai town, plus a brewing process that takes about five years, are very hard to copy anywhere else.",
+    "quiz": [
+      [
+        "Why can't Moutai sell as much liquor as it wants?",
+        [
+          "Nobody buys it",
+          "Brewing takes several years, so output is limited",
+          "There aren't enough bottles"
+        ],
+        1,
+        "Right. Good liquor takes time, so output can only grow slowly."
+      ],
+      [
+        "Of a ¥1,499 bottle of Feitian, about how much is profit?",
+        [
+          "About ¥50",
+          "About ¥740",
+          "About ¥1,400"
+        ],
+        1,
+        "Right. Brewing costs are very low. It pays a lot of tax, and profit is still very high."
+      ],
+      [
+        "What would most likely make things worse?",
+        [
+          "Changes in gift-giving and banquet habits",
+          "Rain in Maotai town",
+          "Higher delivery prices"
+        ],
+        0,
+        "Right. Its biggest demand comes from gifts and banquets."
+      ]
+    ],
+    "three": [
+      "A bottle of Moutai costs very little to make, and about half the price is profit.",
+      "A bottle of Feitian takes about five years to brew, so output can't jump overnight.",
+      "What it fears most is gift-giving and banquet habits changing."
+    ],
+    "currency": "¥"
+  },
+  "nvda": {
+    "name": "NVIDIA",
+    "mkt": "US · NVDA",
+    "one": "A company that makes AI chips and gaming graphics cards. Most of the AI being trained around the world today runs on its chips.",
+    "scene": [
+      [
+        "Who buys",
+        "Big tech companies like Microsoft, Google and Meta, plus gamers"
+      ],
+      [
+        "What they buy",
+        "AI chips, complete AI servers and gaming graphics cards"
+      ],
+      [
+        "Where they buy",
+        "Sold directly to big companies. Graphics cards are sold in computer stores and online"
+      ]
+    ],
+    "pieTitle": "Fiscal 2025 revenue was about $130.5B, split by business",
+    "pie": [
+      [
+        "Data center (AI chips)",
+        88
+      ],
+      [
+        "Gaming graphics cards",
+        9
+      ],
+      [
+        "Pro graphics, automotive and more",
+        3
+      ]
+    ],
+    "per100": [
+      25,
+      19,
+      56
+    ],
+    "per100Note": "Out of every $100 NVIDIA sells, about $25 is the cost of making the chips (mostly paid to TSMC, which manufactures them), about $19 goes to R&D and taxes, and about $56 is profit. Most of an AI chip that sells for tens of thousands of dollars is profit.",
+    "years": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      167,
+      269,
+      270,
+      609,
+      1305
+    ],
+    "prof": [
+      43,
+      97,
+      44,
+      297,
+      729
+    ],
+    "growNote": "Growth paused in fiscal 2023. Once the AI boom arrived, revenue grew almost fivefold in two years. (NVIDIA's fiscal year ends in late January.)",
+    "risk": [
+      "A few big customers",
+      "Revenue is concentrated in a handful of big tech companies. If they buy less or make their own chips, revenue could fall fast. Export limits also affect its business in China."
+    ],
+    "moat": "Lots of AI software is written with its CUDA software. Switching to another company's chips means rewriting it, which is a big hassle.",
+    "quiz": [
+      [
+        "Where does NVIDIA's biggest revenue come from now?",
+        [
+          "Gaming graphics cards",
+          "AI chips for data centers",
+          "Selling phones"
+        ],
+        1,
+        "Right. Close to 90% comes from AI chips. Gaming cards are now the small part."
+      ],
+      [
+        "For every $100 it sells, about how much profit is left?",
+        [
+          "About $5",
+          "About $56",
+          "About $95"
+        ],
+        1,
+        "Right. That's even sweeter than Moutai, and the sweetest of these cups."
+      ],
+      [
+        "Why is it hard for anyone to take its business?",
+        [
+          "Its chips are the cheapest",
+          "Most AI software is written with its CUDA, so switching chips is a hassle",
+          "Government rules"
+        ],
+        1,
+        "Right. Its software ecosystem is its secret recipe."
+      ]
+    ],
+    "three": [
+      "Close to 90% of NVIDIA's revenue comes from AI chips sold to big companies. Gaming cards are now the small part.",
+      "Out of every $100 of sales, about $56 is left as profit. Very sweet.",
+      "What it fears most is big customers buying less or making their own chips."
+    ],
+    "currency": "$"
+  }
+};
+const CARD_ORDER=["popmart","mxbc","laopu","tencent","xiaomi","meituan","byd","mt","nvda","aapl","msft","googl","amzn","meta","tsla","ant","spcx","brkb","mo","cola","mcd","sbux","nke","unh","dis"];
+
+/* ---------------- helpers ---------------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ALL={};
+function index(set,region){Object.entries(set).forEach(([sec,arr])=>arr.forEach(r=>{ALL[r[0]]={id:r[0],name:r[1],cap:r[2],chg:r[3],does:r[4],seen:r[5],short:r[6]||r[1],sec,region}}))}
+index(CN,"cn");index(GL,"gl");
+const BASE_CHG={};Object.values(ALL).forEach(c=>BASE_CHG[c.id]=c.chg);
+
+function mix(a,b,t){const pa=a.match(/\w\w/g).map(h=>parseInt(h,16)),pb=b.match(/\w\w/g).map(h=>parseInt(h,16));return"#"+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,"0")).join("")}
+function tileColor(chg){
+  const t=Math.min(Math.abs(chg)/4.5,1);
+  if(Math.abs(chg)<0.15) return "#ECE7E2";
+  return chg>0 ? mix("#F3E1DD","#C97770",t) : mix("#E4EAE5","#7F9C8C",t);
+}
+const LOGO_COLORS=["#D99AA0","#DCC59C","#BDB4D0","#B5C0C9","#C9B29C","#E3CFC0"];
+function logoColor(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return LOGO_COLORS[h%LOGO_COLORS.length]}
+/* amounts in the data are in units of 100 million (亿); show them as B / T with the currency symbol in front */
+function fmtB(yi,cur){const neg=yi<0,b=Math.abs(yi)/10;let t;if(b>=1000)t=(b/1000).toFixed(b>=10000?1:2).replace(/\.?0+$/,"")+"T";else t=(b>=100?Math.round(b).toLocaleString("en-US"):b>=10?b.toFixed(1).replace(/\.0$/,""):b.toFixed(2).replace(/\.?0+$/,""))+"B";return (neg?"-":"")+cur+t}
+function fmtCap(c){const u=c.region==="cn"?"¥":"$";return (c.cap>=10000?"":"about ")+fmtB(c.cap,u)}
+function fmtPct(v){return (v>0?"+":"")+v.toFixed(1)+"%"}
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+
+/* ---------------- state ---------------- */
+const KEY="tangguan-v4";
+const fresh=()=>({candies:0,understood:[],secs:{},items:[],week:0,log:[],day:1});
+let S=fresh();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function addLog(text,n){S.log.unshift({t:text,n});S.log=S.log.slice(0,30)}
+
+/* ---------------- treemap ---------------- */
+function squarify(items,rect){
+  const total=items.reduce((s,i)=>s+i.v,0);if(!total)return[];
+  const sc=rect.w*rect.h/total;
+  const nodes=items.map(i=>Object.assign({},i,{a:i.v*sc})).sort((a,b)=>b.a-a.a);
+  const out=[];const r=Object.assign({},rect);let row=[];
+  const worst=(row,side)=>{const s=row.reduce((t,n)=>t+n.a,0);let mx=0,mn=Infinity;row.forEach(n=>{mx=Math.max(mx,n.a);mn=Math.min(mn,n.a)});return Math.max(side*side*mx/(s*s),(s*s)/(side*side*mn))};
+  const lay=row=>{const s=row.reduce((t,n)=>t+n.a,0);
+    if(r.w>=r.h){const cw=s/r.h;let y=r.y;row.forEach(n=>{const h=n.a/cw;out.push(Object.assign(n,{x:r.x,y,w:cw,h}));y+=h});r.x+=cw;r.w-=cw}
+    else{const rh=s/r.w;let x=r.x;row.forEach(n=>{const w=n.a/rh;out.push(Object.assign(n,{x,y:r.y,w,h:rh}));x+=w});r.y+=rh;r.h-=rh}};
+  let i=0;while(i<nodes.length){const side=Math.min(r.w,r.h),n=nodes[i];
+    if(!row.length||worst(row.concat(n),side)<=worst(row,side)){row.push(n);i++}else{lay(row);row=[]}}
+  if(row.length)lay(row);return out;
+}
+let region="cn";
+function drawMap(){
+  const el=$("#map");const W=el.clientWidth||360;const H=Math.round(Math.min(W*1.5,640));
+  el.style.height=H+"px";
+  const set=region==="cn"?CN:GL;
+  const groups=Object.entries(set).map(([sec,arr])=>({sec,v:arr.reduce((s,r)=>s+r[2],0)}));
+  let html="";
+  squarify(groups,{x:0,y:0,w:W,h:H}).forEach(g=>{
+    const gap=2;const hasLabel=g.h>70&&g.w>54;const top=hasLabel?18:gap;
+    if(hasLabel)html+=`<div class="grp-label" style="left:${g.x+gap}px;top:${g.y}px;width:${g.w-gap*2}px">${esc(g.sec)}</div>`;
+    const inner={x:g.x+gap,y:g.y+top,w:Math.max(g.w-gap*2,1),h:Math.max(g.h-top-gap,1)};
+    const items=set[g.sec].map(r=>({id:r[0],v:r[2]}));
+    squarify(items,inner).forEach(t=>{
+      const c=ALL[t.id];const w=t.w-gap,h=t.h-gap;
+      const fs=Math.max(10,Math.min(20,Math.sqrt(w*h)/5.2));
+      const showN=w>30&&h>22, showP=h>fs*2.9&&w>36;
+      const room=t=>(w-8)/(0.62*t.length);let nm=c.name,nf=fs;if(room(nm)<fs){if(c.short!==c.name&&room(c.short)>=Math.min(fs,11))nm=c.short;nf=Math.max(8.5,Math.min(fs,room(nm)))}
+      const lv=CARDS[c.id]?(sealed(c.id)?10:(stepCount(c.id)?1:0)):-1;const pill=lv===10&&w>46&&h>34;
+      html+=`<button class="tile${CARDS[c.id]&&!pill?" has-card"+(lv>0?" lv":""):""}" data-id="${c.id}" title="${esc(c.name)}" aria-label="${esc(c.name)}, ${fmtPct(c.chg)} today" style="left:${t.x+gap/2}px;top:${t.y+gap/2}px;width:${w}px;height:${h}px;background:${tileColor(c.chg)};border-radius:${Math.min(10,Math.min(w,h)/4)}px">`+
+        (showN?`<span class="n" style="font-size:${nf}px">${esc(nm)}</span>`:"")+(showP?`<span class="p" style="font-size:${fs*0.72}px">${fmtPct(c.chg)}</span>`:"")+(pill?`<span class="sw">Got it</span>`:"")+`</button>`;
+    });
+  });
+  el.innerHTML=html;
+}
+$("#map").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)openSheet(b.dataset.id)});
+function setRegion(r){region=r;$("#segCn").setAttribute("aria-pressed",r==="cn");$("#segGl").setAttribute("aria-pressed",r==="gl");drawMap()}
+$("#segCn").onclick=()=>setRegion("cn");$("#segGl").onclick=()=>setRegion("gl");
+const FIRST_EXAMPLE_DATE=Date.UTC(2026,10,23);
+function exampleDate(day){
+  return new Date(FIRST_EXAMPLE_DATE+(day-1)*86400000).toISOString().slice(0,10);
+}
+function updateExampleQuotes(){
+  Object.values(ALL).forEach(c=>{
+    if(S.day===1){c.chg=BASE_CHG[c.id];return;}
+    let seed=hashN(S.day+":"+c.id);
+    seed=Math.imul(seed^(seed>>>16),0x45d9f3b);
+    seed=Math.imul(seed^(seed>>>16),0x45d9f3b);
+    const sample=((seed^(seed>>>16))>>>0)/4294967296;
+    c.chg=Math.round((sample-0.5)*96)/10;
+  });
+  $("#dayChip").textContent="Sample · "+new Date(exampleDate(S.day)).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+}
+$("#reroll").onclick=()=>{
+  S.day++;
+  save();
+  updateExampleQuotes();
+  drawMap();
+};
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawMap,120)});
+
+/* ---------------- sheet ---------------- */
+function openSheet(id){
+  const c=ALL[id];const up=c.chg>0.15,down=c.chg<-0.15;
+  const word=up?`${c.chg.toFixed(1)}% higher than yesterday`:down?`${Math.abs(c.chg).toFixed(1)}% lower than yesterday`:"about the same as yesterday";
+  $("#sheetBody").innerHTML=`
+    <div class="co-head"><div class="logo" style="background:${logoColor(id)}">${esc(c.name[0])}</div>
+      <div><h2>${esc(c.name)}</h2><div class="sub">${esc(c.sec)} · ${c.region==="cn"?"Chinese company":"Global company"}</div></div></div>
+    <dl class="kv"><dt>What it does</dt><dd>${esc(c.does)}</dd><dt>You may have seen</dt><dd>${esc(c.seen)}</dd><dt>How big</dt><dd>Market value ${esc(fmtCap(c))} (rough example)</dd></dl>
+    <div class="today" style="background:${tileColor(c.chg)};color:var(--tile-ink)"><span class="big">${fmtPct(c.chg)}</span><br>Today its market price is ${word}. A single day’s move is often like the weather. It says little about whether the company itself is good.</div>
+    <div class="tools" style="margin-top:14px">${CARDS[id]?`<button class="btn" data-go="${id}">Understand it</button>`:`<span class="sub" style="flex-basis:100%">There’s no card for this company yet.</span>${wantBtn(c.name).replace('class="want"','class="btn ghost want"')}`}
+    <button class="btn ghost" data-close>OK</button></div>`;
+  $("#scrim").classList.add("on");$("#sheet").classList.add("on");
+}
+function closeSheet(){$("#scrim").classList.remove("on");$("#sheet").classList.remove("on")}
+$("#scrim").onclick=closeSheet;
+$("#sheet").addEventListener("click",e=>{
+  if(e.target.closest("[data-close]"))closeSheet();
+  const g=e.target.closest("[data-go]");if(g){closeSheet();go("learn",g.dataset.go)}
+  const w=e.target.closest("[data-want]");if(w){const on=toggleWant(w.dataset.want);w.setAttribute("aria-pressed",on);w.textContent=on?"Want it ✓":"I want this cup";toast(on?"Saved. You want this cup.":"Removed from cups you want")}
+});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+
+function miniBars(vals,years,color,title,range=[Math.min(...vals,0),Math.max(...vals,0)],exactHeight=false){
+  const W=150,H=112,top=22,bot=20,ch=H-top-bot;
+  const [mn,mx]=range;const sp=(mx-mn)||1;
+  const y0=top+mx/sp*ch;const n=vals.length;const bw=Math.min(20,(W-8)/n-8);const step=(W-8)/n;
+  let s="";vals.forEach((v,i)=>{const x=4+i*step+(step-bw)/2;const h=Math.abs(v)/sp*ch;const y=v>=0?y0-h:y0;
+    const op=i===n-1?1:.55;
+    if(v<0){s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,1.5).toFixed(1)}" rx="4" fill="var(--down)" opacity="${op}"/>`}
+    else{ // 每根柱子画成一杯奶茶：直筒杯身 + 杯盖，最后一杯插吸管
+      const hh=exactHeight?h:Math.max(h,3),ins=0,r=Math.min(3,hh/2),f=n=>n.toFixed(exactHeight?3:1);
+      s+=`<g opacity="${op}"><path d="M${f(x)} ${f(y)} L${f(x+bw)} ${f(y)} L${f(x+bw-ins)} ${f(y+hh-r)} Q${f(x+bw-ins)} ${f(y+hh)} ${f(x+bw-ins-r)} ${f(y+hh)} L${f(x+ins+r)} ${f(y+hh)} Q${f(x+ins)} ${f(y+hh)} ${f(x+ins)} ${f(y+hh-r)} Z" fill="${color}"/><rect x="${f(x-2.5)}" y="${f(y-2.2)}" width="${f(bw+5)}" height="2.2" rx="1.1" fill="${color}"/>${i===n-1?`<line x1="${f(x+bw*0.58)}" y1="${f(y-2)}" x2="${f(x+bw*0.78)}" y2="${f(y-15)}" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>`:""}</g>`}
+    if(years[i])s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="10" fill="var(--ink-2)" font-family="var(--f-num)">${"'"+years[i].slice(2)}</text>`});
+  const up=vals[n-1]>vals[0];
+  const cropTop=exactHeight?Math.max(0,y0-Math.max(...vals,0)/sp*ch-top):0;
+  return `<div class="mb"><div class="mb-t">${title}${n>1?`<b class="${up?"up":"dn"}">${up?"Bigger":"Smaller"}</b>`:""}</div><svg viewBox="0 ${cropTop} ${W} ${H-cropTop}" role="img" aria-label="${title}${n>1?(up?", getting bigger":", getting smaller"):""}"><line x1="0" x2="${W}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--line)"/>${s}</svg></div>`;
+}
+
+/* ---------------- cards：每家公司是一杯奶茶 ---------------- */
+const BASE={spcx:"Rocket launches and satellite internet",popmart:"Designer toys and blind boxes",mxbc:"Milk tea ingredients for franchisees",laopu:"Handcrafted gold jewelry",tencent:"Social apps and games",xiaomi:"Phones and smart devices",meituan:"Food delivery and local services",byd:"Electric cars and batteries",mt:"Premium baijiu",nvda:"AI chips",unh:"Health insurance and care",googl:"Search ads and cloud",msft:"Office software and cloud",amzn:"Online shopping and cloud",aapl:"Consumer electronics and services",meta:"Social media ads",tsla:"Electric cars and energy storage",ant:"AI model services",brkb:"Insurance, railroads and more",mo:"Tobacco",cola:"Drink concentrates and drinks",mcd:"Company-run and franchised restaurants",sbux:"Coffee shops and brand licensing",nke:"Sportswear and sneakers",dis:"Entertainment, sports and experiences"};
+const LAYER_C=["#BDB4D0","#DCC59C","#B5C0C9","#D99AA0","#B89C84"];
+const SUGAR_BANDS=[["No sugar","under ¤3"],["30% sugar","¤3–8"],["50% sugar","¤8–15"],["70% sugar","¤15–30"],["Full sugar","¤30+"]];
+const SIZE_BANDS=[["Small","under 5%"],["Medium","5–15%"],["Large","15–40%"],["Extra large","40%+"]];
+function sizeOf(k){const n=k.rev.length;const g=Math.pow(k.rev[n-1]/k.rev[0],1/(n-1))-1;const b=g<0.05?0:g<0.15?1:g<0.4?2:3;return {g,b,name:SIZE_BANDS[b][0],scale:[0.7,0.82,0.92,1][b]}}
+function sugarOf(k){const p=k.per100[2];const b=p<3?0:p<8?1:p<15?2:p<30?3:4;return {p,b,name:SUGAR_BANDS[b][0]}}
+function secsDone(id){return (S.secs&&S.secs[id])||[]}
+function sealed(id){return S.understood.includes(id)}
+/* 三步走：看懂公司 → 看懂贵不贵 → 这个价在赌什么。三格样式一样，只高亮当前页；还没有页面的一步不能点。 */
+const STEP_PAGES={nvda:{price:"./nvda-payback.html",bet:"./nvda-bet.html"},googl:{price:"./googl-payback.html",bet:"./googl-bet.html"}};
+function stepDone(id,k){return !!(S.steps&&S.steps[id]&&S.steps[id][k])}
+function stepsHTML(id){
+  const pg=STEP_PAGES[id]||{},d=[sealed(id),stepDone(id,"price"),stepDone(id,"bet")];
+  const cell=(n,title,href,soon)=>`<li class="${soon?"lock":(d[n]?"done":"")}${n===0?" now":""}">${href&&!soon?`<a href="${href}">`:""}<b>${title}</b>${href&&!soon?"</a>":""}</li>`;
+  return `<ol class="steps" aria-label="Three steps for this cup">${cell(0,"Know the company")}${cell(1,"Is it pricey?",pg.price,!pg.price)}${cell(2,"What the price bets on",pg.bet,!pg.bet)}</ol>`;
+}
+function nextHTML(id){const pg=STEP_PAGES[id]||{};
+  if(!pg.price)return "";
+  return `<div class="next"><a href="${pg.price}">Next: Is it pricey? →</a></div>`}
+function stepCount(id){return secsDone(id).length+(sealed(id)?1:0)}
+function hashN(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h}
+let cupSeq=0;
+function cupSVG(id,w,opt){
+  opt=opt||{};const k=CARDS[id],d=secsDone(id);
+  const st=opt.full?{b:1,l:1,s:1,z:1,n:1,c:1}:{b:d.includes(0),l:d.includes(1),s:d.includes(2),z:d.includes(3),n:d.includes(4),c:sealed(id)};
+  const sz=sizeOf(k),sg=sugarOf(k);const sc=st.z&&!opt.uniformSize?sz.scale:0.82;
+  const cx=60,bot=164,H=120*sc,tw=86*sc,bw=64*sc,top=bot-H;
+  const half=y=>bw/2+(tw-bw)/2*(bot-y)/H;
+  const r=10*sc,f1=v=>v.toFixed(1); // 杯底圆角，与 logo 一致
+  const body=`M${f1(cx-half(top))} ${f1(top)} L${f1(cx+half(top))} ${f1(top)} L${f1(cx+half(bot-r))} ${f1(bot-r)} Q${f1(cx+bw/2)} ${bot} ${f1(cx+bw/2-r)} ${bot} L${f1(cx-bw/2+r)} ${bot} Q${f1(cx-bw/2)} ${bot} ${f1(cx-half(bot-r))} ${f1(bot-r)} Z`;
+  const liqTop=top+H*0.12,cid="cup"+(++cupSeq);let fill="";
+  if(st.l){let y=bot;k.pie.forEach((p,i)=>{const h=(bot-liqTop)*p[1]/100;fill+=`<rect x="0" y="${(y-h).toFixed(1)}" width="120" height="${(h+0.6).toFixed(1)}" fill="${LAYER_C[i%5]}"/>`;y-=h})}
+  else if(st.b)fill=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(bot-liqTop).toFixed(1)}" fill="${LAYER_C[0]}"/>`;
+  // 糖分：杯面上的糖霜，糖越多越厚
+  if(st.s&&sg.b>0)fill+=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(sg.b*2.2).toFixed(1)}" fill="#fff" opacity=".85"/>`;
+  const np=st.c?Math.min(opt.pearls!=null?opt.pearls:5,14):0;let pearls="";
+  for(let i=0;i<np;i++){const row=Math.floor(i/5),col=i%5;pearls+=`<circle cx="${(cx-bw/2+8+col*(bw-16)/4+(row%2?4:0)).toFixed(1)}" cy="${(bot-6-row*8).toFixed(1)}" r="4" fill="#4A423B"/>`}
+  const lid=`<line x1="${(cx-half(top)-3).toFixed(1)}" x2="${(cx+half(top)+3).toFixed(1)}" y1="${top.toFixed(1)}" y2="${top.toFixed(1)}" stroke="var(--ink-2)" stroke-width="2.5" stroke-linecap="round" ${st.b?"":'stroke-opacity=".4"'}/>`; // 平口，无盖无吸管；没倒茶底时整杯浅色
+  const note=st.n&&!opt.hideRiskBadge?`<g transform="translate(${(cx+bw/2-4).toFixed(1)} ${(bot-22).toFixed(1)})"><circle r="9" fill="#DCC59C" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="700" fill="#4A423B" font-family="var(--f-num)">!</text></g>`:"";
+  const q=!st.b?`<text x="${cx}" y="${(bot-H/2+8).toFixed(1)}" text-anchor="middle" font-size="26" fill="var(--ink-2)" font-family="var(--f-num)">?</text>`:"";
+  return `<svg class="cupsvg" width="${w}" height="${(w*1.45).toFixed(0)}" viewBox="0 0 120 174" role="img" aria-label="${esc(k.name)} milk tea cup"><defs><clipPath id="${cid}"><path d="${body}"/></clipPath></defs>
+    <path d="${body}" fill="var(--glass)"/><g clip-path="url(#${cid})">${fill}${pearls}</g>
+    <path d="${body}" fill="none" stroke="var(--ink-2)" stroke-width="2.2" stroke-linejoin="round" ${st.b?"":'stroke-opacity=".4"'}/>${lid}${note}${q}</svg>`;
+}
+function recipe(id){
+  const k=CARDS[id],d=secsDone(id),sz=sizeOf(k),sg=sugarOf(k);
+  const rows=[["Tea base",d.includes(0),BASE[id]],["Toppings",d.includes(1),`${k.pie.length} layers`],["Sugar",d.includes(2),sg.name],["Cup size",d.includes(3),sz.name],["Heads-up",d.includes(4),k.risk[0]],["Seal",sealed(id),"Got it"]];
+  return `<div class="make">${cupSVG(id,128,{uniformSize:true})}<div class="recipe"><div class="rc-h">Make the ${esc(k.name)} cup<span>${stepCount(id)} / 6</span></div>
+    ${rows.map(r=>`<div class="rc${r[1]?" on":""}"><i>${r[0]}</i><span>${r[1]?esc(r[2]):"?"}</span></div>`).join("")}</div></div>`;
+}
+function rot(arr,ans,seed){const k=seed%arr.length;const out=arr.slice(k).concat(arr.slice(0,k));return [out,(ans-k+arr.length)%arr.length]}
+function pick3(bands,b){const i=Math.max(0,Math.min(bands.length-3,b-1));return {opts:bands.slice(i,i+3).map(x=>x[0]),ans:b-i}}
+function checks(id){
+  const k=CARDS[id],i=CARD_ORDER.indexOf(id),o1=CARDS[CARD_ORDER[(i+1)%CARD_ORDER.length]],h=hashN(id),cur=k.currency||"¥";
+  const small=k.pie.reduce((a,b)=>b[1]<a[1]?b:a);const sg=sugarOf(k),sz=sizeOf(k);
+  const s3=pick3(SUGAR_BANDS,sg.b),z3=pick3(SIZE_BANDS,sz.b);
+  const otherRisks=[...new Set(CARD_ORDER.map(x=>CARDS[x].risk[0]).filter(r=>r!==k.risk[0]))];
+  const r1=otherRisks[h%otherRisks.length];let r2=otherRisks[(h+3)%otherRisks.length];if(r2===r1)r2=otherRisks[(h+4)%otherRisks.length];
+  const raw=[
+    [`Who mainly pays ${k.name}?`,[k.scene[0][1],...(k.payerOptions || [o1.scene[0][1],CARDS[CARD_ORDER[(i+4)%CARD_ORDER.length]].scene[0][1]])],0,`Right. The tea base is “${BASE[id]}”. Start by working out who’s buying.`],
+    ["Which topping layer is the thickest?",k.pie.length>=3?[k.pie[0][0],k.pie[1][0],small[0]===k.pie[1][0]?k.pie[2][0]:small[0]]:[k.pie[0][0],k.pie[1][0],k.pieOther||o1.pie[0][0]],0,`Right. “${k.pie[0][0]}” is about ${k.pie[0][1]}%.`],
+    [`About ${cur}${sg.p} is left from every ${cur}100 of sales. Using the scale above, how sweet is this cup?`,s3.opts,s3.ans,`Right, ${sg.name}. The more sugar, the more profit is left from each sale.`],
+    [`Revenue grew about ${fmtPct(sz.g*100)} a year on average. What cup size is this?`,z3.opts,z3.ans,`Right, ${sz.name}. The direction is all you need. No need to memorize the exact number.`],
+    [k.riskOptions?"Which risk was highlighted above?":"What’s the main thing to watch with this cup?",[k.risk[0],...(k.riskOptions || [r1,r2])],0,"Right. Knowing what it fears helps you stay calm when the price drops."]];
+  return raw.map((c,j)=>{const [opts,ans]=rot(c[1],c[2],h+j);return [c[0],opts,ans,c[3]]});
+}
+function checkHTML(id,j){
+  const c=checks(id)[j];const done=secsDone(id).includes(j);
+  if(done)return `<div class="chk done"><b>Added to the cup</b>${esc(c[3])}</div>`;
+  return `<div class="chk" data-chk="${id}" data-j="${j}"><div class="chk-q"><span>Quick check</span>${esc(c[0])}</div><div class="chk-o">${c[1].map((o,i)=>`<button class="pill" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`;
+}
+function bandCheck(id,j,bands,cur,lead,q){
+  const c=checks(id)[j];
+  if(secsDone(id).includes(j))return `<p class="note">${lead}</p>${bandRow(bands,cur,true)}<div class="chkwrap"><div class="chk done"><b>Added to the cup</b>${esc(c[3])}</div></div>`;
+  return `<p class="note">${lead}</p><div class="chk band-chk" data-chk="${id}" data-j="${j}" data-ans="${cur}"><div class="chk-q"><span>Quick check</span>${esc(q)}</div><div class="bands">${bands.map((b,i)=>`<button class="band pill" data-i="${i}"><b>${b[0]}</b><small>${b[1]}</small></button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`;
+}
+function bandRow(bands,cur,show){return `<div class="bands">${bands.map((b,i)=>`<div class="band${show&&i===cur?" on":""}"><b>${b[0]}</b><small>${b[1]}</small></div>`).join("")}</div>`}
+
+/* ---------------- 搜索：名字 / 拼音 / 英文 / 代码 ---------------- */
+// 地图上的公司：[上市地 · 代码, 拼音、简拼、英文、代码、常见叫法]
+const ALIAS={
+  mt:["A-share · 600519","guizhoumaotai maotai gzmt mt kweichow moutai 600519 feitian 贵州茅台"],
+  wly:["A-share · 000858","wuliangye wly 000858 五粮液"],
+  nfsq:["HK · 09633","nongfushanquan nfsq nongfu spring 9633 dongfangshuye 农夫山泉"],
+  htwy:["A-share · 603288","haitianweiye haitian htwy 603288 海天味业"],
+  yl:["A-share · 600887","yiligufen yili ylgf 600887 anmuxi 伊利股份"],
+  mxbc:["HK · 02097","mixuebingcheng mixue mxbc mixuejituan mxjt 2097 mixue 蜜雪集团"],
+  dp:["A-share · 605499","dongpengyinliao dongpeng dpyl 605499 东鹏饮料"],
+  yum:["HK · 09987","baishengzhongguo bszg yum yumc kendeji kfc bishengke 百胜中国"],
+  qd:["A-share · 600600","qingdaopijiu qdpj tsingtao 600600 0168 青岛啤酒"],
+  ali:["HK · 09988","alibaba albb baba 9988 taobao tianmao xianyu 阿里巴巴"],
+  pdd:["US · PDD","pinduoduo pdd temu 拼多多"],
+  meituan:["HK · 03690","meituan mt 3690 dazhongdianping waimai 美团"],
+  jd:["HK · 09618","jingdong jd 9618 京东"],
+  anta:["HK · 02020","antatiyu anta attY 2020 fila shizuniao 安踏体育"],
+  mns:["HK · 09896","mingchuangyoupin mcyp miniso mnso 9896 名创优品"],
+  ply:["A-share · 603605","polaiya ply proya 603605 珀莱雅"],
+  laopu:["HK · 06181","laopuhuangjin laopu lphj 6181 老铺黄金"],
+  catl:["A-share · 300750","ningdeshidai ndsd catl 300750 3750 宁德时代"],
+  byd:["A-share · 002594","biyadi byd 002594 1211 比亚迪"],
+  ctrip:["HK · 09961","xiecheng xc ctrip trip tcom 9961 qunar 携程"],
+  li:["HK · 02015","lixiangqiche lixiang lxqc li auto 2015 理想汽车"],
+  geely:["HK · 00175","jiliqiche jili jlqc geely 0175 lingke jike 吉利汽车"],
+  xpeng:["HK · 09868","xiaopengqiche xiaopeng xpqc xpeng xpev 9868 小鹏汽车"],
+  nio:["HK · 09866","weilai wl nio 9866 蔚来"],
+  tencent:["HK · 00700","tengxunkonggu tengxun txkg tencent 0700 weixin wechat 腾讯控股"],
+  netease:["HK · 09999","wangyi wy netease ntes 9999 网易"],
+  popmart:["HK · 09992","paopaomate ppmt popmart 9992 labubu molly 泡泡玛特"],
+  ks:["HK · 01024","kuaishou ks 1024 快手"],
+  tme:["HK · 01698","tengxunyinle txyl tme 1698 qqyinyue kugou 腾讯音乐"],
+  bili:["HK · 09626","bilibili blbl bzhan bili 9626 哔哩哔哩"],
+  mango:["A-share · 300413","mangguochaomei mangguo mgcm mango 300413 芒果超媒"],
+  xiaomi:["HK · 01810","xiaomijituan xiaomi xm xmjt 1810 小米集团"],
+  smic:["HK · 00981","zhongxinguoji zxgj smic 0981 688981 中芯国际"],
+  hik:["A-share · 002415","haikangweishi haikang hkws hikvision 002415 海康威视"],
+  midea:["A-share · 000333","meidijituan meidi mdjt midea 000333 0300 美的集团"],
+  gree:["A-share · 000651","geli gldq gree 000651 格力电器"],
+  haier:["A-share · 600690","haierzhijia haier hezj 600690 6690 海尔智家"],
+  cmb:["A-share · 600036","zhaoshangyinhang zhaohang zsyh cmb 600036 3968 招商银行"],
+  pingan:["A-share · 601318","zhongguopingan pingan zgpa 601318 2318 中国平安"],
+  nvda:["US · NVDA","yingweida ywd nvidia nvda 英伟达"],
+  aapl:["US · AAPL","pingguo apple aapl iphone 苹果"],
+  msft:["US · MSFT","weiruan wr microsoft msft 微软"],
+  googl:["US · GOOGL","guge gg google alphabet googl goog youtube 谷歌"],
+  amzn:["US · AMZN","yamaxun ymx amazon amzn 亚马逊"],
+  meta:["US · META","meta facebook lianshu instagram whatsapp Meta"],
+  tsla:["US · TSLA","tesila tsl tesla tsla 特斯拉"],
+  ant:["US · ANT","anthropic claude ant Anthropic"],
+  spcx:["US · SPCX","spacex spcx starlink SpaceX"],
+  brkb:["US · BRK.B","bokexier berkshire hathaway brk brkb babeifeite buffett 伯克希尔·哈撒韦"],
+  mo:["US · MO","aochiya acy altria mo marlboro wanbaolu 奥驰亚（MO）"],
+  cola:["US · KO","kekoukele kkkl cocacola coke ko 可口可乐"],
+  mcd:["US · MCD","maidanglao mdl mcdonalds mcd 麦当劳"],
+  sbux:["US · SBUX","xingbake xbk starbucks sbux 星巴克"],
+  nke:["US · NKE","naike nike nke 耐克"],
+  unh:["US · UNH","lianhejiankang lhjk unitedhealth unh 联合健康"],
+  hermes:["Europe · RMS","aimashi ams hermes rms 爱马仕"],
+  loreal:["Europe · OR","ouleiya oly loreal lancome lankou 欧莱雅"],
+  dis:["US · DIS","dishini dsn disney dis 迪士尼"],
+  ntdo:["Japan · 7974","rentiantang rtt nintendo ntdoy 7974 switch 任天堂"]
+};
+// 地图外、常被问到的公司：[名字, 上市地 · 代码, 拼音/英文/代码, 它做什么]
+const EXTRA=[
+  ["China Mobile","HK · 00941","zhongguoyidong zgyd chinamobile 0941 600941 中国移动","Mobile phone service and broadband"],
+  ["ICBC","A-share · 601398","gongshangyinhang gonghang gsyh icbc 601398 1398 工商银行","Savings, loans and other banking"],
+  ["China Construction Bank","A-share · 601939","jiansheyinhang jianhang jsyh ccb 601939 0939 建设银行","Savings, loans and other banking"],
+  ["PetroChina","A-share · 601857","zhongguoshiyou zgsy petrochina 601857 0857 中国石油","Produces and sells oil and natural gas"],
+  ["China Yangtze Power","A-share · 600900","changjiangdianli cjdl 600900 sanxia yangtze 长江电力","Runs hydropower stations, including the Three Gorges Dam"],
+  ["Zijin Mining","A-share · 601899","zijinkuangye zjky zijin 601899 2899 紫金矿业","Mines gold and copper"],
+  ["Hengrui Medicine","A-share · 600276","hengruiyiyao hryy hengrui 600276 恒瑞医药","Develops and makes medicines"],
+  ["Mindray","A-share · 300760","mairuiyiliao mryl mindray 300760 迈瑞医疗","Makes medical equipment for hospitals"],
+  ["WuXi AppTec","A-share · 603259","yaomingkangde ymkd wuxiapptec wuxi 603259 2359 药明康德","Does outsourced research for drug companies"],
+  ["SF Holding","A-share · 002352","shunfengkonggu shunfeng sfkg sf sfexpress 002352 顺丰","Runs express delivery and logistics"],
+  ["China Tourism Group Duty Free","A-share · 601888","zhongguozhongmian zhongmian zgzm cdf dutyfree 601888 1880 中国中免","Runs duty-free shops"],
+  ["Haidilao","HK · 06862","haidilao hdl 6862 海底捞","Runs a hot pot restaurant chain"],
+  ["Li Ning","HK · 02331","lining ln 2331 李宁","Makes sportswear and sneakers"],
+  ["China Resources Beer","HK · 00291","huarunpijiu hrpj xuehua snow crbeer 0291 华润啤酒","Brews beer, such as Snow"],
+  ["Chow Tai Fook","HK · 01929","zhoudafu zdf chowtaifook 1929 周大福","Makes gold and jewelry"],
+  ["Baidu","HK · 09888","baidu bd bidu 9888 百度","Runs search and AI"],
+  ["BOE","A-share · 000725","jingdongfang jdf boe 000725 京东方","Makes screens for phones and TVs"],
+  ["Luxshare","A-share · 002475","lixunjingmi lxjm luxshare 002475 立讯精密","Makes parts for phone brands and assembles devices"],
+  ["Lenovo","HK · 00992","lianxiangjituan lianxiang lxjt lenovo 0992 联想","Makes computers"],
+  ["Great Wall Motor","A-share · 601633","changchengqiche changcheng ccqc greatwall 601633 2333 hafu haval tank 长城汽车","Makes cars, such as Haval and Tank"],
+  ["Seres","A-share · 601127","sailisi sls seres 601127 wenjie aito 赛力斯","Makes electric cars, such as AITO"],
+  ["Leapmotor","HK · 09863","lingpaoqiche lingpao lpqc leapmotor 9863 零跑","Makes electric cars"],
+  ["Mengniu Dairy","HK · 02319","mengniuruye mengniu mnry 2319 蒙牛","Makes milk and yogurt"],
+  ["Master Kong","HK · 00322","kangshifu ksf tingyi masterkong 0322 康师傅","Makes instant noodles and drinks"],
+  ["Shanxi Fenjiu","A-share · 600809","shanxifenjiu fenjiu sxfj 600809 汾酒","Brews baijiu"],
+  ["Luzhou Laojiao","A-share · 000568","luzhoulaojiao lzlj 000568 guojiao 泸州老窖","Brews baijiu, such as Guojiao 1573"],
+  ["Pien Tze Huang","A-share · 600436","pianzaihuang pzh pientzehuang 600436 片仔癀","Makes traditional Chinese medicine"],
+  ["Guming","HK · 01364","guming gm goodme 1364 古茗","Runs milk tea shops"],
+  ["ChaPanda","HK · 02555","chabaidao cbd chapanda 2555 茶百道","Runs milk tea shops"],
+  ["Auntea Jenny","HK · 02589","hushangayi hsay aunteajenny 2589 沪上阿姨","Runs milk tea shops"],
+  ["Nayuki","HK · 02150","naixuedecha naixue nxdc nayuki 2150 奈雪","Runs tea shops"],
+  ["CHAGEE","US · CHA","bawangchaji bwcj chagee cha 霸王茶姬","Runs tea shops"],
+  ["Luckin Coffee","US OTC · LKNCY","ruixingkafei ruixing rxkf luckin lkncy 瑞幸","Runs coffee shops"],
+  ["Giant Biogene","HK · 02367","juzishengwu jzsw giantbiogene 2367 kefumei 巨子生物","Makes collagen skincare"],
+  ["Mao Geping","HK · 01318","maogeping mgp 1318 毛戈平","Makes makeup"],
+  ["Hithink RoyalFlush","A-share · 300033","tonghuashun ths royalflush 300033 同花顺","Makes stock trading software"],
+  ["East Money","A-share · 300059","dongfangcaifu dfcf eastmoney 300059 东方财富","Runs a finance website and a brokerage"],
+  ["CITIC Securities","A-share · 600030","zhongxinzhengquan zxzq citic 600030 6030 中信证券","A brokerage that helps people buy and sell stocks"],
+  ["TSMC","US · TSM","taijidian tjd tsmc tsm 2330 台积电","Manufactures chips for other companies"],
+  ["Broadcom","US · AVGO","botong broadcom avgo 博通","Makes chips and business software"],
+  ["AMD","US · AMD","amd chaowei","Makes computer chips and graphics cards"],
+  ["Intel","US · INTC","yingteer yte intel intc 英特尔","Makes computer chips"],
+  ["Oracle","US · ORCL","jiaguwen jgw oracle orcl 甲骨文","Makes database software and runs cloud services"],
+  ["Netflix","US · NFLX","naifei netflix nflx 奈飞","Runs a video streaming service"],
+  ["Palantir","US · PLTR","palantir pltr","Makes data analysis software"],
+  ["Walmart","US · WMT","woerma wem walmart wmt 沃尔玛","Runs supermarkets"],
+  ["Costco","US · COST","haoshiduo kaishike costco cost 好市多","Runs membership warehouse stores"],
+  ["Eli Lilly","US · LLY","lilai elililly lilly lly 礼来","Develops medicines, including weight-loss drugs"],
+  ["Novo Nordisk","US · NVO","nuohenuode nhnd novonordisk nvo 诺和诺德","Develops diabetes and weight-loss drugs"],
+  ["Johnson & Johnson","US · JNJ","qiangsheng johnson jnj 强生","Makes medicines and medical devices"],
+  ["Procter & Gamble","US · PG","baojie procter pg 宝洁","Makes everyday household and personal care products, such as Head & Shoulders and Pampers"],
+  ["PepsiCo","US · PEP","baishi pepsico pepsi pep 百事","Makes drinks and snacks"],
+  ["Visa","US · V","visa weisa","Runs a card payment network"],
+  ["Mastercard","US · MA","wanshida mastercard ma 万事达","Runs a card payment network"],
+  ["JPMorgan Chase","US · JPM","mogendatong mgdt jpmorgan jpm 摩根大通","A bank"],
+  ["Samsung Electronics","Korea · 005930","sanxingdianzi sanxing samsung 005930 三星","Makes phones, chips and home appliances"],
+  ["Sony","US · SONY","suoni sony playstation 索尼","Makes game consoles and cameras, plus films and music"],
+  ["Toyota","US · TM","fengtianqiche fengtian toyota tm 7203 丰田","Makes cars"],
+  ["LVMH","Europe · MC","lvmh luweimingxuan lv louisvuitton dior","Makes luxury goods, such as Louis Vuitton and Dior"],
+  ["ASML","US · ASML","asimai asml 阿斯麦","Makes the lithography machines used to make chips"],
+  ["Uber","US · UBER","youbu uber 优步","Runs ride-hailing and food delivery apps"],
+  ["Airbnb","US · ABNB","aibiying airbnb abnb 爱彼迎","Runs a platform for booking homestays"],
+  ["Qualcomm","US · QCOM","gaotong qualcomm qcom 高通","Makes phone chips"],
+  ["Lululemon","US · LULU","lululemon lulu 露露乐蒙","Makes yoga and athletic wear"],
+  ["Fast Retailing (Uniqlo)","Japan · 9983","xunxiao youyiku uniqlo fastretailing 9983 优衣库","Runs clothing stores, such as Uniqlo"],
+  ["Estée Lauder","US · EL","yashilandai ysld esteelauder el 雅诗兰黛","Makes skincare and makeup"],
+  ["ByteDance","Not listed","zijietiaodong zijie zjtd bytedance douyin tiktok jinritoutiao 字节跳动 抖音","Makes Douyin, TikTok and Toutiao"],
+  ["Huawei","Not listed","huawei hw 华为","Makes phones and telecom equipment"],
+  ["Xiaohongshu (RedNote)","Not listed","xiaohongshu xhs rednote 小红书","Runs a lifestyle discovery community"],
+  ["OpenAI","Not listed","openai chatgpt","Makes ChatGPT"]
+];
+const WANT_KEY="tangfen-wants";
+let wants=[];try{wants=JSON.parse(localStorage.getItem(WANT_KEY)||"[]")}catch(e){}
+function saveWants(){try{localStorage.setItem(WANT_KEY,JSON.stringify(wants))}catch(e){}}
+function wanted(name){return wants.includes(name)}
+function toggleWant(name){if(wanted(name))wants=wants.filter(w=>w!==name);else wants.unshift(name);wants=wants.slice(0,20);saveWants();return wanted(name)}
+const SEARCH_POOL=[];
+Object.values(ALL).forEach(c=>{const a=ALIAS[c.id]||["",""];SEARCH_POOL.push({id:c.id,name:c.name,mkt:a[0],keys:a[1],does:c.does,seen:c.seen})});
+EXTRA.forEach(r=>SEARCH_POOL.push({id:null,name:r[0],mkt:r[1],keys:r[2],does:r[3],seen:""}));
+const normQ=s=>s.toLowerCase().replace(/[\s.·'’&\-_]/g,"");
+const unzero=s=>/^\d+$/.test(s)?s.replace(/^0+/,""):s;
+function searchCompanies(raw){
+  const q=normQ(raw);if(!q)return [];
+  const qn=unzero(q),latin=/^[a-z0-9]+$/.test(q);
+  const out=[];
+  SEARCH_POOL.forEach(it=>{
+    let s=0;const nm=normQ(it.name);
+    if(nm===q)s=100;else if(nm.startsWith(q))s=80;else if(nm.includes(q))s=60;
+    if(latin){const toks=it.keys.toLowerCase().split(/\s+/).concat((it.mkt.split("·")[1]||"").trim().toLowerCase());
+      toks.forEach(t=>{t=unzero(normQ(t));if(!t)return;if(t===qn)s=Math.max(s,95);else if(t.startsWith(qn)&&(qn.length>=2||!/\d/.test(qn)))s=Math.max(s,70-Math.min(20,t.length-qn.length))})}
+    if(!s&&!latin&&it.keys.split(/\s+/).includes(raw.trim()))s=95;
+    if(!s&&!latin&&normQ(it.keys).includes(q))s=60;
+    if(!s&&q.length>=3&&(normQ(it.does).includes(q)||normQ(it.seen).includes(q)))s=30;
+    if(s){if(it.id&&CARDS[it.id])s+=5;out.push([s,it])}
+  });
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]);
+}
+let searchQ="";
+const SEARCH_IC=`<svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5" fill="currentColor"/><circle cx="10.5" cy="10.5" r="4.2" fill="var(--surface)"/><path d="m16.2 16.2 5 5" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>`;
+function searchBoxHTML(){
+  return `<div class="search" role="search">${SEARCH_IC}<input id="coSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search companies: name or ticker" aria-label="Search companies: name or ticker" value="${esc(searchQ)}"><button class="s-clear" id="coClear" aria-label="Clear search"${searchQ?"":" hidden"}>×</button></div><div id="searchOut" aria-live="polite"></div>`;
+}
+function wantBtn(name){const on=wanted(name);return `<button class="want" data-want="${esc(name)}" aria-pressed="${on}">${on?"Want it ✓":"I want this cup"}</button>`}
+function searchRow(it){
+  const logo=`<div class="logo" style="background:${logoColor(it.id||it.name)}">${esc(it.name[0])}</div>`;
+  const meta=`<span class="sr-m"><b>${esc(it.name)}</b> <span class="tag">${esc(it.mkt||"")}</span><small>${esc(it.does)}</small></span>`;
+  if(it.id&&CARDS[it.id]){const sc=stepCount(it.id);
+    return `<a class="sr" href="#c-${it.id}">${logo}${meta}<span class="sr-r">${sealed(it.id)?"Sealed ›":sc?`Step ${sc} of 6 ›`:"Make this cup ›"}</span></a>`}
+  if(it.mkt==="Not listed")return `<div class="sr">${logo}${meta}<span class="sr-r mute">Not listed yet</span></div>`;
+  return `<div class="sr">${logo}${meta}${wantBtn(it.name)}</div>`;
+}
+function renderSearchOut(){
+  const box=$("#searchOut");if(!box)return;
+  const grid=document.querySelector("#cards .list-grid");
+  const q=searchQ.trim();
+  if(grid)grid.hidden=!!q;
+  const clr=$("#coClear");if(clr)clr.hidden=!searchQ;
+  const wl=wants.length?`<p class="s-wants">Cups you want: <b>${wants.slice(0,6).map(esc).join(", ")}</b>${wants.length>6?" and more":""}</p>`:"";
+  if(!q){box.innerHTML=`<p class="s-hint">Try ${["tencent","0700","guming","nvda"].map(s=>`<button data-try="${s}">${s}</button>`).join("")}</p>${wl}`;return}
+  const rs=searchCompanies(q);
+  const noCard=rs.filter(it=>!(it.id&&CARDS[it.id])&&it.mkt!=="Not listed").length;
+  box.innerHTML=`<div class="s-res">${rs.map(searchRow).join("")}${rs.length?"":`<div class="sr none"><p>We don’t have “${esc(q)}” yet. Try another spelling or a ticker, or tap “I want this cup” to save it.</p>${wantBtn(q)}</div>`}</div>
+    ${noCard?`<p class="s-hint">Companies without “›” don’t have a card yet. Tap “I want this cup” to save them for later.</p>`:""}${wl}`;
+}
+
+const quizStep={};
+function renderLearnList(){
+  const n=CARD_ORDER.filter(sealed).length;
+  $("#learnHead").innerHTML=`<h1>Every company is a cup of milk tea</h1><p class="sub">Learn its tea base, toppings, sugar and cup size. Each part you understand adds something to the cup. Answer 3 final questions correctly to seal it, and then it can go on your milk tea shelf. Sealed so far: <b>${n}</b> of ${CARD_ORDER.length} cups.</p>${searchBoxHTML()}<div class="tools"><a class="btn ghost compare-link" href="#compare">Compare companies</a></div>`;
+  $("#cards").innerHTML=`<div class="list-grid">${CARD_ORDER.map(id=>{const k=CARDS[id];const sc=stepCount(id);
+    return `<a class="lc" href="#c-${id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
+      <span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Sealed. Got it":sc?`Step ${sc} of 6`:"Not started"}</span></a>`}).join("")}</div>`;
+  renderSearchOut();
+}
+function quizHTML(id){
+  const k=CARDS[id];
+  if(sealed(id)){
+    const inJar=S.items.some(i=>i.id===id);const sg=sugarOf(k),sz=sizeOf(k);
+    return `<div class="share" id="share-${id}"><div class="share-top">${cupSVG(id,70,{full:1,pearls:3})}<div><div class="share-h">I understand ${esc(k.name)}</div><div class="share-tags">${esc(BASE[id])} · ${sg.name} · ${sz.name}</div></div></div><ol>${k.three.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="share-f">SugarShare · Understand first, then hold</div></div>
+      <div class="done-row"><button class="btn ghost" data-copy="${id}">Copy and tell a friend</button>${inJar?`<button class="btn ghost" data-nav="jar">It’s on your shelf</button>`:`<button class="btn" data-add="${id}">Put it on the shelf</button>`}</div>`;
+  }
+  const d=secsDone(id);const left=[0,1,2,3,4].filter(j=>!d.includes(j));
+  if(left.length)return `<div class="locked">${left.length} quick check${left.length>1?"s":""} to go (${left.map(j=>["Tea base","Toppings","Sugar","Cup size","Heads-up"][j]).join(", ")}). Finish all five parts and the last 3 questions will appear.</div>`;
+  const i=quizStep[id]||0;const q=k.quiz[i];
+  return `<div class="qprog">${[0,1,2].map(j=>`<i class="${j<i?"ok":j===i?"now":""}"></i>`).join("")}<span>Question ${i+1} of 3</span></div>
+    <p class="qq">${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-i="${j}">${esc(o)}</button>`).join("")}</div><div class="fb" aria-live="polite"></div>`;
+}
+function incomeLayers(k){
+  return `<div class="layers-row"><div class="layers">${k.pie.map((p,i)=>`<div style="flex:${p[1]};background:${LAYER_C[i%5]}"></div>`).join("")}</div>
+        <div class="layer-k">${k.pie.slice().map((p,i)=>`<div><i style="background:${LAYER_C[i%5]}"></i><span>${esc(p[0])}</span><em>${p[1]}%</em></div>`).reverse().join("")}</div></div>`;
+}
+function profitGrid(k,unit=k.currency||"¥"){
+  const m=v=>unit+v;
+  const [cost,exp,prof]=k.per100;
+  const loss=prof<0;
+  const limit=loss?100*cost/(cost+exp):prof+cost;
+  return `<div class="coins-row"><div class="coins" role="img" aria-label="${loss?"What total net spending was made of: ":"How every "+m(100)+" of revenue splits: "}costs ${m(cost)}, other ${m(exp)}, ${loss?"net loss "+m(Math.abs(prof)):"net profit "+m(prof)}">${Array.from({length:100},(_,i)=>`<i class="${i<prof?"pr":i<limit?"co":"ex"}"></i>`).join("")}</div>
+        <div class="coin-k"><div class="ck ${loss?"":"pr"}"><i></i><div><b>${m(Math.abs(prof))}</b><span>${loss?"Net loss per "+m(100)+" of revenue":"Left over as profit"}</span></div></div><div class="ck co"><i></i><div><b>${m(cost)}</b><span>${esc(k.per100Labels?.[0] ?? "Cost of making things")}</span></div></div><div class="ck ex"><i></i><div><b>${m(exp)}</b><span>${esc(k.per100Labels?.[1] ?? "Stores, marketing, staff and taxes")}</span></div></div></div></div>`;
+}
+
+const compareSelection=new Set();
+function updateCompareOffset(){
+  $("#compareResults").style.setProperty("--compare-topbar",$(".topbar").getBoundingClientRect().height+"px");
+}
+new ResizeObserver(updateCompareOffset).observe($(".topbar"));
+const COMPARE_CNY_PER_USD=6.677;
+function compareInCNY(value,currency){
+  return currency==="$"?value*COMPARE_CNY_PER_USD:value;
+}
+function revenueInCNY(card){
+  return card.rev.map(value=>compareInCNY(value,compareCurrency(card)));
+}
+function compareCurrency(card){return card.currency==="$"?"$":"¥";}
+function compareRange(cards,key){
+  const values=cards.flatMap(card=>card[key]);
+  return [Math.min(0,...values),Math.max(0,...values)];
+}
+function compareAmount(value,currency){return fmtB(value,currency);}
+function renderCompareResults(){
+  const cards=[...compareSelection].map(id=>CARDS[id]);
+  $("#compareStatus").textContent=cards.length+" selected (up to 3).";
+  const results=$("#compareResults");
+  if(cards.length<2){results.innerHTML='<p class="empty compare-empty">Pick 2 companies to see them side by side.</p>';return;}
+  const cell=(content,extra="")=>'<div class="compare-cell'+extra+'">'+content+'</div>';
+  const revenueRange=[0,Math.max(...cards.flatMap(revenueInCNY))];
+  const caps=[...compareSelection].map(id=>ALL[id]);
+  const capValue=company=>compareInCNY(company.cap,company.region==="cn"?"¥":"$");
+  const capRange=[0,Math.max(...caps.map(capValue))];
+  const mixedCurrencies=new Set(cards.map(compareCurrency)).size>1;
+  const chartCell=(card,key,color,title)=>{
+    const currency=compareCurrency(card);
+    const peers=cards.filter(other=>compareCurrency(other)===currency);
+    const last=card.years.length-1;
+    const revenue=key==="rev";
+    const values=revenue?revenueInCNY(card):card[key];
+    const scale=revenue?revenueRange:compareRange(peers,key);
+    return cell('<p class="sub">'+esc(card.years[last])+' (calendar or fiscal year)</p><strong class="compare-value">'+compareAmount(card[key][last],currency)+'</strong>'+miniBars(values,card.years,color,title,scale,revenue),revenue?" compare-revenue":"");
+  };
+  results.style.setProperty("--companies",cards.length);
+  results.innerHTML='<p class="note">Market value and revenue each share one zero line and scale. Amounts are shown in their original currency. '+(mixedCurrencies?'When currencies differ, the market value and revenue cups are converted at the <a href="https://alfred.stlouisfed.org/series?seid=DEXCHUS" target="_blank" rel="noopener noreferrer">Nov 20, 2026 exchange rate ($1 = ¥6.677)</a>. Profit charts are scaled separately for each currency. ':'')+'On a narrow screen, swipe sideways.</p>'+
+    '<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
+    [...compareSelection].map(id=>'<div class="compare-company"><a href="#c-'+id+'">'+esc(CARDS[id].name)+'</a><div class="sub">'+esc(CARDS[id].mkt)+'</div></div>').join('')+
+    '</div></div></div>'+
+    '<div class="compare-scroll" tabindex="0" role="region" aria-label="Company comparison charts"><div class="compare-table">'+
+    '<h2>Market value</h2>'+caps.map(company=>cell('<p class="sub">Market value from the map · rough example</p><strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+miniBars([capValue(company)],[""],"var(--c2)","Market value",capRange,true)," compare-revenue")).join('')+
+    '<h2>Where the money comes from</h2>'+cards.map(card=>cell(incomeLayers(card)+'<p class="src">'+esc(card.pieTitle)+'</p>')).join('')+
+    '<h2>Profit margin</h2>'+cards.map(card=>cell('<strong class="compare-value">'+card.per100[2]+'%</strong>'+profitGrid(card,compareCurrency(card)))).join('')+
+    '<h2>Revenue</h2>'+cards.map(card=>chartCell(card,"rev","var(--c1)","Revenue")).join('')+
+    '<h2>Average yearly revenue growth</h2>'+cards.map(card=>cell('<strong class="compare-value compare-growth">'+fmtPct(sizeOf(card).g*100)+'</strong><p class="sub">'+esc(card.years[0])+'–'+esc(card.years[card.years.length-1])+' (calendar or fiscal years) · compound annual growth</p>')).join('')+
+    '<h2>Profit</h2>'+cards.map(card=>chartCell(card,"prof","var(--grape)","Profit")).join('')+'</div></div>';
+  const heading=results.querySelector(".compare-heading-scroll");
+  const charts=results.querySelector(".compare-scroll");
+  charts.addEventListener("scroll",()=>{heading.scrollLeft=charts.scrollLeft;},{passive:true});
+  heading.addEventListener("focusin",event=>{
+    const card=event.target.closest(".compare-company");
+    if(!card)return;
+    const viewport=heading.getBoundingClientRect();
+    const bounds=card.getBoundingClientRect();
+    if(bounds.left<viewport.left)charts.scrollLeft+=bounds.left-viewport.left;
+    if(bounds.right>viewport.right)charts.scrollLeft+=bounds.right-viewport.right;
+  });
+  updateCompareOffset();
+}
+function renderCompare(){
+  $("#compareOptions").innerHTML=CARD_ORDER.map(id=>'<label><input type="checkbox" value="'+id+'"'+(compareSelection.has(id)?' checked':compareSelection.size===3?' disabled':'')+'>'+esc(CARDS[id].name)+'</label>').join('');
+  renderCompareResults();
+}
+$("#compareOptions").addEventListener("change",event=>{
+  const input=event.target;
+  if(input.checked)compareSelection.add(input.value);else compareSelection.delete(input.value);
+  $("#compareOptions").querySelectorAll("input").forEach(option=>{option.disabled=compareSelection.size===3&&!option.checked;});
+  renderCompareResults();
+});
+
+function renderCardDetail(id){
+  const k=CARDS[id],c=ALL[id],d=secsDone(id),sg=sugarOf(k),sz=sizeOf(k);
+  $("#learnHead").innerHTML="";$("#tbTitle").textContent=k.name;$("#titleBar .tb-r").innerHTML=SEARCH_IC.replace('class="s-ic"','');
+  const unit=k.currency||"¥";
+  $("#cards").innerHTML=`${stepsHTML(id)}<article class="card" id="card-${id}">
+    <div class="card-top"><div class="logo" style="background:${logoColor(id)}">${esc(k.name[0])}</div><div><h2 style="margin:0">${esc(k.name)} <span class="tag">${k.mkt}</span></h2><div class="sub">${esc(c.sec)} · Market value ${esc(fmtCap(c))}</div></div></div>
+    <p class="one">${esc(k.one)}</p>
+    <div id="meter">${recipe(id)}</div>
+
+    <div class="sec"><h3><svg class="h-ic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tea base"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" stroke="var(--accent)" stroke-width="2"/><path d="M9 16c2.6-1 4.6-3 6-6" stroke="var(--surface)" stroke-width="1.5"/></svg>What does it sell, and to whom?</h3>
+      <div class="scene">${k.scene.map((s,i)=>`<div class="sc sc${i}"><small>${esc(s[0])}</small>${esc(s[1])}</div>`).join("")}</div>
+      <div class="chkwrap">${checkHTML(id,0)}</div></div>
+
+    <div class="sec"><h3><svg class="h-ic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Toppings"><path d="M12 2.5C9 6.6 5.5 10.4 5.5 14.6a6.5 6.5 0 0 0 13 0C18.5 10.4 15 6.6 12 2.5Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8"/><path d="M5.7 15.2c2.2-1.1 4.3-1.1 6.3 0s4.1 1.1 6.3 0" stroke="var(--surface)" stroke-width="1.5" opacity=".9"/><path d="M8.8 12.2c.3-1.6 1.2-3 2.2-4.3" stroke="var(--surface)" stroke-width="1.5" opacity=".7"/></svg>Where does the money come from?</h3>
+      ${incomeLayers(k)}
+      <p class="src">Each layer’s thickness shows its share of revenue. ${esc(k.pieTitle)}.</p>
+      <div class="chkwrap">${checkHTML(id,1)}</div></div>
+
+    <div class="sec"><h3><svg class="h-ic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sugar"><path d="M12 2.5 21 7l-9 4.5L3 7Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8" opacity=".5"/><path d="M3 7v10l9 4.5v-10Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8"/><path d="M21 7v10l-9 4.5v-10Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1.8" opacity=".78"/><path d="M7 13.2h.01M8.5 16.8h.01M16 14.6h.01" stroke="var(--surface)" stroke-width="1.8"/></svg>How much is left from every ${unit}100 of revenue?</h3>
+      ${profitGrid(k)}
+      <p class="note">${esc(k.per100Note)}</p>
+      ${bandCheck(id,2,SUGAR_BANDS.map(([name,range])=>[name,range.replace(/¤/g,unit)]),sg.b,"The more profit left over, the sweeter the cup.",`Every ${unit}100 of revenue ${sg.p<0?"comes with a net loss of about "+unit+Math.abs(sg.p):"leaves about "+unit+sg.p+" of net profit"}. Tap one: how sweet is this cup?`)}</div>
+
+    <div class="sec"><h3><svg class="h-ic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Cup size"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><path d="M5 8h14" stroke="var(--accent)" stroke-width="2.5"/><path d="m12 8 1-6h2" stroke="var(--accent)" stroke-width="2"/><path d="M8 15a6.47 6.47 0 0 1 4 0 6.47 6.47 0 0 0 4 0" stroke="var(--surface)" stroke-width="1.6"/></svg>Is it getting bigger?</h3>
+      <div class="grow">${miniBars(k.rev,k.years,"var(--c1)","Revenue")}${miniBars(k.prof,k.years,"var(--grape)","Profit")}</div>
+      <p class="note">${esc(k.growNote)}</p>
+      ${bandCheck(id,3,SIZE_BANDS,sz.b,"The faster revenue grows, the bigger the cup.",`Revenue grew about ${fmtPct(sz.g*100)} a year on average. Tap one: what cup size is this?`)}</div>
+
+    <div class="sec"><h3><svg class="h-ic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Heads-up"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><path d="M12 9v4M12 17h.01" stroke="var(--surface)" stroke-width="2"/></svg>What could make it worse?</h3>
+      <div class="risk"><span class="rtag">${esc(k.risk[0])}</span>${esc(k.risk[1])}</div>
+      <div class="moat"><b>Secret recipe: why it’s hard to copy</b>${esc(k.moat)}</div>
+      <div class="chkwrap">${checkHTML(id,4)}</div></div>
+
+    <p class="src">Figures are estimated from company annual reports and rounded. Prices marked “example price” are only there to make the math easy. The sugar and cup size scales are our own, made to be easy to understand. For learning only. Not investment advice.</p>
+    ${k.sources ? `<p class="src">Sources: ${k.sources.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join(" · ")}</p>` : ""}
+    <div class="quiz" data-q="${id}"><h3 class="qh">Seal it: answer the last 3 questions</h3><div class="qbody">${quizHTML(id)}</div></div>
+    ${nextHTML(id)}
+  </article>`;
+}
+function renderLearn(){if(learnDetail&&CARDS[learnDetail])renderCardDetail(learnDetail);else renderLearnList()}
+let learnDetail=null;
+$("#cards").addEventListener("click",e=>{
+  const pl=e.target.closest(".pill");
+  if(pl&&!pl.disabled){const box=pl.closest("[data-chk]");const id=box.dataset.chk,j=+box.dataset.j,c=checks(id)[j];
+    if(+pl.dataset.i===(box.dataset.ans!=null?+box.dataset.ans:c[2])){S.secs=S.secs||{};S.secs[id]=[...new Set(secsDone(id).concat(j))];save();
+      const y=scrollY;renderCardDetail(id);scrollTo(0,y);
+      toast(["Tea base poured","Toppings added","Sugar added","Cup size chosen","Heads-up label on"][j])}
+    else{pl.classList.add("wrong");pl.disabled=true;box.querySelector(".fb").textContent="Look at the chart above again. The answer is in there."}
+    return}
+  const o=e.target.closest(".opt");
+  if(o&&!o.disabled){const id=o.closest("[data-q]").dataset.q,k=CARDS[id],i=quizStep[id]||0,q=k.quiz[i],j=+o.dataset.i;const fb=o.closest(".qbody").querySelector(".fb");
+    if(j===q[2]){o.classList.add("right");o.closest(".opts").querySelectorAll(".opt").forEach(b=>b.disabled=true);fb.textContent=q[3];
+      setTimeout(()=>{if(i<2){quizStep[id]=i+1;const qb=document.querySelector(`[data-q="${id}"] .qbody`);if(qb)qb.innerHTML=quizHTML(id)}
+        else{S.understood.push(id);S.candies+=3;addLog("Sealed the "+k.name+" cup",3);save();toast(`${k.name} cup sealed! +3 pearls`);const y=scrollY;renderCardDetail(id);scrollTo(0,y)}},900)}
+    else{o.classList.add("wrong");o.disabled=true;fb.textContent="Think again. The answer is in the five parts above."}}
+  const a=e.target.closest("[data-add]");if(a)addToJar(a.dataset.add);
+  const n=e.target.closest("[data-nav]");if(n)go(n.dataset.nav);
+  const cp=e.target.closest("[data-copy]");if(cp){const id=cp.dataset.copy,k=CARDS[id];const txt=`I understand ${k.name} (${BASE[id]} · ${sugarOf(k).name} · ${sizeOf(k).name}):\n`+k.three.map((t,i)=>`${i+1}. ${t}`).join("\n")+"\n— SugarShare · Understand first, then hold";
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("share-"+id));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast("Selected. Long-press or press Ctrl+C to copy")};
+    try{navigator.clipboard.writeText(txt).then(()=>toast("Copied. Send it to a friend!"),fallback)}catch(err){fallback()}}
+});
+function renderCards(){renderLearn()}
+
+$("#learnHead").addEventListener("input",e=>{if(e.target.id==="coSearch"){searchQ=e.target.value;renderSearchOut()}});
+$("#learnHead").addEventListener("keydown",e=>{if(e.target.id==="coSearch"&&e.key==="Enter"){const a=document.querySelector("#searchOut a.sr");if(a){e.preventDefault();location.hash=a.getAttribute("href")}}});
+$("#learnHead").addEventListener("click",e=>{
+  const t=e.target.closest("[data-try]");if(t){searchQ=t.dataset.try;const i=$("#coSearch");i.value=searchQ;renderSearchOut();i.focus();return}
+  if(e.target.closest("#coClear")){searchQ="";const i=$("#coSearch");i.value="";renderSearchOut();i.focus();return}
+  const w=e.target.closest("[data-want]");if(w){const on=toggleWant(w.dataset.want);renderSearchOut();toast(on?"Saved. You want this cup.":"Removed from cups you want")}
+});
+
+/* ---------------- 我的奶茶架 ---------------- */
+let pendingDrop=0;
+function addToJar(id){if(S.items.some(i=>i.id===id))return;S.items.push({id,weeks:0,path:[100]});addLog("Put "+ALL[id].name+" on the shelf",0);save();toast("On the shelf. Keep it company for a few weeks.");go("jar")}
+function drawShelf(){
+  const its=S.items;const slots=Math.max(3,Math.ceil(its.length/3)*3);let html="";
+  for(let i=0;i<slots;i++){const it=its[i];
+    if(!it){html+=`<div class="slot empty-slot"><div class="ghost-cup"></div><span>Empty</span></div>`;continue}
+    const k=CARDS[it.id];html+=`<div class="slot">${cupSVG(it.id,76,{full:1,pearls:it.weeks})}<b>${esc(k.name)}</b><span>${sugarOf(k).name} · ${sizeOf(k).name}</span></div>`}
+  $("#shelf").innerHTML=html;
+  $("#cmpTip").hidden=its.length<2;
+  $("#count").innerHTML=S.candies+"<small> pearl"+(S.candies===1?"":"s")+"</small>";
+}
+function spark(path){const W=84,H=34;const mn=Math.min(...path),mx=Math.max(...path),sp=Math.max(mx-mn,1);
+  const pts=path.map((v,i)=>[(path.length===1?W/2:i/(path.length-1)*(W-6)+3),(H-4)-(v-mn)/sp*(H-8)]);
+  const last=pts[pts.length-1];
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${H-4-(100-mn)/sp*(H-8)}" y2="${H-4-(100-mn)/sp*(H-8)}" stroke="var(--line)"/><polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--grape)" stroke-width="2" stroke-linejoin="round"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="var(--accent)"/></svg>`}
+function badges(w){return [[4,"a month"],[12,"a quarter"],[52,"a whole year"]].filter(b=>w>=b[0]).map(b=>`<span class="badge">Kept ${b[1]}</span>`).join("")}
+function renderJar(){
+  drawShelf();
+  $("#weekLbl").textContent=S.week?S.week+" week"+(S.week>1?"s":"")+" simulated":"";
+  $("#holds").innerHTML=S.items.length?S.items.map(it=>{const c=ALL[it.id];const v=it.path[it.path.length-1];
+    return `<div class="hold"><div class="logo" style="background:${logoColor(it.id)}">${esc(c.name[0])}</div>
+      <div class="meta"><b>${esc(c.name)}</b>Kept ${it.weeks} week${it.weeks===1?"":"s"} · ${v>=100?"up":"down"} ${Math.abs(v-100).toFixed(1)}% overall</div>${spark(it.path)}
+      <div class="x"><div class="badges">${badges(it.weeks)||"First badge at week 4"}</div><button class="linkbtn" data-out="${it.id}">Take it down</button></div></div>`}).join("")
+    :`<div class="empty">No milk tea on the shelf yet.<br>Make and seal a cup in <a href="#learn" style="color:var(--accent);font-weight:700">Cards</a> to put it here.</div>`;
+  $("#ff1").disabled=$("#ff4").disabled=!S.items.length;
+  $("#log").innerHTML=S.log.length?S.log.slice(0,12).map(l=>`<li>${esc(l.t)}${l.n?` <b>+${l.n}</b>`:""}</li>`).join(""):`<li>Your first pearls arrive when you seal your first cup.</li>`;
+}
+function weekStep(){
+  S.week++;let got=0;
+  S.items.forEach(it=>{
+    const r=(Math.random()+Math.random()+Math.random()-1.45)*4.2; // 略微向上的随机走势
+    const last=it.path[it.path.length-1];const nv=Math.round(last*(1+r/100)*10)/10;it.path.push(nv);if(it.path.length>53)it.path.shift();
+    it.weeks++;const name=ALL[it.id].name;
+    if(r<0){S.candies+=2;got+=2;addLog(`Week ${S.week}: ${name} fell ${Math.abs(r).toFixed(1)}% and you kept it on the shelf`,2)}
+    else{S.candies+=1;got+=1;addLog(`Week ${S.week}: kept ${name} company`,1)}
+    const m={4:"a month",12:"a quarter",52:"a whole year"}[it.weeks];if(m){S.candies+=5;got+=5;addLog(`Kept ${name} for ${m}`,5)}
+  });
+  return got;
+}
+function ff(n){let g=0;for(let i=0;i<n;i++)g+=weekStep();save();renderJar();toast(`${n} week${n>1?"s":""} later: +${g} pearls`)}
+$("#ff1").onclick=()=>ff(1);$("#ff4").onclick=()=>ff(4);
+$("#holds").addEventListener("click",e=>{const b=e.target.closest("[data-out]");if(!b)return;
+  if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="Tap again to confirm (you keep your pearls, but the weeks reset)";return}
+  const id=b.dataset.out;S.items=S.items.filter(i=>i.id!==id);addLog("Took "+ALL[id].name+" down",0);save();renderJar()});
+$("#resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="Tap again to clear everything";return}
+  b.dataset.confirm="";b.textContent="Start over";S=fresh();save();updateExampleQuotes();renderJar();drawMap();toast("Cleared")};
+
+/* ---------------- routing ---------------- */
+const VIEWS=["map","learn","compare","jar"];
+function show(h){
+  let v=h;learnDetail=null;
+  if(h&&h.indexOf("c-")===0&&CARDS[h.slice(2)]){v="learn";learnDetail=h.slice(2)}
+  if(!VIEWS.includes(v))v="map";
+  VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===(v==="compare"?"learn":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="map")drawMap();if(v==="learn")renderLearn();if(v==="compare")renderCompare();if(v==="jar")renderJar();
+  document.body.classList.toggle("in-card",!!learnDetail);
+  $("#titleBar").hidden=!learnDetail;
+  scrollTo(0,0);
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-focus-search]"))setTimeout(()=>{const i=$("#coSearch");if(i)i.focus()},60)});
+function go(v,id){const h=id?"c-"+id:v;if(location.hash!=="#"+h)location.hash=h;else show(h)}
+let inAppNav=0;addEventListener("hashchange",()=>{inAppNav++;show(location.hash.slice(1))});
+$("#tbBack").addEventListener("click",e=>{if(inAppNav>0){e.preventDefault();history.back()}});
+updateExampleQuotes();
+show(location.hash.slice(1));
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../discount.html"><link rel="alternate" hreflang="en" href="./discount.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>Future money gets a discount</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Quick lesson: future money gets a discount. Same tokens as the NVIDIA explainer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);height:76px;display:flex;align-items:center;justify-content:center}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:50%;background:var(--surface2)}
+.coins i.on{background:var(--rose)}
+.coins i.half{background:linear-gradient(90deg,var(--rose) 30%,var(--surface2) 30%)}
+.coins.sp i.on{background:var(--mist)}
+.coins.sp i.half{background:linear-gradient(90deg,var(--mist) 50%,var(--surface2) 50%)}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}.eq2 .op{height:auto}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;height:48px}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+</style>
+<style>
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:8px}
+.ctrl b{font-family:Manrope;font-weight:800;font-size:22px;min-width:3.2em;text-align:right}
+.yrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center;margin-top:14px}
+.yrs svg{width:100%;height:auto;display:block}
+.yrs b{font-family:Manrope;font-weight:800;font-size:clamp(16px,2.4vw,22px);display:block}
+.yrs span{font-size:12.5px;color:var(--ink2)}
+.strip svg{width:100%;height:auto;display:block}
+.mult{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vs svg{width:100%;height:auto;display:block}
+.vs .pct{font-family:Manrope;font-weight:800;font-size:26px}
+@media(max-width:560px){.yrs{grid-template-columns:repeat(3,minmax(0,1fr))}.vs{grid-template-columns:minmax(0,1fr)}.ctrl{grid-template-columns:minmax(0,1fr) auto}.ctrl .lab{grid-column:1/-1}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>Quick lesson</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+<section class="band hero"><div class="wrap">
+  <h1>$100 next year isn’t worth $100 today</h1>
+  <p class="lead">Because money you have today can be put to work first. Say it can earn 9% a year: $92 today grows into $100 a year from now. Flip that around, and $100 you only get next year is worth just $92 today. This is called <b>discounting</b>.</p>
+  <p class="lead" style="margin-top:6px">What does this have to do with valuing a company? <b>What a company is worth today is all the money it will earn in future years, each year discounted back to today, then added up.</b></p>
+  <div class="panel" style="margin-top:22px">
+    <h3 style="margin:0">Where does the 9% come from?</h3>
+    <p class="small" style="margin:4px 0 0">It isn’t data you can look up. It’s an assumption called the “required return”: the least you want to earn a year from stocks to feel the risk is worth it. It’s usually estimated like this:</p>
+    <div class="eq eq2"><div><b class="num">≈ 4–5%</b><span>What you earn with no risk<br>(US Treasury bonds)</span></div><div class="op">+</div><div><b class="num">≈ 4–5%</b><span>Extra pay for the risk<br>(stock prices swing)</span></div><div class="op">=</div><div><b class="num">≈ 8–10%</b><span>Required return<br>(we use 9% here)</span></div></div>
+    <p class="tiny" style="margin:12px 0 0">The 10-year US Treasury yield was about 5.0% on Nov 10, 2026, and mostly around 4% in the years before. 8% to 10% is also close to the US stock market’s long-run average of about 10% a year. Everyone wants something different, so there’s a slider below you can change yourself.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div><h3 style="font-size:16px">For one company</h3><p class="small" style="margin:0">You also adjust for whether it swings more or less than the market: the more the stock swings, the higher the required return. NVIDIA’s stock swings much more than the market, so its required return is usually around 10% to 13%.</p></div>
+      <div><h3 style="font-size:16px">China A-shares and Hong Kong</h3><p class="small" style="margin:0">Government bond yields there are much lower than in the US (China’s 10-year bond was about 1.6% in November 2026), so the required return is usually lower too. Change the yardstick’s numbers to fit the market.</p></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:22px">
+    <div class="ctrl"><span class="lab small">Assumed yearly return (required return)</span><input type="range" id="rate" min="4" max="14" step="1" value="9" aria-label="Required return"><b id="rateV">9%</b></div>
+    <div class="yrs" id="yrs"></div>
+    <p class="tiny" style="margin:12px auto 0;text-align:center;max-width:none">Each circle’s area = what that year’s $100 is still worth today.<br>Drag the slider above: the higher the required return, the steeper the discount.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>A company that stops growing is worth how many years of profit?</h2>
+  <p>Say a company makes $1 of net profit a year, never more and never less. Discount each future year’s $1 back to today, then add them all up:</p>
+  <div class="panel">
+    <div class="strip" id="strip"></div>
+    <div class="mult"><span class="big" id="multV">≈ 11 years</span><span class="small muted" id="multF">1 ÷ 9% ≈ 11</span></div>
+    <p class="small" style="margin-top:10px">The further out, the smaller each $1 gets, so the total never reaches infinity. It comes to about <b>1 ÷ required return</b>. With a required return of 8% to 10%, that’s about <b>10 to 12.5 years of profit</b>, or 10 to 12.5 years to earn it back. This is a yardstick: <b>a company that doesn’t grow is worth about this many years of profit.</b></p>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>How to use the yardstick</h2>
+  <p>Compare a company’s P/E ratio (years to earn it back) with this yardstick, and you can see what the market is thinking.</p>
+  <div class="panel"><div class="fig" id="ruler" style="min-height:140px"></div>
+  <div class="grid2" style="margin-top:10px">
+    <div><h3>Well above the yardstick</h3><p class="small">The market thinks its profit will keep rising, so it’s willing to pay more up front. For example, the US market (S&amp;P 500) takes about 17 years to earn it back on next year’s estimate.</p></div>
+    <div><h3>Close to or below the yardstick</h3><p class="small">The price the market pays seems to say “it won’t grow any more, and may even fall back”. Take NVIDIA: keeping today’s market value and using next year’s estimated profit, it takes about 9 to 10 years to earn it back, even though its profit is still growing fast. Today’s price only pays for a company that stops growing from next year. If it keeps growing after that, this price is low. The market not paying more shows people don’t really believe it will.</p></div>
+  </div>
+  <p class="small" style="margin:14px 0 0"><b>Keep in mind:</b> the yardstick uses the 8% to 10% people often use for the whole market. NVIDIA’s own required return is higher. At 12%, a company that doesn’t grow is worth only about 8.3 years of profit, so NVIDIA’s 9 to 10 years is a little above it. The safer way to say it: NVIDIA’s price today is about what you’d pay for a company that stops growing from next year.</p>
+  <p class="tiny" style="margin:8px 0 0">Above or below the yardstick only shows what the market expects. It doesn’t mean expensive or cheap, and it isn’t advice to buy or sell.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Who is hit harder by the discount?</h2>
+  <p>Two companies each make $30 in total over 30 years. One steadily makes $1 a year. The other makes little at first and more and more later. After discounting, what is each worth today?</p>
+  <div class="presets" id="vsP" role="group" aria-label="Required return"><button data-r="6">Required return 6%</button><button data-r="9" aria-pressed="true">9%</button><button data-r="12">12%</button></div>
+  <div class="vs" style="margin-top:14px">
+    <div class="panel"><h3>Steady: $1 every year</h3><div id="vsA"></div><p class="small" style="margin:8px 0 0">Worth today: <span class="pct num" id="vsAv"></span></p></div>
+    <div class="panel"><h3>Late bloomer: big money later</h3><div id="vsB"></div><p class="small" style="margin:8px 0 0">Worth today: <span class="pct num" id="vsBv"></span></p></div>
+  </div>
+  <p style="margin-top:14px" id="vsNote"></p>
+  <p class="tiny">Light box = the money made that year. Solid = what it’s worth today after discounting. Most of the late bloomer’s money comes later and gets discounted the most, so when the required return (or interest rates) changes, its price swings the most. Growth stocks that still lose money and count on big profits later work this way.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap foot">
+  <p>The years and discounted amounts on this card are illustrative calculations. Sources:</p>
+  <ul>
+    <li>10-year US Treasury about 5.0% (Nov 10), 10-year China government bond about 1.59%: <a href="https://www.cnfin.com/yw-lb/detail/20261111/4494105_1.html">Xinhua Finance, Nov 11, 2026</a>. China about 1.61%: <a href="https://tradingeconomics.com/china/government-bond-yield/news/599819">Trading Economics, Nov 10, 2026</a></li>
+    <li>NVIDIA’s required return: estimated cost of equity 10.45% (range 8.9% to 12%), <a href="https://valueinvesting.io/NVDA/valuation/wacc">valueinvesting.io</a> (page undated). Discount rate 12.67%, <a href="https://students.tippie.uiowa.edu/sites/students.tippie.uiowa.edu/files/2026-04/s26-NVIDIA-Corp.pdf">University of Iowa Henry Fund student research report, Apr 22, 2026</a>. “10% to 13%” is a rough range based on these.</li>
+    <li>S&amp;P 500 about 17.1 years to earn it back on next year’s estimate (forward P/E 17.1): FactSet, Nov 20, 2026. NVIDIA about 9 to 10 years on next year’s estimate: see the <a href="./nvda-payback.html">NVIDIA valuation page</a></li>
+  </ul>
+  <p>This page is for learning only. Not investment advice.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const R=$('rate'),RV=$('rateV');
+const YS=[1,2,5,10,20,30];
+const pv=(t,r)=>Math.pow(1+r,-t);
+const circle=(v,max,fill)=>{const S=96,rr=Math.sqrt(v)*S/2*.96;return `<svg viewBox="0 0 ${S} ${S}" aria-hidden="true"><circle cx="${S/2}" cy="${S/2}" r="${S/2*.96}" fill="none" stroke="var(--line)"/><circle cx="${S/2}" cy="${S/2}" r="${rr.toFixed(1)}" fill="${fill}"/></svg>`};
+const drawY=r=>{$('yrs').innerHTML=YS.map(t=>{const v=pv(t,r);return `<div>${circle(v,1,'var(--sugar)')}<b>$${Math.round(v*100)}</b><span>${t===1?'Next year':'In '+t+' years'}</span></div>`}).join('')};
+const ST=$('strip');
+const drawS=r=>{
+  const W=ST.clientWidth||600,n=W<480?30:50,H=70,gap=2,cw=(W-gap*(n-1))/n;let s='';
+  for(let t=1;t<=n;t++){const v=pv(t,r),h=(H-14)*v,x=(t-1)*(cw+gap);s+=`<rect x="${x.toFixed(1)}" y="${(H-14-h).toFixed(1)}" width="${cw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--sugar)"/><rect x="${x.toFixed(1)}" y="0" width="${cw.toFixed(1)}" height="${H-14}" rx="2" fill="none" stroke="var(--line)"/>`}
+  s+=`<text x="0" y="${H}" font-size="11" fill="var(--ink2)">Year 1</text><text x="${W}" y="${H}" text-anchor="end" font-size="11" fill="var(--ink2)">Year ${n} → and on forever</text>`;
+  ST.innerHTML=`<svg viewBox="0 0 ${W} ${H+2}" role="img" aria-label="Size of each year’s $1 after discounting">${s}</svg>`;
+  const m=1/r;$('multV').textContent='≈ '+(Math.round(m*10)/10).toString().replace(/\.0$/,'')+' years';$('multF').textContent='1 ÷ '+Math.round(r*100)+'% ≈ '+(Math.round(m*10)/10).toString().replace(/\.0$/,'');
+};
+const upd=()=>{const r=R.value/100;RV.textContent=R.value+'%';drawY(r);drawS(r)};
+R.addEventListener('input',upd);new ResizeObserver(()=>drawS(R.value/100)).observe(ST);upd();
+
+const RU=$('ruler');
+const drawRu=()=>{
+  const W=RU.clientWidth,ml=16,mr=16,y=58,max=25,x=v=>ml+(W-ml-mr)*v/max,nar=W<480;let s='';
+  s+=`<text x="${(x(10)+x(12.5))/2}" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent)">${nar?'Yardstick: no growth 10–12.5 yrs':'Yardstick: a company that doesn’t grow ≈ 10 to 12.5 years'}</text><line x1="${(x(10)+x(12.5))/2}" x2="${(x(10)+x(12.5))/2}" y1="23" y2="${y-16}" stroke="var(--accent)"/>`;
+  s+=`<rect x="${x(10)}" y="${y-14}" width="${x(12.5)-x(10)}" height="28" rx="6" fill="var(--sugar2)"/>`;
+  s+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="2"/>`;
+  for(let v=0;v<=max;v+=5)s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${y-4}" y2="${y+4}" stroke="var(--ink2)"/><text x="${x(v)}" y="${y+70}" text-anchor="middle" font-size="12" fill="var(--ink2)">${v}${v===max?' yrs':''}</text>`;
+  const mk=(v,lab,c,anc)=>`<circle cx="${x(v)}" cy="${y}" r="8" fill="${c}"/><text x="${x(v)}" y="${y+34}" text-anchor="${anc}" font-size="12.5" font-weight="700" fill="var(--ink)">${lab}</text>`;
+  s+=mk(9.5,'NVIDIA 9–10','var(--pearlNv)','end')+mk(17.1,'US market 17','var(--pearlSp)','middle');
+  RU.innerHTML=`<svg role="img" aria-label="Years-to-earn-back yardstick: no growth about 10 to 12.5 years; NVIDIA about 9 to 10 years; US market about 17 years">${s}</svg>`;
+};
+new ResizeObserver(drawRu).observe(RU);
+
+const N=30,A=Array(N).fill(1),Bw=[...Array(N)].map((_,i)=>(i+1)),sB=Bw.reduce((a,b)=>a+b,0),B=Bw.map(v=>v*N/sB);
+const bars=(arr,r,el)=>{const W=300,H=110,gap=2,cw=(W-gap*(N-1))/N,mx=Math.max(...B);let s='',tot=0;arr.forEach((v,i)=>{const d=v*pv(i+1,r);tot+=d;const x=i*(cw+gap),h=(H-4)*v/mx,hd=(H-4)*d/mx;s+=`<rect x="${x.toFixed(1)}" y="${(H-h).toFixed(1)}" width="${cw.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" fill="var(--surface2)"/><rect x="${x.toFixed(1)}" y="${(H-hd).toFixed(1)}" width="${cw.toFixed(1)}" height="${hd.toFixed(1)}" rx="1.5" fill="var(--rose)"/>`});el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;return tot};
+const drawVs=r=>{const a=bars(A,r,$('vsA')),b=bars(B,r,$('vsB'));$('vsAv').textContent='$'+a.toFixed(1);$('vsBv').textContent='$'+b.toFixed(1);
+  const a6=A.reduce((s,v,i)=>s+v*pv(i+1,.06),0),b6=B.reduce((s,v,i)=>s+v*pv(i+1,.06),0),a12=A.reduce((s,v,i)=>s+v*pv(i+1,.12),0),b12=B.reduce((s,v,i)=>s+v*pv(i+1,.12),0);
+  $('vsNote').innerHTML=`When the required return rises from 6% to 12%, the steady company drops from $${a6.toFixed(1)} to $${a12.toFixed(1)}, down <b>${Math.round((1-a12/a6)*100)}%</b>. The late bloomer drops from $${b6.toFixed(1)} to $${b12.toFixed(1)}, down <b>${Math.round((1-b12/b6)*100)}%</b>.`};
+document.querySelectorAll('#vsP button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#vsP button').forEach(x=>x.setAttribute('aria-pressed',x===btn));drawVs(btn.dataset.r/100)}));
+drawVs(.09);
+}
+</script>
