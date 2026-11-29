@@ -168,7 +168,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band alt"><div class="wrap">
   <div class="bet"><div class="n" style="background:var(--sugar)">1</div><div>
     <h2>赌搜索：老本行还能不能一直赚钱</h2>
-    <p>搜索广告是谷歌最大的一块收入。今年三季度搜索收入 $633.5 亿，比去年同期涨 12%，市场原本预期约 $650 亿。每季左边是去年同一季，右边是今年，涨幅一季比一季小：</p>
+    <p>搜索广告是谷歌最大的一块收入。今年三季度搜索收入 $633.5 亿，比去年同期涨 12%，市场原本预期约 $650 亿。跟去年同一季比，涨幅一季比一季小：</p>
   </div></div>
   <div class="panel"><div class="fig" id="srch" style="min-height:290px"></div></div>
   <p style="margin-top:14px">财报公布后第二天（10 月 29 日），谷歌股价从 $324.89 跌到 $283.82，一天跌了 12.6%，是它 2004 年上市以来跌得最多的一天。全公司收入其实涨了 25%，市场最在意的是搜索放慢。</p>
@@ -182,7 +182,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 <section class="band"><div class="wrap">
   <div class="bet"><div class="n" style="background:var(--gg)">2</div><div>
     <h2>赌云：新业务能不能接上</h2>
-    <p>谷歌云把算力、存储和 AI 模型租给企业。今年三季度收入 $307 亿，比去年同期翻了一倍多（涨 103%），而且越涨越快。每季左边是去年同一季，右边是今年：</p>
+    <p>谷歌云把算力、存储和 AI 模型租给企业。今年三季度收入 $307 亿，比去年同期翻了一倍多（涨 103%），而且跟去年同一季比，涨幅一季比一季大：</p>
   </div></div>
   <div class="panel"><div class="fig" id="cloud" style="min-height:290px"></div></div>
   <div class="stat" style="margin-top:14px">
@@ -289,8 +289,19 @@ const pairs=(id,G,A,B,dec,aria)=>{const E=document.getElementById(id);RO(E,()=>{
   });
   s+=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
   E.innerHTML=`<svg role="img" aria-label="${aria}：${G.map(g=>g[0]+' '+f(g[1])+' 对 '+f(g[2])).join('；')}">${s}</svg>`})};
-pairs('srch',[['2026 Q1',507.0,604.0,['↑19%']],['2026 Q2',541.9,632.7,['↑17%']],['2026 Q3',565.7,633.5,['↑12%']]],['var(--sugar)',.45,'去年同一季'],['var(--sugar)',1,'今年'],1,'搜索收入，去年同一季对今年');
-pairs('cloud',[['2026 Q1',122.6,200.3,['↑63%']],['2026 Q2',136.2,247.7,['↑82%']],['2026 Q3',151.6,307.1,['↑103%']]],['var(--gg)',.45,'去年同一季'],['var(--gg)',1,'今年'],1,'云收入，去年同一季对今年');
+// 搜索、云：杯子高度 = 比去年同一季涨了多少，突出涨幅的变化；金额放小字
+const growth=(id,D,fill)=>{const E=document.getElementById(id);RO(E,()=>{
+  const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/D.length,bw=Math.min(84,cw*.5),base=H-(n?58:50),max=Math.max(...D.map(d=>d[1])),sc=(base-40)/max;let s='';
+  D.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,h/2));
+    s+=`<path d="${sh}" fill="${fill}"/>${rim(x,x+bw,y,3)}<text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="${n?18:22}" font-weight="800" fill="var(--ink)">↑${d[1]}%</text>`;
+    s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?12:13.5}" font-weight="700" fill="var(--ink)">${n?d[0].replace('20',''):d[0]}</text>`;
+    s+=n?`<text x="${c}" y="${base+35}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">$${d[2].toFixed(1)} 亿 →</text><text x="${c}" y="${base+50}" text-anchor="middle" font-size="10.5" fill="var(--ink2)">$${d[3].toFixed(1)} 亿</text>`
+      :`<text x="${c}" y="${base+38}" text-anchor="middle" font-size="12" fill="var(--ink2)">$${d[2].toFixed(1)} 亿 → $${d[3].toFixed(1)} 亿</text>`;
+  });
+  s+=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+  E.innerHTML=`<svg role="img" aria-label="${D.map(d=>d[0]+' 比去年同一季涨 '+d[1]+'%（$'+d[2].toFixed(1)+' 亿到 $'+d[3].toFixed(1)+' 亿）').join('；')}">${s}</svg>`})};
+growth('srch',[['2026 Q1',19,507.0,604.0],['2026 Q2',17,541.9,632.7],['2026 Q3',12,565.7,633.5]],'var(--sugar)');
+growth('cloud',[['2026 Q1',63,122.6,200.3],['2026 Q2',82,136.2,247.7],['2026 Q3',103,151.6,307.1]],'var(--gg)');
 pairs('cash',[['2025 Q4',524,279,['剩 $245 亿']],['2026 Q1',458,357,['剩 $101 亿']],['2026 Q2',391,449,['倒贴 $58 亿','var(--roseInk)']],['2026 Q3',423,514,['倒贴 $91 亿','var(--roseInk)']]],['var(--sugar2)',1,'收进来的现金'],['var(--rose2)',1,'花在机器和机房上'],0,'每季收进来的现金对花在机器和机房上的钱');
 
 }
