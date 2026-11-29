@@ -243,9 +243,15 @@ const RO=(el,f)=>new ResizeObserver(f).observe(el);
 
 // 两杯：明年预估 vs 价格需要的（浅色 = 还没发生）
 {
-  const N=document.getElementById('need'),mk=(v,max,fill,op,lab,sub)=>{const bot=236,h=190*v/max,top=bot-h,k=16/190,L=40-h*k,R=160+h*k,s=cupD(L,R,top,40,160,bot,14);
-    return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}"><path d="${s}" fill="${fill}" opacity="${op}"/><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5" opacity="${op<1?.5:1}"/><g opacity="${op<1?.5:1}">${rim(L,R,top)}</g></svg><b class="num">${lab}</b><span>${sub}</span></div>`};
-  N.innerHTML=mk(1690,3040,'var(--gg)',1,'$1,690 亿','明年预估的一年净赚')+mk(3040,3040,'var(--gg)',.45,'$3,040 亿','今天的价格需要的一年净赚');
+  // 两杯同一比例：右杯底层和左杯一样是 $1,690 亿，上面浅色一层是还没赚到的
+  const N=document.getElementById('need'),MAX=3040,bot=236,k=16/190,Y=v=>bot-190*v/MAX;
+  const mk=(v,lab,sub,gap)=>{const top=Y(v),L=40-(bot-top)*k,R=160+(bot-top)*k,s=cupD(L,R,top,40,160,bot,14),yb=Y(1690),id='nd'+(gap?1:0);
+    let g=`<clipPath id="${id}"><path d="${s}"/></clipPath><g clip-path="url(#${id})"><rect class="lay" x="0" y="${yb.toFixed(1)}" width="200" height="${(bot-yb).toFixed(1)}" fill="var(--gg)"/>`;
+    if(gap)g+=`<rect class="lay" style="animation-delay:.3s" x="0" y="${top.toFixed(1)}" width="200" height="${(yb-top).toFixed(1)}" fill="var(--gg2)" opacity=".55"/>`;
+    g+=`</g><path d="${s}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(L,R,top)}`;
+    if(gap)g+=`<text x="100" y="${((top+yb)/2-2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ggInk)">还差约</text><text x="100" y="${((top+yb)/2+16).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ggInk)">$1,350 亿</text><text x="100" y="${((yb+bot)/2+5).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$1,690 亿</text>`;
+    return `<div><svg viewBox="0 30 200 214" role="img" aria-label="${lab}${sub}"><rect x="-12" y="30" width="1" height="1" fill="none"/>${g}</svg><b class="num">${lab}</b><span>${sub}</span></div>`};
+  N.innerHTML=mk(1690,'$1,690 亿','明年预估的一年净赚',0)+mk(3040,'$3,040 亿','今天的价格需要的一年净赚',1);
 }
 
 // 三季度各部门利润
