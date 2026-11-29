@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../index.html"><link rel="alternate" hreflang="en" href="./index.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end --><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#discX{flex:none;border:0;background:none;color:var(--ink-2);font-size:12px;line-height:1;padding:4px 6px;margin:-4px -6px -4px 0;cursor:pointer}.disc-off .disc{display:none}.disc-off.in-card .bottom{display:none}.disc-foot{max-width:480px;margin:28px auto 0;padding:0 16px;font-size:11px;color:var(--ink-2);text-align:center}
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../index.html"><link rel="alternate" hreflang="en" href="./index.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end --><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#discX{flex:none;border:0;background:none;color:var(--ink-2);font-size:12px;line-height:1;padding:4px 6px;margin:-4px -6px -4px 0;cursor:pointer}.disc-off .disc{display:none}.disc-foot{max-width:480px;margin:28px auto 0;padding:0 16px;font-size:11px;color:var(--ink-2);text-align:center}
 </style></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -48,7 +48,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 body.in-card .topbar{display:none}
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:8px}
-.brand svg{width:30px;height:30px;flex:none}
+.brand svg{width:50px;height:50px;flex:none;margin:-8px -6px -8px -8px}
 .brand b{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.01em;color:var(--ink)}
 .brand{min-width:0}.brand>div{display:flex;flex-direction:column;min-width:0;line-height:1.15}.brand span{font-size:11.5px;color:var(--ink-2);white-space:nowrap}.brand>div span{margin-top:2px}.chip-k{white-space:pre}@media (max-width:400px){.chip-k{display:none}}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
@@ -343,7 +343,7 @@ section[hidden]{display:none}
 /* ---------- bottom ---------- */
 body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.disc{display:flex;align-items:center;justify-content:center;gap:6px;max-width:480px;margin:0 auto;font-size:11px;color:var(--ink-2);text-align:center;padding:5px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.disc{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100% - 32px);font-size:11px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 10px 6px 14px;text-align:center}body.in-card .bottom{border-top:0;background:none}
 .tabs{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding:2px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--ink-2);font-size:12px;padding:6px 0;border-radius:12px}
 .tabs a svg{width:24px;height:24px}
@@ -354,7 +354,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 .candy.new{animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* lang:css */.tb-right{display:flex;align-items:center;gap:8px;min-width:0}.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;font-size:12.5px;font-weight:700;line-height:1}.lang a,.lang span{display:grid;place-items:center;min-width:30px;padding:6px 8px;border-radius:999px;color:var(--ink-2);text-decoration:none}.lang span[aria-current]{background:var(--accent);color:var(--surface)}@media (max-width:440px){.brand span{display:none}}.brand b{white-space:nowrap}@media (max-width:360px){.chip{padding:5px 9px}.brand b{font-size:17px}.brand svg{width:26px;height:26px}.topbar{gap:8px}}/* lang:css-end */
+/* lang:css */.tb-right{display:flex;align-items:center;gap:8px;min-width:0}.lang{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:2px;font-size:12.5px;font-weight:700;line-height:1}.lang a,.lang span{display:grid;place-items:center;min-width:30px;padding:6px 8px;border-radius:999px;color:var(--ink-2);text-decoration:none}.lang span[aria-current]{background:var(--accent);color:var(--surface)}@media (max-width:440px){.brand span{display:none}}.brand b{white-space:nowrap}@media (max-width:360px){.chip{padding:5px 9px}.brand b{font-size:17px}.brand svg{width:42px;height:42px;margin:-6px -5px -6px -7px}.topbar{gap:8px}}/* lang:css-end */
 </style>
 
 <header class="titlebar wrap" id="titleBar" hidden>
@@ -369,7 +369,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 <path d="M30 30H90L84 98Q83 106 75 106H45Q37 106 36 98Z" fill="none" stroke="#6B5F55" stroke-width="2.6" stroke-linejoin="round"/>
 <line x1="27" y1="30" x2="93" y2="30" stroke="#6B5F55" stroke-width="2.6" stroke-linecap="round"/>
 <rect x="64" y="56" width="34" height="30" rx="4" fill="#FFFDF8" stroke="#6B5F55" stroke-width="2"/>
-<rect x="69" y="62" width="24" height="3.4" rx="1.7" fill="#C4A383"/><rect x="69" y="69" width="16" height="3.4" rx="1.7" fill="#D99AA0"/><rect x="69" y="76" width="20" height="3.4" rx="1.7" fill="#C9B98F"/></svg><div><b>Boba Shares</b><span>Understand first, then hold</span></div></div>
+<rect x="69" y="62" width="24" height="3.4" rx="1.7" fill="#C4A383"/><rect x="69" y="69" width="16" height="3.4" rx="1.7" fill="#D99AA0"/><rect x="69" y="76" width="20" height="3.4" rx="1.7" fill="#C9B98F"/></svg><div><b>Boba Shares</b></div></div>
     <!-- lang:toggle --><div class="tb-right"><span class="chip" id="dayChip">Sample</span><div class="lang" role="group" aria-label="Language"><a href="../index.html" data-lang="zh" lang="zh-CN" aria-label="切换到中文">中</a><span aria-current="true" lang="en">EN</span></div></div><script>document.querySelectorAll(".lang a[data-lang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("sugarshare-lang",a.dataset.lang)}catch(e){}a.href=a.getAttribute("href").split("#")[0]+location.hash})});</script><!-- lang:toggle-end -->
   </header>
 
