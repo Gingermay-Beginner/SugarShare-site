@@ -504,7 +504,8 @@ const CN = {
     ["xiaomi","Xiaomi",13000,2.4,"Makes phones, home appliances and electric cars","Xiaomi phones, SU7"],
     ["smic","SMIC",6000,-1.1,"Manufactures chips for other companies","Hidden inside lots of electronics"],
     ["hik","Hikvision",2500,-0.5,"Makes security cameras","Cameras in apartment complexes, EZVIZ"],
-    ["dfe","Dongfang Electronics",130,-0.4,"Makes grid-control software, distribution equipment and smart meters","Smart meters, distribution terminals and substation controls","Dongfang"]],
+    ["dfe","Dongfang Electronics",130,-0.4,"Makes grid-control software, distribution equipment and smart meters","Smart meters, distribution terminals and substation controls","Dongfang"],
+    ["guomai","Guomai Technologies",75,0,"Operates a college and provides IoT technology and network design services","Fuzhou Institute of Technology and telecom projects","Guomai"]],
   "Home":[
     ["midea","Midea",5500,0.4,"Makes air conditioners, fridges and small appliances","Midea air conditioners, Little Swan"],
     ["gree","Gree",2500,-0.2,"Makes air conditioners","Gree air conditioners"],
@@ -547,6 +548,127 @@ const GL = {
 };
 
 const CARDS = {
+  guomai:{
+    "name": "Guomai Technologies",
+    "mkt": "A-share · 002093",
+    "currency": "¥",
+    "one": "Guomai operates Fuzhou Institute of Technology and sells IoT services. Education supplied about two-thirds of FY2025 revenue.",
+    "scene": [
+      [
+        "Who pays",
+        "Tuition-paying families and clients buying IoT services"
+      ],
+      [
+        "What they buy",
+        "Higher education, network design, integration and maintenance"
+      ],
+      [
+        "Where it is used",
+        "Fuzhou Institute of Technology and client network projects"
+      ]
+    ],
+    "payerOptions": [
+      "Residents who only use a mobile network",
+      "Suppliers that sell equipment to the college"
+    ],
+    "pieTitle": "FY2025 revenue of ¥588.35 million, grouped by reported product line",
+    "pie": [
+      [
+        "Education services",
+        67.09
+      ],
+      [
+        "IoT technical services",
+        15.34
+      ],
+      [
+        "IoT consulting and design",
+        14.42
+      ],
+      [
+        "Park operations and other",
+        3.15
+      ]
+    ],
+    "per100": [
+      61.5,
+      8.5,
+      30
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other expenses and net gains or losses"
+    ],
+    "per100Note": "FY2025 attributable net profit was about ¥30.0 per ¥100 of revenue, including non-recurring items such as investment gains. It was about ¥21.9 excluding those items.",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      5.3266,
+      5.4942,
+      5.8835
+    ],
+    "prof": [
+      1.0446,
+      1.6861,
+      1.7668
+    ],
+    "growNote": "Revenue grew at about 5.1% a year from 2023 to 2025. In FY2025, education revenue rose 16.0% and IoT-related revenue fell 5.2%.",
+    "risk": [
+      "Education costs and enrollment",
+      "Education is the largest business. Enrollment, tuition and operating costs can affect both revenue and earnings."
+    ],
+    "riskOptions": [
+      "Changes in park occupancy",
+      "Acceptance timing for network design projects"
+    ],
+    "moat": "The existing college, staff and training facilities support education. Prior project delivery supports the IoT business.",
+    "quiz": [
+      [
+        "What was the largest source of FY2025 revenue?",
+        [
+          "IoT technical services",
+          "Education services",
+          "IoT consulting and design"
+        ],
+        1,
+        "Education services accounted for about 67%."
+      ],
+      [
+        "Why look at adjusted net profit?",
+        [
+          "Financial-asset gains and losses can affect reported profit",
+          "Tuition is excluded from revenue",
+          "Adjusted profit is market capitalization"
+        ],
+        0,
+        "Adjusted earnings help separate operating performance from non-recurring items."
+      ],
+      [
+        "What helps track the education business?",
+        [
+          "Trading volume alone",
+          "Investment gains alone",
+          "Enrollment, education revenue and gross margin"
+        ],
+        2,
+        "Enrollment and revenue show scale, while gross margin shows how much remains."
+      ]
+    ],
+    "three": [
+      "Education supplied about two-thirds of FY2025 revenue.",
+      "IoT-related services supplied about 32% and declined in FY2025.",
+      "Investment gains and losses move reported profit, so check adjusted profit and education revenue."
+    ],
+    "sources": [
+      [
+        "Guomai FY2025 annual report",
+        "https://static.cninfo.com.cn/finalpage/2026-04-24/1225169085.PDF"
+      ]
+    ]
+  },
   dfe:{
     "years": [
       "2023",
@@ -3665,7 +3787,7 @@ const CARDS = {
     "currency": "$"
   }
 };
-const CARD_ORDER=["popmart","mxbc","laopu","tencent","xiaomi","meituan","byd","mt","dfe","nvda","aapl","msft","googl","amzn","meta","tsla","ant","spcx","brkb","mo","cola","mcd","sbux","cost","nke","unh","dis"];
+const CARD_ORDER=["popmart","mxbc","laopu","tencent","xiaomi","meituan","byd","mt","dfe","guomai","nvda","aapl","msft","googl","amzn","meta","tsla","ant","spcx","brkb","mo","cola","mcd","sbux","cost","nke","unh","dis"];
 
 /* ---------------- helpers ---------------- */
 const $=s=>document.querySelector(s);
@@ -3816,7 +3938,7 @@ function miniBars(vals,years,color,title,range=[Math.min(...vals,0),Math.max(...
 }
 
 /* ---------------- cards：每家公司是一杯奶茶 ---------------- */
-const BASE={dfe:"Grid automation and smart metering",spcx:"Rocket launches and satellite internet",popmart:"Designer toys and blind boxes",mxbc:"Milk tea ingredients for franchisees",laopu:"Handcrafted gold jewelry",tencent:"Social apps and games",xiaomi:"Phones and smart devices",meituan:"Food delivery and local services",byd:"Electric cars and batteries",mt:"Premium baijiu",nvda:"AI chips",unh:"Health insurance and care",googl:"Search ads and cloud",msft:"Office software and cloud",amzn:"Online shopping and cloud",aapl:"Consumer electronics and services",meta:"Social media ads",tsla:"Electric cars and energy storage",ant:"AI model services",brkb:"Insurance, railroads and more",mo:"Tobacco",cola:"Drink concentrates and drinks",mcd:"Company-run and franchised restaurants",sbux:"Coffee shops and brand licensing",cost:"Membership warehouse stores",nke:"Sportswear and sneakers",dis:"Entertainment, sports and experiences"};
+const BASE={guomai:"Education and IoT",dfe:"Grid automation and smart metering",spcx:"Rocket launches and satellite internet",popmart:"Designer toys and blind boxes",mxbc:"Milk tea ingredients for franchisees",laopu:"Handcrafted gold jewelry",tencent:"Social apps and games",xiaomi:"Phones and smart devices",meituan:"Food delivery and local services",byd:"Electric cars and batteries",mt:"Premium baijiu",nvda:"AI chips",unh:"Health insurance and care",googl:"Search ads and cloud",msft:"Office software and cloud",amzn:"Online shopping and cloud",aapl:"Consumer electronics and services",meta:"Social media ads",tsla:"Electric cars and energy storage",ant:"AI model services",brkb:"Insurance, railroads and more",mo:"Tobacco",cola:"Drink concentrates and drinks",mcd:"Company-run and franchised restaurants",sbux:"Coffee shops and brand licensing",cost:"Membership warehouse stores",nke:"Sportswear and sneakers",dis:"Entertainment, sports and experiences"};
 const LAYER_C=["#BDB4D0","#DCC59C","#B5C0C9","#D99AA0","#B89C84"];
 const SUGAR_BANDS=[["No sugar","under ¤3"],["30% sugar","¤3–8"],["50% sugar","¤8–15"],["70% sugar","¤15–30"],["Full sugar","¤30+"]];
 const SIZE_BANDS=[["Small","under 5%"],["Medium","5–15%"],["Large","15–40%"],["Extra large","40%+"]];
@@ -3825,7 +3947,7 @@ function sugarOf(k){const p=k.per100[2];const b=p<3?0:p<8?1:p<15?2:p<30?3:4;retu
 function secsDone(id){return (S.secs&&S.secs[id])||[]}
 function sealed(id){return S.understood.includes(id)}
 /* 三步走：看懂公司 → 看懂贵不贵 → 这个价在赌什么。三格样式一样，只高亮当前页；还没有页面的一步不能点。 */
-const STEP_PAGES={dfe:{price:"./dfe-payback.html"},aapl:{price:"./aapl-payback.html",bet:"./aapl-bet.html"},nvda:{price:"./nvda-payback.html",bet:"./nvda-bet.html"},googl:{price:"./googl-payback.html",bet:"./googl-bet.html"},msft:{price:"./msft-payback.html",bet:"./msft-bet.html"},meta:{price:"./meta-payback.html",bet:"./meta-bet.html"},tencent:{price:"./tencent-payback.html",bet:"./tencent-bet.html"},amzn:{price:"./amzn-payback.html",bet:"./amzn-bet.html"},cost:{price:"./cost-payback.html",bet:"./cost-bet.html"},byd:{price:"./byd-payback.html"}};
+const STEP_PAGES={guomai:{price:"./guomai-payback.html",bet:"./guomai-bet.html"},dfe:{price:"./dfe-payback.html"},aapl:{price:"./aapl-payback.html",bet:"./aapl-bet.html"},nvda:{price:"./nvda-payback.html",bet:"./nvda-bet.html"},googl:{price:"./googl-payback.html",bet:"./googl-bet.html"},msft:{price:"./msft-payback.html",bet:"./msft-bet.html"},meta:{price:"./meta-payback.html",bet:"./meta-bet.html"},tencent:{price:"./tencent-payback.html",bet:"./tencent-bet.html"},amzn:{price:"./amzn-payback.html",bet:"./amzn-bet.html"},cost:{price:"./cost-payback.html",bet:"./cost-bet.html"},byd:{price:"./byd-payback.html"}};
 function stepDone(id,k){return !!(S.steps&&S.steps[id]&&S.steps[id][k])}
 function stepsHTML(id){
   const pg=STEP_PAGES[id]||{},d=[sealed(id),stepDone(id,"price"),stepDone(id,"bet")];
