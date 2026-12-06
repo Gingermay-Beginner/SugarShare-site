@@ -503,7 +503,8 @@ const CN = {
     ["xiaomi","小米集团",13000,2.4,"做手机、家电和电动车","小米手机、SU7"],
     ["smic","中芯国际",6000,-1.1,"替别人制造芯片","藏在很多电子产品里"],
     ["hik","海康威视",2500,-0.5,"做监控摄像头","小区里的摄像头、萤石"],
-    ["dfe","东方电子",130,-0.4,"做电网调度、配电自动化和智能计量","配电终端、智能电表、变电站监控系统"]],
+    ["dfe","东方电子",130,-0.4,"做电网调度、配电自动化和智能计量","配电终端、智能电表、变电站监控系统"],
+    ["guomai","国脉科技",75,0,"办福州理工学院，也提供物联网技术和通信设计服务","福州理工学院、运营商通信项目"]],
   "家里":[
     ["midea","美的集团",5500,0.4,"做空调、冰箱和小家电","美的空调、小天鹅"],
     ["gree","格力电器",2500,-0.2,"做空调","格力空调"],
@@ -546,6 +547,127 @@ const GL = {
 };
 
 const CARDS = {
+  guomai:{
+    "name": "国脉科技",
+    "mkt": "A股 · 002093",
+    "currency": "元",
+    "one": "国脉科技办福州理工学院，也向运营商和机构提供物联网服务。2025 年约三分之二的营收来自教育。",
+    "scene": [
+      [
+        "谁在付钱",
+        "交学费的学生家庭，以及采购物联网服务的运营商和机构"
+      ],
+      [
+        "买什么",
+        "高校教育、通信网络设计、设备集成和维护"
+      ],
+      [
+        "在哪接触",
+        "福州理工学院、运营商和企业网络项目"
+      ]
+    ],
+    "payerOptions": [
+      "只租用通信基站的居民",
+      "向学校卖设备的供应商"
+    ],
+    "pieTitle": "2025 年营收 ¥5.88 亿，按年报披露的产品类别拆分",
+    "pie": [
+      [
+        "教育服务",
+        67.09
+      ],
+      [
+        "物联网技术服务",
+        15.34
+      ],
+      [
+        "物联网咨询与设计",
+        14.42
+      ],
+      [
+        "园区运营与其他",
+        3.15
+      ]
+    ],
+    "per100": [
+      61.5,
+      8.5,
+      30
+    ],
+    "per100Labels": [
+      "营业成本",
+      "其他费用与损益净额"
+    ],
+    "per100Note": "2025 年每 ¥100 营收对应约 ¥30.0 归母净利润，包含投资等非经常性损益。扣非后约 ¥21.9。",
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      5.3266,
+      5.4942,
+      5.8835
+    ],
+    "prof": [
+      1.0446,
+      1.6861,
+      1.7668
+    ],
+    "growNote": "2023–2025 年营收年均增长约 5.1%。2025 年教育收入同比增长 16.0%，物联网及相关服务收入下降 5.2%。",
+    "risk": [
+      "教育成本与招生",
+      "教育占营收大头。招生、学费和办学成本变化，会影响收入和利润。"
+    ],
+    "riskOptions": [
+      "园区出租率波动",
+      "通信设计项目验收"
+    ],
+    "moat": "已运营的学校、师资和实训设施，以及既有客户的项目交付经验，是两块业务的基础。",
+    "quiz": [
+      [
+        "2025 年营收最大的一块是什么？",
+        [
+          "物联网技术服务",
+          "教育服务",
+          "物联网咨询与设计"
+        ],
+        1,
+        "教育服务约占 67%。"
+      ],
+      [
+        "为什么还要看扣非净利润？",
+        [
+          "金融资产损益会影响报表净利润",
+          "学费不计入收入",
+          "扣非代表公司市值"
+        ],
+        0,
+        "扣非可以帮助区分经营表现和偶发损益。"
+      ],
+      [
+        "要看教育业务能否长大，先盯什么？",
+        [
+          "只看股票成交量",
+          "只看投资收益",
+          "招生、教育收入和毛利率"
+        ],
+        2,
+        "招生和收入说明规模，毛利率说明能留下多少。"
+      ]
+    ],
+    "three": [
+      "教育约占 2025 年营收的三分之二。",
+      "物联网服务约占 32%，2025 年收入下降。",
+      "投资损益会让报表利润起伏，经营还要看扣非和教育收入。"
+    ],
+    "sources": [
+      [
+        "国脉科技 2025 年年报",
+        "https://static.cninfo.com.cn/finalpage/2026-04-24/1225169085.PDF"
+      ]
+    ]
+  },
   dfe:{
     "years": [
       "2023",
@@ -1475,7 +1597,7 @@ const CARDS = {
       ["别人为什么很难抢走它的生意？",["它的芯片最便宜","AI 程序大多用它的 CUDA 写，换芯片很麻烦","有政府规定"],1,"对。软件生态是它的招牌秘方。"]],
     three:["英伟达将近九成收入来自卖给大公司的 AI 芯片，游戏显卡反而是小头。","每卖 100 美元，大约留下 56 美元利润，非常甜。","它最怕大客户少买，或者自己造芯片。"]}
 };
-const CARD_ORDER=["popmart","mxbc","laopu","tencent","xiaomi","meituan","byd","mt","dfe","nvda","aapl","msft","googl","amzn","meta","tsla","ant","spcx","brkb","mo","cola","mcd","sbux","cost","nke","unh","dis"];
+const CARD_ORDER=["popmart","mxbc","laopu","tencent","xiaomi","meituan","byd","mt","dfe","guomai","nvda","aapl","msft","googl","amzn","meta","tsla","ant","spcx","brkb","mo","cola","mcd","sbux","cost","nke","unh","dis"];
 
 /* ---------------- helpers ---------------- */
 const $=s=>document.querySelector(s);
@@ -1624,7 +1746,7 @@ function miniBars(vals,years,color,title,range=[Math.min(...vals,0),Math.max(...
 }
 
 /* ---------------- cards：每家公司是一杯奶茶 ---------------- */
-const BASE={dfe:"电网自动化与智能计量",spcx:"航天发射与卫星互联网",popmart:"潮玩盲盒",mxbc:"奶茶原料供应",laopu:"古法金饰",tencent:"社交和游戏",xiaomi:"手机和智能硬件",meituan:"外卖和本地生活",byd:"电动车和电池",mt:"高端白酒",nvda:"AI 芯片",unh:"医疗保险与健康服务",googl:"搜索广告与云服务",msft:"办公软件与云服务",amzn:"电商与云服务",aapl:"消费电子与服务",meta:"社交平台广告",tsla:"电动车与储能",ant:"AI 模型服务",brkb:"保险、铁路与多元经营",mo:"烟草业务",cola:"饮料浓缩液与成品",mcd:"餐饮直营与加盟",sbux:"咖啡店与品牌授权",cost:"会员制仓储超市",nke:"运动鞋服",dis:"娱乐、体育与体验"};
+const BASE={guomai:"教育服务与物联网",dfe:"电网自动化与智能计量",spcx:"航天发射与卫星互联网",popmart:"潮玩盲盒",mxbc:"奶茶原料供应",laopu:"古法金饰",tencent:"社交和游戏",xiaomi:"手机和智能硬件",meituan:"外卖和本地生活",byd:"电动车和电池",mt:"高端白酒",nvda:"AI 芯片",unh:"医疗保险与健康服务",googl:"搜索广告与云服务",msft:"办公软件与云服务",amzn:"电商与云服务",aapl:"消费电子与服务",meta:"社交平台广告",tsla:"电动车与储能",ant:"AI 模型服务",brkb:"保险、铁路与多元经营",mo:"烟草业务",cola:"饮料浓缩液与成品",mcd:"餐饮直营与加盟",sbux:"咖啡店与品牌授权",cost:"会员制仓储超市",nke:"运动鞋服",dis:"娱乐、体育与体验"};
 const LAYER_C=["#BDB4D0","#DCC59C","#B5C0C9","#D99AA0","#B89C84"];
 const SUGAR_BANDS=[["无糖","不到 3 元"],["三分糖","3–8 元"],["五分糖","8–15 元"],["七分糖","15–30 元"],["全糖","30 元以上"]];
 const SIZE_BANDS=[["小杯","不到 5%"],["中杯","5–15%"],["大杯","15–40%"],["超大杯","40% 以上"]];
@@ -1633,7 +1755,7 @@ function sugarOf(k){const p=k.per100[2];const b=p<3?0:p<8?1:p<15?2:p<30?3:4;retu
 function secsDone(id){return (S.secs&&S.secs[id])||[]}
 function sealed(id){return S.understood.includes(id)}
 /* 三步走：看懂公司 → 看懂贵不贵 → 这个价在赌什么。三格样式一样，只高亮当前页；还没有页面的一步不能点。 */
-const STEP_PAGES={dfe:{price:"./dfe-payback.html"},aapl:{price:"./aapl-payback.html",bet:"./aapl-bet.html"},nvda:{price:"./nvda-payback.html",bet:"./nvda-bet.html"},googl:{price:"./googl-payback.html",bet:"./googl-bet.html"},msft:{price:"./msft-payback.html",bet:"./msft-bet.html"},meta:{price:"./meta-payback.html",bet:"./meta-bet.html"},tencent:{price:"./tencent-payback.html",bet:"./tencent-bet.html"},amzn:{price:"./amzn-payback.html",bet:"./amzn-bet.html"},cost:{price:"./cost-payback.html",bet:"./cost-bet.html"},byd:{price:"./byd-payback.html"}};
+const STEP_PAGES={guomai:{price:"./guomai-payback.html",bet:"./guomai-bet.html"},dfe:{price:"./dfe-payback.html"},aapl:{price:"./aapl-payback.html",bet:"./aapl-bet.html"},nvda:{price:"./nvda-payback.html",bet:"./nvda-bet.html"},googl:{price:"./googl-payback.html",bet:"./googl-bet.html"},msft:{price:"./msft-payback.html",bet:"./msft-bet.html"},meta:{price:"./meta-payback.html",bet:"./meta-bet.html"},tencent:{price:"./tencent-payback.html",bet:"./tencent-bet.html"},amzn:{price:"./amzn-payback.html",bet:"./amzn-bet.html"},cost:{price:"./cost-payback.html",bet:"./cost-bet.html"},byd:{price:"./byd-payback.html"}};
 function stepDone(id,k){return !!(S.steps&&S.steps[id]&&S.steps[id][k])}
 function stepsHTML(id){
   const pg=STEP_PAGES[id]||{},d=[sealed(id),stepDone(id,"price"),stepDone(id,"bet")];
