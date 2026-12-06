@@ -503,7 +503,8 @@ const CN = {
   "Tech":[
     ["xiaomi","Xiaomi",13000,2.4,"Makes phones, home appliances and electric cars","Xiaomi phones, SU7"],
     ["smic","SMIC",6000,-1.1,"Manufactures chips for other companies","Hidden inside lots of electronics"],
-    ["hik","Hikvision",2500,-0.5,"Makes security cameras","Cameras in apartment complexes, EZVIZ"]],
+    ["hik","Hikvision",2500,-0.5,"Makes security cameras","Cameras in apartment complexes, EZVIZ"],
+    ["dfe","Dongfang Electronics",130,-0.4,"Makes grid-control software, distribution equipment and smart meters","Smart meters, distribution terminals and substation controls","Dongfang"]],
   "Home":[
     ["midea","Midea",5500,0.4,"Makes air conditioners, fridges and small appliances","Midea air conditioners, Little Swan"],
     ["gree","Gree",2500,-0.2,"Makes air conditioners","Gree air conditioners"],
@@ -546,6 +547,131 @@ const GL = {
 };
 
 const CARDS = {
+  dfe:{
+    "years": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "rev": [
+      64.7807,
+      75.448,
+      83.7748
+    ],
+    "prof": [
+      5.413,
+      6.8391,
+      9.1199
+    ],
+    "per100": [
+      67.8,
+      21.3,
+      10.9
+    ],
+    "name": "Dongfang Electronics",
+    "mkt": "A-share · 000682",
+    "currency": "¥",
+    "one": "Dongfang Electronics gives power grids the tools to measure electricity use, manage power flows and spot equipment faults.",
+    "scene": [
+      [
+        "Who pays",
+        "Power-grid operators, generators, and industrial parks and factories"
+      ],
+      [
+        "What they buy",
+        "Smart meters, distribution equipment and grid-control software"
+      ],
+      [
+        "Where it is used",
+        "Control centers, substations and distribution networks"
+      ]
+    ],
+    "payerOptions": [
+      "Households that only pay their utility bill",
+      "Suppliers selling chips to Dongfang"
+    ],
+    "pieTitle": "FY2025 revenue: ¥8.38 billion, grouped from the annual report",
+    "pie": [
+      [
+        "Smart distribution and metering",
+        55.99
+      ],
+      [
+        "Dispatch and cloud systems",
+        14.85
+      ],
+      [
+        "Transmission and substation automation",
+        14.02
+      ],
+      [
+        "Integrated energy, renewables and storage",
+        7.11
+      ],
+      [
+        "Industrial systems and other",
+        8.03
+      ]
+    ],
+    "per100Labels": [
+      "Cost of revenue",
+      "Other costs and net adjustments"
+    ],
+    "per100Note": "Of each ¥100 in FY2025 revenue, about ¥67.8 went to cost of revenue and ¥21.3 to other costs and net adjustments. About ¥10.9 was net profit attributable to listed-company shareholders.",
+    "growNote": "From 2023 to 2025 revenue rose from ¥6.48 billion to ¥8.38 billion, or about 13.7% a year compounded. FY2025 attributable net profit was ¥0.91 billion, or ¥0.73 billion excluding non-recurring items.",
+    "risk": [
+      "Grid tenders and acceptance",
+      "Projects typically move through bidding, delivery and acceptance. Slower procurement or delayed acceptance can affect the timing of results."
+    ],
+    "riskOptions": [
+      "Expansion overseas",
+      "Rising software development payroll"
+    ],
+    "moat": "Equipment and software have to fit existing grids and meet reliability requirements. Experience delivering similar projects can help the company compete for follow-on work.",
+    "quiz": [
+      [
+        "What was the biggest source of FY2025 revenue?",
+        [
+          "Dispatch and cloud systems",
+          "Smart distribution and metering",
+          "Renewables and storage"
+        ],
+        1,
+        "About 56% came from smart distribution and metering."
+      ],
+      [
+        "How much of each ¥100 in revenue became attributable net profit?",
+        [
+          "About ¥67.8",
+          "About ¥21.3",
+          "About ¥10.9"
+        ],
+        2,
+        "About ¥10.9 was net profit attributable to listed-company shareholders."
+      ],
+      [
+        "Why do acceptance delays matter?",
+        [
+          "They can delay when revenue is recognized",
+          "They automatically improve margins",
+          "They always trigger immediate payment"
+        ],
+        0,
+        "Delivery and acceptance can affect when revenue is recognized."
+      ]
+    ],
+    "three": [
+      "Smart distribution and metering account for more than half of revenue.",
+      "About ¥10.9 of each ¥100 in FY2025 revenue became attributable net profit.",
+      "Watch grid tenders, project acceptance and earnings excluding non-recurring items."
+    ],
+    "sources": [
+      [
+        "Dongfang Electronics FY2025 annual report",
+        "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-24/a512cf37-75dd-4d0d-96e8-76bf6eb22bdf.PDF"
+      ]
+    ]
+  },
   "spcx": {
     "name": "SpaceX",
     "mkt": "US · SPCX",
@@ -3539,7 +3665,7 @@ const CARDS = {
     "currency": "$"
   }
 };
-const CARD_ORDER=["popmart","mxbc","laopu","tencent","xiaomi","meituan","byd","mt","nvda","aapl","msft","googl","amzn","meta","tsla","ant","spcx","brkb","mo","cola","mcd","sbux","cost","nke","unh","dis"];
+const CARD_ORDER=["popmart","mxbc","laopu","tencent","xiaomi","meituan","byd","mt","dfe","nvda","aapl","msft","googl","amzn","meta","tsla","ant","spcx","brkb","mo","cola","mcd","sbux","cost","nke","unh","dis"];
 
 /* ---------------- helpers ---------------- */
 const $=s=>document.querySelector(s);
@@ -3690,7 +3816,7 @@ function miniBars(vals,years,color,title,range=[Math.min(...vals,0),Math.max(...
 }
 
 /* ---------------- cards：每家公司是一杯奶茶 ---------------- */
-const BASE={spcx:"Rocket launches and satellite internet",popmart:"Designer toys and blind boxes",mxbc:"Milk tea ingredients for franchisees",laopu:"Handcrafted gold jewelry",tencent:"Social apps and games",xiaomi:"Phones and smart devices",meituan:"Food delivery and local services",byd:"Electric cars and batteries",mt:"Premium baijiu",nvda:"AI chips",unh:"Health insurance and care",googl:"Search ads and cloud",msft:"Office software and cloud",amzn:"Online shopping and cloud",aapl:"Consumer electronics and services",meta:"Social media ads",tsla:"Electric cars and energy storage",ant:"AI model services",brkb:"Insurance, railroads and more",mo:"Tobacco",cola:"Drink concentrates and drinks",mcd:"Company-run and franchised restaurants",sbux:"Coffee shops and brand licensing",cost:"Membership warehouse stores",nke:"Sportswear and sneakers",dis:"Entertainment, sports and experiences"};
+const BASE={dfe:"Grid automation and smart metering",spcx:"Rocket launches and satellite internet",popmart:"Designer toys and blind boxes",mxbc:"Milk tea ingredients for franchisees",laopu:"Handcrafted gold jewelry",tencent:"Social apps and games",xiaomi:"Phones and smart devices",meituan:"Food delivery and local services",byd:"Electric cars and batteries",mt:"Premium baijiu",nvda:"AI chips",unh:"Health insurance and care",googl:"Search ads and cloud",msft:"Office software and cloud",amzn:"Online shopping and cloud",aapl:"Consumer electronics and services",meta:"Social media ads",tsla:"Electric cars and energy storage",ant:"AI model services",brkb:"Insurance, railroads and more",mo:"Tobacco",cola:"Drink concentrates and drinks",mcd:"Company-run and franchised restaurants",sbux:"Coffee shops and brand licensing",cost:"Membership warehouse stores",nke:"Sportswear and sneakers",dis:"Entertainment, sports and experiences"};
 const LAYER_C=["#BDB4D0","#DCC59C","#B5C0C9","#D99AA0","#B89C84"];
 const SUGAR_BANDS=[["No sugar","under ¤3"],["30% sugar","¤3–8"],["50% sugar","¤8–15"],["70% sugar","¤15–30"],["Full sugar","¤30+"]];
 const SIZE_BANDS=[["Small","under 5%"],["Medium","5–15%"],["Large","15–40%"],["Extra large","40%+"]];
