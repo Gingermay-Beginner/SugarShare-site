@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 糖分内页骨架。复制后改：<title>、标题栏文字、三步栏的链接和高亮、公司色、正文、来源。
+     规范见 ../SKILL.md。样式和 googl-payback.html / googl-bet.html 一致。 -->
+<title>东方电子 · 看懂贵不贵</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- 颜色 token：浅色 / 深色成对写，用 light-dark() ---------- */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--accentSoft:light-dark(#EFE6DC,#3D342D);--milk:light-dark(#FBF8F2,#2E2925);--glass:light-dark(#EFE9DF,#38322D);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);
+--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--lav:light-dark(#BDB4D0,#9D93B3);
+--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlHy:light-dark(#8FA3BF,#9FB3CE);
+/* 公司色：每家公司一组四个（主色 / 浅色 / 文字色 / 珍珠色）。这里示例用谷歌的淡紫，英伟达用 rose 那组 */
+--co:light-dark(#BDB4D0,#9D93B3);--co2:light-dark(#D7D0E4,#7F7696);--coInk:light-dark(#655887,#CFC5EA);--pearlCo:light-dark(#9C8FC0,#B4A8D6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- 基础 ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--accent)}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}.small{font-size:14px}.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.split{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:330px;height:auto;display:block;margin:0 auto}
+@media(max-width:820px){.grid2,.grid3,.split{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- 标题栏 + 返回 ---------- */
+.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}
+.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}
+.tbar a:focus-visible{outline:2px solid var(--accent)}
+.tbar svg{width:22px;height:22px}
+.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 三步栏：三格同样式，只高亮当前页 ---------- */
+.snav{max-width:760px;margin:0 auto;padding:14px 16px 4px}
+.snav ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.snav li{border:1.5px solid var(--line);border-radius:10px;background:var(--surface);text-align:center}
+.snav li.now{border-color:var(--accent);background:var(--accentSoft)}
+.snav a,.snav li.off span{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:var(--ink);text-decoration:none}
+.snav li.off span{color:light-dark(#A79B8F,#7D746B)}
+.snav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+@media(max-width:420px){.snav a,.snav li.off span{padding:7px 4px;font-size:13px}}
+
+/* ---------- 算式：图标 + 大数字 + 小字说明 ---------- */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}}
+
+/* ---------- 珍珠吸管（回本年数） ---------- */
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}
+.sval small{font-size:14px;font-family:'Noto Sans SC'}.sval.co{color:var(--coInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+
+/* ---------- 滑块和预设按钮 ---------- */
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+
+/* ---------- 小 i 按钮 + 弹出说明 ---------- */
+.iwrap{position:relative}
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}
+.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}
+.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}
+.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}
+
+/* ---------- 下一步按钮、来源区 ---------- */
+.go{display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+.foot h3{color:var(--ink);scroll-margin-top:72px}
+
+/* ---------- 动画：倒入一层 / 珍珠弹出 ---------- */
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+</style>
+
+<style>:root{--pearlPeer:light-dark(#8F98A3,#7A828C)}.dfe-key{margin-top:16px}.dfe-equation{text-align:center;font-size:clamp(19px,4vw,29px);font-weight:700}.dfe-source a{color:var(--accent)}.dfe-bottom{margin-top:24px}.dfe-list{margin-top:8px}.pekind{margin:16px auto 0;max-width:650px}.pekind summary{cursor:pointer}</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-dfe" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b>东方电子 · 看懂贵不贵</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+
+<main>
+<section class="band hero"><div class="wrap"><p class="lead">花 ¥9.72 买一股，等于为几年的利润付钱？</p><h1>价格相当于约 14 年的净赚</h1><div class="panel"><p class="dfe-equation" id="equation"></p><p class="tiny" style="text-align:center">这里的一年净赚，指过去 12 个月归属于上市公司股东的净利润。</p></div><p class="tiny dfe-bottom">截至 2026 年 12 月 4 日收盘。 <a href="#sources">看数据来源 ↓</a></p><details class="tiny pekind"><summary>静态、滚动、动态市盈率怎么区分？</summary><ul><li>静态：上一完整财年。</li><li>滚动：最近 12 个月。这一页用这个口径。</li><li>预测：用分析师预计的利润。有些软件叫动态市盈率，也有软件把当年已公布利润折算成年数。</li></ul></details></div></section>
+<section class="band"><div class="wrap"><h2>比沪深 300 略长，比电网同行短</h2><p>沪深 300 代表不挑个股时可用的一把尺子。再和同做电网设备和自动化的公司比，东方电子的价格相对净赚更低。</p><div class="panel"><div class="straws" id="heroStraws"></div><p class="tiny dfe-key">一颗 ○ = 1 年。约 11 年那一行是教学假设，其余用滚动市盈率。</p></div></div></section>
+<section class="band alt"><div class="wrap"><h2>拿掉偶发收益，价格相当于约 18 年的净赚</h2><div class="panel"><div class="straws" id="coreStraws"></div><p class="tiny dfe-key">同一市值。扣非只用来观察东方电子自己的利润口径变化。</p></div><p>2026 年前三季度，营收同比增长 16.7%，扣非净利润增长 1.9%，经营现金净流出 ¥6.47 亿。年报提到项目交付偏集中在年末，下一次财报可以看验收、回款和扣非净利润有没有跟上。</p><a class="go" href="./index.html#c-dfe">← 回到东方电子这杯</a></div></section>
+<section class="band alt"><div class="wrap foot dfe-source"><h3 id="sources">数据来源</h3><ul class="dfe-list"><li><a href="https://summary.jrj.com.cn/stock/sz/000682">股价与市值</a></li><li><a href="https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-24/a512cf37-75dd-4d0d-96e8-76bf6eb22bdf.PDF">东方电子 2025 年报</a></li><li><a href="https://static.cninfo.com.cn/finalpage/2025-10-25/1224731481.PDF">东方电子 2025 年三季报</a></li><li><a href="https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-10-24/fb35e767-f9db-43e9-aebd-fc97ac1ec782.PDF">东方电子 2026 年三季报</a></li><li><a href="https://guzhi.suilang.net/i/000300/">沪深 300 滚动市盈率</a></li><li><a href="https://www.lixinger.com/equity/company/detail/sh/600406/600406/fundamental/valuation/pe-ttm">国电南瑞滚动市盈率</a></li><li><a href="https://www.lixinger.com/equity/industry/detail/sw_2021/630800/630800/constituents/list">四方股份及许继电气滚动市盈率</a></li></ul><p class="tiny">行情比较为 2026 年 12 月 4 日快照。滚动净赚 = 2025 全年 − 2025 前三季度 + 2026 前三季度。假设不增长、要求年回报约 9%，对应约 11 年。回本年数只是看懂的工具，不代表实际回收现金的时间。仅供学习，不构成投资建议。</p></div></section>
+</main><script>
+const data={"asof":"2026-12-04","price":9.72,"cap":130.32,"annual":9.119924299,"prev9":4.9501515726,"next9":5.1870719226,"annualCore":7.3010007737,"prevCore9":4.7330662138,"nextCore9":4.8205355718,"index":13.13,"peers":[23.72,28.69,30.98],"cash":-6.4747576512};
+const RO=(el,f)=>new ResizeObserver(f).observe(el);
+const makeStraws=(HS,SR,MAX)=>{
+  HS.innerHTML=SR.map((r,i)=>`<div class="srow"><div class="slab"><b>${r.who}</b><span>${r.how}</span></div><div class="sfig" data-i="${i}"></div><div class="sval ${r.t}">${r.v}<small> 年</small></div></div>`).join('')+'<div class="srow"><div class="slab"></div><div class="sfig axis"></div><div></div></div>';
+  const draw=()=>HS.querySelectorAll('.sfig').forEach(el=>{
+    const W=el.clientWidth,H=el.clientHeight,ml=10,mr=16,u=(W-ml-mr)/MAX;
+    if(el.classList.contains('axis')){let t='';for(let k=0;k<=MAX;k+=(W<420?10:5)){const x=ml+k*u;t+=`<line x1="${x}" x2="${x}" y1="2" y2="8" stroke="var(--ink2)"/><text x="${x}" y="24" text-anchor="middle" font-size="12" fill="var(--ink2)">${k}${k?' 年':''}</text>`}el.innerHTML=`<svg><line x1="${ml}" x2="${W-mr}" y1="2" y2="2" stroke="var(--line)"/>${t}</svg>`;return}
+    const r0=SR[+el.dataset.i],r=Math.max(2.5,Math.min(13,u/2-.6)),sh=2*r+8,sy=(H-sh)/2,cy=H/2,ex=ml+(r0.y%1?r0.y*u:r0.y*u)+5;
+    const pc=r0.t==='sp'?'var(--pearlSp)':(r0.t==='peer'?'var(--pearlPeer)':r0.hy?'var(--pearlHy)':'var(--pearlCo)'),cid=HS.id+el.dataset.i;let g='';
+    for(let i=0;i<Math.ceil(r0.y);i++){const f=Math.min(1,r0.y-i),x=ml+i*u+u/2+1;
+      if(f<1)g+=`<defs><clipPath id="${cid}"><rect x="${(ml+i*u).toFixed(1)}" y="0" width="${(u/2+1-r+2*r*f).toFixed(1)}" height="${H}"/></clipPath></defs>`;
+      g+=`<g${f<1?` clip-path="url(#${cid})"`:''}><circle class="pop" style="animation-delay:${(i*.05).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy}" r="${r.toFixed(1)}" fill="${pc}"/></g>`}
+    el.innerHTML=`<svg role="img" aria-label="${r0.who} ${r0.v}"><path d="M${ml} ${sy} L${ex+6} ${sy} L${ex} ${sy+sh} L${ml} ${sy+sh} Z" fill="var(--glass)" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>${g}</svg>`;
+  });
+  RO(HS,draw);
+};
+
+const trailing=data.annual-data.prev9+data.next9;
+const core=data.annualCore-data.prevCore9+data.nextCore9;
+const pe=data.cap/trailing, corePe=data.cap/core;
+const fmt=x=>x.toFixed(1);
+document.getElementById('equation').textContent='¥'+data.cap.toFixed(2)+' 亿 ÷ ¥'+trailing.toFixed(2)+' 亿 ≈ '+fmt(pe)+' 年';
+const row=(y,who,how,t)=>({y,who,how,t,v:fmt(y)});
+const peerNames=["国电南瑞","四方股份","许继电气"];
+const peerNotes=["同行 · 电网调度与自动化","同行 · 继电保护与自动化","同行 · 输配电设备与控制"];
+makeStraws(document.getElementById('heroStraws'),[row(11.1,"不增长的公司","教学假设",'sp'),row(data.index,"沪深 300",'TTM','sp'),row(pe,"东方电子",'TTM','co'),...data.peers.map((p,i)=>row(p,peerNames[i],peerNotes[i],'peer'))],35);
+makeStraws(document.getElementById('coreStraws'),[row(pe,"归母净利润",'TTM','co'),row(corePe,"扣非归母净利润",'TTM','co')],20);
+</script></html>
