@@ -4305,7 +4305,7 @@ function renderCompareResults(){
     const revenue=key==="rev";
     const values=revenue?revenueInCNY(card):card[key];
     const scale=revenue?revenueRange:compareRange(peers,key);
-    return cell('<p class="sub">'+esc(card.years[last])+' (calendar or fiscal year)</p><strong class="compare-value">'+compareAmount(card[key][last],currency)+'</strong>'+miniBars(values,card.years,color,title,scale,revenue),revenue?" compare-revenue":"");
+    return cell('<p class="sub">'+esc(card.years[last])+'</p><strong class="compare-value">'+compareAmount(card[key][last],currency)+'</strong>'+miniBars(values,card.years,color,title,scale,revenue),revenue?" compare-revenue":"");
   };
   results.style.setProperty("--companies",cards.length);
   results.innerHTML='<p class="note">Market value and revenue each share one zero line and scale. Amounts are shown in their original currency. '+(mixedCurrencies?'When currencies differ, the market value and revenue cups are converted at the <a href="https://alfred.stlouisfed.org/series?seid=DEXCHUS" target="_blank" rel="noopener noreferrer">Nov 20, 2026 exchange rate ($1 = ¥6.677)</a>. Profit charts are scaled separately for each currency. ':'')+'On a narrow screen, swipe sideways.</p>'+
@@ -4317,8 +4317,8 @@ function renderCompareResults(){
     '<h2>Where the money comes from</h2>'+financialRow(card=>cell(incomeLayers(card)+'<p class="src">'+esc(card.pieTitle)+'</p>'))+
     '<h2>Profit margin</h2>'+financialRow(card=>cell('<strong class="compare-value">'+card.per100[2]+'%</strong>'+profitGrid(card,compareCurrency(card))))+
     revenueComparison(selected,cards)+
-    '<h2>Average yearly revenue growth</h2>'+financialRow(card=>cell('<strong class="compare-value compare-growth">'+fmtPct(sizeOf(card).g*100)+'</strong><p class="sub">'+esc(card.years[0])+'–'+esc(card.years[card.years.length-1])+' (calendar or fiscal years) · compound annual growth</p>'))+
-    '<h2>Profit</h2>'+financialRow(card=>chartCell(card,"prof","var(--grape)","Profit"))+'</div></div>';
+    '<h2>Average yearly revenue growth</h2>'+financialRow(card=>cell('<strong class="compare-value compare-growth">'+fmtPct(sizeOf(card).g*100)+'</strong><p class="sub">'+esc(card.years[0])+'–'+esc(card.years[card.years.length-1])+' · compound annual growth</p>'))+
+    '<h2>Profit <small class="sub">(calendar or fiscal year)</small></h2>'+financialRow(card=>chartCell(card,"prof","var(--grape)","Profit"))+'</div></div>';
   const heading=results.querySelector(".compare-heading-scroll");
   const charts=results.querySelector(".compare-scroll");
   charts.addEventListener("scroll",()=>{heading.scrollLeft=charts.scrollLeft;},{passive:true});
