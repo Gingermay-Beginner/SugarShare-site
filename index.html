@@ -292,9 +292,7 @@ section[hidden]{display:none}
 .compare-picker{border:0;margin:14px 0;padding:0;min-width:0}
 .compare-picker legend{font-weight:700;margin-bottom:8px}
 .compare-options{display:flex;flex-wrap:wrap;gap:8px}
-.compare-options label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:6px 10px;cursor:pointer;font-size:13px}
-.compare-options label:has(:checked){background:var(--accent-soft);border-color:var(--accent)}
-.compare-options label:has(:disabled){opacity:.55;cursor:default}
+.compare-options button{padding:6px 10px;border-radius:999px}.compare-matches{max-height:15rem;overflow:auto}.compare-matches:empty{display:none}.compare-matches button{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;border:0;background:transparent}.compare-matches button:hover,.compare-matches button:focus-visible{background:var(--surface2)}
 .compare-heading{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--compare-topbar,0px));z-index:4;background:var(--bg);padding:6px 0}
 .compare-heading-scroll{overflow-x:hidden}
 .compare-scroll{overflow-x:auto;padding-bottom:6px}
@@ -396,6 +394,8 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
     <h1>公司对比</h1>
     <fieldset class="compare-picker">
       <legend>选 2–3 家公司</legend>
+      <div class="search"><input id="compareSearch" type="search" placeholder="搜索公司名称、拼音或股票代码" aria-label="搜索公司名称、拼音或股票代码" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
+      <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div>
       <div class="compare-options" id="compareOptions"></div>
     </fieldset>
     <div class="compare-controls"><p class="sub" id="compareStatus" role="status"></p><button class="btn ghost" id="compareJump" type="button" hidden>查看对比</button></div>
@@ -2116,15 +2116,50 @@ function renderCompareResults(){
   });
   updateCompareOffset();
 }
+const compareSearch=$("#compareSearch");
+const compareMatches=$("#compareMatches");
+function renderCompareMatches(){
+  const query=compareSearch.value.trim();
+  if(!query||compareSelection.size>=3){compareMatches.innerHTML="";return;}
+  const ids=[...new Set(searchCompanies(query).map(company=>company.id))]
+    .filter(id=>ALL[id]&&!compareSelection.has(id));
+  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span></button>').join('')
+    || '<div class="sr none">没有可加入的匹配公司。</div>';
+}
 function renderCompare(){
-  $("#compareOptions").innerHTML=CARD_ORDER.map(id=>'<label><input type="checkbox" value="'+id+'"'+(compareSelection.has(id)?' checked':compareSelection.size===3?' disabled':'')+'>'+esc(CARDS[id].name)+'</label>').join('');
+  compareSearch.disabled=compareSelection.size>=3;
+  $("#compareOptions").innerHTML=[...compareSelection].map(id=>'<button type="button" class="btn ghost" aria-label="移除 '+esc((CARDS[id]||ALL[id]).name)+'" data-compare-remove="'+esc(id)+'">'+esc((CARDS[id]||ALL[id]).name)+' ×</button>').join('');
+  $("#map").querySelectorAll(".tile").forEach(tile=>tile.setAttribute("aria-pressed",compareSelection.has(tile.dataset.id)));
+  renderCompareMatches();
   renderCompareResults();
 }
-$("#compareOptions").addEventListener("change",event=>{
-  const input=event.target;
-  if(input.checked)compareSelection.add(input.value);else compareSelection.delete(input.value);
-  $("#compareOptions").querySelectorAll("input").forEach(option=>{option.disabled=compareSelection.size===3&&!option.checked;});
-  renderCompareResults();
+compareSearch.addEventListener("input",renderCompareMatches);
+function toggleCompareCompany(id){
+  if(compareSelection.has(id))compareSelection.delete(id);
+  else if(compareSelection.size>=3){toast("最多选 3 家，先移除一家。");return;}
+  else compareSelection.add(id);
+  renderCompare();
+}
+for(const id of ["compareJump","compareMapJump"]){
+  $("#"+id).onclick=()=>$("#compareResults").focus();
+}
+function addCompareCompany(button){
+  if(!button||compareSelection.size>=3)return;
+  compareSearch.value="";
+  toggleCompareCompany(button.dataset.compareAdd);
+  if(compareSearch.disabled)$("#compareOptions button:last-child").focus();else compareSearch.focus();
+}
+compareMatches.addEventListener("click",event=>addCompareCompany(event.target.closest("[data-compare-add]")));
+compareSearch.addEventListener("keydown",event=>{
+  if(event.key!=="Enter"||event.isComposing)return;
+  addCompareCompany(compareMatches.querySelector("button"));
+});
+$("#compareOptions").addEventListener("click",event=>{
+  const button=event.target.closest("[data-compare-remove]");
+  if(!button)return;
+  compareSelection.delete(button.dataset.compareRemove);
+  renderCompare();
+  compareSearch.focus();
 });
 
 function renderCardDetail(id){
