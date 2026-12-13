@@ -11,13 +11,13 @@ const tabs={taste:'识味|Recipe',check:'查账与避坑|Profit & risks',price:'
 const english=en;
 const items=tr(card.recipe).split('、');
 const ingredients=items.map((item,i)=>{
-  const flavor=card.shares.length?tr(['主料|Base','经典|Classic','小料|Extras'][i]):tr('收入来源|Revenue source');
+  const flavor=card.shares.length?tr(['主料|Base','经典|Classic','小料|Extras'][Math.min(i,2)]):tr('收入来源|Revenue source');
   const [label,detail]=id==='aapl'?[
     ['iPhone',tr('手机销售|Handset sales')],
     [item,'App Store & iCloud'],
     [tr('其他硬件|Other devices'),item]
   ][i]:[item,''];
-  return [label,card.shares[i],'var(--c'+[5,2,4][i]+')',flavor+'。'+detail];
+  return [label,card.shares[i],brewColors[i],flavor+'。'+detail];
 });
 const profit=card.net??card.op;
 const loss=profit<0;
@@ -71,7 +71,7 @@ document.querySelector('main').innerHTML=`
   <a class="next" href="#check">${tr('翻面看利润、风险和估值 ↻|Flip for profits, risks & valuation ↻')}</a>
 </section>
 <section id="check" hidden>
-  <article style="border-style:dashed"><h1>${en?`$${Math.abs(profit).toFixed(1)} ${metric.toLowerCase()} on $100 in sales`:`卖 100 元，${metric} ${Math.abs(profit).toFixed(1)} 元`}</h1>
+  <article><h1>${en?`$${Math.abs(profit).toFixed(1)} ${metric.toLowerCase()} on $100 in sales`:`卖 100 元，${metric} ${Math.abs(profit).toFixed(1)} 元`}</h1>
   <small>${card.period}${card.revenue?' · '+tr('营收约 |Revenue ≈ ')+'$'+card.revenue+'B':''}</small>
   ${loss?'<small>'+tr(' · 点阵按总净支出分配| · Dots show shares of total net costs')+'</small>':''}
   <div class="bill"><div class="dots" aria-hidden="true">${dots}</div><div class="key">

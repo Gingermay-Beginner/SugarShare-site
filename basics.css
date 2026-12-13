@@ -1,0 +1,12 @@
+:root {
+  color-scheme: light;
+  --bg:#f5f6f5; --surface:white; --surface2:#eff1ef; --milk:#f8fbf5;
+  --ink:#191a19; --ink2:#505350; --line:#dedfdf; --accent:#202120;
+  --lesson-font:-apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;
+}
+body,body p,body li,body select,body input,body h1,body h2,body h3,body .tbar b,body button{font-family:var(--lesson-font)}
+body h1{font-size:clamp(24px,4vw,34px);line-height:1.32;text-wrap:balance}
+body h2{font-size:clamp(20px,3vw,26px);line-height:1.35}
+body .band{padding-block:clamp(22px,4vw,38px)}
+body .tbar>div{max-width:1120px;margin:auto}
+body .lead{font-size:17px;line-height:1.6;color:var(--ink2)}

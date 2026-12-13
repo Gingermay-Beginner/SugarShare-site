@@ -108,12 +108,8 @@ const brews = {
     "name": "谷歌（Alphabet）|Google (Alphabet)",
     "title": "流量印钞杯 · 转型看点足|Search in transition",
     "intro": "靠搜索和 YouTube 庞大的用户注意力收广告费，同时云业务也在快速长个子，现金流很猛，但正处于 AI 重塑搜索习惯的关口。|Google Search and YouTube help you find information and watch videos. Alphabet, the company behind them, makes most of its money from ads, and also sells cloud services and subscriptions.",
-    "recipe": "自有平台广告、谷歌云、其余收入|Search ads、Cloud、Other",
-    "shares": [
-      56,
-      15,
-      29
-    ],
+    "recipe": "搜索等广告、谷歌云、订阅平台及设备、YouTube 广告、联盟及其他|Search & other ads、Google Cloud、Subscriptions & devices、YouTube ads、Network & other",
+    "shares": [56, 15, 12, 10, 7],
     "period": "FY2025",
     "revenue": 402.836,
     "net": 32.8,
@@ -140,12 +136,8 @@ const brews = {
     "name": "亚马逊|Amazon",
     "title": "云与广告双料杯 · 投入周期长|Cloud & ads",
     "intro": "表面是全球最大线上商城之一，真正赚钱的“高能小料”其实是 AWS 云计算和站内广告，现在又在 AI 基建上猛踩油门。|Amazon sells goods itself, charges fees to sellers on its marketplace, and rents computing power and storage to businesses through AWS.",
-    "recipe": "线上商城、卖家服务、其他含 AWS|Online stores、Seller fees、Other incl. AWS",
-    "shares": [
-      38,
-      24,
-      38
-    ],
+    "recipe": "线上商店、卖家服务、AWS 云服务、广告与订阅、实体店及其他|Online stores、Seller services、AWS、Ads & subscriptions、Stores & other",
+    "shares": [38, 24, 18, 16, 4],
     "period": "FY2025",
     "revenue": 716.924,
     "net": 10.8,
@@ -267,12 +259,8 @@ const brews = {
     "name": "伯克希尔·哈撒韦|Berkshire Hathaway",
     "title": "稳健压舱杯 · 现金储备极厚|Insurance float",
     "intro": "不像单做一款产品的公司，而是靠保险收保费攒出“浮存金”，再搭配铁路、能源、制造业和庞大现金储备一起运转的“商业航母”。|Insurance, railroads and many other businesses. 2025 revenue was close to the year before, while net profit fell. Changes in the value of its stock holdings count toward reported net profit, which can make profit swing more than revenue.",
-    "recipe": "商品与服务、保费、铁路能源等|Goods & services、Premiums、Rail, energy & more",
-    "shares": [
-      53.7,
-      23.9,
-      22.4
-    ],
+    "recipe": "商品与服务、保费、铁路与能源、投资收入、租赁|Goods & services、Premiums、Rail & energy、Investment income、Leasing",
+    "shares": [53.7, 23.9, 13.4, 6.3, 2.7],
     "period": "FY2025",
     "revenue": 371.444,
     "net": 18,
@@ -394,12 +382,8 @@ const brews = {
     "name": "联合健康|UnitedHealth",
     "title": "医疗巨无霸杯 · 赔付率定生死|Medical costs",
     "intro": "美国最大的医疗健康集团之一，一边收保费做健康保险（UnitedHealthcare），一边做医疗服务、药房与健康数据（Optum），体量巨大但对医疗费用和医保政策极其敏感。|UnitedHealthcare sells health insurance. Optum provides medical care, pharmacy benefit management and health data services.",
-    "recipe": "保费、产品、服务及其他|Premiums、Products、Services & other",
-    "shares": [
-      79,
-      12,
-      9
-    ],
+    "recipe": "保费、产品销售、医疗服务、投资及其他|Premiums、Products、Services、Investments & other",
+    "shares": [79, 12, 8, 1],
     "period": "FY2025",
     "revenue": 447.567,
     "net": 2.7,
@@ -456,13 +440,26 @@ const brews = {
   }
 };
 
+const brewColors=['#BDB4D0','#DCC59C','#B5C0C9','#D99AA0','#B89C84'];
+function brewBands(id){
+  const {shares,recipe}=brews[id];
+  const count=recipe.split('|')[0].split('、').length;
+  const bands=shares.length?[...shares]:Array(count).fill(100/count);
+  // Preserve the printed shares while keeping Meta's two small slices visible.
+  if(id==='meta'){
+    bands[0]-=4.5;
+    bands[1]+=2.25;
+    bands[2]+=2.25;
+  }
+  return bands.map(value=>value*100/bands.reduce((a,b)=>a+b,0));
+}
 function brewCup(id, label, pearls=0) {
-  const shares=brews[id].shares;
+  const shares=brewBands(id);
   let level=163;
   const stripes=(shares.length?shares:[100]).map((share,i)=>{
     const height=share*1.05;
     level-=height;
-    return `<rect x="15" y="${level}" width="90" height="${height+.1}" fill="var(--c${[5,2,4][i]})"/>`;
+    return `<rect x="15" y="${level}" width="90" height="${height+.1}" fill="${brewColors[i]}"/>`;
   }).join('');
   const boba=Array.from({length:pearls},(_,i)=>
     `<circle cx="${60+(i-(pearls-1)/2)*11}" cy="${i%2?151:155}" r="4.5" fill="#A295B9"/>`).join('');

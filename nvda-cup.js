@@ -9,9 +9,10 @@
   const surface = document.querySelector('#surface');
   const lines = svg.querySelectorAll('g[stroke-dasharray] path');
   const anchors = svg.querySelectorAll('g[fill="#333"] circle');
+  const shares=typeof brewBands==='function'?brewBands(id):ingredients.map(item=>item[1]);
+  const thicknesses=shares.map(share=>share*1.056);
   let height=166;
-  const guides=ingredients.map(([,share],i)=>{
-    const thickness=(share??100/ingredients.length)*1.056;
+  const guides=thicknesses.map((thickness,i)=>{
     const y=height-thickness/2;
     height-=thickness;
     return [94-(y-60)*.09,y,188-(i+.5)*180/ingredients.length];
@@ -59,7 +60,7 @@
     surface.setAttribute('transform',shear);
     let level=164;
     for(const [index, layer] of layers.entries()){
-      level-=(ingredients[index][1]??100/layers.length)*1.056;
+      level-=thicknesses[index];
       const y=level+2;
       const radius=43-(y-44)*11/113;
       const left=60-radius, right=60+radius;

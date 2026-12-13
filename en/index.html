@@ -5,7 +5,7 @@
 .compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::before{content:"";position:absolute;right:min(14px,10%);top:min(14px,10%);width:min(24px,65%);height:auto;aspect-ratio:1;border-radius:50%;background:#493c33 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%0A%3C%2Fsvg%3E") center/76% no-repeat;z-index:1;pointer-events:none}.tile[aria-pressed=true].has-card::after{display:none}#compareResults:not(:empty){margin-top:24px}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
 
 .slot-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot.picked{padding-top:20px}.company-slot small{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--surface2);color:var(--ink-2);font:600 13px/1 sans-serif}.company-slot.picked:hover small,.company-slot.picked:focus-visible small{color:var(--ink);background:var(--line)}.slot-bar #compareJump{margin:0;white-space:nowrap}
-#addCompanyPanel{box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:80dvh;margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}#addCompanyPanel::backdrop{background:rgba(38,32,29,.42)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick-head h2{margin:0;font-size:19px}.pick-head button{border:0;border-radius:50%;width:32px;height:32px;background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer}#addCompanyPanel .compare-matches{max-height:45dvh}
+:is(#addCompanyPanel,#companySearch){box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:80dvh;margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}:is(#addCompanyPanel,#companySearch)::backdrop{background:rgba(38,32,29,.42)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick-head h2{margin:0;font-size:19px}.pick-head button{border:0;border-radius:50%;width:32px;height:32px;background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer}#addCompanyPanel .compare-matches{max-height:45dvh}
 .rev-controls{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.rev-controls select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}.rev-original{display:block}.rev-history{background:var(--surface2);border-radius:10px;width:100%;margin-top:auto}.rev-history text{text-anchor:middle;fill:var(--ink-2);font:9px sans-serif}.app:has(#v-compare-results:not([hidden]))>.topbar,body:has(#v-compare-results:not([hidden])) nav.bottom{display:none}body:has(#v-compare-results:not([hidden])) .app{padding-bottom:env(safe-area-inset-bottom,0px)}.rev-controls label{display:inline-flex;gap:8px;align-items:center}.native-select{position:relative;display:inline-flex}.rev-controls .native-select select{appearance:none;-webkit-appearance:none;min-height:36px;padding:5px 38px 5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.native-select svg{pointer-events:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}.native-select select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.market-toolbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}.market-toolbar .mseg{flex:1 1 250px;margin:0}.market-toolbar .chip{white-space:nowrap}.in-card .steps{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:4;background:var(--bg);margin:0;padding:6px 0}.company-reading{display:block;border:0;width:100%;height:calc(100dvh - 150px)}
 .in-card .steps{align-items:stretch}.in-card .steps li{min-height:44px;display:grid;place-items:stretch;padding:0}.in-card .steps li>a,.in-card .steps li>b{display:grid;place-items:center;padding:6px 4px;text-align:center;line-height:1.2;overflow-wrap:anywhere}.in-card .steps li b{font-size:clamp(12px,3vw,14px);text-wrap:balance}.map-quote-date{margin-top:12px;text-align:center}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;display=swap&amp;text=Compare%20companies%20Basics%20Read%20companies%20like%20you%20pick%20boba%20Market%20value%20P%2FE%20Discounting%20Tracking%20a%20company">
 <style>#v-compare > h1,#v-know > h1,#learnHead > h1{font-family:"SugarShare Noteworthy","Noteworthy","Caveat","Segoe Print",cursive;font-weight:700;font-size:1.9rem;line-height:1.15;margin-block:4px 0}#v-know > h1 + .sub,#learnHead > h1 + *{margin-block-start:8px}#v-compare > h1,#v-know > h1{padding-block-start:16px}#v-compare > h1 + .slot-bar{margin-block-start:16px}</style>
@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js"></script><link rel="stylesheet" href="../home.css?v=20261214b"><script src="../brews.js?v=20261214b"></script><script src="../home.js?v=20261214b"></script></head><body>
+<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js"></script><link rel="stylesheet" href="../home.css?v=global3"><script src="../brews.js?v=layers5"></script><script src="../home.js?v=featured12"></script></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -399,24 +399,34 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
   <!-- ============ KNOW ============ -->
   <section id="v-know" class="wrap" hidden>
     <h1>Basics</h1>
-    <div class="know"><a class="kc" href="./mcap.html"><b class="topic-name">Market value</b><strong class="topic-description">the price tag on the whole company</strong><span>Share price times the number of shares is what the whole company costs. Why a high share price doesn’t mean a pricey company.</span></a><a class="kc" href="./pe.html"><b class="topic-name">P/E</b><strong class="topic-description">years to earn it back</strong><span>If you bought the whole company, how many years its yearly earnings would take to pay the price back. Which year’s earnings to use, and when the number misleads.</span></a><a class="kc" href="./discount.html"><b class="topic-name">Discounting</b><strong class="topic-description">future money gets a discount</strong><span>Why a company is worth many years of its profit: bring each future year’s earnings back to today and add them up.</span></a><a class="kc" href="./track.html"><b class="topic-name">Tracking a company</b><strong class="topic-description">numbers you can check each quarter, three yardsticks</strong><span>Break “what the price bets on” into numbers published each quarter, then compare them with the price, with the company’s own past, and by direction only.</span></a></div>
+    <div class="know">
+      <a class="kc" href="./mcap.html">
+        <svg aria-hidden="true" class="lucide lucide-tag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#BDB4D0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /> </svg>
+        <b class="topic-name">Market value</b><span class="topic-description">Does a higher share price mean a bigger company?</span>
+      </a>
+      <a class="kc" href="./pe.html">
+        <svg aria-hidden="true" class="lucide lucide-calculator" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#DCC59C" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg>
+        <b class="topic-name">P/E</b><span class="topic-description">Does a P/E of 20 mean you get your money back in 20 years?</span>
+      </a>
+      <a class="kc" href="./discount.html">
+        <svg aria-hidden="true" class="lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#B5C0C9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /> </svg>
+        <b class="topic-name">Discounting</b><span class="topic-description">What is $100 next year worth today?</span>
+      </a>
+      <a class="kc" href="./track.html">
+        <svg aria-hidden="true" class="lucide lucide-calendar-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#A7B08C" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /> </svg>
+        <b class="topic-name">Tracking a company</b><span class="topic-description">What should you check in the next earnings report?</span>
+      </a>
+    </div>
   </section>
 
   <section id="v-compare" class="wrap" hidden>
     <h1>Compare companies</h1>
     <div class="slot-bar"><div id="compareOptions" class="company-slots" role="group" aria-label="Select up to three companies"></div><button class="btn" id="compareJump" type="button" hidden>Compare</button></div>
-    <dialog id="addCompanyPanel" aria-labelledby="addCompanyTitle"><header class="pick-head"><h2 id="addCompanyTitle">Add a company</h2><button type="button" id="dismissPicker" aria-label="Close">×</button></header><div class="search"><input id="compareSearch" type="search" placeholder="Search company name or ticker" aria-label="Search company name or ticker" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
+    <dialog id="addCompanyPanel" aria-labelledby="addCompanyTitle"><header class="pick-head"><h2 id="addCompanyTitle">Add a company</h2><button type="button" id="dismissPicker" aria-label="Close"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></header><div class="search"><svg aria-hidden="true" class="s-ic" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><input id="compareSearch" type="search" placeholder="Search company name or ticker" aria-label="Search company name or ticker" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
       <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div></dialog>
     <section class="compare-map" aria-label="Company selection map">
 
       <p class="sub">Tap a company tile to select it. Tap again to remove it.</p>
-    <div class="market-toolbar">
-    <div class="seg mseg" role="group" aria-label="Map scope">
-      <button id="segGl" aria-pressed="true">Global names</button>
-      <button id="segCn" aria-pressed="false">Chinese companies</button>
-    </div>
-      
-    </div>
     <div class="map" id="map" aria-label="Company map"></div>
     <div class="legend">
       <div class="scale"><span>Down 5%</span><div class="bar"></div><span>Up 5%</span></div>
@@ -3860,11 +3870,11 @@ function fitTile(c,w,h,dot){
   return null;
 }
 function fitLabel(sec,w){for(const t of [sec,SECSHORT[sec]]){if(t&&tw(t,11)+t.length*.5+8<=w)return t}return null}
-let region="gl";
+const isGlobalCompany=id=>ALL[id]?.region==="gl";
 function drawMap(){
   const el=$("#map");if(!el.clientWidth)return;const W=el.clientWidth||360;const H=Math.round(Math.min(W*1.5,640));
   el.style.height=H+"px";
-  const set=region==="cn"?CN:GL;
+  const set=GL;
   const groups=Object.entries(set).map(([sec,arr])=>({sec,v:arr.reduce((s,r)=>s+r[2],0)}));
   let html="";
   squarify(groups,{x:0,y:0,w:W,h:H}).forEach(g=>{
@@ -3883,8 +3893,6 @@ function drawMap(){
   el.innerHTML=html;
 }
 $("#map").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)toggleCompareCompany(b.dataset.id)});
-function setRegion(r){region=r;$("#segCn").setAttribute("aria-pressed",r==="cn");$("#segGl").setAttribute("aria-pressed",r==="gl");drawMap()}
-$("#segCn").onclick=()=>setRegion("cn");$("#segGl").onclick=()=>setRegion("gl");
 const startingQuotes={"mt":["2026-12-11",1.08],"wly":["2026-12-11",-2.06],"nfsq":["2026-12-11",-0.53],"htwy":["2026-12-11",0.57],"yl":["2026-12-11",0.43],"mxbc":["2026-12-11",4.19],"dp":["2026-12-11",2.27],"yum":["2026-12-11",-0.87],"qd":["2026-12-11",0.71],"ali":["2026-12-11",-1.06],"pdd":["2026-12-11",4.64],"meituan":["2026-12-11",6.13],"jd":["2026-12-11",1.04],"anta":["2026-12-11",0.61],"mns":["2026-12-11",0.98],"ply":["2026-12-11",0.82],"laopu":["2026-12-11",-0.07],"catl":["2026-12-11",2.09],"byd":["2026-12-11",0.92],"ctrip":["2026-12-11",0.24],"li":["2026-12-11",4.95],"geely":["2026-12-11",7.48],"xpeng":["2026-12-11",2.75],"nio":["2026-12-11",7.9],"tencent":["2026-12-11",-0.63],"netease":["2026-12-11",0.18],"popmart":["2026-12-11",0.75],"ks":["2026-12-11",1.72],"tme":["2026-12-11",2.81],"bili":["2026-12-11",3.23],"mango":["2026-12-11",-0.75],"xiaomi":["2026-12-11",-0.74],"smic":["2026-12-11",-2.63],"hik":["2026-12-11",-2],"midea":["2026-12-11",0.57],"gree":["2026-12-11",1.51],"haier":["2026-12-11",5.34],"cmb":["2026-12-11",0.09],"pingan":["2026-12-11",-0.04],"nvda":["2026-12-11",1.56],"aapl":["2026-12-11",-0.81],"msft":["2026-12-11",-0.38],"googl":["2026-12-11",-1.15],"amzn":["2026-12-11",1],"meta":["2026-12-11",5.85],"tsla":["2026-12-11",0.37],"mo":["2026-12-11",-2.47],"cola":["2026-12-11",-1.05],"mcd":["2026-12-11",0.16],"sbux":["2026-12-11",-1.37],"cost":["2026-12-11",-1.64],"nke":["2026-12-11",0.21],"unh":["2026-12-11",-1.25],"dis":["2026-12-11",-0.54],"dfe":["2026-12-11",0.92],"guomai":["2026-12-11",-1.72]};
 function applyQuotes(data){
   let latest="";
@@ -3942,7 +3950,7 @@ function miniBars(vals,years,color,title,range=[Math.min(...vals,0),Math.max(...
 
 /* ---------------- cards：每家公司是一杯奶茶 ---------------- */
 const BASE={guomai:"Education and IoT",dfe:"Grid automation and smart metering",spcx:"Rocket launches and satellite internet",popmart:"Designer toys and blind boxes",mxbc:"Milk tea ingredients for franchisees",laopu:"Handcrafted gold jewelry",tencent:"Social apps and games",xiaomi:"Phones and smart devices",meituan:"Food delivery and local services",byd:"Electric cars and batteries",mt:"Premium baijiu",nvda:"AI chips",unh:"Health insurance and care",googl:"Search ads and cloud",msft:"Office software and cloud",amzn:"Online shopping and cloud",aapl:"Consumer electronics and services",meta:"Social media ads",tsla:"Electric cars and energy storage",ant:"AI model services",brkb:"Insurance, railroads and more",mo:"Tobacco",cola:"Drink concentrates and drinks",mcd:"Company-run and franchised restaurants",sbux:"Coffee shops and brand licensing",cost:"Membership warehouse stores",nke:"Sportswear and sneakers",dis:"Entertainment, sports and experiences"};
-const LAYER_C=["#BDB4D0","#DCC59C","#B5C0C9","#D99AA0","#B89C84"];
+const LAYER_C=brewColors;
 const SUGAR_BANDS=[["No sugar","under ¤3"],["30% sugar","¤3–8"],["50% sugar","¤8–15"],["70% sugar","¤15–30"],["Full sugar","¤30+"]];
 const SIZE_BANDS=[["Small","under 5%"],["Medium","5–15%"],["Large","15–40%"],["Extra large","40%+"]];
 function sizeOf(k){const n=k.rev.length;const g=Math.pow(k.rev[n-1]/k.rev[0],1/(n-1))-1;const b=g<0.05?0:g<0.15?1:g<0.4?2:3;return {g,b,name:SIZE_BANDS[b][0],scale:[0.7,0.82,0.92,1][b]}}
@@ -3983,10 +3991,12 @@ function cupSVG(id,w,opt){
   const r=10*sc,f1=v=>v.toFixed(1); // 杯底圆角，与 logo 一致
   const body=`M${f1(cx-half(top))} ${f1(top)} L${f1(cx+half(top))} ${f1(top)} L${f1(cx+half(bot-r))} ${f1(bot-r)} Q${f1(cx+bw/2)} ${bot} ${f1(cx+bw/2-r)} ${bot} L${f1(cx-bw/2+r)} ${bot} Q${f1(cx-bw/2)} ${bot} ${f1(cx-half(bot-r))} ${f1(bot-r)} Z`;
   const liqTop=top+H*0.12,cid="cup"+(++cupSeq);let fill="";
-  if(st.l){let y=bot;k.pie.forEach((p,i)=>{const h=(bot-liqTop)*p[1]/100;fill+=`<rect x="0" y="${(y-h).toFixed(1)}" width="120" height="${(h+0.6).toFixed(1)}" fill="${LAYER_C[i%5]}"/>`;y-=h})}
+  const recipeCup=opt.full&&Object.hasOwn(brews,id);
+  const bands=recipeCup?brewBands(id):k.pie.map(p=>p[1]);
+  if(st.l){let y=bot;bands.forEach((share,i)=>{const h=(bot-liqTop)*share/100;fill+=`<rect x="0" y="${(y-h).toFixed(1)}" width="120" height="${(h+0.6).toFixed(1)}" fill="${LAYER_C[i%5]}"/>`;y-=h})}
   else if(st.b)fill=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(bot-liqTop).toFixed(1)}" fill="${LAYER_C[0]}"/>`;
   // 糖分：杯面上的糖霜，糖越多越厚
-  if(st.s&&sg.b>0)fill+=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(sg.b*2.2).toFixed(1)}" fill="#fff" opacity=".85"/>`;
+  if(!recipeCup&&st.s&&sg.b>0)fill+=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(sg.b*2.2).toFixed(1)}" fill="#fff" opacity=".85"/>`;
   const growth=cupGrowth(k), np=growth.count;let pearls="";
   const pearlRadius=Math.min(4.6,bw/10.8);
   const diameter=2*pearlRadius, span=bw-2*(pearlRadius+2);
@@ -4182,8 +4192,8 @@ function saveWants(){try{localStorage.setItem(WANT_KEY,JSON.stringify(wants))}ca
 function wanted(name){return wants.includes(name)}
 function toggleWant(name){if(wanted(name))wants=wants.filter(w=>w!==name);else wants.unshift(name);wants=wants.slice(0,20);saveWants();return wanted(name)}
 const SEARCH_POOL=[];
-Object.values(ALL).forEach(c=>{const a=ALIAS[c.id]||["",""];SEARCH_POOL.push({id:c.id,name:c.name,mkt:a[0],keys:a[1],does:c.does,seen:c.seen})});
-EXTRA.forEach(r=>SEARCH_POOL.push({id:null,name:r[0],mkt:r[1],keys:r[2],does:r[3],seen:""}));
+Object.values(ALL).filter(c=>isGlobalCompany(c.id)).forEach(c=>{const a=ALIAS[c.id]||["",""];SEARCH_POOL.push({id:c.id,name:c.name,mkt:a[0],keys:a[1],does:c.does,seen:c.seen})});
+EXTRA.filter(r=>/· (NFLX|V)$/.test(r[1])).forEach(r=>SEARCH_POOL.push({id:r[1].endsWith("NFLX")?"nflx":"visa",name:r[0],mkt:r[1],keys:r[2],does:r[3],seen:""}));
 const normQ=s=>s.toLowerCase().replace(/[\s.·'’&\-_]/g,"");
 const unzero=s=>/^\d+$/.test(s)?s.replace(/^0+/,""):s;
 function searchCompanies(raw){
@@ -4203,39 +4213,32 @@ function searchCompanies(raw){
   return out.sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1]);
 }
 let searchQ="";
-const SEARCH_IC=`<svg class="s-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
+const SEARCH_IC=searchGlyph;
 function searchBoxHTML(){
-  return `<div class="search" role="search">${SEARCH_IC}<input id="coSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search name or ticker" aria-label="Search companies: name or ticker" value="${esc(searchQ)}"><button class="s-clear" id="coClear" aria-label="Clear search"${searchQ?"":" hidden"}>×</button></div><div id="searchOut" aria-live="polite"></div>`;
+  return `<div class="search" role="search">${SEARCH_IC}<input id="coSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search name or ticker" aria-label="Search companies: name or ticker" value="${esc(searchQ)}"><button class="s-clear" id="coClear" aria-label="Clear search"${searchQ?"":" hidden"}>${closeGlyph}</button></div><div id="searchOut" aria-live="polite"></div>`;
 }
 function wantBtn(name){const on=wanted(name);return `<button class="want" data-want="${esc(name)}" aria-pressed="${on}">${on?"Want it ✓":"I want this cup"}</button>`}
 function searchRow(it){
   const logo=`<div class="logo" style="background:${logoColor(it.id||it.name)}">${esc(it.name[0])}</div>`;
   const meta=`<span class="sr-m"><b>${esc(it.name)}</b> <span class="tag">${esc(it.mkt||"")}</span><small>${esc(it.does)}</small></span>`;
-  const brewId=it.id || (it.mkt.endsWith("· NFLX")?"nflx":it.mkt.endsWith("· V")?"visa":null);
-  if(brewLink(brewId,CARDS[brewId]?cupGrowth(CARDS[brewId]).count:0))return `<a class="sr" href="${brewLink(brewId,CARDS[brewId]?cupGrowth(CARDS[brewId]).count:0)}">${logo}${meta} ›</a>`;
-  if(it.id&&CARDS[it.id]){const sc=stepCount(it.id);
-    return `<a class="sr" href="#c-${it.id}">${logo}${meta}<span class="sr-r">${sealed(it.id)?"Sealed ›":sc?`Step ${sc} of 6 ›`:"Make this cup ›"}</span></a>`}
+  const url=brewLink(it.id,CARDS[it.id]?cupGrowth(CARDS[it.id]).count:0)||(CARDS[it.id]?"#c-"+it.id:"");
+  if(url)return `<a class="sr" href="${url}">${logo}${meta}${nextGlyph}</a>`;
   if(it.mkt==="Not listed")return `<div class="sr">${logo}${meta}<span class="sr-r mute">Not listed yet</span></div>`;
   return `<div class="sr">${logo}${meta}${wantBtn(it.name)}</div>`;
 }
 function renderSearchOut(){
   const box=$("#searchOut");if(!box)return;
-  const grid=document.querySelector("#cards .list-grid");
   const q=searchQ.trim();
-  if(grid)grid.hidden=!!q;
   const clr=$("#coClear");if(clr)clr.hidden=!searchQ;
   const wl=wants.length?`<p class="s-wants">Cups you want: <b>${wants.slice(0,6).map(esc).join(", ")}</b>${wants.length>6?" and more":""}</p>`:"";
   if(!q){box.innerHTML=wl;return}
   const rs=searchCompanies(q);
-  const noCard=rs.filter(it=>!(it.id&&CARDS[it.id])&&it.mkt!=="Not listed").length;
+  const noCard=rs.filter(it=>!CARDS[it.id]&&!brews[it.id]&&it.mkt!=="Not listed").length;
   box.innerHTML=`<div class="s-res">${rs.map(searchRow).join("")}${rs.length?"":`<div class="sr none"><p>We don’t have “${esc(q)}” yet. Try another spelling or a ticker, or tap “I want this cup” to save it.</p>${wantBtn(q)}</div>`}</div>
     ${noCard?`<p class="s-hint">Companies without “›” don’t have a card yet. Tap “I want this cup” to save them for later.</p>`:""}${wl}`;
 }
 
 const quizStep={};
-let learnMkt="us";try{learnMkt=localStorage.getItem("sugarshare-lm")||"us"}catch(e){}
-function mktOf(id){const m=CARDS[id].mkt||"";return m.indexOf("US")===0?"us":m.indexOf("China A")===0?"a":"hk"}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-lm]");if(!b)return;learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}renderLearnList()});
 $("#cards").addEventListener("click",event=>{
   const card=event.target.closest('a.lc[href*="nvda-b.html"],a.lc[href*="brew.html"]');
   if(!card || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -4246,8 +4249,8 @@ $("#cards").addEventListener("click",event=>{
 });
 function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
-  $("#learnHead").innerHTML=`<div class="learn-title"><button id="toggleSearch" aria-controls="companySearch" aria-expanded="${!!searchQ}" aria-label="Search companies">${SEARCH_IC}</button><h1>Read companies like you pick boba</h1></div><div id="companySearch"${searchQ?"":" hidden"}>${searchBoxHTML()}</div>`;
-  $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="Market"><button data-lm="us" aria-pressed="${learnMkt==="us"}">US</button><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">Hong Kong</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">China A</button></div><div class="list-grid">${homeCardOrder(CARD_ORDER.filter(id=>mktOf(id)===learnMkt),learnMkt).map(id=>{const k=CARDS[id];if(!k)return brewOnlyCard(id);const sc=stepCount(id);
+  $("#learnHead").innerHTML=`<div class="learn-title"><button id="toggleSearch" aria-controls="companySearch" aria-haspopup="dialog" aria-label="Search companies">${SEARCH_IC}</button><h1>Read companies like you pick boba</h1></div><dialog id="companySearch" aria-labelledby="companySearchTitle"><header class="pick-head"><h2 id="companySearchTitle">Search companies</h2><button type="button" id="closeHomeSearch" aria-label="Close">${closeGlyph}</button></header>${searchBoxHTML()}</dialog>`;
+  $("#cards").innerHTML=`<div class="list-grid">${homeCardOrder(CARD_ORDER.filter(isGlobalCompany)).map(id=>{const k=CARDS[id];if(!k)return brewOnlyCard(id);const sc=stepCount(id);
     return `<a class="lc" href="${brewLink(id,cupGrowth(k).count)||"#c-"+id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt.includes("·")||!TICK[id]?k.mkt:k.mkt+" · "+TICK[id]}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
       ${homeTags(id)}
       ${sealed(id)||sc?`<span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Got it":`Step ${sc} of 6`}</span>`:""}</a>`}).join("")}</div>`;
@@ -4381,8 +4384,8 @@ function renderCompareMatches(){
   const query=compareSearch.value.trim();
   if(compareSelection.size>=3){compareMatches.innerHTML="";return;}
   const ids=[...new Set((query?searchCompanies(query).map(company=>company.id):CARD_ORDER))]
-    .filter(id=>ALL[id]&&!compareSelection.has(id)).slice(0,8);
-  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span><span class="sr-r">＋ Add to comparison</span></button>').join('')
+    .filter(id=>isGlobalCompany(id)&&!compareSelection.has(id)).slice(0,8);
+  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span>'+addGlyph+'</button>').join('')
     || '<div class="sr none">No matching companies to add.</div>';
 }
 function closeCompanySearch(){if(addCompanyPanel.open)addCompanyPanel.close();compareSearch.value="";}
@@ -4405,6 +4408,7 @@ function renderCompare(){
   renderCompareResults();
 }
 function toggleCompareCompany(id){
+  if(!isGlobalCompany(id))return;
   if(compareSelection.has(id))compareSelection.delete(id);
   else if(compareSelection.size>=3){toast("Remove one company before adding another.");return;}
   else compareSelection.add(id);
@@ -4499,23 +4503,33 @@ $("#cards").addEventListener("click",e=>{
 });
 function renderCards(){renderLearn()}
 
-function toggleHomeSearch(open){
+function openHomeSearch(){
   const panel=$("#companySearch");
-  if(!panel)return;
-  panel.hidden=!open;
-  $("#toggleSearch").setAttribute("aria-expanded",String(open));
-  if(open) $("#coSearch").focus();
-  else {
+  if(!panel || panel.open)return;
+  panel.onclose=()=>{
     searchQ="";
-    $("#coSearch").value="";
-    renderSearchOut();
-    $("#toggleSearch").focus();
-  }
+    panel.querySelector("input").value="";
+    if(panel.isConnected)renderSearchOut();
+  };
+  panel.showModal();
+  $("#coSearch").focus({preventScroll:true});
 }
 $("#learnHead").addEventListener("input",e=>{if(e.target.id==="coSearch"){searchQ=e.target.value;renderSearchOut()}});
-$("#learnHead").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();toggleHomeSearch(false);return}if(e.target.id==="coSearch"&&e.key==="Enter"){const a=document.querySelector("#searchOut a.sr");if(a){e.preventDefault();a.click()}}});
+$("#learnHead").addEventListener("keydown",e=>{
+  if(e.target.id==="coSearch"&&e.key==="Enter"&&!e.isComposing){
+    const a=document.querySelector("#searchOut a.sr");
+    if(a){e.preventDefault();a.click()}
+  }
+});
 $("#learnHead").addEventListener("click",e=>{
-  if(e.target.closest("#toggleSearch")){toggleHomeSearch($("#companySearch").hidden);return}
+  if(e.target.closest("#toggleSearch")){openHomeSearch();return}
+  const panel=$("#companySearch");
+  if(e.target.closest("#closeHomeSearch,#searchOut a.sr")){panel.close();return}
+  if(e.target===panel){
+    const r=panel.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
+    return;
+  }
   const t=e.target.closest("[data-try]");if(t){searchQ=t.dataset.try;const i=$("#coSearch");i.value=searchQ;renderSearchOut();i.focus();return}
   if(e.target.closest("#coClear")){searchQ="";const i=$("#coSearch");i.value="";renderSearchOut();i.focus();return}
   const w=e.target.closest("[data-want]");if(w){const on=toggleWant(w.dataset.want);renderSearchOut();toast(on?"Saved. You want this cup.":"Removed from cups you want")}
@@ -4579,14 +4593,14 @@ function show(h){
   if(section && STEP_PAGES[section[1]]?.[section[2]]){companyStep=section[2]==="price"?1:2;h="c-"+section[1]}
   if(h&&h.indexOf("c-")===0&&CARDS[h.slice(2)]){v="learn";learnDetail=h.slice(2)}
   if(h.startsWith("compare-results/")){
-    const ids=[...new Set(h.slice("compare-results/".length).split(","))].filter(id=>Object.hasOwn(ALL,id)).slice(0,3);
+    const ids=[...new Set(h.slice("compare-results/".length).split(","))].filter(isGlobalCompany).slice(0,3);
     compareSelection.clear();
     ids.forEach(id=>compareSelection.add(id));
     v=ids.length>=2?"compare-results":"compare";
   }
   if(v==="compare-results"&&compareSelection.size<2)v="compare";
   if(!VIEWS.includes(v))v="learn";
-  $(".topbar").hidden=v!=="compare" && (v!=="learn"||!!learnDetail);
+  $(".topbar").hidden=v!=="learn"||!!learnDetail;
   $("nav.bottom").hidden=v==="compare-results";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===(v==="compare-results"?"compare":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -4595,7 +4609,7 @@ function show(h){
   $("#titleBar").hidden=!learnDetail;
   scrollTo(0,0);
 }
-document.addEventListener("click",e=>{if(e.target.closest("[data-focus-search]"))setTimeout(()=>{toggleHomeSearch(true)},60)});
+document.addEventListener("click",e=>{if(e.target.closest("[data-focus-search]"))setTimeout(()=>{openHomeSearch()},60)});
 function go(v,id){const h=id?"c-"+id:v;if(location.hash!=="#"+h)location.hash=h;else show(h)}
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 document.addEventListener("click",e=>{

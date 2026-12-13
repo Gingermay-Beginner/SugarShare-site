@@ -31,7 +31,10 @@ const companyTags = {
   dis: ['娱乐帝国|主题乐园|流媒体','Entertainment|Theme parks|Streaming']
 };
 function homeTags(id){
-  const labels = companyTags[id][document.documentElement.lang === 'en' ? 1 : 0].split('|');
+  const lang = document.documentElement.lang === 'en' ? 1 : 0;
+  const original = companyTags[id][lang].split('|');
+  const updated = featuredBrews.includes(id) ? brews[id].title.split('|')[lang].split(' · ') : [];
+  const labels = [...new Set([...updated, ...original])].slice(0,3);
   return '<div class="flavor-tags">' + labels.map(label=>`<span>${label}</span>`).join('') + '</div>';
 }
 
@@ -42,9 +45,9 @@ function brewLink(id,count=0){
   const path=id==='nvda'?'nvda-b.html?':'brew.html?id='+id+'&';
   return prefix+path+'pearls='+count+(en?'&lang=en':'')+'#taste';
 }
-function homeCardOrder(ids,market){
-  if(market!=='us') return ids;
-  return [...new Set(['nvda',...Object.keys(brews),...ids])];
+const featuredBrews = ['msft','googl','amzn','meta','ant','spcx','brkb','mo','mcd','nke','unh','dis'];
+function homeCardOrder(ids){
+  return [...new Set([...featuredBrews,'nvda',...Object.keys(brews),...ids])];
 }
 function brewOnlyCard(id){
   const en=document.documentElement.lang==='en';
@@ -54,3 +57,9 @@ function brewOnlyCard(id){
   return `<a class="lc" href="${brewLink(id)}"><div class="lc-top"><div><b>${name}</b><br><span class="tag">${en?'US':'美股'} · ${card.ticker}</span></div></div>
     ${brewCup(id,label)}${homeTags(id)}</a>`;
 }
+
+// Lucide icons, see LICENSE-lucide.txt
+const searchGlyph=`<svg aria-hidden="true" class="s-ic" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>`;
+const closeGlyph=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg>`;
+const nextGlyph=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg>`;
+const addGlyph=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>`;

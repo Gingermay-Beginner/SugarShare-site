@@ -12,6 +12,8 @@ function detailPearls(){
     return `<circle cx="${x}" cy="${y}" r="5"/>`;
   }).join('');
 }
+const glassStroke=1.85;
+const rimBand=4;
 document.querySelector('.mix').innerHTML=`
 <svg viewBox="8 8 150 180" role="img" aria-label="${document.querySelector('#taste h2').textContent}${english?' revenue mix':'分层奶茶杯'}">
 <defs>
@@ -27,25 +29,23 @@ document.querySelector('.mix').innerHTML=`
 <g id="boba" fill="#A295B9">${detailPearls()}</g>
 
 </g>
-<use href="#glass" stroke="#252525" stroke-width="1.85" fill="none"/>
+<use href="#glass" stroke="#252525" stroke-width="${glassStroke}" fill="none"/>
 <g fill="#fff" stroke-linecap="round" stroke-linejoin="round">
-<path id="rim" fill="#eef0ec" stroke="#252525" stroke-width="6.6"/>
-<path id="rim-edge" fill="none" stroke="#fafbf8" stroke-width="4"/>
+<path id="rim" fill="#eef0ec" stroke="#252525" stroke-width="${rimBand+2*glassStroke}"/>
+<path id="rim-edge" fill="none" stroke="#fafbf8" stroke-width="${rimBand}"/>
 <ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#eef0ec" stroke="#454845" stroke-width="1"/>
 </g>
 
 </g>
 <g stroke="#454845" stroke-width=".75" stroke-dasharray="1.3 1.9" fill="none">
-<path d="M98 60H113L140 38H157"/>
-<path d="M98 66H113L140 98H157"/>
-<path d="M92 119H110L140 158H157"/>
+${'<path/>'.repeat(ingredients.length)}
 </g>
-<g fill="#333"><circle cx="98" cy="60" r="1.3"/><circle cx="98" cy="66" r="1.3"/><circle cx="92" cy="119" r="1.3"/></g>
+<g fill="#333">${'<circle r="1.3"/>'.repeat(ingredients.length)}</g>
 </svg>
-<div class="ingredients"></div>
+<div class="ingredients" style="grid-template-rows:repeat(${ingredients.length},1fr)"></div>
 `;
 const layers=[];
-for(const [name,share,color,description] of ingredients){
+for(const [index,[name,share,color,description]] of ingredients.entries()){
 
   const layer=document.createElementNS('http://www.w3.org/2000/svg','path');
   layer.setAttribute('fill',color);
@@ -53,7 +53,7 @@ for(const [name,share,color,description] of ingredients){
   layers.push(layer);
   const [flavor,detail]=description.split('。');
   document.querySelector('.ingredients').insertAdjacentHTML('afterbegin',
-    `<div><small>${flavor}${share==null?'':' · '+share+'%'}</small><b>${name}</b>${detail?'<small>'+detail+'</small>':''}</div>`);
+    `<button type="button" data-layer="${index}" aria-haspopup="dialog" aria-controls="layerNote"><small>${ingredients.length>3?"":flavor}${share==null?'':(ingredients.length>3?'':' · ')+share+'%'}</small><b>${name}</b>${detail?'<small>'+detail+'</small>':''}</button>`);
 }
 
 document.querySelector('#surface').setAttribute('fill',ingredients.at(-1)[2]);

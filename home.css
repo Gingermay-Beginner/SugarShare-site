@@ -1,4 +1,5 @@
-body:has(:is(#v-learn,#v-compare,#v-compare-results):not([hidden])):not(.in-card){
+html:has(#v-know:not([hidden])){background:#f5f6f5}
+body:has(:is(#v-learn,#v-know,#v-compare,#v-compare-results):not([hidden])):not(.in-card){
   --tile-ink:#191a19;--surface2:#eff1ef;--btn:#191a19;
   --bg:#f5f6f5;--surface:#fff;--surface-2:#eff1ef;--ink:#191a19;--ink-2:#505350;
   --accent:#202120;--line:#dedfdf;--accent-soft:#edf1ed;--glass:#fff;
@@ -43,5 +44,37 @@ body:not(.in-card) .topbar .brand b{font:650 22px var(--f-body);letter-spacing:-
 #v-learn #learnHead .learn-title h1{margin:0;font-size:clamp(16px,4.8vw,21px);text-wrap:balance}
 #toggleSearch{display:grid;place-items:center;flex:0 0 44px;height:44px;margin-left:-10px;padding:0;color:var(--ink);background:none;border:0;border-radius:50%}
 #toggleSearch svg{width:22px;height:22px}
-#toggleSearch[aria-expanded=true]{background:var(--surface)}
-#companySearch[hidden]{display:none}
+#companySearch .pick-head h2{font-family:var(--f-body)}
+#companySearch #searchOut{max-height:45dvh;overflow-y:auto;overscroll-behavior:contain}
+#companySearch #coSearch{font-size:16px;border:1px solid var(--line)}
+html:has(#companySearch[open]){overflow:hidden}
+
+body #v-know>h1{font:550 21px/1.3 var(--f-body);letter-spacing:-.5px;margin:12px 0 16px}
+#v-know .kc{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;align-items:center;gap:0 13px;padding:17px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#v-know .kc:hover,#v-know .kc:focus-visible{border-color:var(--ink)}
+#v-know .kc svg{grid-row:1/3;width:48px;height:48px}
+#v-know .kc .topic-name{font:650 17px/1.3 var(--f-body);margin:0;letter-spacing:-.2px}
+#v-know .kc .topic-description{grid-column:2;font:400 14px/1.45 var(--f-body);margin-top:4px;color:var(--ink-2)}
+#v-know .kc:after{content:"";grid-area:1/3/3/4;width:7px;height:7px;border:solid var(--ink-2);border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+
+/* Lucide icons, see LICENSE-lucide.txt */
+#v-know .lucide :is(rect,circle:first-child),#v-know .lucide-tag path{fill:var(--topic-color)}
+
+/* Shared company search and comparison picker */
+:is(#companySearch,#addCompanyPanel) .pick-head h2{font:650 19px/1.3 var(--f-body);letter-spacing:-.35px}
+:is(#companySearch,#addCompanyPanel) .pick-head button{display:grid;place-items:center;background:var(--surface-2);width:36px;height:36px}
+:is(#companySearch,#addCompanyPanel) svg{width:19px;height:19px;display:block;flex:none;pointer-events:none}
+:is(#companySearch,#addCompanyPanel) svg.s-ic{color:var(--ink-2)}
+#learnHead #coSearch,#v-compare #compareSearch{height:46px;padding:0 42px;background:#f5f6f5;box-shadow:none;border:1px solid var(--line);border-radius:12px;font-size:16px}
+#learnHead #coSearch:focus,#v-compare #compareSearch:focus{outline:none;border-color:var(--ink);background:#fff}
+#coClear svg{margin:auto;width:17px;height:17px}
+:is(#companySearch,#addCompanyPanel) .s-res{gap:0;margin-top:6px}
+:is(#companySearch,#addCompanyPanel) .sr{padding:12px 4px;gap:10px;border:0;border-radius:0;background:#fff}
+:is(#companySearch,#addCompanyPanel) .sr+.sr{border-top:1px solid var(--line)}
+:is(#companySearch,#addCompanyPanel) :is(a,button).sr:is(:hover,:focus-visible){background:var(--bg);border-radius:10px}
+:is(#companySearch,#addCompanyPanel) .sr .logo{width:36px;height:36px;border-radius:10px;font:650 16px var(--f-body);display:grid;place-items:center}
+:is(#companySearch,#addCompanyPanel) .sr-m{line-height:1.35;overflow-wrap:anywhere}
+:is(#companySearch,#addCompanyPanel) .sr-m b{font:650 15px/1.35 var(--f-body)}
+:is(#companySearch,#addCompanyPanel) .sr-m .tag{display:inline-block;vertical-align:middle;background:var(--surface-2);font:500 11px/1.5 var(--f-body);color:var(--ink-2);padding:1px 5px;border-radius:5px}
+:is(#companySearch,#addCompanyPanel) .sr-m small{margin-top:3px}
+:is(#companySearch,#addCompanyPanel) .sr svg{color:var(--ink-2)}
