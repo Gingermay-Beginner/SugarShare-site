@@ -35,20 +35,22 @@ function homeTags(id){
   return '<div class="flavor-tags">' + labels.map(label=>`<span>${label}</span>`).join('') + '</div>';
 }
 
-function brewLink(id){
+function brewLink(id,count=0){
   const en=document.documentElement.lang==='en';
   const prefix=en?'../':'./';
-  if(id==='nvda')return prefix+'nvda-b.html'+(en?'?lang=en':'')+'#taste';
-  if(!Object.hasOwn(brews,id))return '';
-  return prefix+'brew.html?id='+id+(en?'&lang=en':'')+'#taste';
+  if(id!=='nvda'&&!Object.hasOwn(brews,id))return '';
+  const path=id==='nvda'?'nvda-b.html?':'brew.html?id='+id+'&';
+  return prefix+path+'pearls='+count+(en?'&lang=en':'')+'#taste';
 }
-function extraBrews(){
+function homeCardOrder(ids,market){
+  if(market!=='us') return ids;
+  return [...new Set(['nvda',...Object.keys(brews),...ids])];
+}
+function brewOnlyCard(id){
   const en=document.documentElement.lang==='en';
-  return ['nflx','visa'].map(id=>{
-    const card=brews[id];
-    const name=card.name.split('|')[Number(en)];
-    const label=en?'Revenue growth unavailable':'营收增速数据不足';
-    return `<a class="lc" href="${brewLink(id)}"><div class="lc-top"><div><b>${name}</b><br><span class="tag">${en?'US':'美股'} · ${card.ticker}</span></div></div>
-      ${brewCup(id,label)}${homeTags(id)}</a>`;
-  }).join('');
+  const card=brews[id];
+  const name=card.name.split('|')[Number(en)];
+  const label=en?'Revenue growth unavailable':'营收增速数据不足';
+  return `<a class="lc" href="${brewLink(id)}"><div class="lc-top"><div><b>${name}</b><br><span class="tag">${en?'US':'美股'} · ${card.ticker}</span></div></div>
+    ${brewCup(id,label)}${homeTags(id)}</a>`;
 }

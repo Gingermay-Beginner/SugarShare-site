@@ -1,0 +1,142 @@
+function detailPearls(){
+  const params=new URLSearchParams(location.search);
+  const supplied=params.get('pearls');
+  // Direct links predating the home card count.
+  const defaults={nvda:5,aapl:4,tsla:1,sbux:2,cost:3,nflx:0,visa:0,cola:2};
+  const company=typeof id==='undefined'?'nvda':id;
+  const count=/^[0-5]$/.test(supplied)?Number(supplied):(typeof card==='undefined'?defaults[company]:card.pearls??defaults[company]);
+  return Array.from({length:count},(_,i)=>{
+    const rowSize=Math.min(count,4);
+    const x=i===4?61:60+(i-(rowSize-1)/2)*12;
+    const y=[155,152,156,153,140][i];
+    return `<circle cx="${x}" cy="${y}" r="5"/>`;
+  }).join('');
+}
+document.querySelector('.mix').innerHTML=`
+<svg viewBox="8 8 150 180" role="img" aria-label="${document.querySelector('#taste h2').textContent}${english?' revenue mix':'分层奶茶杯'}">
+<defs>
+<path id="glass" d="M17 44 Q60 28 103 44 L92 157 C91 168 29 168 28 157Z"/>
+<clipPath id="cup"><use href="#glass"/></clipPath>
+</defs>
+<ellipse cx="60" cy="167" rx="32" ry="3" fill="#222" opacity=".07"/>
+<g id="tumbler">
+<use href="#glass" fill="#fff"/>
+<g clip-path="url(#cup)">
+<g id="layers" stroke="#fff" stroke-width="1"></g>
+<path id="surface" fill="var(--c4)" stroke="#fff" stroke-width=".8"/>
+<g id="boba" fill="#A295B9">${detailPearls()}</g>
+
+</g>
+<use href="#glass" stroke="#252525" stroke-width="1.85" fill="none"/>
+<g fill="#fff" stroke-linecap="round" stroke-linejoin="round">
+<path id="rim" fill="#eef0ec" stroke="#252525" stroke-width="6.6"/>
+<path id="rim-edge" fill="none" stroke="#fafbf8" stroke-width="4"/>
+<ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#eef0ec" stroke="#454845" stroke-width="1"/>
+</g>
+
+</g>
+<g stroke="#454845" stroke-width=".75" stroke-dasharray="1.3 1.9" fill="none">
+<path d="M98 60H113L140 38H157"/>
+<path d="M98 66H113L140 98H157"/>
+<path d="M92 119H110L140 158H157"/>
+</g>
+<g fill="#333"><circle cx="98" cy="60" r="1.3"/><circle cx="98" cy="66" r="1.3"/><circle cx="92" cy="119" r="1.3"/></g>
+</svg>
+<div class="ingredients"></div>
+`;
+const layers=[];
+for(const [name,share,color,description] of ingredients){
+
+  const layer=document.createElementNS('http://www.w3.org/2000/svg','path');
+  layer.setAttribute('fill',color);
+  document.querySelector('#layers').prepend(layer);
+  layers.push(layer);
+  const [flavor,detail]=description.split('。');
+  document.querySelector('.ingredients').insertAdjacentHTML('afterbegin',
+    `<div><small>${flavor}${share==null?'':' · '+share+'%'}</small><b>${name}</b>${detail?'<small>'+detail+'</small>':''}</div>`);
+}
+
+document.querySelector('#surface').setAttribute('fill',ingredients.at(-1)[2]);
+document.querySelector('.ingredients').style.gridTemplateRows='repeat('+ingredients.length+',1fr)';
+const home=document.querySelector('#home');
+home.href=english?'./en/index.html#learn':'./index.html#learn';
+const front=document.querySelector('#taste');
+const nav=document.querySelector('nav');
+const screens=[front,document.querySelector('#check'),document.querySelector('#price')];
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let originCard;
+try{
+  const saved=JSON.parse(sessionStorage.getItem('brew-origin'));
+  sessionStorage.removeItem('brew-origin');
+  if(saved && Date.now()-saved.time<15000 && saved.url.split('#')[0]===document.referrer){
+    originCard=saved;
+    home.href=saved.url;
+    home.onclick=event=>{
+      if(event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      history.back();
+    };
+  }
+}catch{}
+let current;
+function showScreen(){
+  current=screens.find(screen=>'#'+screen.id===location.hash)||front;
+  screens.forEach(screen=>screen.hidden=screen!==current);
+  nav.hidden=current===front;
+  front.dispatchEvent(new Event('visibilitychange'));
+  nav.querySelectorAll('a').forEach(link=>{
+    if(link.hash==='#'+current.id) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+}
+let flipping=false;
+async function navigate(hash){
+  if(flipping || hash==='#'+current.id) return;
+  flipping=true;
+  const turn=!reduceMotion.matches && (current===front || hash==='#taste');
+  const direction=current===front?1:-1;
+  if(turn){
+    await current.animate([
+      {transform:'perspective(1100px) rotateY(0)'},
+      {transform:`perspective(1100px) rotateY(${direction*90}deg) scale(.94)`}
+    ],{duration:240,easing:'ease-in'}).finished;
+  }
+  history.replaceState(null,'',hash);
+  showScreen();
+  if(turn){
+    await current.animate([
+      {transform:`perspective(1100px) rotateY(${-direction*90}deg) scale(.94)`},
+      {transform:'perspective(1100px) rotateY(0) scale(1)'}
+    ],{duration:320,easing:'ease-out'}).finished;
+  }
+  flipping=false;
+}
+document.querySelector('main').addEventListener('click',event=>{
+  const link=event.target.closest('nav a,a.next');
+  if(!link || !screens.some(screen=>link.hash==="#"+screen.id) || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  navigate(link.hash);
+});
+let press;
+front.addEventListener('pointerdown',event=>{press={x:event.clientX,y:event.clientY}});
+front.addEventListener('pointermove',event=>{
+  if(press && Math.hypot(event.clientX-press.x,event.clientY-press.y)>6) press=null;
+});
+front.addEventListener('pointercancel',()=>press=null);
+front.addEventListener('click',event=>{
+  if(press && !event.target.closest('a,button')) navigate('#check');
+  press=null;
+});
+window.addEventListener('hashchange',showScreen);
+window.addEventListener('pageshow',()=>requestAnimationFrame(()=>window.scrollTo(0,0)));
+showScreen();
+if(originCard && current===front && !reduceMotion.matches){
+  const rect=front.getBoundingClientRect();
+  const dx=originCard.left+originCard.width/2-rect.left-rect.width/2;
+  const dy=originCard.top+originCard.height/2-rect.top-rect.height/2;
+  front.animate([
+    {transform:`translate(${dx}px,${dy}px) scale(${originCard.width/rect.width},${originCard.height/rect.height})`},
+    {transform:'none'}
+  ],{duration:460,easing:'cubic-bezier(.2,.75,.2,1)'});
+}

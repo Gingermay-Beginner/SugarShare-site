@@ -4,46 +4,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="NVIDIA · AI Power Brew | SugarShare">英伟达 · 高能算力杯 | SugarShare B</title>
 <link rel="stylesheet" href="./nvda.css">
-<link rel="stylesheet" href="./brew.css">
+<link rel="stylesheet" href="./brew.css?v=20261214b">
 <main class="nv">
-<header><a id="home" href="./index.html#learn" data-en="‹ Home">‹ 首页</a><span>NVDA</span><a id="language" href="?lang=en">English</a></header>
+<header><a id="home" href="./index.html#learn" data-en="‹ Home">‹ 首页</a><span>NVDA</span></header>
 <nav hidden><a href="#taste" data-en="Recipe">识味</a><a href="#check" data-en="Profit &amp; risks">查账与避坑</a><a href="#price" data-en="Valuation">甜度与复查</a></nav>
 <section id="taste">
 <article>
 <h2 data-en="NVIDIA">英伟达</h2>
 <p class="flavors"><span class="tag" data-en="Power AI">算力引擎</span><span class="tag" data-en="High-energy brew">高能算力杯 · 波动剧烈</span> <span class="tag" lang="en">High volatility</span></p>
-<div class="mix">
-<svg viewBox="8 8 150 180" role="img" aria-label="英伟达分层奶茶杯">
-<defs>
-<path id="glass" d="M17 44 Q60 28 103 44 L92 157 C91 168 29 168 28 157Z"/>
-<clipPath id="cup"><use href="#glass"/></clipPath>
-</defs>
-<ellipse cx="60" cy="167" rx="32" ry="3" fill="#222" opacity=".07"/>
-<g id="tumbler">
-<use href="#glass" fill="#fff"/>
-<g clip-path="url(#cup)">
-<g id="layers" stroke="#fff" stroke-width="1"></g>
-<path id="surface" fill="var(--c4)" stroke="#fff" stroke-width=".8"/>
-<g id="boba" fill="#A295B9"><circle cx="39" cy="155" r="5"/><circle cx="50" cy="157" r="5"/><circle cx="60" cy="150" r="5"/><circle cx="67" cy="158" r="5"/><circle cx="79" cy="155" r="5"/></g>
-
-</g>
-<use href="#glass" stroke="#252525" stroke-width="1.85" fill="none"/>
-<g fill="#fff" stroke-linecap="round" stroke-linejoin="round">
-<path id="rim" fill="#eef0ec" stroke="#252525" stroke-width="6.6"/>
-<path id="rim-edge" fill="none" stroke="#fafbf8" stroke-width="4"/>
-<ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#eef0ec" stroke="#454845" stroke-width="1"/>
-</g>
-
-</g>
-<g stroke="#454845" stroke-width=".75" stroke-dasharray="1.3 1.9" fill="none">
-<path d="M98 60H113L140 38H157"/>
-<path d="M98 66H113L140 98H157"/>
-<path d="M92 119H110L140 158H157"/>
-</g>
-<g fill="#333"><circle cx="98" cy="60" r="1.3"/><circle cx="98" cy="66" r="1.3"/><circle cx="92" cy="119" r="1.3"/></g>
-</svg>
-<div class="ingredients"></div>
-</div>
+<div class="mix"></div>
 <aside style="font-weight:400" data-en="NVIDIA supplies AI data centers with chips, networking gear and software. Growth can be explosive, but ">为 AI 数据中心提供核心算力芯片与软件生态的“军火商”。爆发力极强，但<strong data-en="sentiment and share prices can swing sharply">情绪和股价波动也很猛</strong><span data-en=". Consider how much volatility you can handle before investing.">，小白进场前必须先看清波动风险。</span></aside>
 </article>
 <a class="next" href="#check" data-en="Flip for profits, risks &amp; valuation ↻">翻面看利润、风险和估值 ↻</a>
@@ -125,13 +94,10 @@
 </main>
 <script>
 const english=new URLSearchParams(location.search).get('lang')==='en';
-const language=document.querySelector('#language');
 if(english){
   document.documentElement.lang='en';
   document.querySelectorAll('[data-en]').forEach(node=>node.firstChild.textContent=node.dataset.en);
-  language.textContent='中文';
   document.querySelector('.info').setAttribute('aria-label','Calculation details');
-  document.querySelector('.mix svg').setAttribute('aria-label','NVIDIA revenue mix');
   document.querySelector('#check svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
 }
 const ingredients = english ? [
@@ -146,17 +112,6 @@ const ingredients = english ? [
 const expenses = english ? [['Net profit',56,'var(--c2)'],['Products',25,'#e1ddd6'],['Ops & tax',19,'var(--c4)']] : [['净利润',56,'var(--c2)'],['产品成本',25,'#e1ddd6'],['开支与税费',19,'var(--c4)']];
 function label(name,amount,color){
   return `<div class="line"><b><i style="background:${color}"></i>${name}</b><strong>${amount}</strong></div>`;
-}
-const layers=[];
-for(const [name,share,color,description] of ingredients){
-
-  const layer=document.createElementNS('http://www.w3.org/2000/svg','path');
-  layer.setAttribute('fill',color);
-  document.querySelector('#layers').prepend(layer);
-  layers.push(layer);
-  const [flavor,detail]=description.split('。');
-  document.querySelector('.ingredients').insertAdjacentHTML('afterbegin',
-    `<div><small>${flavor} · ${share}%</small><b>${name}</b><small>${detail}</small></div>`);
 }
 function dots(count,color){
   return `<i style="background:${color}"></i>`.repeat(count);
@@ -199,89 +154,7 @@ function calculate(selected){
 }
 choices.forEach(button=>button.onclick=()=>calculate(button));
 calculate(choices[1]);
-const home=document.querySelector('#home');
-home.href=english?'./en/index.html#learn':'./index.html#learn';
-const front=document.querySelector('#taste');
-const nav=document.querySelector('nav');
-const screens=[front,document.querySelector('#check'),document.querySelector('#price')];
-const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let originCard;
-try{
-  const saved=JSON.parse(sessionStorage.getItem('nvda-origin'));
-  sessionStorage.removeItem('nvda-origin');
-  if(saved && Date.now()-saved.time<15000 && saved.url.split('#')[0]===document.referrer){
-    originCard=saved;
-    home.href=saved.url;
-    home.onclick=event=>{
-      if(event.metaKey || event.ctrlKey || event.shiftKey) return;
-      event.preventDefault();
-      history.back();
-    };
-  }
-}catch{}
-let current;
-function showScreen(){
-  language.href=(english?'./nvda-b.html':'?lang=en')+location.hash;
-  current=screens.find(screen=>'#'+screen.id===location.hash)||front;
-  screens.forEach(screen=>screen.hidden=screen!==current);
-  nav.hidden=current===front;
-  front.dispatchEvent(new Event('visibilitychange'));
-  nav.querySelectorAll('a').forEach(link=>{
-    if(link.hash==='#'+current.id) link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  });
-  window.scrollTo(0,0);
-}
-let flipping=false;
-async function navigate(hash){
-  if(flipping || hash==='#'+current.id) return;
-  flipping=true;
-  const turn=!reduceMotion.matches && (current===front || hash==='#taste');
-  const direction=current===front?1:-1;
-  if(turn){
-    await current.animate([
-      {transform:'perspective(1100px) rotateY(0)'},
-      {transform:`perspective(1100px) rotateY(${direction*90}deg) scale(.94)`}
-    ],{duration:240,easing:'ease-in'}).finished;
-  }
-  history.replaceState(null,'',hash);
-  showScreen();
-  if(turn){
-    await current.animate([
-      {transform:`perspective(1100px) rotateY(${-direction*90}deg) scale(.94)`},
-      {transform:'perspective(1100px) rotateY(0) scale(1)'}
-    ],{duration:320,easing:'ease-out'}).finished;
-  }
-  flipping=false;
-}
-document.querySelector('main').addEventListener('click',event=>{
-  const link=event.target.closest('nav a,a.next');
-  if(!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
-  event.preventDefault();
-  navigate(link.hash);
-});
-let press;
-front.addEventListener('pointerdown',event=>{press={x:event.clientX,y:event.clientY}});
-front.addEventListener('pointermove',event=>{
-  if(press && Math.hypot(event.clientX-press.x,event.clientY-press.y)>6) press=null;
-});
-front.addEventListener('pointercancel',()=>press=null);
-front.addEventListener('click',event=>{
-  if(press && !event.target.closest('a,button')) navigate('#check');
-  press=null;
-});
-window.addEventListener('hashchange',showScreen);
-window.addEventListener('load',()=>window.scrollTo(0,0));
-showScreen();
-if(originCard && current===front && !reduceMotion.matches){
-  const rect=front.getBoundingClientRect();
-  const dx=originCard.left+originCard.width/2-rect.left-rect.width/2;
-  const dy=originCard.top+originCard.height/2-rect.top-rect.height/2;
-  front.animate([
-    {transform:`translate(${dx}px,${dy}px) scale(${originCard.width/rect.width},${originCard.height/rect.height})`},
-    {transform:'none'}
-  ],{duration:460,easing:'cubic-bezier(.2,.75,.2,1)'});
-}
 </script>
-<script src="./nvda-cup.js"></script>
+<script src="brew-front.js?v=20261214b"></script>
+<script src="./nvda-cup.js?v=20261214b"></script>
 </html>

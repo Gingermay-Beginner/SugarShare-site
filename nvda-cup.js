@@ -9,6 +9,17 @@
   const surface = document.querySelector('#surface');
   const lines = svg.querySelectorAll('g[stroke-dasharray] path');
   const anchors = svg.querySelectorAll('g[fill="#333"] circle');
+  let height=166;
+  const guides=ingredients.map(([,share],i)=>{
+    const thickness=(share??100/ingredients.length)*1.056;
+    const y=height-thickness/2;
+    height-=thickness;
+    return [94-(y-60)*.09,y,188-(i+.5)*180/ingredients.length];
+  }).reverse();
+  for(let i=guides.length;i<lines.length;i++){
+    lines[i].remove();
+    anchors[i].remove();
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = value => Math.max(-1, Math.min(1, value));
   let target=0, tilt=0, water=0, speed=0, frame=0, last=0;
@@ -34,7 +45,12 @@
     rimEdge.setAttribute('d',lip);
     opening.setAttribute('ry',41*ratio);
     surface.style.display=depth>0?'':'none';
-    glass.setAttribute('d',`M17 44H103L92 157Q92 162 90 162 ${arc(30,false)} 30 162Q28 162 28 157Z`);
+    // Match the tangents at both corners as the base tilts towards the viewer.
+    const bend=depth*.55;
+    glass.setAttribute('d',`M17 44H103L92.88 148
+      C92.1 156 86.5 ${162-bend*.65} 78 162
+      C69.5 ${162+bend*.65} 50.5 ${162+bend*.65} 42 162
+      C33.5 ${162-bend*.65} 27.9 156 27.12 148Z`);
     const transform=new DOMMatrix().translate(60,108).rotate(angle).scale(scale).translate(-60,-108);
     cup.setAttribute('transform',transform.toString());
     pearls.setAttribute('transform','translate('+water*4+' '+(-2+depth*.25)+')');
@@ -43,19 +59,19 @@
     surface.setAttribute('transform',shear);
     let level=164;
     for(const [index, layer] of layers.entries()){
-      level-=ingredients[index][1]*1.056;
+      level-=(ingredients[index][1]??100/layers.length)*1.056;
       const y=level+2;
       const radius=43-(y-44)*11/113;
       const left=60-radius, right=60+radius;
       const edge=`M${left} ${y} ${arc(radius,true)} ${right} ${y}`;
       layer.setAttribute('transform',shear);
       layer.setAttribute('d',edge+` H110 V180 H10 V${y}Z`);
-      if(index===2) surface.setAttribute('d',edge+` ${arc(radius,true)} ${left} ${y}Z`);
+      if(index===layers.length-1) surface.setAttribute('d',edge+` ${arc(radius,true)} ${left} ${y}Z`);
     }
 
-    const guides=[[94,62,38],[94,68,98],[90,119,158]];
+
     guides.forEach(([x,y,end],index)=>{
-      const guideY=y+(index===1?22*ratio:0)-slope*(x-60)/43;
+      const guideY=y+(index?22*ratio:0)-slope*(x-60)/43;
       const {x:left,y:top}=transform.transformPoint({x,y:guideY});
       anchors[index].setAttribute('cx',left);
       anchors[index].setAttribute('cy',top);

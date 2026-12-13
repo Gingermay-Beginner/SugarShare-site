@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js"></script><link rel="stylesheet" href="../home.css"><script src="../brews.js"></script><script src="../home.js"></script></head><body>
+<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js"></script><link rel="stylesheet" href="../home.css?v=20261214b"><script src="../brews.js?v=20261214b"></script><script src="../home.js?v=20261214b"></script></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3987,7 +3987,7 @@ function cupSVG(id,w,opt){
   else if(st.b)fill=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(bot-liqTop).toFixed(1)}" fill="${LAYER_C[0]}"/>`;
   // 糖分：杯面上的糖霜，糖越多越厚
   if(st.s&&sg.b>0)fill+=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(sg.b*2.2).toFixed(1)}" fill="#fff" opacity=".85"/>`;
-  const growth=cupGrowth(k), np=st.c?growth.count:0;let pearls="";
+  const growth=cupGrowth(k), np=growth.count;let pearls="";
   const pearlRadius=Math.min(4.6,bw/10.8);
   const diameter=2*pearlRadius, span=bw-2*(pearlRadius+2);
   const oldGap=Math.max(0.8,(bw-2*(pearlRadius+3))/4-diameter);
@@ -4212,7 +4212,7 @@ function searchRow(it){
   const logo=`<div class="logo" style="background:${logoColor(it.id||it.name)}">${esc(it.name[0])}</div>`;
   const meta=`<span class="sr-m"><b>${esc(it.name)}</b> <span class="tag">${esc(it.mkt||"")}</span><small>${esc(it.does)}</small></span>`;
   const brewId=it.id || (it.mkt.endsWith("· NFLX")?"nflx":it.mkt.endsWith("· V")?"visa":null);
-  if(brewLink(brewId))return `<a class="sr" href="${brewLink(brewId)}">${logo}${meta} ›</a>`;
+  if(brewLink(brewId,CARDS[brewId]?cupGrowth(CARDS[brewId]).count:0))return `<a class="sr" href="${brewLink(brewId,CARDS[brewId]?cupGrowth(CARDS[brewId]).count:0)}">${logo}${meta} ›</a>`;
   if(it.id&&CARDS[it.id]){const sc=stepCount(it.id);
     return `<a class="sr" href="#c-${it.id}">${logo}${meta}<span class="sr-r">${sealed(it.id)?"Sealed ›":sc?`Step ${sc} of 6 ›`:"Make this cup ›"}</span></a>`}
   if(it.mkt==="Not listed")return `<div class="sr">${logo}${meta}<span class="sr-r mute">Not listed yet</span></div>`;
@@ -4237,21 +4237,20 @@ let learnMkt="us";try{learnMkt=localStorage.getItem("sugarshare-lm")||"us"}catch
 function mktOf(id){const m=CARDS[id].mkt||"";return m.indexOf("US")===0?"us":m.indexOf("China A")===0?"a":"hk"}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lm]");if(!b)return;learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}renderLearnList()});
 $("#cards").addEventListener("click",event=>{
-  const card=event.target.closest('a.lc[href*="nvda-b.html"]');
+  const card=event.target.closest('a.lc[href*="nvda-b.html"],a.lc[href*="brew.html"]');
   if(!card || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const {left,top,width,height}=card.getBoundingClientRect();
   try{
-    sessionStorage.setItem("nvda-origin",JSON.stringify({left,top,width,height,url:location.href,time:Date.now()}));
+    sessionStorage.setItem("brew-origin",JSON.stringify({left,top,width,height,url:location.href,time:Date.now()}));
   }catch{}
 });
 function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
-  $("#learnHead").innerHTML=`<h1>Read companies like you pick boba</h1>${searchBoxHTML()}`;
-  $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="Market"><button data-lm="us" aria-pressed="${learnMkt==="us"}">US</button><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">Hong Kong</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">China A</button></div><div class="list-grid">${CARD_ORDER.filter(id=>mktOf(id)===learnMkt).map(id=>{const k=CARDS[id];const sc=stepCount(id);
-    return `<a class="lc" href="${brewLink(id)||"#c-"+id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt.includes("·")||!TICK[id]?k.mkt:k.mkt+" · "+TICK[id]}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
+  $("#learnHead").innerHTML=`<div class="learn-title"><button id="toggleSearch" aria-controls="companySearch" aria-expanded="${!!searchQ}" aria-label="Search companies">${SEARCH_IC}</button><h1>Read companies like you pick boba</h1></div><div id="companySearch"${searchQ?"":" hidden"}>${searchBoxHTML()}</div>`;
+  $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="Market"><button data-lm="us" aria-pressed="${learnMkt==="us"}">US</button><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">Hong Kong</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">China A</button></div><div class="list-grid">${homeCardOrder(CARD_ORDER.filter(id=>mktOf(id)===learnMkt),learnMkt).map(id=>{const k=CARDS[id];if(!k)return brewOnlyCard(id);const sc=stepCount(id);
+    return `<a class="lc" href="${brewLink(id,cupGrowth(k).count)||"#c-"+id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt.includes("·")||!TICK[id]?k.mkt:k.mkt+" · "+TICK[id]}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
       ${homeTags(id)}
       ${sealed(id)||sc?`<span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Got it":`Step ${sc} of 6`}</span>`:""}</a>`}).join("")}</div>`;
-  if(learnMkt==="us")document.querySelector("#cards .list-grid").insertAdjacentHTML("beforeend",extraBrews());
   renderSearchOut();
 }
 function quizHTML(id){
@@ -4500,9 +4499,23 @@ $("#cards").addEventListener("click",e=>{
 });
 function renderCards(){renderLearn()}
 
+function toggleHomeSearch(open){
+  const panel=$("#companySearch");
+  if(!panel)return;
+  panel.hidden=!open;
+  $("#toggleSearch").setAttribute("aria-expanded",String(open));
+  if(open) $("#coSearch").focus();
+  else {
+    searchQ="";
+    $("#coSearch").value="";
+    renderSearchOut();
+    $("#toggleSearch").focus();
+  }
+}
 $("#learnHead").addEventListener("input",e=>{if(e.target.id==="coSearch"){searchQ=e.target.value;renderSearchOut()}});
-$("#learnHead").addEventListener("keydown",e=>{if(e.target.id==="coSearch"&&e.key==="Enter"){const a=document.querySelector("#searchOut a.sr");if(a){e.preventDefault();location.hash=a.getAttribute("href")}}});
+$("#learnHead").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();toggleHomeSearch(false);return}if(e.target.id==="coSearch"&&e.key==="Enter"){const a=document.querySelector("#searchOut a.sr");if(a){e.preventDefault();a.click()}}});
 $("#learnHead").addEventListener("click",e=>{
+  if(e.target.closest("#toggleSearch")){toggleHomeSearch($("#companySearch").hidden);return}
   const t=e.target.closest("[data-try]");if(t){searchQ=t.dataset.try;const i=$("#coSearch");i.value=searchQ;renderSearchOut();i.focus();return}
   if(e.target.closest("#coClear")){searchQ="";const i=$("#coSearch");i.value="";renderSearchOut();i.focus();return}
   const w=e.target.closest("[data-want]");if(w){const on=toggleWant(w.dataset.want);renderSearchOut();toast(on?"Saved. You want this cup.":"Removed from cups you want")}
@@ -4573,7 +4586,7 @@ function show(h){
   }
   if(v==="compare-results"&&compareSelection.size<2)v="compare";
   if(!VIEWS.includes(v))v="learn";
-  $(".topbar").hidden=v!=="learn"||!!learnDetail;
+  $(".topbar").hidden=v!=="compare" && (v!=="learn"||!!learnDetail);
   $("nav.bottom").hidden=v==="compare-results";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===(v==="compare-results"?"compare":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -4582,7 +4595,7 @@ function show(h){
   $("#titleBar").hidden=!learnDetail;
   scrollTo(0,0);
 }
-document.addEventListener("click",e=>{if(e.target.closest("[data-focus-search]"))setTimeout(()=>{const i=$("#coSearch");if(i)i.focus()},60)});
+document.addEventListener("click",e=>{if(e.target.closest("[data-focus-search]"))setTimeout(()=>{toggleHomeSearch(true)},60)});
 function go(v,id){const h=id?"c-"+id:v;if(location.hash!=="#"+h)location.hash=h;else show(h)}
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 document.addEventListener("click",e=>{

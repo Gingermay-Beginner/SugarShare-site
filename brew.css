@@ -109,3 +109,8 @@ nav[hidden]{display:none}
 #taste h2{font-size:30px}
 #taste .tag{padding:3px 6px}
 section{backface-visibility:hidden}
+
+/* Keep the header visible when opening a card via a fragment. */
+.nv > section{scroll-margin-top:10rem}
+main.nv>header{display:grid;grid-template-columns:1fr auto 1fr}main.nv>header #home{justify-self:start}
+.nv .key .line b{white-space:normal;overflow-wrap:anywhere}.nv .key strong{white-space:nowrap}
