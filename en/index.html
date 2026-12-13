@@ -4222,7 +4222,7 @@ function renderLearnList(){
   $("#learnHead").innerHTML=`<h1>Read companies like you pick boba</h1>${searchBoxHTML()}`;
   $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="Market"><button data-lm="us" aria-pressed="${learnMkt==="us"}">US</button><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">Hong Kong</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">China A</button></div><div class="list-grid">${CARD_ORDER.filter(id=>mktOf(id)===learnMkt).map(id=>{const k=CARDS[id];const sc=stepCount(id);
     return `<a class="lc" href="#c-${id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
-      <span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Sealed. Got it":sc?`Step ${sc} of 6`:"Not started"}</span></a>`}).join("")}</div>`;
+      ${sealed(id)||sc?`<span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Got it":`Step ${sc} of 6`}</span>`:""}</a>`}).join("")}</div>`;
   renderSearchOut();
 }
 function quizHTML(id){
