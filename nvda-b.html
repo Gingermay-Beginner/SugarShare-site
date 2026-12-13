@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-en="NVIDIA · AI Power Brew | SugarShare">英伟达 · 高能算力杯 | SugarShare B</title>
+<link rel="stylesheet" href="./nvda.css">
+<style>
+:root{
+  --bg:#f5f6f5; --surface:#fff; --surface-2:#e8eae8; --ink:#191a19; --ink-2:#505350; --line:#dedfdf;
+  --accent:#252625; --accent-soft:#f0f2ef;
+  --c1:#D99AA0; --c2:#DCC59C; --c3:#A7B08C; --c4:#B5C0C9; --c5:#BDB4D0; --milk:#FBF8F2;
+  --ok-soft:#F1E7D6; --up:#C97770; --down:#7F9C8C; --down-ink:#4F6B5E;
+  --glass:rgba(255,253,249,.65); --glass-line:#DCD2C4;
+  --shadow:0 4px 18px rgba(74,66,59,.07);
+  --f-display:"Noto Serif SC","Songti SC","STSong",serif;
+  --f-body:"PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --f-num:"Manrope","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f-body)}
+main{max-width:520px;margin:auto;padding:0 16px 40px}
+header,nav,.line,.mix,.bill,.legend,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:14px 0;font-weight:700}
+a{color:var(--accent);text-underline-offset:4px}
+header a,small,footer{font-size:13px;color:var(--ink-2);font-weight:400}
+nav{position:sticky;top:0;background:var(--bg);padding:6px 0 12px;z-index:3;gap:5px}
+nav a,.nv .next,button{flex:1;text-decoration:none;text-align:center;border:1px solid var(--line);border-radius:14px;padding:11px 2px;line-height:1.5;font-family:inherit;font-size:14px;font-weight:600;color:inherit;background:var(--surface);cursor:pointer}
+.nv .next,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.nv .next{border-radius:40px;padding:14px;display:block;margin:14px 0}
+article,.nv details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;padding:18px;margin-top:0}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:23px;line-height:1.35}
+h2{font-size:19px}h3{font-size:16px;margin:15px 0 4px}
+p:last-child{margin-bottom:0}
+.tag,summary:before{background:var(--accent-soft);color:var(--accent);font-size:12px;padding:4px 9px;border-radius:2px;border:1px solid #555;background:transparent;white-space:nowrap}
+summary:before{content:'Pro 预览';margin-right:6px;background:var(--accent-soft);color:var(--accent)}
+summary{cursor:pointer;font-weight:650;font-size:14px}
+details[open] summary{margin-bottom:16px}
+.nv nav a{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;color:var(--ink-2);font-weight:400}
+.nv nav a[aria-current]{border-color:var(--ink);color:var(--ink);font-weight:650}
+#taste article{background:#f8fbf5;border:0;padding:24px 18px 0}
+#taste h2{margin:0 0 12px;font-size:27px;font-weight:550}
+#taste aside{background:white;border:0;border-radius:0 0 10px 10px;margin:0 -18px;padding:22px 18px;line-height:1.85;color:#383938}
+.mix{gap:0;margin:24px 0 20px;container-type:inline-size}
+.mix svg{width:54%;flex:none}
+.ingredients{flex:1;display:grid;grid-template-rows:repeat(3,1fr);align-self:stretch}
+.ingredients div{display:flex;flex-direction:column;justify-content:center;padding-left:6px}
+.ingredients small{font-size:clamp(11px,3.2cqw,14px);line-height:1.45;color:#606460}
+.ingredients b{font-size:clamp(14px,4.5cqw,20px);font-weight:500;line-height:1.45;margin-top:3px}
+.line{gap:4px;font-variant-numeric:tabular-nums}
+i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+aside{background:var(--bg);padding:12px 14px;border-radius:14px;margin-top:12px}
+.bill{margin:16px 0;padding:16px 0;border-block:1px dashed #aaa}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);width:47%;gap:3px}
+.dots i{width:100%;height:auto;aspect-ratio:1;margin:0}
+.key{flex:1;min-width:0;padding:14px 7px 18px;background:var(--surface);font-size:clamp(12px,3.45vw,15px);font-variant-numeric:tabular-nums;box-shadow:0 3px 8px #00000014;position:relative}
+.key:after{content:"";position:absolute;inset:auto 0 -5px;height:6px;background:linear-gradient(135deg,var(--surface) 50%,transparent 51%) 0 0/10px 100%,linear-gradient(225deg,var(--surface) 50%,transparent 51%) 0 0/10px 100%}
+.key .line{padding:5px 0;white-space:nowrap;gap:2px}
+.key .line:first-child{border-bottom:1px dashed #999;margin-bottom:5px}
+.key .line:last-child{border-top:1px dashed #999;margin-top:5px;padding-top:8px;color:var(--accent)}
+.key .line b{font-weight:500}
+.key .line:last-child b{font-weight:750}
+.key i{width:8px;height:8px;margin-right:3px}
+.key strong{font-family:var(--f-num)}
+.bill{padding-inline:6px}
+@media(max-width:360px){.bill{gap:5px}.dots{width:43%}.key{padding-inline:4px}}
+.risk{border-top:1px solid #ddd;padding:12px 0 0;margin-top:12px}
+.risk b:before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--up);margin-right:8px}
+.risk.amber b:before{background:#d0a34c}
+.risk p{margin-top:5px}
+.ruler{position:relative;margin:46px 4px 42px;height:12px;background:var(--surface-2);border-radius:8px}
+.range{position:absolute;background:var(--c5);height:100%;border-radius:8px}
+.range span{position:absolute;bottom:18px;width:100%;text-align:center;font-size:13px;color:var(--ink-2)}
+.range b{position:absolute;top:15px;font-size:12px;font-weight:500}
+.range b:last-child{right:0}
+.pin{position:absolute;top:-3px;transform:translateX(-50%);width:18px;height:18px;background:var(--accent);border:2px solid var(--surface);border-radius:50%}
+.pin strong{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px}
+.market{background:var(--c2);width:14px;height:14px;top:-1px}
+.market strong{top:21px;bottom:auto;font-size:13px}
+.history-row{display:grid;grid-template-columns:44px 1fr 56px;gap:8px;align-items:center;margin:9px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.history-row div{height:10px;background:var(--c5);border-radius:8px}
+.history-row b{text-align:right}
+#price .actions button{font-size:13px}
+#price .actions button[aria-pressed=true]{color:var(--surface);background:var(--ink)}
+.actions{gap:5px}
+output{display:block;padding:12px 0;font-size:19px;font-weight:700}
+svg{width:100%;display:block}
+table{width:100%;font-size:14px;border-collapse:collapse}
+td,th{padding:8px 3px;border-bottom:1px solid var(--line);text-align:left}
+footer{text-align:center}
+@media(max-width:375px){main{padding-inline:10px}article,.nv details{padding:13px}.key{font-size:13px}}
+html:lang(zh) .tag[lang="en"]{display:none}
+html:lang(en) summary:before{content:"Pro"}
+html:lang(en) .ingredients small{font-size:12px;line-height:1.25}
+html:lang(en) .ingredients b{font-size:15px;line-height:1.2;margin:2px 0}
+html:lang(en) .ingredients div{padding-block:4px}
+html:lang(en) .key{font-size:12px}
+html:lang(en) .key .line{white-space:normal}
+html:lang(en) .range span,html:lang(en) .range b{font-size:11px}
+html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
+</style>
+<main class="nv">
+<header><span data-en="NVIDIA · NVDA">英伟达 · NVDA</span><a href="./index.html#c-nvda" data-en="Compare A">对照 A 版</a><a id="language" href="?lang=en">English</a></header>
+<nav><a href="#taste" data-en="Recipe">识味</a><a href="#check" data-en="Profit &amp; risks">查账与避坑</a><a href="#price" data-en="Valuation">甜度与复查</a></nav>
+<section id="taste">
+<article>
+<h2 data-en="Powering AI">算力引擎</h2>
+<p><span class="tag" data-en="High-energy brew">高能算力杯 · 波动剧烈</span> <span class="tag" lang="en">High volatility</span></p>
+<div class="mix">
+<svg viewBox="8 8 150 180" role="img" aria-label="英伟达分层奶茶杯">
+<defs><clipPath id="cup"><path d="M17 44L28 159Q28 164 33 164H87Q92 164 92 159L103 44Z"/></clipPath></defs>
+<g clip-path="url(#cup)" id="layers"></g>
+<g fill="#A295B9"><circle cx="39" cy="157" r="4.6"/><circle cx="50" cy="153" r="4.6"/><circle cx="60" cy="157" r="4.6"/><circle cx="71" cy="154" r="4.6"/><circle cx="82" cy="156" r="4.6"/></g>
+<path d="M17 44L28 159Q28 164 33 164H87Q92 164 92 159L103 44Z M14 44H106" fill="none" stroke="var(--ink-2)" stroke-width="1.5" stroke-linecap="round"/>
+<g stroke="#454845" stroke-width=".75" stroke-dasharray="1.3 1.9" fill="none">
+<path d="M98 60H113L140 38H157"/>
+<path d="M98 66H113L140 98H157"/>
+<path d="M92 119H110L140 158H157"/>
+</g>
+<g fill="#333"><circle cx="98" cy="60" r="1.3"/><circle cx="98" cy="66" r="1.3"/><circle cx="92" cy="119" r="1.3"/></g>
+</svg>
+<div class="ingredients"></div>
+</div>
+<aside style="font-weight:400" data-en="NVIDIA supplies AI data centers with chips, networking gear and software. Growth can be explosive, but ">为 AI 数据中心提供核心算力芯片与软件生态的“军火商”。爆发力极强，但<strong data-en="sentiment and share prices can swing sharply">情绪和股价波动也很猛</strong><span data-en=". Consider how much volatility you can handle before investing.">，小白进场前必须先看清波动风险。</span></aside>
+</article>
+<a class="next" href="#check" data-en="Where does each $100 go? →">卖了 100 元，能留下多少？ →</a>
+</section>
+<section id="check" hidden>
+<article style="border-style:dashed">
+<h1 data-en="$56 profit on $100 in sales">卖 100 元，净赚 56 元</h1>
+<div class="bill"><div class="dots" aria-hidden="true"></div><div class="key"></div></div>
+<small data-en="Each dot represents $1 in this example.">每个点代表 1 元，按示例分配。</small>
+</article>
+<details><summary data-en="Margins &amp; cloud spending">毛利率曲线与四大客户开支</summary>
+<b data-en="How much of each $100 is left after product costs?">每卖 100 美元，扣完产品成本还剩多少？</b>
+<svg viewBox="0 0 300 113" role="img" aria-label="英伟达2025财年第一至第四季度美国会计准则毛利率依次为78.4%、75.1%、74.6%、73.0%">
+<path d="M26 24L109 57L191 62L274 78V88H26Z" fill="#f7e4cc"/>
+<path d="M26 24L109 57L191 62L274 78" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<g fill="var(--ink)"><circle cx="26" cy="24" r="4"/><circle cx="109" cy="57" r="4"/><circle cx="191" cy="62" r="4"/><circle cx="274" cy="78" r="4"/></g>
+<g text-anchor="middle" font-size="12" fill="var(--ink)"><text x="26" y="15">78.4%</text><text x="109" y="47">75.1%</text><text x="191" y="52">74.6%</text><text x="274" y="68">73.0%</text><text x="26" y="105">Q1</text><text x="109" y="105">Q2</text><text x="191" y="105">Q3</text><text x="274" y="105">Q4</text></g></svg>
+<small data-en="FY2025 · GAAP gross margin · ">2025 财年 · GAAP 毛利率 · <a href="https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2025/" data-en="NVIDIA results">英伟达财报</a></small>
+<p data-en="Gross profit fell by $5.40 per $100 of sales from Q1 to Q4. Check production costs for new chips and the mix of products sold.">从第一季到第四季，每 100 美元收入留下的毛利少了 5.4 美元。要结合新品量产成本和销售组合一起看。</p>
+<h3 data-en="Four big buyers to watch next quarter">四大云厂商 · 下季开支追踪清单</h3>
+<table><tr><th data-en="Company">公司</th><th data-en="What to look for">读财报时找什么</th></tr>
+<tr><td data-en="Microsoft">微软</td><td data-en="How much goes to servers versus buildings?">服务器采购和机房建设各占多少？</td></tr>
+<tr><td data-en="Google">谷歌</td><td data-en="How much new capacity uses its own TPUs?">新增算力里，自研 TPU 用了多少？</td></tr>
+<tr><td data-en="Amazon">亚马逊</td><td data-en="When will new AWS capacity go live?">AWS 新增容量何时投入使用？</td></tr>
+<tr><td>Meta</td><td data-en="Did Meta raise its full-year spending plans?">全年资本开支指引有没有上调？</td></tr></table>
+<small data-en="Capital spending also covers land, construction and power. Only part goes toward chips.">资本开支还包括土地、建筑和供电，只有一部分会变成芯片订单。</small>
+</details>
+<article>
+<h2 data-en="Risk check">体检红黄灯</h2>
+<small data-en="Red means check first. Amber means keep watching.">红灯优先查，黄灯持续观察</small>
+<div class="risk"><b data-en="A handful of big buyers">大客户高度集中</b><p data-en="If several cloud providers postpone expansion, chip orders could slip too.">少数客户能影响一大块生意。如果几家云厂商同时推迟扩建，芯片订单也可能往后挪。</p></div>
+<div class="risk"><b data-en="High expectations">市场预期打得满</b><p data-en="Imagine investors expect profits to double and they grow 40%. Earnings are up, but disappointed investors could still push the price down.">假设大家等着利润翻倍，结果只涨了四成。公司依然多赚了钱，失望的投资者却可能压低股价。</p></div>
+<div class="risk amber"><b data-en="New chips and new rivals">技术换代与自研替代</b><p data-en="Production issues can delay deliveries. Customers may also move more work to their own chips.">新芯片量产不顺，可能拖慢交货。客户自己造的芯片越来越好用，也可能分走订单。</p></div>
+</article>
+<details><summary data-en="Who could win orders?">谁在分走英伟达的订单？</summary>
+<h3 data-en="Google TPU and Amazon Trainium">谷歌 TPU 和亚马逊 Trainium</h3><p data-en="Watch whether customers outside Google and Amazon start using these chips for large training runs.">看自研芯片能否从内部使用，扩展到更多外部客户的大规模训练任务。</p>
+<h3 data-en="AMD and NVIDIA launches">AMD 与英伟达的新品交付</h3><p data-en="Compare launch dates with when customers can actually rent the chips. That gap can span several quarters. Then look for repeat orders.">对照云厂商宣布上线和真正开放租用的时间，再看客户是否追加采购。发布新品和大规模交付之间，可能隔着好几个季度。</p></details>
+<a class="next" href="#price" data-en="How sweet is the price? →">看完风险，再看价格甜度 →</a>
+</section>
+<section id="price" hidden>
+<article>
+<div class="line"><h2 data-en="Valuation">价格甜度</h2><span class="tag" data-en="Low vs. history">自身历史偏低</span></div>
+<h1 data-en="About 14 years of earnings">英伟达约 14 年</h1>
+<p data-en="Based on trailing earnings, NVIDIA trades about nine years below the S&amp;P 500 and below its last five fiscal year-end readings.">按过去一年的利润算，比美股大盘少约 9 年，也低于自己过去五个财年末的水平。</p>
+<div class="ruler" aria-label="英伟达约14年，标普500约23年，英伟达近五个财年末约38至115年">
+<div class="range"><span data-en="Last 5 fiscal year-ends">近五个财年末</span><b data-en="38 yrs">38 年</b><b data-en="115 yrs">115 年</b></div>
+<div class="pin"><strong data-en="Now 14">当前 14</strong></div>
+<div class="pin market"><strong data-en="S&amp;P 500  23">大盘 23</strong></div>
+</div>
+<small data-en="Dec 11, 2026 · Approximate trailing P/E ratios expressed as years of flat earnings. Actual payback can vary.">2026 年 12 月 11 日 · 美股大盘取标普 500 约数。年数按滚动市盈率换算，假设利润不变，实际回本时间会有差异。</small>
+<aside data-en="Can profits hold up? Peak earnings can make shares look deceptively cheap.">倍数低，也要看利润能不能守住。如果现在正好是利润高峰，这杯就容易显得便宜。</aside>
+</article>
+<details><summary data-en="History &amp; growth scenarios">近五年估值与增长情景</summary>
+<h3 data-en="Five years of valuation">过去五年，价格甜度怎么变？</h3>
+<div id="history-bars"></div>
+<small data-en="One reading per fiscal year-end. Values can move outside this range during the year. ">每个财年末取一个样本，单位为年。区间只覆盖这五个时点，年内高低点可能超出两端。<a href="https://stockanalysis.com/stocks/nvda/financials/ratios/" data-en="Historical P/E ratios">查看历年市盈率</a></small>
+<h3 data-en="What if growth falls short?">如果增长没跟上预期呢？</h3>
+<p data-en="Hold the share price steady. Suppose investors expect earnings per share to grow 50% next year. Change growth to see how many years of earnings the same price buys.">假设股价不变，原本期待明年每股利润增长 50%。切换实际增速，看看同一买价对应多少年的利润。</p>
+<div class="actions"><button data-growth="50" data-en="Fast +50%">高增 +50%</button><button data-growth="10" data-en="Slow +10%">放缓 +10%</button><button data-growth="0" data-en="Flat 0%">持平 0%</button></div>
+<output aria-live="polite"></output>
+<p id="gap"></p>
+<small data-en="Illustration only. Divide 14 by next year’s earnings per share relative to this year’s. The scenarios show how attractive the price looks against expectations.">教学推演 · 用约 14 倍除以明年每股利润相对今年的倍数。增速为假设值，甜度表示相对原预期的价格吸引力。</small>
+</details>
+<article><h2 data-en="Two checks for next quarter">下次财报，复查两件事</h2>
+<h3 data-en="Are big buyers spending more?">金主们还愿意加码吗？</h3>
+<p data-en="Compare spending plans with last quarter’s. If several cloud companies cut budgets, check whether NVIDIA’s data center growth slows too.">对照四家云厂商上次和这次的资本开支计划。如果多家同时下调，接着看英伟达的数据中心收入增速有没有放慢。</p>
+<h3 data-en="Are chips shipping on time at healthy margins?">新品交得出，毛利守得住吗？</h3>
+<p data-en="Compare shipments with last quarter’s promises. On-time deliveries and steady margins suggest costs are under control. Investigate delays paired with falling margins.">把实际出货进度和上季承诺对照。如果新品按时放量、毛利率也稳住，说明成本压力可控。若交货推迟、毛利率连降，就要查原因。</p></article>
+<details><summary data-en="Sample alert">异动提醒示例</summary><b data-en="Gross margin missed guidance">毛利率低于上季指引</b><p data-en="Suppose management forecast 74–75% and reported 73%. That’s one percentage point below the low end. Look for management’s explanation of launch costs and pricing.">假设上季预计毛利率为 74%–75%，本季实际为 73%，比预期下限低 1 个百分点。下一步看管理层如何解释新品成本和售价变化。</p><small data-en="Sample notification only.">模拟消息，仅供预览。</small></details>
+<a class="next" href="#taste" data-en="Back to the recipe ↑">回看这杯的配方 ↑</a>
+</section>
+<footer data-en="SugarShare · Preview B · For learning only">SugarShare · B 版预览 · 仅供学习</footer>
+</main>
+<script>
+const english=new URLSearchParams(location.search).get('lang')==='en';
+const language=document.querySelector('#language');
+if(english){
+  document.documentElement.lang='en';
+  document.querySelectorAll('[data-en]').forEach(node=>node.firstChild.textContent=node.dataset.en);
+  language.textContent='中文';
+  document.querySelector('header a').href='./en/index.html#c-nvda';
+  document.querySelector('.mix svg').setAttribute('aria-label','NVIDIA revenue mix');
+  document.querySelector('#check svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
+  document.querySelector('.ruler').setAttribute('aria-label','NVIDIA 14 years, S&P 500 23, historic range 38 to 115');
+}
+const ingredients = english ? [
+  ['Data center',88,'var(--c5)','Base。AI chips & networking'],
+  ['Gaming',9,'var(--c2)','Classic。Graphics cards'],
+  ['Other',3,'var(--c4)','Extras。Pro graphics & auto']
+] : [
+  ['数据中心',88,'var(--c5)','绝对浓底。AI 芯片与网络设备。'],
+  ['游戏显卡',9,'var(--c2)','传统底子。老本行，增长贡献较小。'],
+  ['专业图形、汽车等',3,'var(--c4)','前沿小料。工业仿真与智能汽车。']
+];
+const expenses = english ? [['Net profit',56,'var(--c2)'],['Products',25,'#e1ddd6'],['Ops & tax',19,'var(--c4)']] : [['净利润',56,'var(--c2)'],['产品成本',25,'#e1ddd6'],['开支与税费',19,'var(--c4)']];
+function label(name,amount,color){
+  return `<div class="line"><b><i style="background:${color}"></i>${name}</b><strong>${amount}</strong></div>`;
+}
+let level=164;
+for(const [name,share,color,description] of ingredients){
+  const height=share*1.056;
+  level-=height;
+  document.querySelector('#layers').innerHTML += `<rect y="${level}" width="120" height="${height+0.2}" fill="${color}"/>`;
+  const [flavor,detail]=description.split('。');
+  document.querySelector('.ingredients').insertAdjacentHTML('afterbegin',
+    `<div><small>${flavor} · ${share}%</small><b>${name}</b><small>${detail}</small></div>`);
+}
+function dots(count,color){
+  return `<i style="background:${color}"></i>`.repeat(count);
+}
+for(const [name,amount,color] of expenses){
+  document.querySelector('.dots').innerHTML += dots(amount,color);
+}
+const receipt=document.querySelector('.key');
+receipt.innerHTML=english ? '<div class="line"><b>Sales</b><strong>$100</strong></div>' : '<div class="line"><b>营业收入</b><strong>100元</strong></div>';
+for(const [name,amount,color] of [...expenses.slice(1),expenses[0]]){
+  receipt.innerHTML+=label(name,(name===expenses[0][0]?'':'−')+(english?'$'+amount:amount+'元'),color);
+}
+const yearEnds=[58.55,114.74,50.65,47.93,37.98];
+const position=years=>years/120*100+'%';
+const range=document.querySelector('.range');
+range.style.left=position(Math.min(...yearEnds));
+range.style.width=position(Math.max(...yearEnds)-Math.min(...yearEnds));
+document.querySelector('.pin').style.left=position(14);
+document.querySelector('.market').style.left=position(23);
+document.querySelector('#history-bars').innerHTML=yearEnds.map((years,index)=>
+  `<div class="history-row"><span>${2022+index}</span><div style="width:${position(years)}"></div><b>${years.toFixed(1)} ${english?'yrs':'年'}</b></div>`
+).join('');
+const choices=document.querySelectorAll('[data-growth]');
+function calculate(selected){
+  choices.forEach(button=>button.setAttribute('aria-pressed',button===selected));
+  const growth=Number(selected.dataset.growth);
+  const years=14/(1+growth/100);
+  const extra=years-14/1.5;
+  if(english){
+    const result=growth===50?'As expected':growth===10?'Less sweet':'Even less sweet';
+    document.querySelector('output').textContent=years.toFixed(1)+' years · '+result;
+    document.querySelector('#gap').textContent=extra===0
+      ? 'At 50% growth, the same price buys 9.3 years of earnings instead of 14.'
+      : 'That’s '+extra.toFixed(1)+' more years than the expected 9.3. The same price buys less profit.';
+    return;
+  }
+  const taste=growth===50?'甜度符合预期':growth===10?'甜度下降':'甜度进一步下降';
+  document.querySelector('output').textContent=`约 ${years.toFixed(1)} 年 · ${taste}`;
+  document.querySelector('#gap').textContent=extra===0
+    ? '利润如期增长，同样的买价从约 14 年降到约 9.3 年。'
+    : `比原先预想的 9.3 年多约 ${extra.toFixed(1)} 年。同样的买价，能换来的利润少于预期。`;
+}
+choices.forEach(button=>button.onclick=()=>calculate(button));
+calculate(choices[1]);
+function showScreen(){
+  language.href=(english?'./nvda-b.html':'?lang=en')+location.hash;
+  const screens=[...document.querySelectorAll('section')];
+  const current=screens.find(screen=>'#'+screen.id===location.hash)||screens[0];
+  screens.forEach(screen=>screen.hidden=screen!==current);
+  document.querySelectorAll('nav a').forEach(link=>{
+    if(link.hash==='#'+current.id) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showScreen);
+showScreen();
+</script>
+</html>

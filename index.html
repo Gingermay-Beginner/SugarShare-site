@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc,#v-know .kc .topic-description,#v-know .kc p,#v-know .kc span{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-</head><body>
+<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js"></script></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1593,17 +1593,17 @@ const CARDS = {
     scene:[["谁在买","微软、谷歌、Meta 等科技大公司，还有游戏玩家"],["买什么","AI 芯片、整台 AI 服务器、游戏显卡"],["在哪买","直接卖给大公司；显卡在电脑店和网店"]],
     pieTitle:"2025 财年收入约 1305 亿美元，按业务拆分",
     pie:[["数据中心（AI 芯片）",88],["游戏显卡",9],["专业图形、汽车等",3]],
-    per100:[25,19,56],
-    per100Note:"英伟达每卖 100 美元，约 25 美元是造芯片的成本（主要交给台积电代工），约 19 美元花在研发和交税上，最后约 56 美元是利润。一块卖几万美元的 AI 芯片，大半都是利润。",
-    years:["2021","2022","2023","2024","2025"],rev:[167,269,270,609,1305],prof:[43,97,44,297,729],
+    per100:[25,18,57],
+    per100Note:"2025 财年每 100 美元收入，约 25 美元是产品成本，18 美元是其余净支出，留下约 57 美元净利润。",
+    years:["2021","2022","2023","2024","2025"],rev:[167,269,270,609,1305],prof:[43,97,44,297,743],
     growNote:"2023 财年停了一下，AI 热潮来了以后，收入两年涨了快五倍。（英伟达的财年在每年 1 月底结束。）",
     risk:["客户集中","收入集中在几家科技大公司。它们一旦少买或者自己做芯片，收入会掉得很快；出口限制也会影响它在中国的生意。"],
     moat:"很多 AI 程序都是用它的 CUDA 软件写的，换成别家的芯片就要重写，很麻烦。",
     quiz:[
       ["英伟达现在最大的收入来自哪里？",["游戏显卡","数据中心的 AI 芯片","卖手机"],1,"对。将近九成来自 AI 芯片，游戏显卡反而是小头。"],
-      ["它每卖 100 美元，大约留下多少利润？",["约 5 美元","约 56 美元","约 95 美元"],1,"对。比茅台还甜，是这几杯里最甜的。"],
+      ["它每卖 100 美元，大约留下多少利润？",["约 5 美元","约 57 美元","约 95 美元"],1,"对。比茅台还甜，是这几杯里最甜的。"],
       ["别人为什么很难抢走它的生意？",["它的芯片最便宜","AI 程序大多用它的 CUDA 写，换芯片很麻烦","有政府规定"],1,"对。软件生态是它的招牌秘方。"]],
-    three:["英伟达将近九成收入来自卖给大公司的 AI 芯片，游戏显卡反而是小头。","每卖 100 美元，大约留下 56 美元利润，非常甜。","它最怕大客户少买，或者自己造芯片。"]}
+    three:["英伟达将近九成收入来自卖给大公司的 AI 芯片，游戏显卡反而是小头。","每卖 100 美元，大约留下 57 美元利润，非常甜。","它最怕大客户少买，或者自己造芯片。"]}
 };
 const CARD_ORDER=["popmart","mxbc","laopu","tencent","xiaomi","meituan","byd","mt","dfe","guomai","nvda","aapl","msft","googl","amzn","meta","tsla","ant","spcx","brkb","mo","cola","mcd","sbux","cost","nke","unh","dis"];
 
@@ -1763,6 +1763,7 @@ function stepDone(id,k){return !!(S.steps&&S.steps[id]&&S.steps[id][k])}
 function stepsHTML(id){
   const pg=STEP_PAGES[id]||{},d=[sealed(id),stepDone(id,"price"),stepDone(id,"bet")];
   const cell=(n,title,href,soon)=>`<li class="${soon?"lock":(d[n]?"done":"")}${n===companyStep?" now":""}"${soon?' aria-disabled="true"':""}>${href&&!soon?`<a href="#c-${id}${["","/price","/bet"][n]}" ${n===companyStep?'aria-current="page"':""}>`:""}<b>${title}</b>${href&&!soon?"</a>":""}</li>`;
+  if(id==="nvda") return `<ol class="steps">${cell(0,"认识这杯",true)}${cell(1,"贵不贵",true)}${cell(2,"下次看什么",true)}</ol>`;
   return `<ol class="steps" aria-label="这杯的三步">${cell(0,"看懂公司",true)}${cell(1,"看懂贵不贵",pg.price,!pg.price)}${cell(2,"这个价在赌什么",pg.bet,!pg.bet)}</ol>`;
 }
 function nextHTML(id){const pg=STEP_PAGES[id]||{};
@@ -2215,6 +2216,14 @@ $("#compareOptions").onclick=event=>{
 function renderCardDetail(id){
   const k=CARDS[id],c=ALL[id],d=secsDone(id),sg=sugarOf(k),sz=sizeOf(k);
   $("#learnHead").innerHTML="";$("#tbTitle").textContent=k.name;$("#titleBar .tb-r").innerHTML=SEARCH_IC.replace('class="s-ic"','');
+  if(id==="nvda"){
+    renderNvidia($("#cards"), {
+      english: false, step: companyStep, tabs: stepsHTML(id),
+      cup: cupSVG(id,96,{full:1}), layers: incomeLayers(k),
+      amounts: k.per100, onShelf: S.items.some(item=>item.id===id)
+    });
+    return;
+  }
   if(companyStep){
     $("#cards").innerHTML=stepsHTML(id);
     const frame=document.createElement("iframe");

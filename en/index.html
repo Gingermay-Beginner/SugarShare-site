@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-</head><body>
+<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js"></script></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3724,10 +3724,10 @@ const CARDS = {
     ],
     "per100": [
       25,
-      19,
-      56
+      18,
+      57
     ],
-    "per100Note": "Out of every $100 NVIDIA sells, about $25 is the cost of making the chips (mostly paid to TSMC, which manufactures them), about $19 goes to R&D and taxes, and about $56 is profit. Most of an AI chip that sells for tens of thousands of dollars is profit.",
+    "per100Note": "About $57 of every $100 in FY2025 sales was net income, after $25 in cost of sales and $18 in other net costs.",
     "years": [
       "2021",
       "2022",
@@ -3747,7 +3747,7 @@ const CARDS = {
       97,
       44,
       297,
-      729
+      743
     ],
     "growNote": "Growth paused in fiscal 2023. Once the AI boom arrived, revenue grew almost fivefold in two years. (NVIDIA's fiscal year ends in late January.)",
     "risk": [
@@ -3770,7 +3770,7 @@ const CARDS = {
         "For every $100 it sells, about how much profit is left?",
         [
           "About $5",
-          "About $56",
+          "About $57",
           "About $95"
         ],
         1,
@@ -3789,7 +3789,7 @@ const CARDS = {
     ],
     "three": [
       "Close to 90% of NVIDIA's revenue comes from AI chips sold to big companies. Gaming cards are now the small part.",
-      "Out of every $100 of sales, about $56 is left as profit. Very sweet.",
+      "Out of every $100 of sales, about $57 is left as profit. Very sweet.",
       "What it fears most is big customers buying less or making their own chips."
     ],
     "currency": "$"
@@ -3955,6 +3955,7 @@ function stepDone(id,k){return !!(S.steps&&S.steps[id]&&S.steps[id][k])}
 function stepsHTML(id){
   const pg=STEP_PAGES[id]||{},d=[sealed(id),stepDone(id,"price"),stepDone(id,"bet")];
   const cell=(n,title,href,soon)=>`<li class="${soon?"lock":(d[n]?"done":"")}${n===companyStep?" now":""}"${soon?' aria-disabled="true"':""}>${href&&!soon?`<a href="#c-${id}${["","/price","/bet"][n]}" ${n===companyStep?'aria-current="page"':""}>`:""}<b>${title}</b>${href&&!soon?"</a>":""}</li>`;
+  if(id==="nvda") return `<ol class="steps">${cell(0,"Meet NVIDIA",true)}${cell(1,"Valuation",true)}${cell(2,"Watchlist",true)}</ol>`;
   return `<ol class="steps" aria-label="Three steps for this cup">${cell(0,"Company",true)}${cell(1,"Valuation",pg.price,!pg.price)}${cell(2,"Price bets",pg.bet,!pg.bet)}</ol>`;
 }
 function nextHTML(id){const pg=STEP_PAGES[id]||{};
@@ -4410,6 +4411,14 @@ $("#compareOptions").onclick=event=>{
 function renderCardDetail(id){
   const k=CARDS[id],c=ALL[id],d=secsDone(id),sg=sugarOf(k),sz=sizeOf(k);
   $("#learnHead").innerHTML="";$("#tbTitle").textContent=k.name;$("#titleBar .tb-r").innerHTML=SEARCH_IC.replace('class="s-ic"','');
+  if(id==="nvda"){
+    renderNvidia($("#cards"), {
+      english: true, step: companyStep, tabs: stepsHTML(id),
+      cup: cupSVG(id,96,{full:1}), layers: incomeLayers(k),
+      amounts: k.per100, onShelf: S.items.some(item=>item.id===id)
+    });
+    return;
+  }
   if(companyStep){
     $("#cards").innerHTML=stepsHTML(id);
     const frame=document.createElement("iframe");
