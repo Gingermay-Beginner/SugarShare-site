@@ -396,6 +396,8 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
   <section id="v-compare" class="wrap" hidden>
     <h1>Compare companies</h1>
     <div class="slot-bar"><div id="compareOptions" class="company-slots" role="group" aria-label="Select up to three companies"></div><button class="btn" id="compareJump" type="button" hidden>Compare</button></div>
+    <div id="addCompanyPanel" hidden><div class="search"><input id="compareSearch" type="search" placeholder="Search company name or ticker" aria-label="Search company name or ticker" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
+      <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div></div>
     <section class="compare-map" aria-labelledby="compareMapTitle">
       <h2 id="compareMapTitle">Market cap map</h2>
       <p class="sub">Tap a company tile to select it. Tap again to remove it.</p>
@@ -4305,12 +4307,29 @@ function renderCompareResults(){
   });
   updateCompareOffset();
 }
+const compareSearch=$("#compareSearch");
+const compareMatches=$("#compareMatches");
+const addCompanyPanel=$("#addCompanyPanel");
+function renderCompareMatches(){
+  const query=compareSearch.value.trim();
+  if(compareSelection.size>=3){compareMatches.innerHTML="";return;}
+  const ids=[...new Set((query?searchCompanies(query).map(company=>company.id):CARD_ORDER))]
+    .filter(id=>ALL[id]&&!compareSelection.has(id)).slice(0,8);
+  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span><span class="sr-r">＋ Add to comparison</span></button>').join('')
+    || '<div class="sr none">No matching companies to add.</div>';
+}
+function closeCompanySearch(){addCompanyPanel.hidden=true;compareSearch.value="";}
+function chooseCompany(button){if(!button)return;closeCompanySearch();toggleCompareCompany(button.dataset.compareAdd);($("#compareOptions [data-pick]")||$("#compareJump")).focus();}
+compareSearch.oninput=renderCompareMatches;
+compareMatches.onclick=e=>chooseCompany(e.target.closest('[data-compare-add]'));
+addCompanyPanel.onkeydown=e=>{if(e.key==='Escape'){closeCompanySearch();$("#compareOptions [data-pick]").focus();}else if(e.target===compareSearch&&e.key==='Enter'&&!e.isComposing){e.preventDefault();chooseCompany(compareMatches.querySelector('button'));}};
 function renderCompare(){
+  closeCompanySearch();
   const slots=Array.from(compareSelection,id=>{
     const name=esc((CARDS[id]||ALL[id]).name);
     return '<button type="button" class="company-slot picked" data-remove="'+esc(id)+'" aria-label="Remove '+name+'"><span>'+name+'</span><small aria-hidden="true">×</small></button>';
   });
-  if(slots.length<3)slots.push('<button type="button" class="company-slot add" data-pick aria-label="Select a company from the map" title="Select a company from the map">＋</button>');
+  if(slots.length<3)slots.push('<button type="button" class="company-slot add" data-pick aria-label="Add a company" title="Add a company">＋</button>');
   while(slots.length<3)slots.push('<span class="company-slot vacant" aria-hidden="true"></span>');
   $("#compareOptions").innerHTML=slots.join('');
   $("#map").querySelectorAll('.tile').forEach(tile=>tile.setAttribute('aria-pressed',compareSelection.has(tile.dataset.id)));
@@ -4326,7 +4345,7 @@ $("#compareJump").onclick=()=>{const results=$("#compareResults");results.focus(
 $("#compareOptions").onclick=event=>{
   const button=event.target.closest('button');
   if(!button)return;
-  if(button.hasAttribute('data-pick')){const tile=$("#map .tile[aria-pressed=false]");if(tile)tile.focus();return;}
+  if(button.hasAttribute('data-pick')){if(!addCompanyPanel.hidden){closeCompanySearch();return;}addCompanyPanel.hidden=false;renderCompareMatches();compareSearch.focus();return;}
   toggleCompareCompany(button.dataset.remove);
   $("#compareOptions [data-pick]").focus();
 };
