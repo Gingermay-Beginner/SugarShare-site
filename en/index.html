@@ -2,7 +2,7 @@
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
-.compare-map{margin-top:28px}
+.compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::after{content:"✓";position:absolute;left:4px;top:3px;border-radius:50%;width:18px;height:18px;background:var(--ink);color:var(--surface);font:bold 13px/18px sans-serif}#compareResults:not(:empty){margin-top:24px}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
 </style></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -292,7 +292,9 @@ section[hidden]{display:none}
 .compare-picker{border:0;margin:14px 0;padding:0;min-width:0}
 .compare-picker legend{font-weight:700;margin-bottom:8px}
 .compare-options{display:flex;flex-wrap:wrap;gap:8px}
-.compare-options button{padding:6px 10px;border-radius:999px}.compare-matches{max-height:15rem;overflow:auto}.compare-matches:empty{display:none}.compare-matches button{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;border:0;background:transparent}.compare-matches button:hover,.compare-matches button:focus-visible{background:var(--surface2)}
+.compare-options label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:6px 10px;cursor:pointer;font-size:13px}
+.compare-options label:has(:checked){background:var(--accent-soft);border-color:var(--accent)}
+.compare-options label:has(:disabled){opacity:.55;cursor:default}
 .compare-heading{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--compare-topbar,0px));z-index:4;background:var(--bg);padding:6px 0}
 .compare-heading-scroll{overflow-x:hidden}
 .compare-scroll{overflow-x:auto;padding-bottom:6px}
@@ -395,14 +397,12 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
     <h1>Compare companies</h1>
     <fieldset class="compare-picker">
       <legend>Pick 2–3 companies</legend>
-      <div class="search"><input id="compareSearch" type="search" placeholder="Search company name or ticker" aria-label="Search company name or ticker" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
-      <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div>
       <div class="compare-options" id="compareOptions"></div>
     </fieldset>
-    <p class="sub" id="compareStatus" role="status"></p>
-    <div id="compareResults"></div>
+    <div class="compare-controls"><p class="sub" id="compareStatus" role="status"></p><button class="btn ghost" id="compareJump" type="button" hidden>View comparison</button></div>
     <section class="compare-map" aria-labelledby="compareMapTitle">
       <h2 id="compareMapTitle">Market cap map</h2>
+      <p class="sub">Tap a company tile to select it. Tap again to remove it.</p>
     <div class="seg mseg" role="group" aria-label="Map scope">
       <button id="segCn" aria-pressed="true">Chinese companies</button>
       <button id="segGl" aria-pressed="false">Global names</button>
@@ -422,7 +422,9 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
       <button class="btn ghost" id="reroll">Try another day</button>
     </div>
     <div class="tip"><b>Did you know?</b> Try a few more days. The colors keep changing, but the block sizes barely move. A single day’s ups and downs are like the weather. What a company is really like takes time to see. Blocks with a white dot can be made into a cup of milk tea, and once you seal one, its block shows “Got it”.</div>
+      <button class="btn ghost" id="compareMapJump" type="button" hidden>View comparison</button>
     </section>
+    <div id="compareResults" tabindex="-1"></div>
   </section>
 
   <!-- ============ JAR ============ -->
@@ -3865,13 +3867,13 @@ function drawMap(){
       const c=ALL[t.id];const w=t.w-gap,h=t.h-gap;
       const lv=CARDS[c.id]?(sealed(c.id)?10:(stepCount(c.id)?1:0)):-1;const pill=lv===10&&w>46&&h>34;
       const ft=fitTile(c,w,h,lv>=0);
-      html+=`<button class="tile${CARDS[c.id]&&!pill?" has-card"+(lv>0?" lv":""):""}" data-id="${c.id}" title="${esc(c.name)} ${fmtPct(c.chg)}" aria-label="${esc(c.name)}, ${fmtPct(c.chg)} today" style="left:${t.x+gap/2}px;top:${t.y+gap/2}px;width:${w}px;height:${h}px;background:${tileColor(c.chg)};border-radius:${Math.min(10,Math.min(w,h)/4)}px">`+
+      html+=`<button class="tile${CARDS[c.id]&&!pill?" has-card"+(lv>0?" lv":""):""}" data-id="${c.id}" aria-pressed="${compareSelection.has(c.id)}" title="${esc(c.name)} ${fmtPct(c.chg)}" aria-label="${esc(c.name)}, ${fmtPct(c.chg)} today" style="left:${t.x+gap/2}px;top:${t.y+gap/2}px;width:${w}px;height:${h}px;background:${tileColor(c.chg)};border-radius:${Math.min(10,Math.min(w,h)/4)}px">`+
         (ft?`<span class="n" style="font-size:${ft.s}px">${esc(ft.t)}</span>`+(ft.showP?`<span class="p" style="font-size:${ft.ps}px">${fmtPct(c.chg)}</span>`:""):"")+(pill?`<span class="sw">Got it</span>`:"")+`</button>`;
     });
   });
   el.innerHTML=html;
 }
-$("#map").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)openSheet(b.dataset.id)});
+$("#map").addEventListener("click",e=>{const b=e.target.closest(".tile");if(b)toggleCompareCompany(b.dataset.id)});
 function setRegion(r){region=r;$("#segCn").setAttribute("aria-pressed",r==="cn");$("#segGl").setAttribute("aria-pressed",r==="gl");drawMap()}
 $("#segCn").onclick=()=>setRegion("cn");$("#segGl").onclick=()=>setRegion("gl");
 const FIRST_EXAMPLE_DATE=Date.UTC(2026,10,23);
@@ -4261,19 +4263,23 @@ function compareRange(cards,key){
 }
 function compareAmount(value,currency){return fmtB(value,currency);}
 function renderCompareResults(){
-  const cards=[...compareSelection].map(id=>CARDS[id]);
-  $("#compareStatus").textContent=cards.length+" selected (up to 3).";
+  const selected=[...compareSelection];
+  const cards=selected.map(id=>CARDS[id]);
+  const available=cards.filter(Boolean);
+  $("#compareStatus").textContent=selected.length===0 ? "Search or pick 2–3 companies from the map." : selected.length+" / 3 selected";
+  $("#compareJump").hidden=$("#compareMapJump").hidden=selected.length<2;
   const results=$("#compareResults");
-  if(cards.length<2){results.innerHTML='<p class="empty compare-empty">Pick 2 companies to see them side by side.</p>';return;}
+  if(cards.length<2){results.innerHTML="";return;}
   const cell=(content,extra="")=>'<div class="compare-cell'+extra+'">'+content+'</div>';
-  const revenueRange=[0,Math.max(...cards.flatMap(revenueInCNY))];
+  const revenueRange=[0,Math.max(0,...available.flatMap(revenueInCNY))];
   const caps=[...compareSelection].map(id=>ALL[id]);
   const capValue=company=>compareInCNY(company.cap,company.region==="cn"?"¥":"$");
   const capRange=[0,Math.max(...caps.map(capValue))];
-  const mixedCurrencies=new Set(cards.map(compareCurrency)).size>1;
+  const mixedCurrencies=new Set(caps.map(company=>company.region)).size>1 || new Set(available.map(compareCurrency)).size>1;
+  const financialRow=render=>cards.map(card=>card?render(card):cell('<p class="sub">Financial data unavailable</p>')).join('');
   const chartCell=(card,key,color,title)=>{
     const currency=compareCurrency(card);
-    const peers=cards.filter(other=>compareCurrency(other)===currency);
+    const peers=available.filter(other=>compareCurrency(other)===currency);
     const last=card.years.length-1;
     const revenue=key==="rev";
     const values=revenue?revenueInCNY(card):card[key];
@@ -4283,15 +4289,15 @@ function renderCompareResults(){
   results.style.setProperty("--companies",cards.length);
   results.innerHTML='<p class="note">Market value and revenue each share one zero line and scale. Amounts are shown in their original currency. '+(mixedCurrencies?'When currencies differ, the market value and revenue cups are converted at the <a href="https://alfred.stlouisfed.org/series?seid=DEXCHUS" target="_blank" rel="noopener noreferrer">Nov 20, 2026 exchange rate ($1 = ¥6.677)</a>. Profit charts are scaled separately for each currency. ':'')+'On a narrow screen, swipe sideways.</p>'+
     '<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
-    [...compareSelection].map(id=>'<div class="compare-company"><a href="#c-'+id+'">'+esc(CARDS[id].name)+'</a><div class="sub">'+esc(CARDS[id].mkt)+'</div></div>').join('')+
+    selected.map(id=>'<div class="compare-company">'+(CARDS[id]?'<a href="#c-'+id+'">'+esc(CARDS[id].name)+'</a><div class="sub">'+esc(CARDS[id].mkt)+'</div>':esc(ALL[id].name))+'</div>').join('')+
     '</div></div></div>'+
     '<div class="compare-scroll" tabindex="0" role="region" aria-label="Company comparison charts"><div class="compare-table">'+
     '<h2>Market value</h2>'+caps.map(company=>cell('<p class="sub">Market value from the map · rough example</p><strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+miniBars([capValue(company)],[""],"var(--c2)","Market value",capRange,true)," compare-revenue")).join('')+
-    '<h2>Where the money comes from</h2>'+cards.map(card=>cell(incomeLayers(card)+'<p class="src">'+esc(card.pieTitle)+'</p>')).join('')+
-    '<h2>Profit margin</h2>'+cards.map(card=>cell('<strong class="compare-value">'+card.per100[2]+'%</strong>'+profitGrid(card,compareCurrency(card)))).join('')+
-    '<h2>Revenue</h2>'+cards.map(card=>chartCell(card,"rev","var(--c1)","Revenue")).join('')+
-    '<h2>Average yearly revenue growth</h2>'+cards.map(card=>cell('<strong class="compare-value compare-growth">'+fmtPct(sizeOf(card).g*100)+'</strong><p class="sub">'+esc(card.years[0])+'–'+esc(card.years[card.years.length-1])+' (calendar or fiscal years) · compound annual growth</p>')).join('')+
-    '<h2>Profit</h2>'+cards.map(card=>chartCell(card,"prof","var(--grape)","Profit")).join('')+'</div></div>';
+    '<h2>Where the money comes from</h2>'+financialRow(card=>cell(incomeLayers(card)+'<p class="src">'+esc(card.pieTitle)+'</p>'))+
+    '<h2>Profit margin</h2>'+financialRow(card=>cell('<strong class="compare-value">'+card.per100[2]+'%</strong>'+profitGrid(card,compareCurrency(card))))+
+    '<h2>Revenue</h2>'+financialRow(card=>chartCell(card,"rev","var(--c1)","Revenue"))+
+    '<h2>Average yearly revenue growth</h2>'+financialRow(card=>cell('<strong class="compare-value compare-growth">'+fmtPct(sizeOf(card).g*100)+'</strong><p class="sub">'+esc(card.years[0])+'–'+esc(card.years[card.years.length-1])+' (calendar or fiscal years) · compound annual growth</p>'))+
+    '<h2>Profit</h2>'+financialRow(card=>chartCell(card,"prof","var(--grape)","Profit"))+'</div></div>';
   const heading=results.querySelector(".compare-heading-scroll");
   const charts=results.querySelector(".compare-scroll");
   charts.addEventListener("scroll",()=>{heading.scrollLeft=charts.scrollLeft;},{passive:true});
@@ -4305,41 +4311,15 @@ function renderCompareResults(){
   });
   updateCompareOffset();
 }
-const compareSearch=$("#compareSearch");
-const compareMatches=$("#compareMatches");
-function renderCompareMatches(){
-  const query=compareSearch.value.trim();
-  if(!query||compareSelection.size>=3){compareMatches.innerHTML="";return;}
-  const ids=[...new Set(searchCompanies(query).map(company=>company.id))]
-    .filter(id=>CARDS[id]&&!compareSelection.has(id));
-  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc(CARDS[id].name)+'</b> <span class="tag">'+esc(CARDS[id].mkt)+'</span></span></button>').join('')
-    || '<div class="sr none">No matching companies to add.</div>';
-}
 function renderCompare(){
-  compareSearch.disabled=compareSelection.size>=3;
-  $("#compareOptions").innerHTML=[...compareSelection].map(id=>'<button type="button" class="btn ghost" aria-label="Remove '+esc(CARDS[id].name)+'" data-compare-remove="'+esc(id)+'">'+esc(CARDS[id].name)+' ×</button>').join('');
-  renderCompareMatches();
+  $("#compareOptions").innerHTML=CARD_ORDER.map(id=>'<label><input type="checkbox" value="'+id+'"'+(compareSelection.has(id)?' checked':compareSelection.size===3?' disabled':'')+'>'+esc(CARDS[id].name)+'</label>').join('');
   renderCompareResults();
 }
-compareSearch.addEventListener("input",renderCompareMatches);
-function addCompareCompany(button){
-  if(!button||compareSelection.size>=3)return;
-  compareSelection.add(button.dataset.compareAdd);
-  compareSearch.value="";
-  renderCompare();
-  if(compareSearch.disabled)$("#compareOptions button:last-child").focus();else compareSearch.focus();
-}
-compareMatches.addEventListener("click",event=>addCompareCompany(event.target.closest("[data-compare-add]")));
-compareSearch.addEventListener("keydown",event=>{
-  if(event.key!=="Enter"||event.isComposing)return;
-  addCompareCompany(compareMatches.querySelector("button"));
-});
-$("#compareOptions").addEventListener("click",event=>{
-  const button=event.target.closest("[data-compare-remove]");
-  if(!button)return;
-  compareSelection.delete(button.dataset.compareRemove);
-  renderCompare();
-  compareSearch.focus();
+$("#compareOptions").addEventListener("change",event=>{
+  const input=event.target;
+  if(input.checked)compareSelection.add(input.value);else compareSelection.delete(input.value);
+  $("#compareOptions").querySelectorAll("input").forEach(option=>{option.disabled=compareSelection.size===3&&!option.checked;});
+  renderCompareResults();
 });
 
 function renderCardDetail(id){
