@@ -138,5 +138,5 @@ if(originCard && current===front && !reduceMotion.matches){
   front.animate([
     {transform:`translate(${dx}px,${dy}px) scale(${originCard.width/rect.width},${originCard.height/rect.height})`},
     {transform:'none'}
-  ],{duration:460,easing:'cubic-bezier(.2,.75,.2,1)'});
+  ],{duration:300,easing:'cubic-bezier(.14,.85,.22,1)'});
 }

@@ -95,14 +95,18 @@
     last=now;
     if(entranceStart!==null){
       const elapsed=Math.max(0,now-entranceStart);
-      if(elapsed<460){
-        const rise=elapsed/460;
-        z=tilt=rise*rise*(3-2*rise);
+      const attack=210, settle=820;
+      if(elapsed<attack){
+        const rise=1-(1-elapsed/attack)**2;
+        z=1.32*rise;
+        tilt=1.22*rise;
       }else{
-        const progress=Math.min(1,(elapsed-460)/1750);
-        tilt=Math.cos(progress*4*Math.PI)*(1-progress)**1.6;
-        z=1-progress*progress*(3-2*progress);
-        if(progress===1) entranceStart=null;
+        const t=Math.min(1,(elapsed-attack)/settle);
+        const envelope=(1-t*t)**3;
+        const phase=t*2*Math.PI;
+        tilt=1.22*Math.cos(phase)*envelope;
+        z=1.32*(.55+.45*Math.cos(phase))*envelope;
+        if(t===1) entranceStart=null;
       }
     }else{
       z+=(targetZ-z)*(1-Math.pow(.84,dt));
