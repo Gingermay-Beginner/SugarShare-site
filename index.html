@@ -2071,7 +2071,7 @@ function renderCompareResults(){
   const selected=[...compareSelection];
   const cards=selected.map(id=>CARDS[id]);
   const available=cards.filter(Boolean);
-  $("#compareStatus").textContent=selected.length===0 ? "搜索公司或从地图选择 2–3 家。" : selected.length+" / 3 家已选";
+  $("#compareStatus").textContent=selected.length===0 ? "搜索公司或从地图选择 2–3 家。" : selected.length===1 ? "再选 1 家即可对比。" : selected.length+" / 3 家已选";
   $("#compareJump").hidden=$("#compareMapJump").hidden=selected.length<2;
   const results=$("#compareResults");
   if(cards.length<2){results.innerHTML="";return;}
@@ -2118,16 +2118,18 @@ function renderCompareResults(){
 }
 const compareSearch=$("#compareSearch");
 const compareMatches=$("#compareMatches");
+const compareSearchHint=compareSearch.placeholder;
 function renderCompareMatches(){
   const query=compareSearch.value.trim();
   if(!query||compareSelection.size>=3){compareMatches.innerHTML="";return;}
   const ids=[...new Set(searchCompanies(query).map(company=>company.id))]
     .filter(id=>ALL[id]&&!compareSelection.has(id));
-  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span></button>').join('')
+  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span><span class="sr-r">＋ 加入对比</span></button>').join('')
     || '<div class="sr none">没有可加入的匹配公司。</div>';
 }
 function renderCompare(){
   compareSearch.disabled=compareSelection.size>=3;
+  compareSearch.placeholder=compareSearch.disabled ? "已选满 3 家，移除一家即可更换。" : compareSearchHint;
   $("#compareOptions").innerHTML=[...compareSelection].map(id=>'<button type="button" class="btn ghost" aria-label="移除 '+esc((CARDS[id]||ALL[id]).name)+'" data-compare-remove="'+esc(id)+'">'+esc((CARDS[id]||ALL[id]).name)+' ×</button>').join('');
   $("#map").querySelectorAll(".tile").forEach(tile=>tile.setAttribute("aria-pressed",compareSelection.has(tile.dataset.id)));
   renderCompareMatches();
