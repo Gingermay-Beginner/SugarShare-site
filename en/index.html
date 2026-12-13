@@ -2,7 +2,7 @@
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
-.srow2{display:flex;gap:8px;align-items:center;margin:12px 0 4px}.srow2 .search{flex:1;min-width:0;margin:0}.vtog{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer}.vtog svg{width:20px;height:20px}
+.compare-map{margin-top:28px}
 </style></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -288,7 +288,6 @@ button.band.wrong{opacity:.45;text-decoration:none}
 section[hidden]{display:none}
 .sec-title{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
 
-.compare-link{display:inline-block;text-decoration:none}
 .app:has(#v-compare:not([hidden])){max-width:900px}
 .compare-picker{border:0;margin:14px 0;padding:0;min-width:0}
 .compare-picker legend{font-weight:700;margin-bottom:8px}
@@ -385,7 +384,25 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
   <section id="v-learn" class="wrap" hidden>
     <div id="learnHead"></div>
     <div class="cards" id="cards"></div>
-    <div id="learnMap" hidden>
+  </section>
+
+  <!-- ============ KNOW ============ -->
+  <section id="v-know" class="wrap" hidden>
+    <h1>Basics</h1>
+    <p class="sub">Methods that don’t go out of date. Each card explains one idea you can use on any company.</p>
+    <div class="know"><a class="kc" href="./mcap.html"><b>Market value: the price tag on the whole company</b><span>Share price times the number of shares is what the whole company costs. Why a high share price doesn’t mean a pricey company.</span></a><a class="kc" href="./pe.html"><b>P/E: years to earn it back</b><span>If you bought the whole company, how many years its yearly earnings would take to pay the price back. Which year’s earnings to use, and when the number misleads.</span></a><a class="kc" href="./discount.html"><b>Discounting: future money gets a discount</b><span>Why a company is worth many years of its profit: bring each future year’s earnings back to today and add them up.</span></a><a class="kc" href="./track.html"><b>Tracking a company: numbers you can check each quarter, three yardsticks</b><span>Break “what the price bets on” into numbers published each quarter, then compare them with the price, with the company’s own past, and by direction only.</span></a></div>
+  </section>
+
+  <section id="v-compare" class="wrap" hidden>
+    <h1>Compare companies</h1>
+    <fieldset class="compare-picker">
+      <legend>Pick 2–3 companies</legend>
+      <div class="compare-options" id="compareOptions"></div>
+    </fieldset>
+    <p class="sub" id="compareStatus" role="status"></p>
+    <div id="compareResults"></div>
+    <section class="compare-map" aria-labelledby="compareMapTitle">
+      <h2 id="compareMapTitle">Market cap map</h2>
     <div class="seg mseg" role="group" aria-label="Map scope">
       <button id="segCn" aria-pressed="true">Chinese companies</button>
       <button id="segGl" aria-pressed="false">Global names</button>
@@ -403,28 +420,9 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
     </div>
     <div class="tools">
       <button class="btn ghost" id="reroll">Try another day</button>
-      <a class="btn ghost compare-link" href="#compare">Compare companies</a>
     </div>
     <div class="tip"><b>Did you know?</b> Try a few more days. The colors keep changing, but the block sizes barely move. A single day’s ups and downs are like the weather. What a company is really like takes time to see. Blocks with a white dot can be made into a cup of milk tea, and once you seal one, its block shows “Got it”.</div>
-    </div>
-  </section>
-
-  <!-- ============ KNOW ============ -->
-  <section id="v-know" class="wrap" hidden>
-    <h1>Basics</h1>
-    <p class="sub">Methods that don’t go out of date. Each card explains one idea you can use on any company.</p>
-    <div class="know"><a class="kc" href="./mcap.html"><b>Market value: the price tag on the whole company</b><span>Share price times the number of shares is what the whole company costs. Why a high share price doesn’t mean a pricey company.</span></a><a class="kc" href="./pe.html"><b>P/E: years to earn it back</b><span>If you bought the whole company, how many years its yearly earnings would take to pay the price back. Which year’s earnings to use, and when the number misleads.</span></a><a class="kc" href="./discount.html"><b>Discounting: future money gets a discount</b><span>Why a company is worth many years of its profit: bring each future year’s earnings back to today and add them up.</span></a><a class="kc" href="./track.html"><b>Tracking a company: numbers you can check each quarter, three yardsticks</b><span>Break “what the price bets on” into numbers published each quarter, then compare them with the price, with the company’s own past, and by direction only.</span></a></div>
-  </section>
-
-  <section id="v-compare" class="wrap" hidden>
-    <a class="back" href="#learn">‹ Companies</a>
-    <h1>Compare companies</h1>
-    <fieldset class="compare-picker">
-      <legend>Pick 2–3 companies</legend>
-      <div class="compare-options" id="compareOptions"></div>
-    </fieldset>
-    <p class="sub" id="compareStatus" role="status"></p>
-    <div id="compareResults"></div>
+    </section>
   </section>
 
   <!-- ============ JAR ============ -->
@@ -455,7 +453,7 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
   <div class="tabs">
     <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 6.5 15.4 1.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="5.5" width="16" height="3.5" rx="1.75"/><path d="M6 8h12v12a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 20z"/><circle cx="10" cy="18.5" r="1.4" fill="var(--surface)"/><circle cx="14" cy="18.5" r="1.4" fill="var(--surface)"/></svg>Companies</a>
     <a href="#know" data-v="know"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Basics</a>
-    <a href="#jar" data-v="jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>Shelf</a>
+    <a href="#compare" data-v="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17v-5m6 5V5m6 12V8"/></svg>Compare</a>
   </div>
 </nav>
 
@@ -3853,7 +3851,7 @@ function fitTile(c,w,h,dot){
 function fitLabel(sec,w){for(const t of [sec,SECSHORT[sec]]){if(t&&tw(t,11)+t.length*.5+8<=w)return t}return null}
 let region="cn";
 function drawMap(){
-  const el=$("#map");const W=el.clientWidth||360;const H=Math.round(Math.min(W*1.5,640));
+  const el=$("#map");if(!el.clientWidth)return;const W=el.clientWidth||360;const H=Math.round(Math.min(W*1.5,640));
   el.style.height=H+"px";
   const set=region==="cn"?CN:GL;
   const groups=Object.entries(set).map(([sec,arr])=>({sec,v:arr.reduce((s,r)=>s+r[2],0)}));
@@ -4207,16 +4205,15 @@ function renderSearchOut(){
 }
 
 const quizStep={};
-let learnView="cards",learnMkt="hk";try{learnView=localStorage.getItem("sugarshare-lv")||"cards";learnMkt=localStorage.getItem("sugarshare-lm")||"hk"}catch(e){}
+let learnMkt="hk";try{learnMkt=localStorage.getItem("sugarshare-lm")||"hk"}catch(e){}
 function mktOf(id){const m=CARDS[id].mkt||"";return m.indexOf("US")===0?"us":m.indexOf("China A")===0?"a":"hk"}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-lv],[data-lm]");if(!b)return;if(b.dataset.lv){learnView=b.dataset.lv;try{localStorage.setItem("sugarshare-lv",learnView)}catch(_){}}else{learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}}renderLearnList()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lm]");if(!b)return;learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}renderLearnList()});
 function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
-  $("#learnHead").innerHTML=`<h1>Read companies like you pick boba</h1>${(()=>{const sb=searchBoxHTML(),i=sb.indexOf('<div id="searchOut"');return `<div class="srow2">${sb.slice(0,i)}${learnView==="map"?`<button class="vtog" data-lv="cards" aria-label="Switch to cards" title="Switch to cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></button>`:`<button class="vtog" data-lv="map" aria-label="Switch to map" title="Switch to map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></button>`}</div>${sb.slice(i)}`})()}`;
-  const map=learnView==="map";$("#learnMap").hidden=!map;if(map){$("#cards").innerHTML="";drawMap();renderSearchOut();return}
+  $("#learnHead").innerHTML=`<h1>Read companies like you pick boba</h1>${searchBoxHTML()}`;
   $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="Market"><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">Hong Kong</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">China A</button><button data-lm="us" aria-pressed="${learnMkt==="us"}">US</button></div><div class="list-grid">${CARD_ORDER.filter(id=>mktOf(id)===learnMkt).map(id=>{const k=CARDS[id];const sc=stepCount(id);
     return `<a class="lc" href="#c-${id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
-      <span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Sealed. Got it":sc?`Step ${sc} of 6`:"Not started"}</span></a>`}).join("")}</div><div class="tools" style="margin-top:16px"><a class="btn ghost compare-link" href="#compare">Compare companies</a></div>`;
+      <span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Sealed. Got it":sc?`Step ${sc} of 6`:"Not started"}</span></a>`}).join("")}</div>`;
   renderSearchOut();
 }
 function quizHTML(id){
@@ -4321,7 +4318,7 @@ $("#compareOptions").addEventListener("change",event=>{
 
 function renderCardDetail(id){
   const k=CARDS[id],c=ALL[id],d=secsDone(id),sg=sugarOf(k),sz=sizeOf(k);
-  $("#learnMap").hidden=true;$("#learnHead").innerHTML="";$("#tbTitle").textContent=k.name;$("#titleBar .tb-r").innerHTML=SEARCH_IC.replace('class="s-ic"','');
+  $("#learnHead").innerHTML="";$("#tbTitle").textContent=k.name;$("#titleBar .tb-r").innerHTML=SEARCH_IC.replace('class="s-ic"','');
   const unit=k.currency||"¥";
   $("#cards").innerHTML=`${stepsHTML(id)}<article class="card" id="card-${id}">
     <div class="card-top"><div class="logo" style="background:${logoColor(id)}">${esc(k.name[0])}</div><div><h2 style="margin:0">${esc(k.name)} <span class="tag">${k.mkt}</span></h2><div class="sub">${esc(c.sec)} · Market value ${esc(fmtCap(c))}</div></div></div>
@@ -4442,13 +4439,13 @@ $("#resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.confirm!=="1"){b
 /* ---------------- routing ---------------- */
 const VIEWS=["learn","know","compare","jar"];
 function show(h){
-  if(h==="map"||h==="learn/map"){learnView="map";h="learn"}else if(h==="learn/cards"){learnView="cards";h="learn"}
+  if(h==="map"||h==="learn/map")h="compare";else if(h==="learn/cards")h="learn";
   let v=h;learnDetail=null;
   if(h&&h.indexOf("c-")===0&&CARDS[h.slice(2)]){v="learn";learnDetail=h.slice(2)}
   if(!VIEWS.includes(v))v="learn";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
-  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===(v==="compare"?"learn":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  if(v==="learn")renderLearn();if(v==="compare")renderCompare();if(v==="jar")renderJar();
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="learn")renderLearn();if(v==="compare"){renderCompare();drawMap()}if(v==="jar")renderJar();
   document.body.classList.toggle("in-card",!!learnDetail);
   $("#titleBar").hidden=!learnDetail;
   scrollTo(0,0);
