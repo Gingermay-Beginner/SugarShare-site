@@ -155,9 +155,9 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <div class="panel"><div class="fig" id="ruler" style="min-height:140px"></div>
   <div class="grid2" style="margin-top:10px">
     <div><h3>Well above the yardstick</h3><p class="small">The market thinks its profit will keep rising, so it’s willing to pay more up front. For example, the US market (S&amp;P 500) takes about 17 years to earn it back on next year’s estimate.</p></div>
-    <div><h3>Close to or below the yardstick</h3><p class="small">The price the market pays seems to say “it won’t grow any more, and may even fall back”. Take NVIDIA: keeping today’s market value and using analysts’ forecast of next year’s profit, it takes about 9 to 10 years to earn it back, even though its profit is still growing fast. Today’s price only pays for a company that stops growing from next year. If it keeps growing after that, this price is low. The market not paying more shows people don’t really believe it will.</p></div>
+    <div><h3>Close to or below the yardstick</h3><p class="small">The price the market pays seems to say “it won’t grow any more, and may even fall back”. Take NVIDIA: keeping today’s market value and using analysts’ forecast of next year’s profit, it takes about 9 years to earn it back, roughly 2 years shorter than the middle of the yardstick (about 11 years), even though its profit is still growing fast. Today’s price is a little below that of a company that stops growing from next year, which amounts to saying profit will slip after next year. If it holds that level or keeps growing after that, this price is low. The market not paying more shows people don’t really believe it will.</p></div>
   </div>
-  <p class="small" style="margin:14px 0 0"><b>Keep in mind:</b> the yardstick uses the 8% to 10% people often use for the whole market. NVIDIA’s own required return is higher. At 12%, a company that doesn’t grow is worth only about 8.3 years of profit, so NVIDIA’s 9 to 10 years is a little above it. The safer way to say it: NVIDIA’s price today is about what you’d pay for a company that stops growing from next year.</p>
+  <p class="small" style="margin:14px 0 0"><b>Keep in mind:</b> the yardstick uses the 8% to 10% people often use for the whole market. NVIDIA’s own required return is higher. At 12%, a company that doesn’t grow is worth only about 8.3 years of profit, so NVIDIA’s roughly 9 years is a little above it. The safer way to say it: NVIDIA’s price today is about what you’d pay for a company that stops growing from next year.</p>
   <p class="tiny" style="margin:8px 0 0">Above or below the yardstick only shows what the market expects. It doesn’t mean expensive or cheap, and it isn’t advice to buy or sell.</p></div>
 </div></section>
 
@@ -179,7 +179,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <ul>
     <li>10-year US Treasury about 5.0% (Nov 10), 10-year China government bond about 1.59%: <a href="https://www.cnfin.com/yw-lb/detail/20261111/4494105_1.html">Xinhua Finance, Nov 11, 2026</a>. China about 1.61%: <a href="https://tradingeconomics.com/china/government-bond-yield/news/599819">Trading Economics, Nov 10, 2026</a></li>
     <li>NVIDIA’s required return: estimated cost of equity 10.45% (range 8.9% to 12%), <a href="https://valueinvesting.io/NVDA/valuation/wacc">valueinvesting.io</a> (page undated). Discount rate 12.67%, <a href="https://students.tippie.uiowa.edu/sites/students.tippie.uiowa.edu/files/2026-04/s26-NVIDIA-Corp.pdf">University of Iowa Henry Fund student research report, Apr 22, 2026</a>. “10% to 13%” is a rough range based on these.</li>
-    <li>S&amp;P 500 about 17.1 years to earn it back on analysts’ forecast (forward P/E 17.1): FactSet, Nov 20, 2026. NVIDIA about 9 to 10 years on analysts’ forecast: see the <a href="./nvda-payback.html">NVIDIA valuation page</a></li>
+    <li>S&amp;P 500 about 16.6 years to earn it back on analysts’ forecast (forward P/E 16.6): <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf">FactSet Earnings Insight, Dec 11, 2026</a>. NVIDIA about 9 years on analysts’ forecast (forward P/E 8.83, at the Dec 11, 2026 close): see the <a href="./nvda-payback.html">NVIDIA valuation page</a></li>
   </ul>
   <p>This page is for learning only. Not investment advice.</p>
 </div></section>
@@ -211,8 +211,8 @@ const drawRu=()=>{
   s+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-width="2"/>`;
   for(let v=0;v<=max;v+=5)s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${y-4}" y2="${y+4}" stroke="var(--ink2)"/><text x="${x(v)}" y="${y+70}" text-anchor="middle" font-size="12" fill="var(--ink2)">${v}${v===max?' yrs':''}</text>`;
   const mk=(v,lab,c,anc)=>`<circle cx="${x(v)}" cy="${y}" r="8" fill="${c}"/><text x="${x(v)}" y="${y+34}" text-anchor="${anc}" font-size="12.5" font-weight="700" fill="var(--ink)">${lab}</text>`;
-  s+=mk(9.5,'NVIDIA 9–10','var(--pearlNv)','end')+mk(17.1,'US market 17','var(--pearlSp)','middle');
-  RU.innerHTML=`<svg role="img" aria-label="Years-to-earn-back yardstick: no growth about 10 to 12.5 years; NVIDIA about 9 to 10 years; US market about 17 years">${s}</svg>`;
+  s+=mk(8.8,'NVIDIA 9','var(--pearlNv)','end')+mk(16.6,'US market 17','var(--pearlSp)','middle');
+  RU.innerHTML=`<svg role="img" aria-label="Years-to-earn-back yardstick: no growth about 10 to 12.5 years; NVIDIA about 9 years; US market about 17 years">${s}</svg>`;
 };
 new ResizeObserver(drawRu).observe(RU);
 

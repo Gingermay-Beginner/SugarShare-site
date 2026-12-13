@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="./ko-payback.html"><link rel="alternate" hreflang="en" href="./en/ko-payback.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="zh",other="./en/";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>可口可乐 · 看懂贵不贵</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+.ib{display:inline-grid;place-items:center;width:28px;height:28px;margin:-4px 0 -4px 4px;padding:0;border:0;background:none;color:var(--ink2);cursor:pointer;vertical-align:middle;border-radius:999px}.ib svg{width:17px;height:17px}.ib:focus-visible{outline:2px solid var(--accent)}.ib[aria-expanded=true]{color:var(--ink)}.iwrap{position:relative}.ipop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(360px,100%);padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(60,45,35,.14);font-size:13.5px;line-height:1.6;color:var(--ink)}.ipop ul{margin:6px 0 0;padding-left:1.2em}.ipop li{margin:4px 0}.ipop li b{font-weight:700}
+
+html{scroll-behavior:smooth}
+/* VOICE everyday learning, calm and premium (糖分 brand)
+   IDEA 吸管珍珠 = 几年回本；一次性退税和赔偿金一推一拉
+   PICTURE three cups side by side filling layer by layer; every later section has its own drawing
+   COLOUR warm paper ground, cocoa ink, caramel sugar, lake blue for Costco, mist blue for market
+   TYPE Noto Serif SC display + Noto Sans SC text, Manrope numbers
+   LAYOUT title + one-line finding, cups full width beneath; phone keeps cups in one row, smaller */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
+--sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
+--lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--pearlHy:light-dark(#8FA3BF,#9FB3CE);--glass:light-dark(#EFE9DF,#38322D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
+.cupcard{text-align:center}
+.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
+.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.cupcard .yr small{font-size:15px;font-weight:600;font-family:"PingFang SC","Noto Sans SC"}
+.cupcard .who{font-weight:700;font-size:15px}
+.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
+.straws{display:grid;gap:6px;margin-top:28px}
+.srow.sub{margin-top:-2px}
+.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
+.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
+.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:"PingFang SC","Noto Sans SC"}.sval.nv{color:var(--roseInk)}
+@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);margin-top:82px;height:calc(clamp(22px,3vw,30px)*1.2);display:flex;align-items:center;justify-content:center;line-height:1}
+.eq2 .op{margin-top:0}
+.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
+.eq span{font-size:13.5px;color:var(--ink2)}
+.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
+.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
+input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
+.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
+.coins i{aspect-ratio:1;border-radius:2px;background:var(--surface2);--c:var(--pearlNv)}
+.coins.sp i{--c:var(--pearlSp)}
+.coins i.on{background:var(--c)}
+.coins i.half{background:linear-gradient(90deg,var(--c) var(--f),var(--surface2) var(--f))}
+.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
+.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
+.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
+.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.warn:first-child{border-top:0}
+.warn svg{width:52px;height:52px}
+.scroll{overflow-x:auto}.eq2{margin-top:14px}
+.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
+.tool svg{width:96px;height:72px}
+.tag{font-size:12.5px;font-weight:500;font-family:"PingFang SC","Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
+.tag.rec{background:var(--rose);color:#3b2326}
+.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
+.phone .t{font-family:"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
+.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
+.phone .mini svg{width:100%;max-width:120px;height:auto}
+.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
+.foot{font-size:13.5px;color:var(--ink2)}
+.foot a{color:var(--accent)}
+.foot li{margin-bottom:4px;overflow-wrap:anywhere}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
+@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
+@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;margin-top:54px;height:calc(17px*1.2)}.eq2 .op{margin-top:0}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
+@media (max-width:420px){.eq b{font-size:19px;white-space:normal}}@media (max-width:360px){.eq b{font-size:16px}}
+</style>
+
+<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+<style>
+:root{--pearlGg:light-dark(#9C8FC0,#B4A8D6);--gg:light-dark(#BDB4D0,#9D93B3);--gg2:light-dark(#D7D0E4,#7F7696);--ggInk:light-dark(#655887,#CFC5EA);--inv:light-dark(#C3B6DE,#62577F)}
+.sval.gg{color:var(--ggInk)}.sval.hy{color:var(--ink2)}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center}
+.split svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.lg{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;margin:10px 0}
+.lg i{width:18px;height:18px;border-radius:4px;margin-top:4px}
+.lg b{font-family:Manrope,"Noto Sans SC";font-size:22px;font-weight:800;display:block;line-height:1.2}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.stat>div{background:var(--surface2);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-family:Manrope,"Noto Sans SC";font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--ink2)}
+.coins.gg i{--c:var(--pearlGg)}
+.snav li.off a,.snav li.off span{display:block;padding:9px 6px;font-size:14px;font-weight:700;line-height:1.35;color:light-dark(#A79B8F,#7D746B)}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}.stat{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+:root{--pearlCo:light-dark(#9C7F68,#B8997F);--co:light-dark(#B89C84,#9C8270);--co2:light-dark(#DCCBBE,#7A6656);--coInk:light-dark(#6E5442,#E3CDBB);--pearlAm:light-dark(#C89A3C,#DDB766);--amInk:light-dark(#7D5A12,#F0D49C);--pearlGg:light-dark(#9C8FC0,#B4A8D6);--pearlMs:light-dark(#9C7F68,#B8997F);--pearlMt:light-dark(#CF8C6F,#E0A68C)}
+.sval.co{color:var(--coInk)}.sval.am{color:var(--amInk)}.sval.ms{color:light-dark(#6E5442,#E3CDBB)}.sval.mt{color:light-dark(#94533A,#F0C2AC)}.coins.co i{--c:var(--pearlCo)}
+</style>
+<header class="tbar"><div><a id="tbBack" href="./index.html#c-cola" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>可口可乐 · 看懂贵不贵</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+
+
+<section class="band hero"><div class="wrap">
+  <p class="lead" style="margin:0 0 10px">一股多少钱，看不出贵不贵。要看的是：把整家店买下来，靠它每年赚的钱，几年能回本。</p>
+  <h1>可口可乐这杯，大约 27 年回本</h1>
+  <p class="lead">按分析师的预计，可口可乐要约 27 年回本，比美股大盘多约 10 年。它的利润稳，每年还多一点，大家愿意为这份「稳」多付钱；今天这个价，也比它自己过去五年每年年底时都高。</p>
+  <div class="straws" id="heroStraws"></div>
+  <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlCo);border-radius:50%"></i>可口可乐 · 分析师预计</span><span><i style="background:var(--pearlCo);opacity:.4;border-radius:50%"></i>可口可乐 · 过去 12 个月</span><span>一颗<i style="background:none;border:1.5px solid var(--ink2);border-radius:50%;box-sizing:border-box;margin-left:5px" aria-label="珍珠"></i>= 1 年</span></div>
+  <p class="tiny" style="text-align:center;margin:8px auto 0">可口可乐按 2026 年 12 月 11 日收盘价 $94.18 算；美股大盘指标普 500，用的是 12 月 11 日的报告（12 月 10 日收盘价）。<a href="#sources" style="color:inherit;text-decoration:underline;text-underline-offset:3px">看数据来源 ↓</a></p>
+  <details class="tiny pekind" style="max-width:640px;margin:10px auto 0;text-align:left"><summary style="cursor:pointer;text-align:center">软件上的「静态」「滚动」「动态」市盈率，跟这里的哪个对得上？</summary><ul style="margin:8px 0 0;padding-left:18px"><li><b>静态市盈率</b>：用上一个完整财年的净赚。</li><li><b>滚动市盈率（TTM）</b>：用最近 12 个月的净赚，大多数软件默认显示这个。本页「过去 12 个月」就是它。</li><li><b>动态市盈率</b>：用预计的净赚。有的软件用分析师对明年的预估，有的把今年已公布的几个季度折成一整年，所以不同软件的数可能不一样。本页「按分析师预计」用的是分析师的预估（英文叫 forward P/E，也叫预测市盈率）。</li></ul><p class="small" style="margin:8px 0 0">细看这个算法：<a href="./pe.html" style="color:var(--accent)">市盈率：几年回本</a></p></details>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>先按过去 12 个月算：约 28 年</h2>
+  <p>这就是软件上的滚动市盈率（TTM）。市盈率就是几年回本：用买下整家店的价钱（<b>市值</b>），除以一年净赚（财报里叫净利润）。按一股算也一样：股价除以每股一年净赚。</p>
+  <div class="eq">
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(28 40) rotate(-8)"><rect width="48" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="24" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="var(--accent)">$4,052亿</text></g></svg><b class="num">$4,052 亿</b><span>市值<br>（买下整家店）</span></div>
+    <div class="op">÷</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="var(--co)" stroke="var(--ink2)" stroke-width="2"><ellipse cx="38" cy="62" rx="24" ry="8"/><ellipse cx="38" cy="52" rx="24" ry="8"/><ellipse cx="38" cy="42" rx="24" ry="8"/><ellipse cx="38" cy="32" rx="24" ry="8"/><ellipse cx="38" cy="22" rx="24" ry="8" fill="var(--co2)"/></g></svg><b class="num">$146.3 亿</b><span>一年净赚<br>（近 12 个月）</span></div>
+    <div class="op">=</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 27 Z" fill="var(--co)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><b class="num">≈ 28 年</b><span>几年回本<br>（市盈率 P/E）</span></div>
+  </div>
+  <div class="eq" style="margin-top:22px">
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="26" fill="var(--sugar)" stroke="var(--accent)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="var(--accent)">$</text></svg><b class="num">$94.18</b><span>股价（一股）</span></div>
+    <div class="op">÷</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="var(--co)" stroke="var(--ink2)" stroke-width="2"><path d="M14 40 L14 48 A24 8 0 0 0 62 48 L62 40"/><ellipse cx="38" cy="40" rx="24" ry="8" fill="var(--co2)"/></g></svg><b class="num">$3.39</b><span>每股一年净赚</span></div>
+    <div class="op">=</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 27 Z" fill="var(--co)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><b class="num">≈ 28 年</b><span>几年回本</span></div>
+  </div>
+  <p style="margin-top:18px">两种算法结果一样。「近 12 个月」到 2026 年 10 月 2 日，也就是第三季度结束那天。接下来看中间那个数干不干净。</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>这一年的利润基本干净</h2>
+  <p>可口可乐的利润来自卖浓缩液和饮料，没有大笔投资涨出来的账面收益。</p>
+  <div class="panel"><div class="key" style="justify-content:flex-start;margin:0 0 6px"><span><i style="background:var(--co)"></i>一年净赚</span></div><div class="fig" id="yrs" style="min-height:300px"></div></div>
+  <p style="margin-top:16px">2024 年没涨，是因为那年记了几笔一次性的费用：财报上每 $100 收入留下 $21.2 经营利润，公司剔掉一次性项目后是 $30.0。到 2025 年两个算法已经接近（$28.7 和 $31.2），每股净赚财报上是 $3.04，剔掉一次性项目是 $3.00。所以 2025 年多出的 23%，有一部分只是因为 2024 年被压低了。公司预计 2026 年每股净赚比 2025 年的 $3.00 至少多 11%。</p>
+  <p class="tiny">近 12 个月 = 2025 年第四季度到 2026 年第三季度。公司剔掉一次性项目的算法，财报里叫「可比」口径。</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>换成分析师的预计：约 27 年</h2>
+  <p>分析师预计，可口可乐每股净赚 2026 年约 $3.35，2027 年约 $3.53。按接下来 12 个月合起来算，约 $3.47：</p>
+  <div class="eq" style="margin-top:22px">
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="26" fill="var(--sugar)" stroke="var(--accent)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="var(--accent)">$</text></svg><b class="num">$94.18</b><span>股价（一股）</span></div>
+    <div class="op">÷</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="var(--co)" stroke="var(--ink2)" stroke-width="2"><path d="M14 40 L14 48 A24 8 0 0 0 62 48 L62 40"/><ellipse cx="38" cy="40" rx="24" ry="8" fill="var(--co2)"/></g></svg><b class="num" style="color:var(--coInk)">≈ $3.47</b><span>分析师预计的每股净赚</span></div>
+    <div class="op">=</div>
+    <div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 27 Z" fill="var(--co)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><b class="num" style="color:var(--coInk)">≈ 27 年</b><span>几年回本（动态市盈率）</span></div>
+  </div>
+  <p style="margin-top:18px">利润每年只多几个百分点，所以按预计算，只比 28 年短一点。</p>
+  <p class="tiny">每股净赚 ≈ $94.18 ÷ 27.14（stockanalysis 的动态市盈率）倒算，约数。分析师预计用的是剔掉一次性项目的算法。</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>拿尺子比一比：27 年贵不贵</h2>
+  <h3 style="margin-top:14px">都按分析师的预计算</h3>
+  <div class="straws" id="cmpStraws" style="margin-top:12px"></div>
+  <div class="key"><span><i style="background:var(--sugar);border-radius:50%"></i>不增长的公司（尺子）</span><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlCo);border-radius:50%"></i>可口可乐</span><span><i style="background:var(--pearlPeer);border-radius:50%"></i>同行</span></div>
+  <style>:root{--pearlPeer:light-dark(#8F98A3,#7A828C)}.addco{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.addco input{flex:1 1 200px;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}.addco button{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border:0;border-radius:999px;background:var(--accent);color:var(--bg);cursor:pointer}.addco .addmsg{flex-basis:100%;margin:2px 0 0}.srow .rm{margin-left:6px;border:0;background:none;color:var(--ink2);font-size:16px;cursor:pointer;padding:0 4px}</style>
+  <script src="./compare-add.js"></script>
+  <div class="addco" id="addCo"><input list="coList" placeholder="想比别家？输入公司名或股票代码，比如 苹果、AAPL" aria-label="公司名或股票代码"><button type="button">添加</button><datalist id="coList"></datalist><p class="tiny addmsg" aria-live="polite">能加的是美股和中概股里常见的几十家，按 2026 年 12 月 11 日的动态市盈率。</p></div>
+  <h3 style="margin-top:30px">都按过去 12 个月算</h3>
+  <div class="straws" id="ttmStraws" style="margin-top:12px"></div>
+  <div class="key"><span><i style="background:var(--pearlSp);border-radius:50%"></i>美股大盘</span><span><i style="background:var(--pearlCo);border-radius:50%"></i>可口可乐</span><span><i style="background:var(--pearlPeer);border-radius:50%"></i>同行</span></div>
+  <div class="grid2" style="margin-top:26px">
+    <div>
+      <h3>比尺子多约 16 年</h3>
+      <p class="small">一家从明年起利润不涨不跌的公司，大约值 11 年的净赚（为什么是 11 年，看<a href="./discount.html" style="color:var(--accent)">小知识卡「未来的钱要打个折」</a>）。可口可乐要 27 年，多出来的约 16 年，就是大家为「它以后还会稳稳多赚」多付的钱。</p>
+      <h3 style="margin-top:18px">比大盘多约 10 年，同行里居中</h3>
+      <p class="small">大盘按分析师预计约 17 年。同样卖饮料的百事约 16 年，它还有一大块零食生意；Keurig Dr Pepper 约 13 年；卖能量饮料的怪物饮料约 34 年。可口可乐主要卖浓缩液，建厂、送货大多由装瓶伙伴做，每 $100 收入能净留约 $27，股息已经连续 64 年提高。大家为这份稳多付了钱。</p>
+      <h3 style="margin-top:18px">换成过去 12 个月，只比大盘多约 5 年</h3>
+      <p class="small">按过去 12 个月，大盘约 23 年，可口可乐约 28 年。Keurig Dr Pepper 的两个数差得很远（30 年和 13 年），因为它过去 12 个月的净赚比分析师预计的低很多。所以两种算法要分开比，不能拿一家的过去去比另一家的预计。</p>
+    </div>
+    <div class="panel">
+      <div class="tiny" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>倒过来说：每花 100 块，一年赚回几块（按分析师预计）</span><span>一格<i style="display:inline-block;width:11px;height:11px;background:var(--surface2);border-radius:2px;margin:0 4px;vertical-align:-1px"></i>= 1 块钱</span></div>
+      <div class="coinrow">
+        <div><div class="coins sp" id="coinSp"></div><b class="num">6.0 块</b><div class="tiny">美股大盘（100 ÷ 16.6）</div></div>
+        <div><div class="coins co" id="coinCo"></div><b class="num" style="color:var(--coInk)">3.7 块</b><div class="tiny">可口可乐（100 ÷ 27.14）</div></div>
+      </div>
+      <p class="tiny" style="margin-top:10px">这叫盈利收益率。可口可乐把约六成净赚作为股息发出来：每花 100 块，一年约 2.3 块是真分到手的，其余留在公司里。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>多付的 16 年，买的是什么</h2>
+  <div class="grid2">
+    <div>
+      <h3>撑得起的地方：每 $100 收入净留 $27.3</h3>
+      <div class="panel" style="margin-top:12px"><div class="fig" id="per100" style="min-height:300px"></div>
+      <p class="tiny" style="margin:4px 0 0">2025 年，每 $100 收入。</p></div>
+    </div>
+    <div>
+      <h3>要留心的地方：收入涨得慢</h3>
+      <div class="panel" style="margin-top:12px"><div class="key" style="justify-content:flex-start;margin:0 0 6px"><span><i style="background:var(--sugar)"></i>一年的收入</span></div><div class="fig" id="rev" style="min-height:300px"></div></div>
+    </div>
+  </div>
+  <p style="margin-top:18px">可口可乐约六成收入来自把浓缩液和糖浆卖给装瓶伙伴，重活主要由伙伴做，所以留下的比例高。可这门生意已经很大：2025 年收入只多了约 2%。</p>
+  <p class="small">简单算一下：要回到尺子的约 11 年，可口可乐的利润要变成分析师预计的约 2.5 倍（27.14 ÷ 11）。公司给自己定的长期目标是每股净赚每年多 7% 到 9%（不算汇率）；按 8% 算，要约 12 年。今天的价格，已经把十来年的稳步增长提前算进去了。</p>
+  <p class="small" style="margin-top:14px;color:var(--ink2)">回本年数只是帮你看懂价格里装了多少期待，不代表贵或便宜，也不是买卖建议。</p>
+</div></section>
+
+<section class="band alt"><div class="wrap" style="text-align:center">
+  <a id="stepBack" href="./ko-bet.html" style="display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none">下一步：这个价在赌什么 →</a>
+</div></section>
+<script>
+document.getElementById('stepBack').addEventListener('click',()=>{try{const K='tangguan-v4',S=JSON.parse(localStorage.getItem(K)||'{}');S.steps=S.steps||{};S.steps.cola=Object.assign({},S.steps.cola,{price:true});localStorage.setItem(K,JSON.stringify(S))}catch(e){}});
+</script>
+<section class="band alt"><div class="wrap foot">
+  <h3 id="sources" style="color:var(--ink);scroll-margin-top:72px">数据来源</h3>
+  <ul>
+    <li>股价 $94.18（2026 年 12 月 11 日收盘）、市值 $4,052 亿、滚动市盈率 27.78、动态市盈率 27.14、近 12 个月每股净赚 $3.39、股息每股 $2.12（股息率 2.25%，派息比例 62.5%）：<a href="https://stockanalysis.com/stocks/ko/statistics/">stockanalysis，2026 年 12 月 11 日</a></li>
+    <li>分析师预计每股净赚 2026 年 $3.35、2027 年 $3.53（20 位分析师）：<a href="https://stockanalysis.com/stocks/ko/forecast/">stockanalysis 预测页，2026 年 12 月 11 日</a></li>
+    <li>2023 到 2025 年净利润（$107.1 亿、$106.3 亿、$131.1 亿）、近 12 个月净利润 $146.3 亿、2023 到 2025 年收入（$457.5 亿、$470.6 亿、$479.4 亿）：<a href="https://stockanalysis.com/stocks/ko/financials/">stockanalysis 年度财务数据</a>；2025 年数字同<a href="https://investors.coca-colacompany.com/news-events/press-releases/detail/1151/coca-cola-reports-fourth-quarter-and-full-year-2025-results">可口可乐 2025 年第四季度及全年业绩，2026 年 2 月 10 日</a></li>
+    <li>每 $100 收入留下的经营利润（2024 年财报 $21.2、剔除一次性项目 $30.0；2025 年 $28.7、$31.2）、2025 年每股净赚 $3.04 和 $3.00：<a href="https://investors.coca-colacompany.com/news-events/press-releases/detail/1151/coca-cola-reports-fourth-quarter-and-full-year-2025-results">可口可乐 2025 年第四季度及全年业绩</a></li>
+    <li>2026 年每股净赚预计至少多 11%：<a href="https://investors.coca-colacompany.com/news-events/press-releases/detail/1176/coca-cola-reports-third-quarter-2026-results-and-raises-full-year-guidance">可口可乐 2026 年第三季度业绩，2026 年 10 月 27 日</a>；长期目标每股净赚每年多 7% 到 9%：<a href="https://investors.coca-colacompany.com/_assets/_e981aab3c236d72f2e1a1f06f4dcfaa9/cocacolacompany/db/861/11143/pdf/Q3%2726_IR_Overview_Presentation.pdf">可口可乐投资者介绍，2026 年第三季度</a></li>
+    <li>浓缩液业务约占收入 59%，每 $100 收入里生产成本 $38.4、其他 $34.3、净赚 $27.3：<a href="https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0001628280-26-010047/ko-20251231.htm">可口可乐 2025 年年报</a>，同<a href="./index.html#c-cola">可口可乐这杯</a></li>
+    <li>股息连续第 64 年提高：<a href="https://investors.coca-colacompany.com/news-events/press-releases/detail/1152/board-of-directors-of-the-coca-cola-company-elects-new-officer-and-approves-64th-consecutive-annual-dividend-increase">可口可乐公告，2026 年 2 月 19 日</a></li>
+    <li>美股大盘（标普 500）按分析师预计约 16.6 年、过去 12 个月约 22.6 年回本：<a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf">FactSet 每周报告，2026 年 12 月 11 日</a></li>
+    <li>同行（2026 年 12 月 11 日收盘）：百事动态市盈率 15.82、滚动 16.85；Keurig Dr Pepper 13.45、29.67；怪物饮料 33.84、38.85：<a href="https://stockanalysis.com/stocks/pep/statistics/">stockanalysis 百事</a>、<a href="https://stockanalysis.com/stocks/kdp/statistics/">Keurig Dr Pepper</a>、<a href="https://stockanalysis.com/stocks/mnst/statistics/">怪物饮料</a></li>
+    <li>可口可乐过去五年每年年底的动态市盈率（2021 到 2025 年：24.9、25.7、21.4、21.4、21.9）：<a href="https://stockanalysis.com/stocks/ko/financials/ratios/">stockanalysis 历年比率</a></li>
+  </ul>
+  <p>28 年、27 年、$3.47、3.7 块、2.3 块、2.5 倍、12 年等是根据上述数字的简化计算。12 年 = 每年多 8%，几年能变成 2.5 倍。标普 500 的数据来自 12 月 11 日的报告，用的是 12 月 10 日的收盘价，比可口可乐的（12 月 11 日）早一天。本页只用于学习理解，不构成任何投资建议。</p>
+</div></section>
+
+<script>
+{
+// ── 快变数字集中放这里：更新时改这一块，再核对正文和来源区 ──
+const D={px:94.18,mcap:4051.5,niTtm:146.29,peTtm:27.78,peFwd:27.14,spFwd:16.6,spTtm:22.6,ruler:11,
+  peers:[['pep',15.82,16.85],['kdp',13.45,29.67],['mnst',33.84,38.85]],
+  ni:[[2023,107.14],[2024,106.31],[2025,131.07]],rev:[[2023,457.54],[2024,470.61],[2025,479.41]],per100:[38.4,34.3,27.3]};
+const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
+  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
+const rim=(x0,x1,y,w)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)" stroke-width="${w||3}" stroke-linecap="round"/>`;
+const RO=(el,f)=>new ResizeObserver(f).observe(el);
+const PC={sp:'var(--pearlSp)',co:'var(--pearlCo)',hy:'var(--pearlCo)',ru:'var(--sugar)'};
+const makeStraws=(HS,SR,MAX)=>{
+  HS.innerHTML=SR.map((r,i)=>`<div class="srow${r.who?'':' sub'}"><div class="slab">${r.who?`<b>${r.who}</b>`:''}<span>${r.how}${r.add?`<button class="rm" data-i="${i}" aria-label="去掉">×</button>`:''}</span></div><div class="sfig" data-i="${i}"></div><div class="sval ${r.t}">${r.v}<small> 年</small></div></div>`).join('')+'<div class="srow"><div class="slab"></div><div class="sfig axis"></div><div></div></div>';
+  const drawHS=()=>{
+    HS.querySelectorAll('.sfig').forEach(el=>{
+      const W=el.clientWidth,H=el.clientHeight,ml=10,mr=16,u=(W-ml-mr)/MAX;
+      if(el.classList.contains('axis')){let t='';for(let k=0,st=MAX>80?(W<420?50:20):(W<420?10:5);k<=MAX;k+=st){const x=ml+k*u;t+=`<line x1="${x}" x2="${x}" y1="2" y2="8" stroke="var(--ink2)"/><text x="${x}" y="24" text-anchor="middle" font-size="12" fill="var(--ink2)">${k}${k?' 年':''}</text>`}el.innerHTML=`<svg><line x1="${ml}" x2="${W-mr}" y1="2" y2="2" stroke="var(--line)"/>${t}</svg>`;return}
+      const r0=SR[+el.dataset.i],Y=Math.min(r0.y,MAX),r=Math.max(2.5,Math.min(13,u/2-.6)),sh=2*r+8,sy=(H-sh)/2,cy=H/2,ex=ml+(Y%1?Math.floor(Y)*u+u/2+1:Y*u)+5;
+      const pc=PC[r0.t]||'var(--pearlPeer)',op=r0.t==='hy'?' opacity=".4"':'';
+      let g='';const cid=HS.id+el.dataset.i;for(let i=0;i<Math.ceil(Y);i++){const f=Math.min(1,Y-i),x=ml+i*u+u/2+1,cl=f<1?` clip-path="url(#${cid})"`:'';if(f<1)g+=`<defs><clipPath id="${cid}"><rect x="${(ml+i*u).toFixed(1)}" y="0" width="${(u/2+1).toFixed(1)}" height="${H}"/></clipPath></defs>`;g+=`<g${cl}><circle class="pop" style="animation-delay:${(i*.03).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy}" r="${r.toFixed(1)}" fill="${pc}"${op}/></g>`}
+      el.innerHTML=`<svg><path d="M${ml} ${sy} L${ex+6} ${sy} L${ex} ${sy+sh} L${ml} ${sy+sh} Z" fill="var(--glass)" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>${g}</svg>`;
+    });
+  };
+  if(HS._ro)HS._ro.disconnect();HS._ro=new ResizeObserver(drawHS);HS._ro.observe(HS);
+};
+const R=v=>String(Math.round(v)),PN={pep:['百事','同行 · 饮料和零食'],kdp:['Keurig Dr Pepper','同行 · 汽水和咖啡'],mnst:['怪物饮料','同行 · 能量饮料']};
+makeStraws(document.getElementById('heroStraws'),[
+  {y:D.spFwd,who:'美股大盘',how:'标普 500，按分析师预计',t:'sp',v:R(D.spFwd)},
+  {y:D.peFwd,who:'可口可乐',how:'按分析师预计（预测/动态市盈率）',t:'co',v:R(D.peFwd)},
+  {y:D.peTtm,who:'',how:'过去 12 个月（滚动市盈率 TTM）',t:'hy',v:R(D.peTtm)}],40);
+const CMP=[
+  {y:D.ruler,who:'不增长的公司',how:'尺子：约 10 到 12.5 年',t:'ru',v:R(D.ruler)},
+  {y:D.spFwd,who:'美股大盘',how:'标普 500',t:'sp',v:R(D.spFwd)},
+  {y:D.peFwd,who:'可口可乐',how:'',t:'co',v:R(D.peFwd)},
+  ...D.peers.map(p=>({y:p[1],who:PN[p[0]][0],how:PN[p[0]][1],t:'pr',v:R(p[1])}))],CMPMAX=40;
+makeStraws(document.getElementById('cmpStraws'),CMP,CMPMAX);
+tgAddCompare({box:document.getElementById('addCo'),hs:document.getElementById('cmpStraws'),rows:CMP,max:CMPMAX,draw:makeStraws,lang:'zh'});
+makeStraws(document.getElementById('ttmStraws'),[
+  {y:D.spTtm,who:'美股大盘',how:'标普 500',t:'sp',v:R(D.spTtm)},
+  {y:D.peTtm,who:'可口可乐',how:'',t:'co',v:R(D.peTtm)},
+  ...D.peers.map(p=>({y:p[2],who:PN[p[0]][0],how:PN[p[0]][1],t:'pr',v:R(p[2])}))],40);
+
+// 同一比例的一排杯子；第二杯起在下面标涨跌幅
+const money=v=>'$'+v.toFixed(1)+' 亿';
+const cups=(E,DD,C,aria)=>RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,ml=8,n=W<460,cw=(W-16)/DD.length,bw=Math.min(84,cw*.56),base=H-(n?46:40),max=Math.max(...DD.map(d=>d[1])),sc=(base-40)/max;let s='';
+  DD.forEach((d,i)=>{const c=ml+i*cw+cw/2,x=c-bw/2,h=d[1]*sc,y=base-h,sh=cupD(x,x+bw,y,x+bw*.07,x+bw*.93,base,Math.min(8,bw*.14,h/2));
+    s+=`<path d="${sh}" fill="${C}"/>${rim(x,x+bw,y,3)}<text x="${c}" y="${(y-10).toFixed(1)}" text-anchor="middle" font-size="${n?12.5:15}" font-weight="800" fill="var(--ink)">${money(d[1])}</text>`;
+    s+=`<text x="${c}" y="${base+19}" text-anchor="middle" font-size="${n?11.5:13.5}" font-weight="700" fill="var(--ink)">${n&&d[2]?d[2]:d[0]}</text>`;
+    if(i){const g=(d[1]/DD[i-1][1]-1)*100;s+=`<text x="${c}" y="${base+(n?37:36)}" text-anchor="middle" font-size="${n?11.5:12.5}" font-weight="700" fill="var(--coInk)">${g<0?'↓':'↑'}${Math.abs(g).toFixed(1)}%</text>`}
+  });
+  s=`<line x1="${ml}" x2="${W-8}" y1="${base}" y2="${base}" stroke="var(--line)"/>`+s;
+  E.innerHTML=`<svg role="img" aria-label="${aria}">${s}</svg>`});
+cups(document.getElementById('yrs'),[...D.ni.map(d=>[d[0]+' 年',d[1]]),['近 12 个月',D.niTtm,'近 12 个月']],'var(--co)','每年的净赚：2023 年 $107.1 亿；2024 年 $106.3 亿，少 0.8%；2025 年 $131.1 亿，多 23.3%；近 12 个月 $146.3 亿，比 2025 年多 11.6%');
+cups(document.getElementById('rev'),D.rev.map(d=>[d[0]+' 年',d[1]]),'var(--sugar)','每年的收入：2023 年 $457.5 亿；2024 年 $470.6 亿，多 2.9%；2025 年 $479.4 亿，多 1.9%');
+
+const coins=(el,v)=>{let h='';const f=Math.round((v%1)*100);for(let i=0;i<100;i++)h+=i<Math.floor(v)?'<i class="on"></i>':(i<v?`<i class="half" style="--f:${f}%"></i>`:'<i></i>');document.getElementById(el).innerHTML=h};
+coins('coinCo',100/D.peFwd);coins('coinSp',100/D.spFwd);
+
+// 每 $100 收入：一杯分层
+{
+  const E=document.getElementById('per100'),L=[['生产成本',D.per100[0],'var(--sugar2)'],['其他费用、税等',D.per100[1],'var(--mist2)'],['净留下',D.per100[2],'var(--co)']];
+  RO(E,()=>{const W=E.clientWidth,H=E.clientHeight,n=W<420,bw=Math.min(120,W*.36),x=Math.max(10,(W-bw-18-(n?124:150))/2),top=36,base=H-12,sc=(base-top)/100;
+    const sh=cupD(x,x+bw,top,x+bw*.08,x+bw*.92,base,Math.min(10,bw*.12)),lx=x+bw+16,fs=n?12:13,fb=n?14:16;
+    let s=`<clipPath id="pc1"><path d="${sh}"/></clipPath><g clip-path="url(#pc1)">`,y=base,labs='';
+    L.forEach((l,i)=>{const h=l[1]*sc,y0=y-h,ym=y0+h/2;s+=`<rect class="lay" style="animation-delay:${(i*.12).toFixed(2)}s" x="${x-2}" y="${y0.toFixed(1)}" width="${bw+4}" height="${(h+.6).toFixed(1)}" fill="${l[2]}"/>`;
+      labs+=`<line x1="${x+bw+3}" x2="${lx-5}" y1="${ym.toFixed(1)}" y2="${ym.toFixed(1)}" stroke="var(--ink2)"/><text x="${lx}" y="${(ym+5).toFixed(1)}" font-size="${fb}" font-weight="800" fill="${i==2?'var(--coInk)':'var(--ink)'}">$${l[1]}<tspan font-size="${fs}" font-weight="700" fill="var(--ink2)"> ${l[0]}</tspan></text>`;y=y0});
+    s+=`</g><path d="${sh}" fill="none" stroke="var(--ink2)" stroke-width="2"/>${rim(x,x+bw,top,3)}${labs}<text x="${x}" y="${top-14}" font-size="${fb}" font-weight="800" fill="var(--ink)">$100<tspan font-size="${fs}" font-weight="400" fill="var(--ink2)"> 收入</tspan></text>`;
+    E.innerHTML=`<svg role="img" aria-label="2025 年每 $100 收入：生产成本 $38.4，其他费用、税等 $34.3，净留下 $27.3">${s}</svg>`});
+}
+}
+</script>

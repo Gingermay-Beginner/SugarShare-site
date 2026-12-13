@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 隐私说明：App 里的一页。App Store 上架还需要一个公开网址，到时把同样的内容放到网站上。 -->
+<title>隐私说明</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
+--ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
+--accent:light-dark(#7A5F4B,#D9BFA8);--accentSoft:light-dark(#EFE6DC,#3D342D);--milk:light-dark(#FBF8F2,#2E2925);
+--sugar:light-dark(#DCC59C,#CDB487);
+--co:light-dark(#B89C84,#9C8270);--co2:light-dark(#DCCBBE,#7A6656);--coInk:light-dark(#6E5442,#E3CDBB)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--milk)}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px)}
+h3{font-size:18px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--accent)}
+.small{font-size:14px}.tiny{font-size:13px;color:var(--ink2)}
+.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
+.hero{background:var(--milk);border-bottom:1px solid var(--line)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}
+.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}
+.tbar a:focus-visible{outline:2px solid var(--accent)}
+.tbar svg{width:22px;height:22px}
+.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+li{margin-bottom:6px}
+</style>
+
+<header class="tbar"><div><a id="tbBack" href="./index.html" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></a><b id="tbTitle">隐私说明</b><span></span></div></header>
+<script>document.getElementById('tbBack').addEventListener('click',e=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
+
+<section class="band"><div class="wrap" id="zh">
+  <h1>隐私说明</h1>
+  <p class="tiny" style="margin-top:8px">2026 年 12 月 2 日</p>
+  <p class="lead">奶茶看公司（Boba Shares）不设账号，不收集你的个人信息。</p>
+  <h2 style="margin-top:28px">存在你手机上的</h2>
+  <ul>
+    <li>你的进度、勾选、关注的公司和语言设置，只存在这台手机上，不会发给我们，也不会发给别人。删除 App 后这些内容会一起删除。</li>
+  </ul>
+  <h2 style="margin-top:28px">订阅</h2>
+  <ul>
+    <li>订阅由 Apple 处理，跟你的 Apple 账户绑定。我们看不到你的姓名、邮箱和付款方式。</li>
+    <li>换手机后可以在「我的赌注」里点「恢复购买」。取消订阅在 Apple 账户的订阅设置里办。</li>
+  </ul>
+  <h2 style="margin-top:28px">联网时</h2>
+  <ul>
+    <li>App 会从公开网站下载最新的页面，页面的字体从 Google Fonts 加载。这些服务会像对待任何访问者一样看到你的 IP 地址，我们不拿这些信息。</li>
+    <li>App 里没有广告，没有统计和跟踪工具。</li>
+  </ul>
+  <h2 style="margin-top:28px">提醒</h2>
+  <ul>
+    <li>更新提醒是手机自己发的本地通知，不经过我们的服务器。可以随时在系统设置里关掉。</li>
+  </ul>
+  <p class="small" style="margin-top:24px;color:var(--ink2)">这份说明有变化时，会在这一页更新日期。</p>
+</div></section>
+
+<section class="band"><div class="wrap" id="en" hidden>
+  <h1>Privacy</h1>
+  <p class="tiny" style="margin-top:8px">December 2, 2026</p>
+  <p class="lead">Boba Shares has no accounts and collects no personal information.</p>
+  <h2 style="margin-top:28px">Kept on your phone</h2>
+  <ul>
+    <li>Your progress, ticks, followed companies and language setting are stored on this phone only. They are not sent to us or to anyone else, and they are removed when you delete the app.</li>
+  </ul>
+  <h2 style="margin-top:28px">Subscription</h2>
+  <ul>
+    <li>Subscriptions are handled by Apple and belong to your Apple account. We do not see your name, email address or payment method.</li>
+    <li>On a new phone, tap Restore purchases in My bets. To cancel, use the subscription settings of your Apple account.</li>
+  </ul>
+  <h2 style="margin-top:28px">When online</h2>
+  <ul>
+    <li>The app downloads the latest pages from the public website, and the pages load fonts from Google Fonts. Those services see your IP address as they would for any visitor; we do not receive it.</li>
+    <li>The app has no ads and no analytics or tracking tools.</li>
+  </ul>
+  <h2 style="margin-top:28px">Reminders</h2>
+  <ul>
+    <li>Update reminders are local notifications created by your phone. They do not pass through a server of ours, and you can turn them off in system settings at any time.</li>
+  </ul>
+  <p class="small" style="margin-top:24px;color:var(--ink2)">When this notice changes, the date on this page is updated.</p>
+</div></section>
+<script>
+{let zh=true;try{zh=localStorage.getItem('sugarshare-lang')!=='en'}catch(_){}
+if(!zh){document.documentElement.lang='en';document.title='Privacy';document.getElementById('tbTitle').textContent='Privacy';document.getElementById('tbBack').setAttribute('aria-label','Back');
+  document.getElementById('zh').parentElement.hidden=true;document.getElementById('en').hidden=false}
+else document.getElementById('en').parentElement.hidden=true}
+</script>
