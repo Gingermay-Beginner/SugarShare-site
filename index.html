@@ -11,7 +11,7 @@
 <style>#v-compare > h1,#v-know > h1,#learnHead > h1{font-family:"SugarShare HanziPen","HanziPen SC","Ma Shan Zheng","Kaiti SC",KaiTi,cursive;font-weight:700;font-size:1.6rem;line-height:1.15;margin-block:4px 0}#v-know > h1 + .sub,#learnHead > h1 + *{margin-block-start:8px}#v-compare > h1,#v-know > h1{padding-block-start:16px}#v-compare > h1 + .slot-bar{margin-block-start:16px}</style>
 <style>.know .kc .topic-name{display:block;font-family:"SugarShare HanziPen","HanziPen SC","Ma Shan Zheng",cursive;font-size:1.45rem;line-height:1.2;font-weight:700}.know .kc .topic-description{display:block;margin-top:3px;font:inherit;font-weight:600}</style>
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
-</head><body>
+<style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2357,4 +2357,4 @@ show(location.hash.slice(1));
 })();
 </script>
 
-</body></html>
+<script>(()=>{const bar=document.querySelector('.slot-bar');function sync(){if(!bar.getClientRects().length)return;const top=parseFloat(getComputedStyle(bar).top)||0;bar.classList.toggle('compact',scrollY>0 && bar.getBoundingClientRect().top<=top+0.5)}addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);addEventListener('hashchange',()=>requestAnimationFrame(sync));sync()})();</script></body></html>
