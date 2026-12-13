@@ -30,12 +30,14 @@ const companyTags = {
   unh: ['医疗保险|健康服务|赔付敏感','Health insurance|Care services|Claims costs'],
   dis: ['娱乐帝国|主题乐园|流媒体','Entertainment|Theme parks|Streaming']
 };
+function companyLabels(id){
+  return companyTags[id][document.documentElement.lang==='en'?1:0].split('|');
+}
+function detailTags(id, className='tag'){
+  return companyLabels(id).map(label=>`<span class="${className}">${label}</span>`).join('');
+}
 function homeTags(id){
-  const lang = document.documentElement.lang === 'en' ? 1 : 0;
-  const original = companyTags[id][lang].split('|');
-  const updated = featuredBrews.includes(id) ? brews[id].title.split('|')[lang].split(' · ') : [];
-  const labels = [...new Set([...updated, ...original])].slice(0,3);
-  return '<div class="flavor-tags">' + labels.map(label=>`<span>${label}</span>`).join('') + '</div>';
+  return `<div class="flavor-tags">${detailTags(id,'flavor-tag')}</div>`;
 }
 
 function brewLink(id,count=0){

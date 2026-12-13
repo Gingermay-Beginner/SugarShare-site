@@ -105,7 +105,7 @@ const brews = {
     "ticker": "MSFT"
   },
   "googl": {
-    "name": "谷歌（Alphabet）|Google (Alphabet)",
+    "name": "谷歌|Google",
     "title": "流量印钞杯 · 转型看点足|Search in transition",
     "intro": "靠搜索和 YouTube 庞大的用户注意力收广告费，同时云业务也在快速长个子，现金流很猛，但正处于 AI 重塑搜索习惯的关口。|Google Search and YouTube help you find information and watch videos. Alphabet, the company behind them, makes most of its money from ads, and also sells cloud services and subscriptions.",
     "recipe": "搜索等广告、谷歌云、订阅平台及设备、YouTube 广告、联盟及其他|Search & other ads、Google Cloud、Subscriptions & devices、YouTube ads、Network & other",

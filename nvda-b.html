@@ -4,14 +4,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="NVIDIA · AI Power Brew | SugarShare">英伟达 · 高能算力杯 | SugarShare B</title>
 <link rel="stylesheet" href="./nvda.css">
-<link rel="stylesheet" href="./brew.css?v=notes1">
+<link rel="stylesheet" href="./brew.css?v=intro2">
 <main class="nv">
 <header><a id="home" href="./index.html#learn" data-en="‹ Home">‹ 首页</a><span>NVDA</span></header>
 <nav hidden><a href="#taste" data-en="Recipe">识味</a><a href="#check" data-en="Profit &amp; risks">查账与避坑</a><a href="#price" data-en="Valuation">甜度与复查</a></nav>
 <section id="taste">
 <article>
 <h2 data-en="NVIDIA">英伟达</h2>
-<p class="flavors"><span class="tag" data-en="Power AI">算力引擎</span><span class="tag" data-en="High-energy brew">高能算力杯 · 波动剧烈</span> <span class="tag" lang="en">High volatility</span></p>
+<p class="flavors"></p>
 <div class="mix"></div>
 <aside style="font-weight:400" data-en="NVIDIA supplies AI data centers with chips, networking gear and software. Growth can be explosive, but ">为 AI 数据中心提供核心算力芯片与软件生态的“军火商”。爆发力极强，但<strong data-en="sentiment and share prices can swing sharply">情绪和股价波动也很猛</strong><span data-en=". Consider how much volatility you can handle before investing.">，小白进场前必须先看清波动风险。</span></aside>
 </article>
@@ -92,6 +92,7 @@
 </section>
 <footer data-en="SugarShare · Preview B · For learning only">SugarShare · B 版预览 · 仅供学习</footer>
 </main>
+<script src="home.js?v=labels2"></script>
 <script>
 const english=new URLSearchParams(location.search).get('lang')==='en';
 if(english){
@@ -100,6 +101,7 @@ if(english){
   document.querySelector('.info').setAttribute('aria-label','Calculation details');
   document.querySelector('#check svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
 }
+document.querySelector('.flavors').innerHTML=detailTags('nvda');
 const ingredients = english ? [
   ['Data center',88,'var(--c5)','Base。AI chips & networking'],
   ['Gaming',9,'var(--c2)','Classic。Graphics cards'],
@@ -155,7 +157,7 @@ function calculate(selected){
 choices.forEach(button=>button.onclick=()=>calculate(button));
 calculate(choices[1]);
 </script>
-<script src="brew-front.js?v=notes1"></script>
+<script src="brew-front.js?v=balance1"></script>
 <script src="ingredient-notes.js"></script>
-<script src="./nvda-cup.js?v=layers5"></script>
+<script src="./nvda-cup.js?v=balance1"></script>
 </html>

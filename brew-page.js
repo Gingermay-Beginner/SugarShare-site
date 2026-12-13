@@ -64,7 +64,7 @@ document.querySelector('main').innerHTML=`
 <header><a id="home" href="${homePath}#learn">‹ ${tr('首页|Home')}</a><span>${card.ticker}</span></header>
 <nav hidden>${Object.entries(tabs).map(([key,title])=>`<a href="#${key}">${tr(title)}</a>`).join('')}</nav>
 <section id="taste">
-  <article><h2>${name}</h2><p class="flavors">${(card.receipt?tr(card.title).split(' · '):companyTags[id]?.[Number(en)]?.split('|') ?? tr(card.title).split(' · ')).map(s=>`<span class="tag">${s}</span>`).join('')}</p>
+  <article><h2>${name}</h2><p class="flavors">${detailTags(id)}</p>
   <div class="mix"></div>
   ${card.shares.length?'':'<p><small>'+tr('颜色仅区分业务，不代表占比。|Colors identify businesses, not revenue shares.')+'</small></p>'}
   <aside style="font-weight:400">${tr(card.intro)}</aside></article>

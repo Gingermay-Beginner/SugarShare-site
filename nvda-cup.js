@@ -15,12 +15,22 @@
   const guides=thicknesses.map((thickness,i)=>{
     const y=height-thickness/2;
     height-=thickness;
-    return [94-(y-60)*.09,y,188-(i+.5)*180/ingredients.length];
+    return [94-(y-60)*.09,y,103+((ingredients.length-1)/2-i)*147/ingredients.length];
   }).reverse();
-  for(let i=guides.length;i<lines.length;i++){
-    lines[i].remove();
-    anchors[i].remove();
-  }
+  // Center each leader on its label even when a long name wraps.
+  const labels=Array.from(document.querySelectorAll('.ingredients button'));
+  const layoutObserver=new ResizeObserver(()=>{
+    const bounds=svg.getBoundingClientRect();
+    if(!bounds.width)return;
+    const view=svg.viewBox.baseVal;
+    labels.forEach((label,i)=>{
+      const rect=label.getBoundingClientRect();
+      guides[i][2]=view.y+(rect.top+rect.height/2-bounds.top)*view.height/bounds.height;
+    });
+    draw();
+  });
+  layoutObserver.observe(svg);
+  labels.forEach(label=>layoutObserver.observe(label));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = value => Math.max(-1, Math.min(1, value));
   let target=0, tilt=0, water=0, speed=0, frame=0, last=0;
@@ -76,7 +86,7 @@
       const {x:left,y:top}=transform.transformPoint({x,y:guideY});
       anchors[index].setAttribute('cx',left);
       anchors[index].setAttribute('cy',top);
-      lines[index].setAttribute('d','M'+left+' '+top+' H112 L140 '+end+' H157');
+      lines[index].setAttribute('d','M'+left+' '+top+' H109 L133 '+end+' H147');
     });
   }
   let entranceStart=null;
