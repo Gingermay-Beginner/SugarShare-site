@@ -395,6 +395,8 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
   <section id="v-compare" class="wrap" hidden>
     <h1>公司对比</h1>
     <div class="slot-bar"><div id="compareOptions" class="company-slots" role="group" aria-label="最多选择三家公司"></div><button class="btn" id="compareJump" type="button" hidden>对比</button></div>
+    <div id="addCompanyPanel" hidden><div class="search"><input id="compareSearch" type="search" placeholder="搜索公司名称、拼音或股票代码" aria-label="搜索公司名称、拼音或股票代码" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
+      <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div></div>
     <section class="compare-map" aria-labelledby="compareMapTitle">
       <h2 id="compareMapTitle">市值地图</h2>
       <p class="sub">点公司方块选择，再点一次取消。</p>
@@ -2110,12 +2112,29 @@ function renderCompareResults(){
   });
   updateCompareOffset();
 }
+const compareSearch=$("#compareSearch");
+const compareMatches=$("#compareMatches");
+const addCompanyPanel=$("#addCompanyPanel");
+function renderCompareMatches(){
+  const query=compareSearch.value.trim();
+  if(compareSelection.size>=3){compareMatches.innerHTML="";return;}
+  const ids=[...new Set((query?searchCompanies(query).map(company=>company.id):CARD_ORDER))]
+    .filter(id=>ALL[id]&&!compareSelection.has(id)).slice(0,8);
+  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span><span class="sr-r">＋ 加入对比</span></button>').join('')
+    || '<div class="sr none">没有可加入的匹配公司。</div>';
+}
+function closeCompanySearch(){addCompanyPanel.hidden=true;compareSearch.value="";}
+function chooseCompany(button){if(!button)return;closeCompanySearch();toggleCompareCompany(button.dataset.compareAdd);($("#compareOptions [data-pick]")||$("#compareJump")).focus();}
+compareSearch.oninput=renderCompareMatches;
+compareMatches.onclick=e=>chooseCompany(e.target.closest('[data-compare-add]'));
+addCompanyPanel.onkeydown=e=>{if(e.key==='Escape'){closeCompanySearch();$("#compareOptions [data-pick]").focus();}else if(e.target===compareSearch&&e.key==='Enter'&&!e.isComposing){e.preventDefault();chooseCompany(compareMatches.querySelector('button'));}};
 function renderCompare(){
+  closeCompanySearch();
   const slots=Array.from(compareSelection,id=>{
     const name=esc((CARDS[id]||ALL[id]).name);
     return '<button type="button" class="company-slot picked" data-remove="'+esc(id)+'" aria-label="移除 '+name+'"><span>'+name+'</span><small aria-hidden="true">×</small></button>';
   });
-  if(slots.length<3)slots.push('<button type="button" class="company-slot add" data-pick aria-label="从地图选一家公司" title="从地图选一家公司">＋</button>');
+  if(slots.length<3)slots.push('<button type="button" class="company-slot add" data-pick aria-label="添加公司" title="添加公司">＋</button>');
   while(slots.length<3)slots.push('<span class="company-slot vacant" aria-hidden="true"></span>');
   $("#compareOptions").innerHTML=slots.join('');
   $("#map").querySelectorAll('.tile').forEach(tile=>tile.setAttribute('aria-pressed',compareSelection.has(tile.dataset.id)));
@@ -2131,7 +2150,7 @@ $("#compareJump").onclick=()=>{const results=$("#compareResults");results.focus(
 $("#compareOptions").onclick=event=>{
   const button=event.target.closest('button');
   if(!button)return;
-  if(button.hasAttribute('data-pick')){const tile=$("#map .tile[aria-pressed=false]");if(tile)tile.focus();return;}
+  if(button.hasAttribute('data-pick')){if(!addCompanyPanel.hidden){closeCompanySearch();return;}addCompanyPanel.hidden=false;renderCompareMatches();compareSearch.focus();return;}
   toggleCompareCompany(button.dataset.remove);
   $("#compareOptions [data-pick]").focus();
 };
