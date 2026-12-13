@@ -3,6 +3,8 @@
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
 .compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::after{content:"✓";position:absolute;left:4px;top:3px;border-radius:50%;width:18px;height:18px;background:var(--ink);color:var(--surface);font:bold 13px/18px sans-serif}#compareResults:not(:empty){margin-top:24px}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
+
+.slot-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot small{position:absolute;right:4px;top:1px}.slot-bar #compareJump{margin:0;white-space:nowrap}
 </style></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -392,13 +394,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 
   <section id="v-compare" class="wrap" hidden>
     <h1>公司对比</h1>
-    <fieldset class="compare-picker">
-      <legend>选 2–3 家公司</legend>
-      <div class="search"><input id="compareSearch" type="search" placeholder="搜索公司名称、拼音或股票代码" aria-label="搜索公司名称、拼音或股票代码" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
-      <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div>
-      <div class="compare-options" id="compareOptions"></div>
-    </fieldset>
-    <div class="compare-controls"><p class="sub" id="compareStatus" role="status"></p><button class="btn ghost" id="compareJump" type="button" hidden>查看对比</button></div>
+    <div class="slot-bar"><div id="compareOptions" class="company-slots" role="group" aria-label="最多选择三家公司"></div><button class="btn" id="compareJump" type="button" hidden>对比</button></div>
     <section class="compare-map" aria-labelledby="compareMapTitle">
       <h2 id="compareMapTitle">市值地图</h2>
       <p class="sub">点公司方块选择，再点一次取消。</p>
@@ -421,7 +417,6 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
       <button class="btn ghost" id="reroll">换一天看看</button>
     </div>
     <div class="tip"><b>小知识：</b>多换几天看看，颜色会变来变去，但方块的大小几乎不动。一天的涨跌像天气，公司本身的样子要慢慢看。带白点的方块可以做成一杯奶茶；做完封口的，方块上会标「看懂」。</div>
-      <button class="btn ghost" id="compareMapJump" type="button" hidden>查看对比</button>
     </section>
     <div id="compareResults" tabindex="-1"></div>
   </section>
@@ -2071,8 +2066,7 @@ function renderCompareResults(){
   const selected=[...compareSelection];
   const cards=selected.map(id=>CARDS[id]);
   const available=cards.filter(Boolean);
-  $("#compareStatus").textContent=selected.length===0 ? "搜索公司或从地图选择 2–3 家。" : selected.length===1 ? "再选 1 家即可对比。" : selected.length+" / 3 家已选";
-  $("#compareJump").hidden=$("#compareMapJump").hidden=selected.length<2;
+  $("#compareJump").hidden=selected.length<2;
   const results=$("#compareResults");
   if(cards.length<2){results.innerHTML="";return;}
   const cell=(content,extra="")=>'<div class="compare-cell'+extra+'">'+content+'</div>';
@@ -2116,53 +2110,31 @@ function renderCompareResults(){
   });
   updateCompareOffset();
 }
-const compareSearch=$("#compareSearch");
-const compareMatches=$("#compareMatches");
-const compareSearchHint=compareSearch.placeholder;
-function renderCompareMatches(){
-  const query=compareSearch.value.trim();
-  if(!query||compareSelection.size>=3){compareMatches.innerHTML="";return;}
-  const ids=[...new Set(searchCompanies(query).map(company=>company.id))]
-    .filter(id=>ALL[id]&&!compareSelection.has(id));
-  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span><span class="sr-r">＋ 加入对比</span></button>').join('')
-    || '<div class="sr none">没有可加入的匹配公司。</div>';
-}
 function renderCompare(){
-  compareSearch.disabled=compareSelection.size>=3;
-  compareSearch.placeholder=compareSearch.disabled ? "已选满 3 家，移除一家即可更换。" : compareSearchHint;
-  $("#compareOptions").innerHTML=[...compareSelection].map(id=>'<button type="button" class="btn ghost" aria-label="移除 '+esc((CARDS[id]||ALL[id]).name)+'" data-compare-remove="'+esc(id)+'">'+esc((CARDS[id]||ALL[id]).name)+' ×</button>').join('');
-  $("#map").querySelectorAll(".tile").forEach(tile=>tile.setAttribute("aria-pressed",compareSelection.has(tile.dataset.id)));
-  renderCompareMatches();
+  const slots=Array.from(compareSelection,id=>{
+    const name=esc((CARDS[id]||ALL[id]).name);
+    return '<button type="button" class="company-slot picked" data-remove="'+esc(id)+'" aria-label="移除 '+name+'"><span>'+name+'</span><small aria-hidden="true">×</small></button>';
+  });
+  if(slots.length<3)slots.push('<button type="button" class="company-slot add" data-pick aria-label="从地图选一家公司" title="从地图选一家公司">＋</button>');
+  while(slots.length<3)slots.push('<span class="company-slot vacant" aria-hidden="true"></span>');
+  $("#compareOptions").innerHTML=slots.join('');
+  $("#map").querySelectorAll('.tile').forEach(tile=>tile.setAttribute('aria-pressed',compareSelection.has(tile.dataset.id)));
   renderCompareResults();
 }
-compareSearch.addEventListener("input",renderCompareMatches);
 function toggleCompareCompany(id){
   if(compareSelection.has(id))compareSelection.delete(id);
   else if(compareSelection.size>=3){toast("最多选 3 家，先移除一家。");return;}
   else compareSelection.add(id);
   renderCompare();
 }
-for(const id of ["compareJump","compareMapJump"]){
-  $("#"+id).onclick=()=>$("#compareResults").focus();
-}
-function addCompareCompany(button){
-  if(!button||compareSelection.size>=3)return;
-  compareSearch.value="";
-  toggleCompareCompany(button.dataset.compareAdd);
-  if(compareSearch.disabled)$("#compareOptions button:last-child").focus();else compareSearch.focus();
-}
-compareMatches.addEventListener("click",event=>addCompareCompany(event.target.closest("[data-compare-add]")));
-compareSearch.addEventListener("keydown",event=>{
-  if(event.key!=="Enter"||event.isComposing)return;
-  addCompareCompany(compareMatches.querySelector("button"));
-});
-$("#compareOptions").addEventListener("click",event=>{
-  const button=event.target.closest("[data-compare-remove]");
+$("#compareJump").onclick=()=>{const results=$("#compareResults");results.focus({preventScroll:true});results.scrollIntoView({block:'start'})};
+$("#compareOptions").onclick=event=>{
+  const button=event.target.closest('button');
   if(!button)return;
-  compareSelection.delete(button.dataset.compareRemove);
-  renderCompare();
-  compareSearch.focus();
-});
+  if(button.hasAttribute('data-pick')){const tile=$("#map .tile[aria-pressed=false]");if(tile)tile.focus();return;}
+  toggleCompareCompany(button.dataset.remove);
+  $("#compareOptions [data-pick]").focus();
+};
 
 function renderCardDetail(id){
   const k=CARDS[id],c=ALL[id],d=secsDone(id),sg=sugarOf(k),sz=sizeOf(k);
