@@ -7,7 +7,7 @@
 .slot-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot.picked{padding-top:20px}.company-slot small{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--surface2);color:var(--ink-2);font:600 13px/1 sans-serif}.company-slot.picked:hover small,.company-slot.picked:focus-visible small{color:var(--ink);background:var(--line)}.slot-bar #compareJump{margin:0;white-space:nowrap}
 #addCompanyPanel{box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:80dvh;margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}#addCompanyPanel::backdrop{background:rgba(38,32,29,.42)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick-head h2{margin:0;font-size:19px}.pick-head button{border:0;border-radius:50%;width:32px;height:32px;background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer}#addCompanyPanel .compare-matches{max-height:45dvh}
 .rev-controls{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.rev-controls select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}.rev-original{display:block}.rev-history{background:var(--surface2);border-radius:10px;width:100%;margin-top:auto}.rev-history text{text-anchor:middle;fill:var(--ink-2);font:9px sans-serif}.app:has(#v-compare-results:not([hidden]))>.topbar,body:has(#v-compare-results:not([hidden])) nav.bottom{display:none}body:has(#v-compare-results:not([hidden])) .app{padding-bottom:env(safe-area-inset-bottom,0px)}.rev-controls label{display:inline-flex;gap:8px;align-items:center}.native-select{position:relative;display:inline-flex}.rev-controls .native-select select{appearance:none;-webkit-appearance:none;min-height:36px;padding:5px 38px 5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.native-select svg{pointer-events:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}.native-select select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.market-toolbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}.market-toolbar .mseg{flex:1 1 250px;margin:0}.market-toolbar .chip{white-space:nowrap}.in-card .steps{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:4;background:var(--bg);margin:0;padding:6px 0}.company-reading{display:block;border:0;width:100%;height:calc(100dvh - 150px)}
-.in-card .steps{align-items:stretch}.in-card .steps li{min-height:44px;display:grid;place-items:stretch;padding:0}.in-card .steps li>a,.in-card .steps li>b{display:grid;place-items:center;padding:6px 4px;text-align:center;line-height:1.2;overflow-wrap:anywhere}.in-card .steps li b{font-size:clamp(12px,3vw,14px);text-wrap:balance}</style></head><body>
+.in-card .steps{align-items:stretch}.in-card .steps li{min-height:44px;display:grid;place-items:stretch;padding:0}.in-card .steps li>a,.in-card .steps li>b{display:grid;place-items:center;padding:6px 4px;text-align:center;line-height:1.2;overflow-wrap:anywhere}.in-card .steps li b{font-size:clamp(12px,3vw,14px);text-wrap:balance}.map-quote-date{margin-top:12px;text-align:center}</style></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -408,7 +408,7 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
       <button id="segGl" aria-pressed="true">Global names</button>
       <button id="segCn" aria-pressed="false">Chinese companies</button>
     </div>
-      <span class="chip" id="dayChip"></span>
+      
     </div>
     <div class="map" id="map" aria-label="Company map"></div>
     <div class="legend">
@@ -420,6 +420,7 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
       </div>
     </div>
 
+    <div class="map-quote-date"><span class="chip" id="dayChip"></span></div>
     </section>
   </section>
   <section id="v-compare-results" class="wrap" hidden>
