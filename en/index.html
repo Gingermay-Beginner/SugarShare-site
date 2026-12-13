@@ -3,6 +3,8 @@
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
 .compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::after{content:"✓";position:absolute;left:4px;top:3px;border-radius:50%;width:18px;height:18px;background:var(--ink);color:var(--surface);font:bold 13px/18px sans-serif}#compareResults:not(:empty){margin-top:24px}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
+
+.slot-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot small{position:absolute;right:4px;top:1px}.slot-bar #compareJump{margin:0;white-space:nowrap}
 </style></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -393,13 +395,7 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
 
   <section id="v-compare" class="wrap" hidden>
     <h1>Compare companies</h1>
-    <fieldset class="compare-picker">
-      <legend>Pick 2–3 companies</legend>
-      <div class="search"><input id="compareSearch" type="search" placeholder="Search company name or ticker" aria-label="Search company name or ticker" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
-      <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div>
-      <div class="compare-options" id="compareOptions"></div>
-    </fieldset>
-    <div class="compare-controls"><p class="sub" id="compareStatus" role="status"></p><button class="btn ghost" id="compareJump" type="button" hidden>View comparison</button></div>
+    <div class="slot-bar"><div id="compareOptions" class="company-slots" role="group" aria-label="Select up to three companies"></div><button class="btn" id="compareJump" type="button" hidden>Compare</button></div>
     <section class="compare-map" aria-labelledby="compareMapTitle">
       <h2 id="compareMapTitle">Market cap map</h2>
       <p class="sub">Tap a company tile to select it. Tap again to remove it.</p>
@@ -422,7 +418,6 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
       <button class="btn ghost" id="reroll">Try another day</button>
     </div>
     <div class="tip"><b>Did you know?</b> Try a few more days. The colors keep changing, but the block sizes barely move. A single day’s ups and downs are like the weather. What a company is really like takes time to see. Blocks with a white dot can be made into a cup of milk tea, and once you seal one, its block shows “Got it”.</div>
-      <button class="btn ghost" id="compareMapJump" type="button" hidden>View comparison</button>
     </section>
     <div id="compareResults" tabindex="-1"></div>
   </section>
@@ -4266,8 +4261,7 @@ function renderCompareResults(){
   const selected=[...compareSelection];
   const cards=selected.map(id=>CARDS[id]);
   const available=cards.filter(Boolean);
-  $("#compareStatus").textContent=selected.length===0 ? "Search or pick 2–3 companies from the map." : selected.length===1 ? "Pick one more company to compare." : selected.length+" / 3 selected";
-  $("#compareJump").hidden=$("#compareMapJump").hidden=selected.length<2;
+  $("#compareJump").hidden=selected.length<2;
   const results=$("#compareResults");
   if(cards.length<2){results.innerHTML="";return;}
   const cell=(content,extra="")=>'<div class="compare-cell'+extra+'">'+content+'</div>';
@@ -4311,53 +4305,31 @@ function renderCompareResults(){
   });
   updateCompareOffset();
 }
-const compareSearch=$("#compareSearch");
-const compareMatches=$("#compareMatches");
-const compareSearchHint=compareSearch.placeholder;
-function renderCompareMatches(){
-  const query=compareSearch.value.trim();
-  if(!query||compareSelection.size>=3){compareMatches.innerHTML="";return;}
-  const ids=[...new Set(searchCompanies(query).map(company=>company.id))]
-    .filter(id=>ALL[id]&&!compareSelection.has(id));
-  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span><span class="sr-r">＋ Add to comparison</span></button>').join('')
-    || '<div class="sr none">No matching companies to add.</div>';
-}
 function renderCompare(){
-  compareSearch.disabled=compareSelection.size>=3;
-  compareSearch.placeholder=compareSearch.disabled ? "3 selected. Remove one to choose another." : compareSearchHint;
-  $("#compareOptions").innerHTML=[...compareSelection].map(id=>'<button type="button" class="btn ghost" aria-label="Remove '+esc((CARDS[id]||ALL[id]).name)+'" data-compare-remove="'+esc(id)+'">'+esc((CARDS[id]||ALL[id]).name)+' ×</button>').join('');
-  $("#map").querySelectorAll(".tile").forEach(tile=>tile.setAttribute("aria-pressed",compareSelection.has(tile.dataset.id)));
-  renderCompareMatches();
+  const slots=Array.from(compareSelection,id=>{
+    const name=esc((CARDS[id]||ALL[id]).name);
+    return '<button type="button" class="company-slot picked" data-remove="'+esc(id)+'" aria-label="Remove '+name+'"><span>'+name+'</span><small aria-hidden="true">×</small></button>';
+  });
+  if(slots.length<3)slots.push('<button type="button" class="company-slot add" data-pick aria-label="Select a company from the map" title="Select a company from the map">＋</button>');
+  while(slots.length<3)slots.push('<span class="company-slot vacant" aria-hidden="true"></span>');
+  $("#compareOptions").innerHTML=slots.join('');
+  $("#map").querySelectorAll('.tile').forEach(tile=>tile.setAttribute('aria-pressed',compareSelection.has(tile.dataset.id)));
   renderCompareResults();
 }
-compareSearch.addEventListener("input",renderCompareMatches);
 function toggleCompareCompany(id){
   if(compareSelection.has(id))compareSelection.delete(id);
   else if(compareSelection.size>=3){toast("Remove one company before adding another.");return;}
   else compareSelection.add(id);
   renderCompare();
 }
-for(const id of ["compareJump","compareMapJump"]){
-  $("#"+id).onclick=()=>$("#compareResults").focus();
-}
-function addCompareCompany(button){
-  if(!button||compareSelection.size>=3)return;
-  compareSearch.value="";
-  toggleCompareCompany(button.dataset.compareAdd);
-  if(compareSearch.disabled)$("#compareOptions button:last-child").focus();else compareSearch.focus();
-}
-compareMatches.addEventListener("click",event=>addCompareCompany(event.target.closest("[data-compare-add]")));
-compareSearch.addEventListener("keydown",event=>{
-  if(event.key!=="Enter"||event.isComposing)return;
-  addCompareCompany(compareMatches.querySelector("button"));
-});
-$("#compareOptions").addEventListener("click",event=>{
-  const button=event.target.closest("[data-compare-remove]");
+$("#compareJump").onclick=()=>{const results=$("#compareResults");results.focus({preventScroll:true});results.scrollIntoView({block:'start'})};
+$("#compareOptions").onclick=event=>{
+  const button=event.target.closest('button');
   if(!button)return;
-  compareSelection.delete(button.dataset.compareRemove);
-  renderCompare();
-  compareSearch.focus();
-});
+  if(button.hasAttribute('data-pick')){const tile=$("#map .tile[aria-pressed=false]");if(tile)tile.focus();return;}
+  toggleCompareCompany(button.dataset.remove);
+  $("#compareOptions [data-pick]").focus();
+};
 
 function renderCardDetail(id){
   const k=CARDS[id],c=ALL[id],d=secsDone(id),sg=sugarOf(k),sz=sizeOf(k);
