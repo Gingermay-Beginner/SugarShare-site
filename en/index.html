@@ -292,9 +292,7 @@ section[hidden]{display:none}
 .compare-picker{border:0;margin:14px 0;padding:0;min-width:0}
 .compare-picker legend{font-weight:700;margin-bottom:8px}
 .compare-options{display:flex;flex-wrap:wrap;gap:8px}
-.compare-options label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:6px 10px;cursor:pointer;font-size:13px}
-.compare-options label:has(:checked){background:var(--accent-soft);border-color:var(--accent)}
-.compare-options label:has(:disabled){opacity:.55;cursor:default}
+.compare-options button{padding:6px 10px;border-radius:999px}.compare-matches{max-height:15rem;overflow:auto}.compare-matches:empty{display:none}.compare-matches button{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;border:0;background:transparent}.compare-matches button:hover,.compare-matches button:focus-visible{background:var(--surface2)}
 .compare-heading{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--compare-topbar,0px));z-index:4;background:var(--bg);padding:6px 0}
 .compare-heading-scroll{overflow-x:hidden}
 .compare-scroll{overflow-x:auto;padding-bottom:6px}
@@ -397,6 +395,8 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
     <h1>Compare companies</h1>
     <fieldset class="compare-picker">
       <legend>Pick 2–3 companies</legend>
+      <div class="search"><input id="compareSearch" type="search" placeholder="Search company name or ticker" aria-label="Search company name or ticker" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
+      <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div>
       <div class="compare-options" id="compareOptions"></div>
     </fieldset>
     <p class="sub" id="compareStatus" role="status"></p>
@@ -4305,15 +4305,41 @@ function renderCompareResults(){
   });
   updateCompareOffset();
 }
+const compareSearch=$("#compareSearch");
+const compareMatches=$("#compareMatches");
+function renderCompareMatches(){
+  const query=compareSearch.value.trim();
+  if(!query||compareSelection.size>=3){compareMatches.innerHTML="";return;}
+  const ids=[...new Set(searchCompanies(query).map(company=>company.id))]
+    .filter(id=>CARDS[id]&&!compareSelection.has(id));
+  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc(CARDS[id].name)+'</b> <span class="tag">'+esc(CARDS[id].mkt)+'</span></span></button>').join('')
+    || '<div class="sr none">No matching companies to add.</div>';
+}
 function renderCompare(){
-  $("#compareOptions").innerHTML=CARD_ORDER.map(id=>'<label><input type="checkbox" value="'+id+'"'+(compareSelection.has(id)?' checked':compareSelection.size===3?' disabled':'')+'>'+esc(CARDS[id].name)+'</label>').join('');
+  compareSearch.disabled=compareSelection.size>=3;
+  $("#compareOptions").innerHTML=[...compareSelection].map(id=>'<button type="button" class="btn ghost" aria-label="Remove '+esc(CARDS[id].name)+'" data-compare-remove="'+esc(id)+'">'+esc(CARDS[id].name)+' ×</button>').join('');
+  renderCompareMatches();
   renderCompareResults();
 }
-$("#compareOptions").addEventListener("change",event=>{
-  const input=event.target;
-  if(input.checked)compareSelection.add(input.value);else compareSelection.delete(input.value);
-  $("#compareOptions").querySelectorAll("input").forEach(option=>{option.disabled=compareSelection.size===3&&!option.checked;});
-  renderCompareResults();
+compareSearch.addEventListener("input",renderCompareMatches);
+function addCompareCompany(button){
+  if(!button||compareSelection.size>=3)return;
+  compareSelection.add(button.dataset.compareAdd);
+  compareSearch.value="";
+  renderCompare();
+  if(compareSearch.disabled)$("#compareOptions button:last-child").focus();else compareSearch.focus();
+}
+compareMatches.addEventListener("click",event=>addCompareCompany(event.target.closest("[data-compare-add]")));
+compareSearch.addEventListener("keydown",event=>{
+  if(event.key!=="Enter"||event.isComposing)return;
+  addCompareCompany(compareMatches.querySelector("button"));
+});
+$("#compareOptions").addEventListener("click",event=>{
+  const button=event.target.closest("[data-compare-remove]");
+  if(!button)return;
+  compareSelection.delete(button.dataset.compareRemove);
+  renderCompare();
+  compareSearch.focus();
 });
 
 function renderCardDetail(id){
