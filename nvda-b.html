@@ -98,6 +98,11 @@ html:lang(en) .key{font-size:12px}
 html:lang(en) .key .line{white-space:normal}
 html:lang(en) .range span,html:lang(en) .range b{font-size:11px}
 html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
+.mix svg{touch-action:none;cursor:grab;overflow:visible}
+.mix svg:active{cursor:grabbing}
+.motion{text-align:center;padding-bottom:16px}
+.motion button{background:transparent;border:0;font-weight:400;text-decoration:underline;text-underline-offset:4px;padding:10px}
+.motion small{display:block}
 </style>
 <main class="nv">
 <header><span data-en="NVIDIA · NVDA">英伟达 · NVDA</span><a href="./index.html#c-nvda" data-en="Compare A">对照 A 版</a><a id="language" href="?lang=en">English</a></header>
@@ -108,10 +113,27 @@ html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
 <p><span class="tag" data-en="High-energy brew">高能算力杯 · 波动剧烈</span> <span class="tag" lang="en">High volatility</span></p>
 <div class="mix">
 <svg viewBox="8 8 150 180" role="img" aria-label="英伟达分层奶茶杯">
-<defs><clipPath id="cup"><path d="M17 44L28 159Q28 164 33 164H87Q92 164 92 159L103 44Z"/></clipPath></defs>
-<g clip-path="url(#cup)" id="layers"></g>
-<g fill="#A295B9"><circle cx="39" cy="157" r="4.6"/><circle cx="50" cy="153" r="4.6"/><circle cx="60" cy="157" r="4.6"/><circle cx="71" cy="154" r="4.6"/><circle cx="82" cy="156" r="4.6"/></g>
-<path d="M17 44L28 159Q28 164 33 164H87Q92 164 92 159L103 44Z M14 44H106" fill="none" stroke="var(--ink-2)" stroke-width="1.5" stroke-linecap="round"/>
+<defs>
+<path id="glass" d="M17 44 Q60 28 103 44 L92 157 C91 168 29 168 28 157Z"/>
+<clipPath id="cup"><use href="#glass"/></clipPath>
+</defs>
+<ellipse cx="60" cy="167" rx="32" ry="3" fill="#222" opacity=".07"/>
+<g id="tumbler">
+<use href="#glass" fill="#fff"/>
+<g clip-path="url(#cup)">
+<g id="layers" stroke="#fff" stroke-width="1"></g>
+<path id="surface" fill="var(--c4)" stroke="#fff" stroke-width=".8"/>
+<g id="boba" fill="#A295B9"><circle cx="39" cy="155" r="5"/><circle cx="50" cy="157" r="5"/><circle cx="60" cy="150" r="5"/><circle cx="67" cy="158" r="5"/><circle cx="79" cy="155" r="5"/></g>
+
+</g>
+<use href="#glass" stroke="#252525" stroke-width="1.85" fill="none"/>
+<g fill="#fff" stroke-linecap="round" stroke-linejoin="round">
+<path id="rim" fill="#eef0ec" stroke="#252525" stroke-width="6.6"/>
+<path id="rim-edge" fill="none" stroke="#fafbf8" stroke-width="4"/>
+<ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#eef0ec" stroke="#454845" stroke-width="1"/>
+</g>
+
+</g>
 <g stroke="#454845" stroke-width=".75" stroke-dasharray="1.3 1.9" fill="none">
 <path d="M98 60H113L140 38H157"/>
 <path d="M98 66H113L140 98H157"/>
@@ -121,6 +143,8 @@ html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
 </svg>
 <div class="ingredients"></div>
 </div>
+<div class="motion"><button id="tilt" type="button" aria-pressed="false" data-en="Try tilting the cup">试试晃动杯子</button>
+<small id="hint" aria-live="polite" data-en="Drag up or down for depth, sideways for waves">上下拖动看远近，左右拖动看水波</small></div>
 <aside style="font-weight:400" data-en="NVIDIA supplies AI data centers with chips, networking gear and software. Growth can be explosive, but ">为 AI 数据中心提供核心算力芯片与软件生态的“军火商”。爆发力极强，但<strong data-en="sentiment and share prices can swing sharply">情绪和股价波动也很猛</strong><span data-en=". Consider how much volatility you can handle before investing.">，小白进场前必须先看清波动风险。</span></aside>
 </article>
 <a class="next" href="#check" data-en="Where does each $100 go? →">卖了 100 元，能留下多少？ →</a>
@@ -219,11 +243,13 @@ const expenses = english ? [['Net profit',56,'var(--c2)'],['Products',25,'#e1ddd
 function label(name,amount,color){
   return `<div class="line"><b><i style="background:${color}"></i>${name}</b><strong>${amount}</strong></div>`;
 }
-let level=164;
+const layers=[];
 for(const [name,share,color,description] of ingredients){
-  const height=share*1.056;
-  level-=height;
-  document.querySelector('#layers').innerHTML += `<rect y="${level}" width="120" height="${height+0.2}" fill="${color}"/>`;
+
+  const layer=document.createElementNS('http://www.w3.org/2000/svg','path');
+  layer.setAttribute('fill',color);
+  document.querySelector('#layers').prepend(layer);
+  layers.push(layer);
   const [flavor,detail]=description.split('。');
   document.querySelector('.ingredients').insertAdjacentHTML('afterbegin',
     `<div><small>${flavor} · ${share}%</small><b>${name}</b><small>${detail}</small></div>`);
@@ -285,4 +311,5 @@ function showScreen(){
 window.addEventListener('hashchange',showScreen);
 showScreen();
 </script>
+<script src="./nvda-cup.js"></script>
 </html>

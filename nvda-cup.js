@@ -1,0 +1,138 @@
+(() => {
+  const svg = document.querySelector('.mix svg');
+  const cup = document.querySelector('#tumbler');
+  const rim = svg.querySelector('#rim');
+  const rimEdge = svg.querySelector('#rim-edge');
+  const opening=svg.querySelector('#opening');
+  const glass = svg.querySelector('#glass');
+  const pearls = document.querySelector('#boba');
+  const surface = document.querySelector('#surface');
+  const lines = svg.querySelectorAll('g[stroke-dasharray] path');
+  const anchors = svg.querySelectorAll('g[fill="#333"] circle');
+  const button = document.querySelector('#tilt');
+  const hint = document.querySelector('#hint');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = value => Math.max(-1, Math.min(1, value));
+  let target=0, tilt=0, water=0, speed=0, frame=0, last=0;
+  let startX=null, startY=0, listening=false, timeout;
+  let z=0, targetZ=0, neutral=null;
+  const shadow=svg.querySelector('ellipse');
+  const dragHint=hint.textContent;
+  function draw(){
+    const angle=tilt*8;
+    const depth=8*Math.max(0,z);
+    const scale=1/(1-z*.105);
+    shadow.setAttribute('rx',32*scale);
+    shadow.setAttribute('cy',108+(55+depth*.6)*scale);
+    // Project every circular cross-section with the same viewing angle.
+    const ratio=depth/44;
+    function arc(radius,front){
+      return `A${radius} ${radius*ratio} 0 0 ${front?0:1}`;
+    }
+    const lip=ratio>0
+      ? `M16 44.5 ${arc(44,false)} 104 44.5 ${arc(44,false)} 16 44.5Z`
+      : 'M16 44.5H104';
+    rim.setAttribute('d',lip);
+    rimEdge.setAttribute('d',lip);
+    opening.setAttribute('ry',41*ratio);
+    surface.style.display=depth>0?'':'none';
+    glass.setAttribute('d',`M17 44H103L92 157Q92 162 90 162 ${arc(30,false)} 30 162Q28 162 28 157Z`);
+    const transform=new DOMMatrix().translate(60,108).rotate(angle).scale(scale).translate(-60,-108);
+    cup.setAttribute('transform',transform.toString());
+    pearls.setAttribute('transform','translate('+water*4+' '+(-2+depth*.25)+')');
+    const slope=water*8+speed*5;
+    const shear=`matrix(1 ${-slope/43} 0 1 0 ${60*slope/43})`;
+    surface.setAttribute('transform',shear);
+    let level=164;
+    for(const [index, layer] of layers.entries()){
+      level-=ingredients[index][1]*1.056;
+      const y=level+2;
+      const radius=43-(y-44)*11/113;
+      const left=60-radius, right=60+radius;
+      const edge=`M${left} ${y} ${arc(radius,true)} ${right} ${y}`;
+      layer.setAttribute('transform',shear);
+      layer.setAttribute('d',edge+` H110 V180 H10 V${y}Z`);
+      if(index===2) surface.setAttribute('d',edge+` ${arc(radius,true)} ${left} ${y}Z`);
+    }
+
+    const guides=[[94,62,38],[94,68,98],[90,119,158]];
+    guides.forEach(([x,y,end],index)=>{
+      const guideY=y+(index===1?22*ratio:0)-slope*(x-60)/43;
+      const {x:left,y:top}=transform.transformPoint({x,y:guideY});
+      anchors[index].setAttribute('cx',left);
+      anchors[index].setAttribute('cy',top);
+      lines[index].setAttribute('d','M'+left+' '+top+' H112 L140 '+end+' H157');
+    });
+  }
+  function animate(now){
+    const dt=Math.min(2, (now-last)/16.67 || 1);
+    last=now;
+    z+=(targetZ-z)*(1-Math.pow(.84,dt));
+    tilt+=(target-tilt)*(1-Math.pow(.8,dt));
+    speed=(speed+(tilt-water)*.085*dt)*Math.pow(.85,dt);
+    water+=speed*dt;
+    if(Math.abs(targetZ-z)+Math.abs(target-tilt)+Math.abs(target-water)+Math.abs(speed)<.003){
+      z=targetZ;
+      water=tilt=target;
+      speed=frame=0;
+    }else frame=requestAnimationFrame(animate);
+    draw();
+  }
+  function move(value,forward=0){
+    targetZ=clamp(forward);
+    target=clamp(value);
+    if(!frame) frame=requestAnimationFrame(animate);
+  }
+  svg.onpointerdown=event=>{
+    startY=event.clientY;
+    startX=event.clientX;
+    svg.setPointerCapture(event.pointerId);
+  };
+  svg.onpointermove=event=>{
+    if(startX!==null) move((event.clientX-startX)/65,(startY-event.clientY)/75);
+  };
+  svg.onlostpointercapture=()=>{startX=null;move(0)};
+  function orient(event){
+    if(event.gamma===null || event.beta===null) return;
+    clearTimeout(timeout);
+    const rotation=screen.orientation?.angle ?? window.orientation ?? 0;
+    const angle=rotation*Math.PI/180;
+    const pitch=event.beta*Math.cos(angle)-event.gamma*Math.sin(angle);
+    const roll=event.gamma*Math.cos(angle)+event.beta*Math.sin(angle);
+    if(neutral?.rotation!==rotation) neutral={pitch,roll,rotation};
+    if(startX===null) move((roll-neutral.roll)/30,(neutral.pitch-pitch)/28);
+  }
+  function stop(){
+    listening=false;
+    neutral=null;
+    hint.textContent=dragHint;
+    clearTimeout(timeout);
+    window.removeEventListener('deviceorientation',orient);
+    button.setAttribute('aria-pressed','false');
+    button.textContent=english?'Try tilting the cup':'试试晃动杯子';
+    move(0);
+  }
+  function demo(){
+    stop();
+    hint.textContent=english?'Motion unavailable. Drag in any direction.':'当前无法读取手机倾斜，可上下左右拖动杯子';
+    if(!reduced.matches) speed=.38;
+  }
+  button.onclick=async()=>{
+    if(listening){stop();return}
+    try{
+      if(!window.isSecureContext || !window.DeviceOrientationEvent) return demo();
+      if(DeviceOrientationEvent.requestPermission && await DeviceOrientationEvent.requestPermission()!=='granted') return demo();
+      listening=true;
+      button.setAttribute('aria-pressed','true');
+      button.textContent=english?'Disable tilt':'关闭倾斜感应';
+      hint.textContent=english?'Tilt forward, back or sideways':'前后倾斜看远近，左右倾斜看水波';
+      window.addEventListener('deviceorientation',orient);
+      timeout=setTimeout(demo,1500);
+      if(!reduced.matches) speed=.32;
+      move(0);
+    }catch{demo()}
+  };
+  window.addEventListener('hashchange',stop);
+  window.addEventListener('pagehide',stop);
+  draw();
+})();
