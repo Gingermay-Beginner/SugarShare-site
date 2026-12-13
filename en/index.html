@@ -2,7 +2,7 @@
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
-.compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::before{content:"✓";position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#493c33;font:700 16px/1 sans-serif;z-index:1;pointer-events:none}.tile[aria-pressed=true].has-card::after{display:none}#compareResults:not(:empty){margin-top:24px}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
+.compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::before{content:"";position:absolute;right:min(14px,10%);top:min(14px,10%);width:min(24px,65%);height:auto;aspect-ratio:1;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23493c33%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%0A%3C%2Fsvg%3E") center/76% no-repeat;z-index:1;pointer-events:none}.tile[aria-pressed=true].has-card::after{display:none}#compareResults:not(:empty){margin-top:24px}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
 
 .slot-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot.picked{padding-top:20px}.company-slot small{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--surface2);color:var(--ink-2);font:600 13px/1 sans-serif}.company-slot.picked:hover small,.company-slot.picked:focus-visible small{color:var(--ink);background:var(--line)}.slot-bar #compareJump{margin:0;white-space:nowrap}
 #addCompanyPanel{box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:80dvh;margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}#addCompanyPanel::backdrop{background:rgba(38,32,29,.42)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick-head h2{margin:0;font-size:19px}.pick-head button{border:0;border-radius:50%;width:32px;height:32px;background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer}#addCompanyPanel .compare-matches{max-height:45dvh}
@@ -74,8 +74,8 @@ h2{font-size:17px;margin:0 0 8px;text-wrap:balance}
 .tile:active{transform:scale(.97)}
 .tile .n{font-weight:700;line-height:1.15;white-space:nowrap}
 .tile .p{font-family:var(--f-num);font-weight:500;opacity:.85;line-height:1.2}
-.tile.has-card::after{content:"";position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(74,66,59,.35)}
-.tile.has-card.lv::after{background:var(--accent);box-shadow:0 0 0 2px #fff}
+
+
 .legend{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
 .scale{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-2);font-family:var(--f-num)}
 .scale .bar{flex:1;height:10px;border-radius:999px;background:linear-gradient(90deg,#7F9C8C,#C9D5CD,#ECE7E2,#E9C3BE,#C97770)}
@@ -413,14 +413,13 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
         <span><i style="background:#C97770"></i>Warm: price up today</span>
         <span><i style="background:#7F9C8C"></i>Cool: price down today</span>
         <span>The bigger the block, the “bigger” the company in the market</span>
-        <span><i class="dotk"></i>White dot: has a card, so you can make the cup</span>
         <span><b class="swk">Got it</b>You sealed this cup</span>
       </div>
     </div>
     <div class="tools">
       <button class="btn ghost" id="reroll">Try another day</button>
     </div>
-    <div class="tip"><b>Did you know?</b> Try a few more days. The colors keep changing, but the block sizes barely move. A single day’s ups and downs are like the weather. What a company is really like takes time to see. Blocks with a white dot can be made into a cup of milk tea, and once you seal one, its block shows “Got it”.</div>
+    <div class="tip"><b>Did you know?</b> Try a few more days. The colors keep changing, but the block sizes barely move. A single day’s ups and downs are like the weather. What a company is really like takes time to see.</div>
     </section>
     <div id="compareResults" tabindex="-1"></div>
   </section>
