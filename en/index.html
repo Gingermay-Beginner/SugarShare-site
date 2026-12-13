@@ -4310,8 +4310,7 @@ function renderCompareResults(){
     return cell('<p class="sub">'+esc(card.years[last])+'</p><strong class="compare-value">'+compareAmount(card[key][last],currency)+'</strong>'+miniBars(values,card.years,color,title,scale,revenue),revenue?" compare-revenue":"");
   };
   results.style.setProperty("--companies",cards.length);
-  results.innerHTML='<p class="note">Market value and revenue each share one zero line and scale. Amounts are shown in their original currency. '+(mixedCurrencies?'When currencies differ, the market value and revenue cups are converted at the <a href="https://alfred.stlouisfed.org/series?seid=DEXCHUS" target="_blank" rel="noopener noreferrer">Nov 20, 2026 exchange rate ($1 = ¥6.677)</a>. Profit charts are scaled separately for each currency. ':'')+'On a narrow screen, swipe sideways.</p>'+
-    '<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
+  results.innerHTML='<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
     selected.map(id=>'<div class="compare-company">'+(CARDS[id]?'<a href="#c-'+id+'">'+esc(CARDS[id].name)+'</a><div class="sub">'+esc(CARDS[id].mkt)+'</div>':esc(ALL[id].name))+'</div>').join('')+
     '</div></div></div>'+
     '<div class="compare-scroll" tabindex="0" role="region" aria-label="Company comparison charts"><div class="compare-table">'+
