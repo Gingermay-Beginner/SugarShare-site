@@ -1,4 +1,6 @@
 const companyTags = {
+  nflx: ["追剧订阅杯|会员续费|广告变现","Streaming|Subscriptions|Ad sales"],
+  visa: ["过路费杯|支付网络|轻资产","Payment tolls|Card network|Asset-light"],
   nvda: ['AI 算力军火商|高爆发成长|高波动','AI chip supplier|Rapid growth|High volatility'],
   aapl: ['生态霸主|现金奶牛|高用户黏性','Ecosystem leader|Cash cow|Loyal users'],
   msft: ['企业软件收租人|现金奶牛|AI 重仓玩家','Software rent collector|Cash cow|Big AI bets'],
@@ -31,4 +33,22 @@ const companyTags = {
 function homeTags(id){
   const labels = companyTags[id][document.documentElement.lang === 'en' ? 1 : 0].split('|');
   return '<div class="flavor-tags">' + labels.map(label=>`<span>${label}</span>`).join('') + '</div>';
+}
+
+function brewLink(id){
+  const en=document.documentElement.lang==='en';
+  const prefix=en?'../':'./';
+  if(id==='nvda')return prefix+'nvda-b.html'+(en?'?lang=en':'')+'#taste';
+  if(!Object.hasOwn(brews,id))return '';
+  return prefix+'brew.html?id='+id+(en?'&lang=en':'')+'#taste';
+}
+function extraBrews(){
+  const en=document.documentElement.lang==='en';
+  return ['nflx','visa'].map(id=>{
+    const card=brews[id];
+    const name=card.name.split('|')[Number(en)];
+    const label=en?'Revenue growth unavailable':'营收增速数据不足';
+    return `<a class="lc" href="${brewLink(id)}"><div class="lc-top"><div><b>${name}</b><br><span class="tag">${en?'US':'美股'} · ${card.ticker}</span></div></div>
+      ${brewCup(id,label)}${homeTags(id)}</a>`;
+  }).join('');
 }
