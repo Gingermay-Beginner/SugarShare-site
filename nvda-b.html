@@ -105,7 +105,7 @@ html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
 .motion small{display:block}
 </style>
 <main class="nv">
-<header><span data-en="NVIDIA · NVDA">英伟达 · NVDA</span><a href="./index.html#c-nvda" data-en="Compare A">对照 A 版</a><a id="language" href="?lang=en">English</a></header>
+<header><span data-en="NVIDIA · NVDA">英伟达 · NVDA</span><a id="language" href="?lang=en">English</a></header>
 <nav><a href="#taste" data-en="Recipe">识味</a><a href="#check" data-en="Profit &amp; risks">查账与避坑</a><a href="#price" data-en="Valuation">甜度与复查</a></nav>
 <section id="taste">
 <article>
@@ -225,7 +225,6 @@ if(english){
   document.documentElement.lang='en';
   document.querySelectorAll('[data-en]').forEach(node=>node.firstChild.textContent=node.dataset.en);
   language.textContent='中文';
-  document.querySelector('header a').href='./en/index.html#c-nvda';
   document.querySelector('.mix svg').setAttribute('aria-label','NVIDIA revenue mix');
   document.querySelector('#check svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
   document.querySelector('.ruler').setAttribute('aria-label','NVIDIA 14 years, S&P 500 23, historic range 38 to 115');
