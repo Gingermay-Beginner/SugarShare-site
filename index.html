@@ -291,7 +291,7 @@ button.band.wrong{opacity:.45;text-decoration:none}
 section[hidden]{display:none}
 .sec-title{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
 
-.app:has(#v-compare:not([hidden])){max-width:900px}
+.app:has(#v-compare:not([hidden])),.app:has(#v-compare-results:not([hidden])){max-width:900px}
 .compare-picker{border:0;margin:14px 0;padding:0;min-width:0}
 .compare-picker legend{font-weight:700;margin-bottom:8px}
 .compare-options{display:flex;flex-wrap:wrap;gap:8px}
@@ -416,7 +416,11 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
     </div>
 
     </section>
-    <div id="compareResults" tabindex="-1"></div>
+  </section>
+  <section id="v-compare-results" class="wrap" hidden>
+    <a class="back" href="#compare">‹ 返回选公司</a>
+    <h1>公司对比结果</h1>
+    <div id="compareResults"></div>
   </section>
 
   <!-- ============ JAR ============ -->
@@ -2139,7 +2143,7 @@ function toggleCompareCompany(id){
   else compareSelection.add(id);
   renderCompare();
 }
-$("#compareJump").onclick=()=>{const results=$("#compareResults");results.focus({preventScroll:true});results.scrollIntoView({block:'start'})};
+$("#compareJump").onclick=()=>{if(compareSelection.size>=2)location.hash="compare-results/"+[...compareSelection].join(",");};
 $("#compareOptions").onclick=event=>{
   const button=event.target.closest('button');
   if(!button)return;
@@ -2269,15 +2273,22 @@ $("#resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.confirm!=="1"){b
   b.dataset.confirm="";b.textContent="清空重来";S=fresh();save();updateQuotes();renderJar();drawMap();toast("已清空")};
 
 /* ---------------- routing ---------------- */
-const VIEWS=["learn","know","compare","jar"];
+const VIEWS=["learn","know","compare","compare-results","jar"];
 function show(h){
   if(h==="map"||h==="learn/map")h="compare";else if(h==="learn/cards")h="learn";
   let v=h;learnDetail=null;
   if(h&&h.indexOf("c-")===0&&CARDS[h.slice(2)]){v="learn";learnDetail=h.slice(2)}
+  if(h.startsWith("compare-results/")){
+    const ids=[...new Set(h.slice("compare-results/".length).split(","))].filter(id=>Object.hasOwn(ALL,id)).slice(0,3);
+    compareSelection.clear();
+    ids.forEach(id=>compareSelection.add(id));
+    v=ids.length>=2?"compare-results":"compare";
+  }
+  if(v==="compare-results"&&compareSelection.size<2)v="compare";
   if(!VIEWS.includes(v))v="learn";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
-  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  if(v==="learn")renderLearn();if(v==="compare"){renderCompare();drawMap()}if(v==="jar")renderJar();
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===(v==="compare-results"?"compare":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="learn")renderLearn();if(v==="compare"){renderCompare();drawMap()}if(v==="compare-results")renderCompareResults();if(v==="jar")renderJar();
   document.body.classList.toggle("in-card",!!learnDetail);
   $("#titleBar").hidden=!learnDetail;
   scrollTo(0,0);
