@@ -2115,8 +2115,7 @@ function renderCompareResults(){
     return cell('<p class="sub">'+esc(card.years[last])+' 年 · 亿'+currency+'</p><strong class="compare-value">'+compareAmount(card[key][last])+'</strong>'+miniBars(values,card.years,color,title,scale,revenue),revenue?" compare-revenue":"");
   };
   results.style.setProperty("--companies",cards.length);
-  results.innerHTML='<p class="note">市值和营收各自共用零线与刻度，金额按原币显示。'+(mixedCurrencies?'跨币种市值与营收的杯身按 <a href="https://alfred.stlouisfed.org/series?seid=DEXCHUS" target="_blank" rel="noopener noreferrer">2026-11-20 汇率（1 美元 = 6.677 元）</a> 统一换算。利润图按币种分别定刻度。':'')+'窄屏可横向滑动。</p>'+
-    '<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
+  results.innerHTML='<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
     selected.map(id=>'<div class="compare-company">'+(CARDS[id]?'<a href="#c-'+id+'">'+esc(CARDS[id].name)+'</a><div class="sub">'+esc(CARDS[id].mkt)+'</div>':esc(ALL[id].name))+'</div>').join('')+
     '</div></div></div>'+
     '<div class="compare-scroll" tabindex="0" role="region" aria-label="公司对比图表"><div class="compare-table">'+
