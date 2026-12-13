@@ -6,7 +6,7 @@
 
 .slot-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot.picked{padding-top:20px}.company-slot small{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--surface2);color:var(--ink-2);font:600 13px/1 sans-serif}.company-slot.picked:hover small,.company-slot.picked:focus-visible small{color:var(--ink);background:var(--line)}.slot-bar #compareJump{margin:0;white-space:nowrap}
 #addCompanyPanel{box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:80dvh;margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}#addCompanyPanel::backdrop{background:rgba(38,32,29,.42)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick-head h2{margin:0;font-size:19px}.pick-head button{border:0;border-radius:50%;width:32px;height:32px;background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer}#addCompanyPanel .compare-matches{max-height:45dvh}
-</style></head><body>
+.rev-controls{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.rev-controls select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}.rev-original{display:block}.rev-history{background:var(--surface2);border-radius:10px;width:100%;margin-top:auto}.rev-history text{text-anchor:middle;fill:var(--ink-2);font:9px sans-serif}</style></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1671,10 +1671,10 @@ function drawMap(){
     const items=set[g.sec].map(r=>({id:r[0],v:r[2]}));
     squarify(items,inner).forEach(t=>{
       const c=ALL[t.id];const w=t.w-gap,h=t.h-gap;
-      const lv=CARDS[c.id]?(sealed(c.id)?10:(stepCount(c.id)?1:0)):-1;const pill=lv===10&&w>46&&h>34;
+      const lv=CARDS[c.id]?(sealed(c.id)?10:(stepCount(c.id)?1:0)):-1;const pill=false;
       const ft=fitTile(c,w,h,lv>=0);
       html+=`<button class="tile${CARDS[c.id]&&!pill?" has-card"+(lv>0?" lv":""):""}" data-id="${c.id}" aria-pressed="${compareSelection.has(c.id)}" title="${esc(c.name)} ${fmtPct(c.chg)} ${c.quoteDate||''}" aria-label="${esc(c.name)}，${fmtPct(c.chg)} ${c.quoteDate||''}" style="left:${t.x+gap/2}px;top:${t.y+gap/2}px;width:${w}px;height:${h}px;background:${tileColor(c.chg)};border-radius:${Math.min(10,Math.min(w,h)/4)}px">`+
-        (ft?`<span class="n" style="font-size:${ft.s}px">${esc(ft.t)}</span>`+(ft.showP?`<span class="p" style="font-size:${ft.ps}px">${fmtPct(c.chg)}</span>`:""):"")+(pill?`<span class="sw">看懂</span>`:"")+`</button>`;
+        (ft?`<span class="n" style="font-size:${ft.s}px">${esc(ft.t)}</span>`+(ft.showP?`<span class="p" style="font-size:${ft.ps}px">${fmtPct(c.chg)}</span>`:""):"")+`</button>`;
     });
   });
   el.innerHTML=html;
@@ -2059,6 +2059,36 @@ function compareRange(cards,key){
   return [Math.min(0,...values),Math.max(0,...values)];
 }
 function compareAmount(value){return value.toLocaleString("zh-CN",{maximumFractionDigits:2});}
+let revenueKey='', revenueYear='', revenueUnit='USD';
+function revenueComparison(ids,cards){
+  const series=cards.map(c=>new Map((c?.years||[]).flatMap((y,i)=>Number.isFinite(c.rev[i])?[[String(y),c.rev[i]]]:[])));
+  const years=[...new Set(series.flatMap(m=>[...m.keys()]))].sort();
+  if(revenueKey!==ids.join(',')){
+    revenueKey=ids.join(',');revenueYear=years.filter(y=>series.every(m=>m.has(y))).pop()||'';revenueUnit='USD';
+  }
+  const origin=c=>compareCurrency(c)==="美元"?'USD':'CNY';
+  const converted=(v,c)=>origin(c)===revenueUnit?v:revenueUnit==='USD'?v/COMPARE_CNY_PER_USD:v*COMPARE_CNY_PER_USD;
+  const amount=(v,unit)=>v.toLocaleString('zh-CN',{maximumFractionDigits:2})+(unit==='USD'?' 亿美元':' 亿元人民币');
+  const max=Math.max(0,...series.flatMap((m,i)=>[...m.values()].map(v=>converted(v,cards[i]))))||1;
+  const options=years.map(y=>'<option '+(y===revenueYear?'selected':'')+'>'+y+'</option>').join('');
+  const heading='<h2>'+"营收"+'</h2>';
+  const controls='<div class="rev-controls"><label>'+"财年 "+'<select id="revYear">'+(!revenueYear?'<option value="" selected>'+"无共同年份"+'</option>':'')+options+'</select></label><label>'+"币种 "+'<select id="revUnit"><option '+(revenueUnit==='USD'?'selected':'')+'>USD</option><option '+(revenueUnit==='CNY'?'selected':'')+'>CNY</option></select></label></div>';
+  return heading+controls+series.map((m,i)=>{
+    const c=cards[i],value=m.get(revenueYear),width=28*years.length;
+    const graphic=years.map((y,j)=>{
+      const x=28*j+14,v=m.get(y),h=v===undefined?0:converted(v,c)/max*68;
+      const cup=v===undefined?'<text x="'+x+'" y="75">—</text>':'<g fill="var(--c1)" opacity="'+(y===revenueYear?1:.55)+'"><rect x="'+(x-8)+'" y="'+(78-h)+'" width="16" height="'+h+'" rx="2"/><rect x="'+(x-10)+'" y="'+(78-h-1)+'" width="20" height="2" rx="1"/></g>';
+      return '<g><title>'+y+' · '+(v===undefined?'—':amount(converted(v,c),revenueUnit))+'</title>'+cup+'<text x="'+x+'" y="93" font-weight="'+(y===revenueYear?700:400)+'">'+y.slice(-2)+'</text></g>';
+    }).join('');
+    return '<div class="compare-cell compare-revenue"><strong class="compare-value">'+(value===undefined?'—':amount(converted(value,c),revenueUnit))+'</strong><small class="sub rev-original">'+(value===undefined?"暂无数据":"财报原值 "+amount(value,origin(c)))+'</small>'+(width?'<svg class="rev-history" viewBox="0 0 '+width+' 100" role="img" aria-label="'+"历年营收"+'"><path d="M0 78H'+width+'" stroke="var(--line)"/>'+graphic+'</svg>':'')+'</div>';
+  }).join('');
+}
+$("#compareResults").addEventListener('change',e=>{
+  if(e.target.id!=='revUnit'&&e.target.id!=='revYear')return;
+  const id=e.target.id;
+  if(id==='revUnit')revenueUnit=e.target.value;else revenueYear=e.target.value;
+  const left=$(".compare-scroll").scrollLeft;renderCompareResults();$(".compare-scroll").scrollLeft=left;$("#"+id).focus({preventScroll:true});
+});
 function renderCompareResults(){
   const selected=[...compareSelection];
   const cards=selected.map(id=>CARDS[id]);
@@ -2091,7 +2121,7 @@ function renderCompareResults(){
     '<h2>市值</h2>'+caps.map(company=>cell('<p class="sub">地图市值 · 示例约数</p><strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+miniBars([capValue(company)],[""],"var(--c2)","市值",capRange,true)," compare-revenue")).join('')+
     '<h2>钱从哪来</h2>'+financialRow(card=>cell(incomeLayers(card)+'<p class="src">'+esc(card.pieTitle)+'</p>'))+
     '<h2>利润率</h2>'+financialRow(card=>cell('<strong class="compare-value">'+card.per100[2]+'%</strong>'+profitGrid(card,compareCurrency(card))))+
-    '<h2>营收</h2>'+financialRow(card=>chartCell(card,"rev","var(--c1)","营收"))+
+    revenueComparison(selected,cards)+
     '<h2>年收入平均增长率</h2>'+financialRow(card=>cell('<strong class="compare-value compare-growth">'+fmtPct(sizeOf(card).g*100)+'</strong><p class="sub">'+esc(card.years[0])+'–'+esc(card.years[card.years.length-1])+' 年／财年 · 复合年增长率</p>'))+
     '<h2>利润</h2>'+financialRow(card=>chartCell(card,"prof","var(--grape)","利润"))+'</div></div>';
   const heading=results.querySelector(".compare-heading-scroll");
