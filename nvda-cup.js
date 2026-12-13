@@ -9,15 +9,13 @@
   const surface = document.querySelector('#surface');
   const lines = svg.querySelectorAll('g[stroke-dasharray] path');
   const anchors = svg.querySelectorAll('g[fill="#333"] circle');
-  const button = document.querySelector('#tilt');
-  const hint = document.querySelector('#hint');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = value => Math.max(-1, Math.min(1, value));
   let target=0, tilt=0, water=0, speed=0, frame=0, last=0;
-  let startX=null, startY=0, listening=false, timeout;
+  let startX=null, startY=0, requested=false;
   let z=0, targetZ=0, neutral=null;
   const shadow=svg.querySelector('ellipse');
-  const dragHint=hint.textContent;
+
   function draw(){
     const angle=tilt*8;
     const depth=8*Math.max(0,z);
@@ -64,14 +62,28 @@
       lines[index].setAttribute('d','M'+left+' '+top+' H112 L140 '+end+' H157');
     });
   }
+  let entranceStart=null;
   function animate(now){
     const dt=Math.min(2, (now-last)/16.67 || 1);
     last=now;
-    z+=(targetZ-z)*(1-Math.pow(.84,dt));
-    tilt+=(target-tilt)*(1-Math.pow(.8,dt));
+    if(entranceStart!==null){
+      const elapsed=Math.max(0,now-entranceStart);
+      if(elapsed<460){
+        const rise=elapsed/460;
+        z=tilt=rise*rise*(3-2*rise);
+      }else{
+        const progress=Math.min(1,(elapsed-460)/1750);
+        tilt=Math.cos(progress*4*Math.PI)*(1-progress)**1.6;
+        z=1-progress*progress*(3-2*progress);
+        if(progress===1) entranceStart=null;
+      }
+    }else{
+      z+=(targetZ-z)*(1-Math.pow(.84,dt));
+      tilt+=(target-tilt)*(1-Math.pow(.8,dt));
+    }
     speed=(speed+(tilt-water)*.085*dt)*Math.pow(.85,dt);
     water+=speed*dt;
-    if(Math.abs(targetZ-z)+Math.abs(target-tilt)+Math.abs(target-water)+Math.abs(speed)<.003){
+    if(entranceStart===null && Math.abs(targetZ-z)+Math.abs(target-tilt)+Math.abs(target-water)+Math.abs(speed)<.003){
       z=targetZ;
       water=tilt=target;
       speed=frame=0;
@@ -84,6 +96,7 @@
     if(!frame) frame=requestAnimationFrame(animate);
   }
   svg.onpointerdown=event=>{
+    entranceStart=null;
     startY=event.clientY;
     startX=event.clientX;
     svg.setPointerCapture(event.pointerId);
@@ -93,8 +106,9 @@
   };
   svg.onlostpointercapture=()=>{startX=null;move(0)};
   function orient(event){
+    if(entranceStart!==null) return;
     if(event.gamma===null || event.beta===null) return;
-    clearTimeout(timeout);
+
     const rotation=screen.orientation?.angle ?? window.orientation ?? 0;
     const angle=rotation*Math.PI/180;
     const pitch=event.beta*Math.cos(angle)-event.gamma*Math.sin(angle);
@@ -102,37 +116,33 @@
     if(neutral?.rotation!==rotation) neutral={pitch,roll,rotation};
     if(startX===null) move((roll-neutral.roll)/30,(neutral.pitch-pitch)/28);
   }
-  function stop(){
-    listening=false;
+  function syncMotion(){
     neutral=null;
-    hint.textContent=dragHint;
-    clearTimeout(timeout);
-    window.removeEventListener('deviceorientation',orient);
-    button.setAttribute('aria-pressed','false');
-    button.textContent=english?'Try tilting the cup':'试试晃动杯子';
-    move(0);
-  }
-  function demo(){
-    stop();
-    hint.textContent=english?'Motion unavailable. Drag in any direction.':'当前无法读取手机倾斜，可上下左右拖动杯子';
-    if(!reduced.matches) speed=.38;
-  }
-  button.onclick=async()=>{
-    if(listening){stop();return}
-    try{
-      if(!window.isSecureContext || !window.DeviceOrientationEvent) return demo();
-      if(DeviceOrientationEvent.requestPermission && await DeviceOrientationEvent.requestPermission()!=='granted') return demo();
-      listening=true;
-      button.setAttribute('aria-pressed','true');
-      button.textContent=english?'Disable tilt':'关闭倾斜感应';
-      hint.textContent=english?'Tilt forward, back or sideways':'前后倾斜看远近，左右倾斜看水波';
-      window.addEventListener('deviceorientation',orient);
-      timeout=setTimeout(demo,1500);
-      if(!reduced.matches) speed=.32;
+    if(front.hidden && entranceStart!==null){
+      entranceStart=null;
       move(0);
-    }catch{demo()}
-  };
-  window.addEventListener('hashchange',stop);
-  window.addEventListener('pagehide',stop);
-  draw();
+    }
+    window.removeEventListener('deviceorientation',orient);
+    if(!front.hidden && !reduced.matches && window.isSecureContext && window.DeviceOrientationEvent){
+      if(!DeviceOrientationEvent.requestPermission || granted) window.addEventListener('deviceorientation',orient);
+    }
+  }
+  let granted=false;
+  svg.addEventListener('pointerup',async event=>{
+    if(requested || reduced.matches || event.pointerType!=='touch' || startX===null ||
+       Math.hypot(event.clientX-startX,event.clientY-startY)<8 ||
+       !window.isSecureContext || !window.DeviceOrientationEvent?.requestPermission) return;
+    requested=true;
+    try{
+      granted=await DeviceOrientationEvent.requestPermission()==='granted';
+      syncMotion();
+    }catch{ /* Dragging remains available without sensor access. */ }
+  });
+  front.addEventListener('visibilitychange',syncMotion);
+  window.addEventListener('pageshow',syncMotion);
+  window.addEventListener('pagehide',()=>window.removeEventListener('deviceorientation',orient));
+  if(originCard && !front.hidden && !reduced.matches){
+    entranceStart=performance.now();
+    animate(entranceStart);
+  }else draw();
 })();

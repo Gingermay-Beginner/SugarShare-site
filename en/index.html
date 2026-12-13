@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js"></script></head><body>
+<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js"></script><link rel="stylesheet" href="../home.css"><script src="../home.js"></script></head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4234,11 +4234,20 @@ const quizStep={};
 let learnMkt="us";try{learnMkt=localStorage.getItem("sugarshare-lm")||"us"}catch(e){}
 function mktOf(id){const m=CARDS[id].mkt||"";return m.indexOf("US")===0?"us":m.indexOf("China A")===0?"a":"hk"}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lm]");if(!b)return;learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}renderLearnList()});
+$("#cards").addEventListener("click",event=>{
+  const card=event.target.closest('a.lc[href*="nvda-b.html"]');
+  if(!card || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const {left,top,width,height}=card.getBoundingClientRect();
+  try{
+    sessionStorage.setItem("nvda-origin",JSON.stringify({left,top,width,height,url:location.href,time:Date.now()}));
+  }catch{}
+});
 function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
   $("#learnHead").innerHTML=`<h1>Read companies like you pick boba</h1>${searchBoxHTML()}`;
   $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="Market"><button data-lm="us" aria-pressed="${learnMkt==="us"}">US</button><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">Hong Kong</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">China A</button></div><div class="list-grid">${CARD_ORDER.filter(id=>mktOf(id)===learnMkt).map(id=>{const k=CARDS[id];const sc=stepCount(id);
-    return `<a class="lc" href="#c-${id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
+    return `<a class="lc" href="${id==="nvda"?"../nvda-b.html?lang=en#taste":"#c-"+id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt.includes("·")||!TICK[id]?k.mkt:k.mkt+" · "+TICK[id]}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
+      ${homeTags(id)}
       ${sealed(id)||sc?`<span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Got it":`Step ${sc} of 6`}</span>`:""}</a>`}).join("")}</div>`;
   renderSearchOut();
 }

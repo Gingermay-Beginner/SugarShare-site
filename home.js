@@ -1,0 +1,34 @@
+const companyTags = {
+  nvda: ['AI 算力军火商|高爆发成长|高波动','AI chip supplier|Rapid growth|High volatility'],
+  aapl: ['生态霸主|现金奶牛|高用户黏性','Ecosystem leader|Cash cow|Loyal users'],
+  msft: ['企业软件收租人|现金奶牛|AI 重仓玩家','Software rent collector|Cash cow|Big AI bets'],
+  googl: ['互联网广告巨头|流量收割机|AI 转型中','Online ad giant|Traffic magnet|AI transition'],
+  amzn: ['全球电商巨头|云计算印钞机|重资产玩家','E-commerce giant|Cloud cash cow|Asset-heavy'],
+  cost: ['会员制超市之王|薄利多销|高续费率','Warehouse club king|Thin margins|High renewals'],
+  popmart: ['潮玩造星厂|盲盒生意|爆款驱动','Toy star maker|Blind boxes|Hit-driven'],
+  mxbc: ['平价茶饮|加盟网络|原料供应商','Budget tea|Franchise chain|Supply network'],
+  laopu: ['古法金饰|品牌溢价|金价敏感','Gold jewelry|Premium brand|Gold exposure'],
+  tencent: ['社交巨头|游戏大厂|广告平台','Social giant|Game publisher|Ad platform'],
+  xiaomi: ['手机起家|智能家居|电车新军','Smartphones|Smart homes|EV newcomer'],
+  meituan: ['外卖平台|本地生活|配送网络','Food delivery|Local services|Courier network'],
+  byd: ['电车大厂|自产电池|出海扩张','EV maker|Battery maker|Global expansion'],
+  mt: ['高端白酒|品牌溢价|宴请消费','Premium spirits|Brand power|Banquet demand'],
+  dfe: ['智能电表|电网设备|招标驱动','Smart meters|Grid hardware|Tender-driven'],
+  guomai: ['民办高校|学费收入|物联网','Private college|Tuition income|IoT services'],
+  meta: ['社交平台|广告生意|AI 推荐','Social networks|Ad revenue|AI feeds'],
+  tsla: ['电动汽车|储能业务|自动驾驶','EVs|Energy storage|Self-driving tech'],
+  ant: ['大模型|企业服务|算力投入','AI models|Enterprise AI|Compute costs'],
+  spcx: ['火箭发射|卫星上网|重资产','Rocket launches|Satellite internet|Asset-heavy'],
+  brkb: ['保险起家|多元经营|长期投资','Insurance roots|Conglomerate|Long-term bets'],
+  mo: ['烟草巨头|品牌定价|监管敏感','Tobacco giant|Pricing power|Regulated'],
+  cola: ['饮料巨头|浓缩液生意|全球分销','Beverage giant|Concentrates|Global reach'],
+  mcd: ['快餐连锁|加盟收租|全球门店','Fast food|Franchise rents|Global chain'],
+  sbux: ['咖啡连锁|会员体系|门店运营','Coffee chain|Loyalty program|Store operations'],
+  nke: ['运动品牌|球鞋生意|明星代言','Sportswear|Sneakers|Star athletes'],
+  unh: ['医疗保险|健康服务|赔付敏感','Health insurance|Care services|Claims costs'],
+  dis: ['娱乐帝国|主题乐园|流媒体','Entertainment|Theme parks|Streaming']
+};
+function homeTags(id){
+  const labels = companyTags[id][document.documentElement.lang === 'en' ? 1 : 0].split('|');
+  return '<div class="flavor-tags">' + labels.map(label=>`<span>${label}</span>`).join('') + '</div>';
+}

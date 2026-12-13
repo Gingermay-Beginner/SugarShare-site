@@ -1,0 +1,26 @@
+body:has(#v-learn:not([hidden])):not(.in-card){
+  --bg:#f5f6f5;--surface:#fff;--surface-2:#eff1ef;--ink:#191a19;--ink-2:#505350;
+  --accent:#202120;--line:#dedfdf;--accent-soft:#edf1ed;--glass:#fff;
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;
+  background:var(--bg);color:var(--ink);font-family:var(--f-body);
+}
+body:not(.in-card) .topbar .brand b{font:650 22px var(--f-body);letter-spacing:-.4px}
+#v-learn #learnHead h1{font:550 21px/1.3 var(--f-body);letter-spacing:-.5px;margin:12px 0 16px;max-width:none}
+#learnHead .search{background:none;box-shadow:none;border:0}
+#v-learn .list-grid{gap:12px;margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#v-learn .lc{background:#f8fbf5;border:1px solid var(--line);border-radius:12px;gap:0;padding:10px 13px 8px;align-items:stretch}
+#v-learn .lc:hover,#v-learn .lc:focus-visible{border-color:var(--ink)}
+#v-learn .lc-top{min-height:48px;line-height:1.22}
+#v-learn .lc-top b{font:600 17px/1.2 var(--f-body)}
+#v-learn .lc-top .tag{background:none;padding:0;font-size:12px;vertical-align:baseline}
+#v-learn .lc .cupsvg{transform:translateY(-17px) scale(1.42);width:108px;height:106px;object-fit:contain;margin:-8px auto 17px;overflow:visible}
+#v-learn .lc .cupsvg path[stroke],#v-learn .lc .cupsvg line{stroke:#262726}
+.flavor-tags{position:relative;display:flex;flex-direction:column;align-items:flex-end;margin-top:-26px;gap:3px}
+.flavor-tags span{background:#fff;border:1px solid #949894;border-radius:3px;color:#353835;padding:2px 4px;font:400 11px/1.3 var(--f-body);overflow-wrap:anywhere}
+.flavor-tags span:first-child{color:#161716;font-weight:550}
+#v-learn .lc-sw{padding-top:8px}
+@media(max-width:355px){
+  #v-learn .lc{padding-inline:9px}
+}
+#learnHead #coSearch{border-radius:10px;box-shadow:none;background:#fff}
+#v-learn .lc-top{position:relative;z-index:1}

@@ -50,10 +50,10 @@ details[open] summary{margin-bottom:16px}
 .line{gap:4px;font-variant-numeric:tabular-nums}
 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 aside{background:var(--bg);padding:12px 14px;border-radius:14px;margin-top:12px}
-.bill{margin:16px 0;padding:16px 0;border-block:1px dashed #aaa}
-.dots{display:grid;grid-template-columns:repeat(10,1fr);width:47%;gap:3px}
-.dots i{width:100%;height:auto;aspect-ratio:1;margin:0}
-.key{flex:1;min-width:0;padding:14px 7px 18px;background:var(--surface);font-size:clamp(12px,3.45vw,15px);font-variant-numeric:tabular-nums;box-shadow:0 3px 8px #00000014;position:relative}
+.bill{margin:16px 0;padding:16px 0}
+.dots{display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);width:47%;aspect-ratio:1;gap:3px}
+.dots i{width:75%;height:auto;aspect-ratio:1;margin:0;place-self:center}
+.key{flex:1;min-width:0;padding:14px 7px 18px;background:var(--surface);font-size:clamp(12px,3.45vw,15px);font-variant-numeric:tabular-nums;position:relative}
 .key:after{content:"";position:absolute;inset:auto 0 -5px;height:6px;background:linear-gradient(135deg,var(--surface) 50%,transparent 51%) 0 0/10px 100%,linear-gradient(225deg,var(--surface) 50%,transparent 51%) 0 0/10px 100%}
 .key .line{padding:5px 0;white-space:nowrap;gap:2px}
 .key .line:first-child{border-bottom:1px dashed #999;margin-bottom:5px}
@@ -68,15 +68,24 @@ aside{background:var(--bg);padding:12px 14px;border-radius:14px;margin-top:12px}
 .risk b:before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--up);margin-right:8px}
 .risk.amber b:before{background:#d0a34c}
 .risk p{margin-top:5px}
-.ruler{position:relative;margin:46px 4px 42px;height:12px;background:var(--surface-2);border-radius:8px}
-.range{position:absolute;background:var(--c5);height:100%;border-radius:8px}
-.range span{position:absolute;bottom:18px;width:100%;text-align:center;font-size:13px;color:var(--ink-2)}
-.range b{position:absolute;top:15px;font-size:12px;font-weight:500}
-.range b:last-child{right:0}
-.pin{position:absolute;top:-3px;transform:translateX(-50%);width:18px;height:18px;background:var(--accent);border:2px solid var(--surface);border-radius:50%}
-.pin strong{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px}
-.market{background:var(--c2);width:14px;height:14px;top:-1px}
-.market strong{top:21px;bottom:auto;font-size:13px}
+.timeline{margin:20px 0 16px;font-size:clamp(11px,3.3vw,14px);font-variant-numeric:tabular-nums}
+button.info{background:none;border:none;padding:0;width:36px;height:36px;font:18px sans-serif;color:var(--ink-2);vertical-align:middle}
+#method{width:min(320px,85vw);padding:18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
+#method::backdrop{background:#0002}
+.timeline h3{text-align:center;font-size:15px;margin-bottom:14px}
+.plot{display:grid;gap:16px;margin:0 2px 12px}
+.plot .line{font-size:14px;line-height:1.3;margin-bottom:7px}
+.plot strong{white-space:nowrap}
+.track{display:grid;grid-template-columns:repeat(var(--years),1fr);align-items:center;justify-items:center;height:22px;width:calc((100% - 6px) * var(--years) / 29 + 6px);padding-left:6px;position:relative;isolation:isolate}
+.track:before,.track:after{content:"";position:absolute;inset:0 -6px 0 0;background:var(--ink);clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);z-index:-2}
+.track:after{inset:1px -4.7px 1px 1px;background:#f6f6f4;z-index:-1}
+.track i{width:72%;height:auto;aspect-ratio:1;background:var(--ink);margin:0}
+.track[data-years="14"] i{background:#897ca6}
+.past{overflow:hidden;mask-image:linear-gradient(to right,#000 65%,#0004 100%)}
+.past .track:after{background:#eeeaf5}
+.past .track i{background:#897ca6}
+.timeline figcaption{text-align:center;color:var(--ink-2)}
+.history-note{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;text-align:center}
 .history-row{display:grid;grid-template-columns:44px 1fr 56px;gap:8px;align-items:center;margin:9px 0;font-size:14px;font-variant-numeric:tabular-nums}
 .history-row div{height:10px;background:var(--c5);border-radius:8px}
 .history-row b{text-align:right}
@@ -96,21 +105,25 @@ html:lang(en) .ingredients b{font-size:15px;line-height:1.2;margin:2px 0}
 html:lang(en) .ingredients div{padding-block:4px}
 html:lang(en) .key{font-size:12px}
 html:lang(en) .key .line{white-space:normal}
-html:lang(en) .range span,html:lang(en) .range b{font-size:11px}
 html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
 .mix svg{touch-action:none;cursor:grab;overflow:visible}
 .mix svg:active{cursor:grabbing}
-.motion{text-align:center;padding-bottom:16px}
-.motion button{background:transparent;border:0;font-weight:400;text-decoration:underline;text-underline-offset:4px;padding:10px}
-.motion small{display:block}
+#home{font-size:16px;text-decoration:none;color:var(--ink)}
+nav[hidden]{display:none}
+.flavors{display:flex;flex-wrap:wrap;gap:6px}
+#taste{cursor:pointer;transform-origin:center}
+#taste article{border:1px solid var(--line);box-shadow:0 8px 26px #1a28130b}
+#taste h2{font-size:30px}
+#taste .tag{padding:3px 6px}
+section{backface-visibility:hidden}
 </style>
 <main class="nv">
-<header><span data-en="NVIDIA · NVDA">英伟达 · NVDA</span><a id="language" href="?lang=en">English</a></header>
-<nav><a href="#taste" data-en="Recipe">识味</a><a href="#check" data-en="Profit &amp; risks">查账与避坑</a><a href="#price" data-en="Valuation">甜度与复查</a></nav>
+<header><a id="home" href="./index.html#learn" data-en="‹ Home">‹ 首页</a><span>NVDA</span><a id="language" href="?lang=en">English</a></header>
+<nav hidden><a href="#taste" data-en="Recipe">识味</a><a href="#check" data-en="Profit &amp; risks">查账与避坑</a><a href="#price" data-en="Valuation">甜度与复查</a></nav>
 <section id="taste">
 <article>
-<h2 data-en="Powering AI">算力引擎</h2>
-<p><span class="tag" data-en="High-energy brew">高能算力杯 · 波动剧烈</span> <span class="tag" lang="en">High volatility</span></p>
+<h2 data-en="NVIDIA">英伟达</h2>
+<p class="flavors"><span class="tag" data-en="Power AI">算力引擎</span><span class="tag" data-en="High-energy brew">高能算力杯 · 波动剧烈</span> <span class="tag" lang="en">High volatility</span></p>
 <div class="mix">
 <svg viewBox="8 8 150 180" role="img" aria-label="英伟达分层奶茶杯">
 <defs>
@@ -143,11 +156,9 @@ html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
 </svg>
 <div class="ingredients"></div>
 </div>
-<div class="motion"><button id="tilt" type="button" aria-pressed="false" data-en="Try tilting the cup">试试晃动杯子</button>
-<small id="hint" aria-live="polite" data-en="Drag up or down for depth, sideways for waves">上下拖动看远近，左右拖动看水波</small></div>
 <aside style="font-weight:400" data-en="NVIDIA supplies AI data centers with chips, networking gear and software. Growth can be explosive, but ">为 AI 数据中心提供核心算力芯片与软件生态的“军火商”。爆发力极强，但<strong data-en="sentiment and share prices can swing sharply">情绪和股价波动也很猛</strong><span data-en=". Consider how much volatility you can handle before investing.">，小白进场前必须先看清波动风险。</span></aside>
 </article>
-<a class="next" href="#check" data-en="Where does each $100 go? →">卖了 100 元，能留下多少？ →</a>
+<a class="next" href="#check" data-en="Flip for profits, risks &amp; valuation ↻">翻面看利润、风险和估值 ↻</a>
 </section>
 <section id="check" hidden>
 <article style="border-style:dashed">
@@ -188,14 +199,20 @@ html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
 <article>
 <div class="line"><h2 data-en="Valuation">价格甜度</h2><span class="tag" data-en="Low vs. history">自身历史偏低</span></div>
 <h1 data-en="About 14 years of earnings">英伟达约 14 年</h1>
-<p data-en="Based on trailing earnings, NVIDIA trades about nine years below the S&amp;P 500 and below its last five fiscal year-end readings.">按过去一年的利润算，比美股大盘少约 9 年，也低于自己过去五个财年末的水平。</p>
-<div class="ruler" aria-label="英伟达约14年，标普500约23年，英伟达近五个财年末约38至115年">
-<div class="range"><span data-en="Last 5 fiscal year-ends">近五个财年末</span><b data-en="38 yrs">38 年</b><b data-en="115 yrs">115 年</b></div>
-<div class="pin"><strong data-en="Now 14">当前 14</strong></div>
-<div class="pin market"><strong data-en="S&amp;P 500  23">大盘 23</strong></div>
+<figure class="timeline">
+<h3><span data-en="Payback timeline">回本年限对比</span><button class="info" popovertarget="method" aria-label="查看计算口径">ⓘ</button></h3>
+<div popover id="method"><small data-en="Dec 11, 2026 · Approximate trailing P/E ratios expressed as years of flat earnings. Actual payback can vary.">2026 年 12 月 11 日 · 美股大盘取标普 500 约数。年数按滚动市盈率换算，假设利润不变，实际回本时间会有差异。</small></div>
+<div class="plot">
+<div><div class="line"><span data-en="NVIDIA today">英伟达现在</span><strong data-en="14 years">14 年</strong></div><div class="track" data-years="14"></div></div>
+<div><div class="line"><span data-en="S&amp;P 500">美股大盘 · 标普 500</span><strong data-en="23 years">23 年</strong></div><div class="track" data-years="23"></div></div>
+<div><div class="line"><span data-en="NVIDIA · Last 5 fiscal year-ends">英伟达 · 近五个财年末</span><strong data-en="38–115 yrs">38–115 年</strong></div>
+<div class="past"><div class="track" data-years="38"></div></div>
 </div>
-<small data-en="Dec 11, 2026 · Approximate trailing P/E ratios expressed as years of flat earnings. Actual payback can vary.">2026 年 12 月 11 日 · 美股大盘取标普 500 约数。年数按滚动市盈率换算，假设利润不变，实际回本时间会有差异。</small>
-<aside data-en="Can profits hold up? Peak earnings can make shares look deceptively cheap.">倍数低，也要看利润能不能守住。如果现在正好是利润高峰，这杯就容易显得便宜。</aside>
+</div>
+<figcaption data-en="1 dot = 1 year · Fading dots continue off the chart">一颗珍珠代表一年，渐隐处表示超出图表范围</figcaption>
+</figure>
+<p class="history-note" data-en="Based on the past year’s earnings, that’s about 9 years less than the S&amp;P 500 and below NVIDIA’s level at each of the last five fiscal year-ends.">按过去一年的利润算，比美股大盘少约 9 年，也低于自己过去五个财年末的水平。</p>
+
 </article>
 <details><summary data-en="History &amp; growth scenarios">近五年估值与增长情景</summary>
 <h3 data-en="Five years of valuation">过去五年，价格甜度怎么变？</h3>
@@ -225,9 +242,9 @@ if(english){
   document.documentElement.lang='en';
   document.querySelectorAll('[data-en]').forEach(node=>node.firstChild.textContent=node.dataset.en);
   language.textContent='中文';
+  document.querySelector('.info').setAttribute('aria-label','Calculation details');
   document.querySelector('.mix svg').setAttribute('aria-label','NVIDIA revenue mix');
   document.querySelector('#check svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
-  document.querySelector('.ruler').setAttribute('aria-label','NVIDIA 14 years, S&P 500 23, historic range 38 to 115');
 }
 const ingredients = english ? [
   ['Data center',88,'var(--c5)','Base。AI chips & networking'],
@@ -256,21 +273,19 @@ for(const [name,share,color,description] of ingredients){
 function dots(count,color){
   return `<i style="background:${color}"></i>`.repeat(count);
 }
-for(const [name,amount,color] of expenses){
-  document.querySelector('.dots').innerHTML += dots(amount,color);
-}
 const receipt=document.querySelector('.key');
 receipt.innerHTML=english ? '<div class="line"><b>Sales</b><strong>$100</strong></div>' : '<div class="line"><b>营业收入</b><strong>100元</strong></div>';
 for(const [name,amount,color] of [...expenses.slice(1),expenses[0]]){
+  document.querySelector(".dots").innerHTML += dots(amount,color);
   receipt.innerHTML+=label(name,(name===expenses[0][0]?'':'−')+(english?'$'+amount:amount+'元'),color);
 }
 const yearEnds=[58.55,114.74,50.65,47.93,37.98];
 const position=years=>years/120*100+'%';
-const range=document.querySelector('.range');
-range.style.left=position(Math.min(...yearEnds));
-range.style.width=position(Math.max(...yearEnds)-Math.min(...yearEnds));
-document.querySelector('.pin').style.left=position(14);
-document.querySelector('.market').style.left=position(23);
+for(const track of document.querySelectorAll('.track')){
+  const years=Number(track.dataset.years);
+  track.style.setProperty('--years',years);
+  track.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>'.repeat(years));
+}
 document.querySelector('#history-bars').innerHTML=yearEnds.map((years,index)=>
   `<div class="history-row"><span>${2022+index}</span><div style="width:${position(years)}"></div><b>${years.toFixed(1)} ${english?'yrs':'年'}</b></div>`
 ).join('');
@@ -296,19 +311,89 @@ function calculate(selected){
 }
 choices.forEach(button=>button.onclick=()=>calculate(button));
 calculate(choices[1]);
+const home=document.querySelector('#home');
+home.href=english?'./en/index.html#learn':'./index.html#learn';
+const front=document.querySelector('#taste');
+const nav=document.querySelector('nav');
+const screens=[front,document.querySelector('#check'),document.querySelector('#price')];
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let originCard;
+try{
+  const saved=JSON.parse(sessionStorage.getItem('nvda-origin'));
+  sessionStorage.removeItem('nvda-origin');
+  if(saved && Date.now()-saved.time<15000 && saved.url.split('#')[0]===document.referrer){
+    originCard=saved;
+    home.href=saved.url;
+    home.onclick=event=>{
+      if(event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      history.back();
+    };
+  }
+}catch{}
+let current;
 function showScreen(){
   language.href=(english?'./nvda-b.html':'?lang=en')+location.hash;
-  const screens=[...document.querySelectorAll('section')];
-  const current=screens.find(screen=>'#'+screen.id===location.hash)||screens[0];
+  current=screens.find(screen=>'#'+screen.id===location.hash)||front;
   screens.forEach(screen=>screen.hidden=screen!==current);
-  document.querySelectorAll('nav a').forEach(link=>{
+  nav.hidden=current===front;
+  front.dispatchEvent(new Event('visibilitychange'));
+  nav.querySelectorAll('a').forEach(link=>{
     if(link.hash==='#'+current.id) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
   window.scrollTo(0,0);
 }
+let flipping=false;
+async function navigate(hash){
+  if(flipping || hash==='#'+current.id) return;
+  flipping=true;
+  const turn=!reduceMotion.matches && (current===front || hash==='#taste');
+  const direction=current===front?1:-1;
+  if(turn){
+    await current.animate([
+      {transform:'perspective(1100px) rotateY(0)'},
+      {transform:`perspective(1100px) rotateY(${direction*90}deg) scale(.94)`}
+    ],{duration:240,easing:'ease-in'}).finished;
+  }
+  history.replaceState(null,'',hash);
+  showScreen();
+  if(turn){
+    await current.animate([
+      {transform:`perspective(1100px) rotateY(${-direction*90}deg) scale(.94)`},
+      {transform:'perspective(1100px) rotateY(0) scale(1)'}
+    ],{duration:320,easing:'ease-out'}).finished;
+  }
+  flipping=false;
+}
+document.querySelector('main').addEventListener('click',event=>{
+  const link=event.target.closest('nav a,a.next');
+  if(!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  navigate(link.hash);
+});
+let press;
+front.addEventListener('pointerdown',event=>{press={x:event.clientX,y:event.clientY}});
+front.addEventListener('pointermove',event=>{
+  if(press && Math.hypot(event.clientX-press.x,event.clientY-press.y)>6) press=null;
+});
+front.addEventListener('pointercancel',()=>press=null);
+front.addEventListener('click',event=>{
+  if(press && !event.target.closest('a,button')) navigate('#check');
+  press=null;
+});
 window.addEventListener('hashchange',showScreen);
+window.addEventListener('load',()=>window.scrollTo(0,0));
 showScreen();
+if(originCard && current===front && !reduceMotion.matches){
+  const rect=front.getBoundingClientRect();
+  const dx=originCard.left+originCard.width/2-rect.left-rect.width/2;
+  const dy=originCard.top+originCard.height/2-rect.top-rect.height/2;
+  front.animate([
+    {transform:`translate(${dx}px,${dy}px) scale(${originCard.width/rect.width},${originCard.height/rect.height})`},
+    {transform:'none'}
+  ],{duration:460,easing:'cubic-bezier(.2,.75,.2,1)'});
+}
 </script>
 <script src="./nvda-cup.js"></script>
 </html>
