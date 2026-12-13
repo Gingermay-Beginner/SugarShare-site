@@ -3968,7 +3968,7 @@ function cupGrowth(k){
   if(years.length!==3 || values.length!==3 || k.years.length!==k.rev.length || years[2]-years[1]!==1 || years[1]-years[0]!==1 || !values.every(v=>Number.isFinite(v)&&v>=0) || values[0]===0)return missing;
   const rate=(Math.sqrt(values[2]/values[0])-1)*100;
   const rounded=Math.round(rate*1e8)/1e8;
-  const count=rounded<=0?1:rounded<5?2:rounded<15?3:rounded<20?4:5;
+  const count=rounded<=0?1:rounded<5?2:rounded<10?3:rounded<25?4:5;
   const label=`Revenue growth · FY${years[0]}–${years[2]} · annualized ${rate.toFixed(1)}% · ${count} pearls`;
   return {count,label};
 }
