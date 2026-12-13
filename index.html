@@ -2,7 +2,7 @@
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
-.srow2{display:flex;gap:8px;align-items:center;margin:12px 0 4px}.srow2 .search{flex:1;min-width:0;margin:0}.vtog{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer}.vtog svg{width:20px;height:20px}
+.compare-map{margin-top:28px}
 </style></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -288,7 +288,6 @@ button.band.wrong{opacity:.45;text-decoration:none}
 section[hidden]{display:none}
 .sec-title{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
 
-.compare-link{display:inline-block;text-decoration:none}
 .app:has(#v-compare:not([hidden])){max-width:900px}
 .compare-picker{border:0;margin:14px 0;padding:0;min-width:0}
 .compare-picker legend{font-weight:700;margin-bottom:8px}
@@ -384,7 +383,25 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
   <section id="v-learn" class="wrap" hidden>
     <div id="learnHead"></div>
     <div class="cards" id="cards"></div>
-    <div id="learnMap" hidden>
+  </section>
+
+  <!-- ============ KNOW ============ -->
+  <section id="v-know" class="wrap" hidden>
+    <h1>小知识</h1>
+    <p class="sub">不随时间变的方法。每张卡讲一件事，任何一家公司都能用。</p>
+    <div class="know"><a class="kc" href="./mcap.html"><b>市值：整家公司标价多少</b><span>一股的价钱乘以有多少股，就是买下整家公司要多少钱。为什么股价高不代表公司贵。</span></a><a class="kc" href="./pe.html"><b>市盈率：几年回本</b><span>花多少钱买下一家公司，靠它每年净赚的钱几年能赚回来。用哪一年的净赚、什么时候这个数会骗人。</span></a><a class="kc" href="./discount.html"><b>折现：未来的钱要打个折</b><span>为什么一家公司值它好多年的利润：把以后每年赚的钱折回今天再加起来。</span></a><a class="kc" href="./track.html"><b>跟踪一家公司：拆成每季能查的数，用三种尺子比</b><span>把「这个价在赌什么」拆成每季公开的数字，再跟价格、跟它自己的过去、只看方向这三种尺子比。</span></a></div>
+  </section>
+
+  <section id="v-compare" class="wrap" hidden>
+    <h1>公司对比</h1>
+    <fieldset class="compare-picker">
+      <legend>选 2–3 家公司</legend>
+      <div class="compare-options" id="compareOptions"></div>
+    </fieldset>
+    <p class="sub" id="compareStatus" role="status"></p>
+    <div id="compareResults"></div>
+    <section class="compare-map" aria-labelledby="compareMapTitle">
+      <h2 id="compareMapTitle">市值地图</h2>
     <div class="seg mseg" role="group" aria-label="地图范围">
       <button id="segCn" aria-pressed="true">身边的中国公司</button>
       <button id="segGl" aria-pressed="false">全球熟面孔</button>
@@ -402,28 +419,9 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
     </div>
     <div class="tools">
       <button class="btn ghost" id="reroll">换一天看看</button>
-      <a class="btn ghost compare-link" href="#compare">公司对比</a>
     </div>
     <div class="tip"><b>小知识：</b>多换几天看看，颜色会变来变去，但方块的大小几乎不动。一天的涨跌像天气，公司本身的样子要慢慢看。带白点的方块可以做成一杯奶茶；做完封口的，方块上会标「看懂」。</div>
-    </div>
-  </section>
-
-  <!-- ============ KNOW ============ -->
-  <section id="v-know" class="wrap" hidden>
-    <h1>小知识</h1>
-    <p class="sub">不随时间变的方法。每张卡讲一件事，任何一家公司都能用。</p>
-    <div class="know"><a class="kc" href="./mcap.html"><b>市值：整家公司标价多少</b><span>一股的价钱乘以有多少股，就是买下整家公司要多少钱。为什么股价高不代表公司贵。</span></a><a class="kc" href="./pe.html"><b>市盈率：几年回本</b><span>花多少钱买下一家公司，靠它每年净赚的钱几年能赚回来。用哪一年的净赚、什么时候这个数会骗人。</span></a><a class="kc" href="./discount.html"><b>折现：未来的钱要打个折</b><span>为什么一家公司值它好多年的利润：把以后每年赚的钱折回今天再加起来。</span></a><a class="kc" href="./track.html"><b>跟踪一家公司：拆成每季能查的数，用三种尺子比</b><span>把「这个价在赌什么」拆成每季公开的数字，再跟价格、跟它自己的过去、只看方向这三种尺子比。</span></a></div>
-  </section>
-
-  <section id="v-compare" class="wrap" hidden>
-    <a class="back" href="#learn">‹ 公司</a>
-    <h1>公司对比</h1>
-    <fieldset class="compare-picker">
-      <legend>选 2–3 家公司</legend>
-      <div class="compare-options" id="compareOptions"></div>
-    </fieldset>
-    <p class="sub" id="compareStatus" role="status"></p>
-    <div id="compareResults"></div>
+    </section>
   </section>
 
   <!-- ============ JAR ============ -->
@@ -454,7 +452,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
   <div class="tabs">
     <a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 6.5 15.4 1.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="4" y="5.5" width="16" height="3.5" rx="1.75"/><path d="M6 8h12v12a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 20z"/><circle cx="10" cy="18.5" r="1.4" fill="var(--surface)"/><circle cx="14" cy="18.5" r="1.4" fill="var(--surface)"/></svg>公司</a>
     <a href="#know" data-v="know"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>小知识</a>
-    <a href="#jar" data-v="jar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>奶茶架</a>
+    <a href="#compare" data-v="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 17v-5m6 5V5m6 12V8"/></svg>公司对比</a>
   </div>
 </nav>
 
@@ -1661,7 +1659,7 @@ function fitTile(c,w,h,dot){
 function fitLabel(sec,w){for(const t of [sec,SECSHORT[sec]]){if(t&&tw(t,11)+t.length*.5+8<=w)return t}return null}
 let region="cn";
 function drawMap(){
-  const el=$("#map");const W=el.clientWidth||360;const H=Math.round(Math.min(W*1.5,640));
+  const el=$("#map");if(!el.clientWidth)return;const W=el.clientWidth||360;const H=Math.round(Math.min(W*1.5,640));
   el.style.height=H+"px";
   const set=region==="cn"?CN:GL;
   const groups=Object.entries(set).map(([sec,arr])=>({sec,v:arr.reduce((s,r)=>s+r[2],0)}));
@@ -2013,16 +2011,15 @@ function renderSearchOut(){
 }
 
 const quizStep={};
-let learnView="cards",learnMkt="hk";try{learnView=localStorage.getItem("sugarshare-lv")||"cards";learnMkt=localStorage.getItem("sugarshare-lm")||"hk"}catch(e){}
+let learnMkt="hk";try{learnMkt=localStorage.getItem("sugarshare-lm")||"hk"}catch(e){}
 function mktOf(id){const m=CARDS[id].mkt||"";return m.indexOf("美股")===0?"us":m.indexOf("A股")===0?"a":"hk"}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-lv],[data-lm]");if(!b)return;if(b.dataset.lv){learnView=b.dataset.lv;try{localStorage.setItem("sugarshare-lv",learnView)}catch(_){}}else{learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}}renderLearnList()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lm]");if(!b)return;learnMkt=b.dataset.lm;try{localStorage.setItem("sugarshare-lm",learnMkt)}catch(_){}renderLearnList()});
 function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
-  $("#learnHead").innerHTML=`<h1>像选奶茶一样看公司</h1>${(()=>{const sb=searchBoxHTML(),i=sb.indexOf('<div id="searchOut"');return `<div class="srow2">${sb.slice(0,i)}${learnView==="map"?`<button class="vtog" data-lv="cards" aria-label="切换到卡片" title="切换到卡片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></button>`:`<button class="vtog" data-lv="map" aria-label="切换到地图" title="切换到地图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></button>`}</div>${sb.slice(i)}`})()}`;
-  const map=learnView==="map";$("#learnMap").hidden=!map;if(map){$("#cards").innerHTML="";drawMap();renderSearchOut();return}
+  $("#learnHead").innerHTML=`<h1>像选奶茶一样看公司</h1>${searchBoxHTML()}`;
   $("#cards").innerHTML=`<div class="seg mseg" role="group" aria-label="市场"><button data-lm="hk" aria-pressed="${learnMkt==="hk"}">港股</button><button data-lm="a" aria-pressed="${learnMkt==="a"}">A 股</button><button data-lm="us" aria-pressed="${learnMkt==="us"}">美股</button></div><div class="list-grid">${CARD_ORDER.filter(id=>mktOf(id)===learnMkt).map(id=>{const k=CARDS[id];const sc=stepCount(id);
     return `<a class="lc" href="#c-${id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
-      <span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"已封口，看懂了":sc?`做到第 ${sc} / 6 步`:"还没开始做"}</span></a>`}).join("")}</div><div class="tools" style="margin-top:16px"><a class="btn ghost compare-link" href="#compare">公司对比</a></div>`;
+      <span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"已封口，看懂了":sc?`做到第 ${sc} / 6 步`:"还没开始做"}</span></a>`}).join("")}</div>`;
   renderSearchOut();
 }
 function quizHTML(id){
@@ -2126,7 +2123,7 @@ $("#compareOptions").addEventListener("change",event=>{
 
 function renderCardDetail(id){
   const k=CARDS[id],c=ALL[id],d=secsDone(id),sg=sugarOf(k),sz=sizeOf(k);
-  $("#learnMap").hidden=true;$("#learnHead").innerHTML="";$("#tbTitle").textContent=k.name;$("#titleBar .tb-r").innerHTML=SEARCH_IC.replace('class="s-ic"','');
+  $("#learnHead").innerHTML="";$("#tbTitle").textContent=k.name;$("#titleBar .tb-r").innerHTML=SEARCH_IC.replace('class="s-ic"','');
   const unit=k.currency||"块";
   $("#cards").innerHTML=`${stepsHTML(id)}<article class="card" id="card-${id}">
     <div class="card-top"><div class="logo" style="background:${logoColor(id)}">${esc(k.name[0])}</div><div><h2 style="margin:0">${esc(k.name)} <span class="tag">${k.mkt}</span></h2><div class="sub">${esc(c.sec)} · 市值${esc(fmtCap(c))}</div></div></div>
@@ -2247,13 +2244,13 @@ $("#resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.confirm!=="1"){b
 /* ---------------- routing ---------------- */
 const VIEWS=["learn","know","compare","jar"];
 function show(h){
-  if(h==="map"||h==="learn/map"){learnView="map";h="learn"}else if(h==="learn/cards"){learnView="cards";h="learn"}
+  if(h==="map"||h==="learn/map")h="compare";else if(h==="learn/cards")h="learn";
   let v=h;learnDetail=null;
   if(h&&h.indexOf("c-")===0&&CARDS[h.slice(2)]){v="learn";learnDetail=h.slice(2)}
   if(!VIEWS.includes(v))v="learn";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
-  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===(v==="compare"?"learn":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  if(v==="learn")renderLearn();if(v==="compare")renderCompare();if(v==="jar")renderJar();
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="learn")renderLearn();if(v==="compare"){renderCompare();drawMap()}if(v==="jar")renderJar();
   document.body.classList.toggle("in-card",!!learnDetail);
   $("#titleBar").hidden=!learnDetail;
   scrollTo(0,0);
