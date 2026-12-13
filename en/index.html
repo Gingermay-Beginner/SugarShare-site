@@ -3962,6 +3962,16 @@ function nextHTML(id){const pg=STEP_PAGES[id]||{};
 function stepCount(id){return secsDone(id).length+(sealed(id)?1:0)}
 function hashN(s){let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))>>>0;return h}
 let cupSeq=0;
+function cupGrowth(k){
+  const missing={count:0,label:"Revenue growth · Insufficient data for three consecutive fiscal years"};
+  const years=(k.years||[]).slice(-3).map(Number), values=(k.rev||[]).slice(-3);
+  if(years.length!==3 || values.length!==3 || k.years.length!==k.rev.length || years[2]-years[1]!==1 || years[1]-years[0]!==1 || !values.every(v=>Number.isFinite(v)&&v>=0) || values[0]===0)return missing;
+  const rate=(Math.sqrt(values[2]/values[0])-1)*100;
+  const rounded=Math.round(rate*1e8)/1e8;
+  const count=rounded<=0?1:rounded<5?2:rounded<15?3:rounded<20?4:5;
+  const label=`Revenue growth · FY${years[0]}–${years[2]} · annualized ${rate.toFixed(1)}% · ${count} pearls`;
+  return {count,label};
+}
 function cupSVG(id,w,opt){
   opt=opt||{};const k=CARDS[id],d=secsDone(id);
   const st=opt.full?{b:1,l:1,s:1,z:1,n:1,c:1}:{b:d.includes(0),l:d.includes(1),s:d.includes(2),z:d.includes(3),n:d.includes(4),c:sealed(id)};
@@ -3975,7 +3985,7 @@ function cupSVG(id,w,opt){
   else if(st.b)fill=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(bot-liqTop).toFixed(1)}" fill="${LAYER_C[0]}"/>`;
   // 糖分：杯面上的糖霜，糖越多越厚
   if(st.s&&sg.b>0)fill+=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(sg.b*2.2).toFixed(1)}" fill="#fff" opacity=".85"/>`;
-  const np=st.c?Math.min(opt.pearls!=null?opt.pearls:5,14):0;let pearls="";
+  const growth=cupGrowth(k), np=st.c?growth.count:0;let pearls="";
   const pearlRadius=Math.min(4.6,bw/10.8);
   const diameter=2*pearlRadius, span=bw-2*(pearlRadius+2);
   const oldGap=Math.max(0.8,(bw-2*(pearlRadius+3))/4-diameter);
@@ -3990,14 +4000,14 @@ function cupSVG(id,w,opt){
   const lid=`<line x1="${(cx-half(top)-3).toFixed(1)}" x2="${(cx+half(top)+3).toFixed(1)}" y1="${top.toFixed(1)}" y2="${top.toFixed(1)}" stroke="var(--ink-2)" stroke-width="2.5" stroke-linecap="round" ${st.b?"":'stroke-opacity=".4"'}/>`; // 平口，无盖无吸管；没倒茶底时整杯浅色
   const note=st.n&&!opt.hideRiskBadge?`<g transform="translate(${(cx+bw/2-4).toFixed(1)} ${(bot-22).toFixed(1)})"><circle r="9" fill="#DCC59C" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="700" fill="#4A423B" font-family="var(--f-num)">!</text></g>`:"";
   const q=!st.b?`<text x="${cx}" y="${(bot-H/2+8).toFixed(1)}" text-anchor="middle" font-size="26" fill="var(--ink-2)" font-family="var(--f-num)">?</text>`:"";
-  return `<svg class="cupsvg" width="${w}" height="${(w*1.45).toFixed(0)}" viewBox="0 0 120 174" role="img" aria-label="${esc(k.name)} milk tea cup"><defs><clipPath id="${cid}"><path d="${body}"/></clipPath></defs>
+  return `<svg class="cupsvg" width="${w}" height="${(w*1.45).toFixed(0)}" viewBox="0 0 120 174" role="img" aria-label="${esc(k.name)} milk tea cup · ${growth.label}"><title>${esc(k.name)} · ${growth.label}</title><defs><clipPath id="${cid}"><path d="${body}"/></clipPath></defs>
     <path d="${body}" fill="var(--glass)"/><g clip-path="url(#${cid})">${fill}${pearls}</g>
     <path d="${body}" fill="none" stroke="var(--ink-2)" stroke-width="2.2" stroke-linejoin="round" ${st.b?"":'stroke-opacity=".4"'}/>${lid}${note}${q}</svg>`;
 }
 function recipe(id){
   const k=CARDS[id],d=secsDone(id),sz=sizeOf(k),sg=sugarOf(k);
   const rows=[["Tea base",d.includes(0),BASE[id]],["Toppings",d.includes(1),`${k.pie.length} layers`],["Sugar",d.includes(2),sg.name],["Cup size",d.includes(3),sz.name],["Heads-up",d.includes(4),k.risk[0]],["Seal",sealed(id),"Got it"]];
-  return `<div class="make">${cupSVG(id,128,{uniformSize:true})}<div class="recipe"><div class="rc-h">Make the ${esc(k.name)} cup<span>${stepCount(id)} / 6</span></div>
+  return `<div class="make">${cupSVG(id,128,{uniformSize:true})}<div class="recipe"><div class="rc-h">Make the ${esc(k.name)} cup<span>${stepCount(id)} / 6</span></div><div class="sub">${cupGrowth(k).label}</div>
     ${rows.map(r=>`<div class="rc${r[1]?" on":""}"><i>${r[0]}</i><span>${r[1]?esc(r[2]):"?"}</span></div>`).join("")}</div></div>`;
 }
 function rot(arr,ans,seed){const k=seed%arr.length;const out=arr.slice(k).concat(arr.slice(0,k));return [out,(ans-k+arr.length)%arr.length]}
@@ -4234,7 +4244,7 @@ function quizHTML(id){
   const k=CARDS[id];
   if(sealed(id)){
     const inJar=S.items.some(i=>i.id===id);const sg=sugarOf(k),sz=sizeOf(k);
-    return `<div class="share" id="share-${id}"><div class="share-top">${cupSVG(id,70,{full:1,pearls:3})}<div><div class="share-h">I understand ${esc(k.name)}</div><div class="share-tags">${esc(BASE[id])} · ${sg.name} · ${sz.name}</div></div></div><ol>${k.three.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="share-f">Boba Shares · Understand first, then hold</div></div>
+    return `<div class="share" id="share-${id}"><div class="share-top">${cupSVG(id,70,{full:1})}<div><div class="share-h">I understand ${esc(k.name)}</div><div class="share-tags">${esc(BASE[id])} · ${sg.name} · ${sz.name}</div></div></div><ol>${k.three.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="share-f">Boba Shares · Understand first, then hold</div></div>
       <div class="done-row"><button class="btn ghost" data-copy="${id}">Copy and tell a friend</button>${inJar?`<button class="btn ghost" data-nav="jar">It’s on your shelf</button>`:`<button class="btn" data-add="${id}">Put it on the shelf</button>`}</div>`;
   }
   const d=secsDone(id);const left=[0,1,2,3,4].filter(j=>!d.includes(j));
@@ -4487,7 +4497,7 @@ function drawShelf(){
   const its=S.items;const slots=Math.max(3,Math.ceil(its.length/3)*3);let html="";
   for(let i=0;i<slots;i++){const it=its[i];
     if(!it){html+=`<div class="slot empty-slot"><div class="ghost-cup"></div><span>Empty</span></div>`;continue}
-    const k=CARDS[it.id];html+=`<div class="slot">${cupSVG(it.id,76,{full:1,pearls:it.weeks})}<b>${esc(k.name)}</b><span>${sugarOf(k).name} · ${sizeOf(k).name}</span></div>`}
+    const k=CARDS[it.id];html+=`<div class="slot">${cupSVG(it.id,76,{full:1})}<b>${esc(k.name)}</b><span>${sugarOf(k).name} · ${sizeOf(k).name}</span></div>`}
   $("#shelf").innerHTML=html;
   $("#cmpTip").hidden=its.length<2;
   $("#count").innerHTML=S.candies+"<small> pearl"+(S.candies===1?"":"s")+"</small>";
