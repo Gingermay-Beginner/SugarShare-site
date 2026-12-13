@@ -1,0 +1,45 @@
+name: Refresh market quotes
+on:
+  schedule:
+    - cron: '23 0,10,22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: market-quotes
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read latest quotes
+        shell: python
+        run: |
+          import datetime, json, pathlib, re, urllib.request
+          symbols = {"mt":"sh600519","wly":"sz000858","nfsq":"hk09633","htwy":"sh603288","yl":"sh600887","mxbc":"hk02097","dp":"sh605499","yum":"hk09987","qd":"sh600600","ali":"hk09988","pdd":"usPDD","meituan":"hk03690","jd":"hk09618","anta":"hk02020","mns":"hk09896","ply":"sh603605","laopu":"hk06181","catl":"sz300750","byd":"sz002594","ctrip":"hk09961","li":"hk02015","geely":"hk00175","xpeng":"hk09868","nio":"hk09866","tencent":"hk00700","netease":"hk09999","popmart":"hk09992","ks":"hk01024","tme":"hk01698","bili":"hk09626","mango":"sz300413","xiaomi":"hk01810","smic":"hk00981","hik":"sz002415","midea":"sz000333","gree":"sz000651","haier":"sh600690","cmb":"sh600036","pingan":"sh601318","nvda":"usNVDA","aapl":"usAAPL","msft":"usMSFT","googl":"usGOOGL","amzn":"usAMZN","meta":"usMETA","tsla":"usTSLA","brkb":"usBRK_B","mo":"usMO","cola":"usKO","mcd":"usMCD","sbux":"usSBUX","cost":"usCOST","nke":"usNKE","unh":"usUNH","dis":"usDIS","dfe":"sz000682","guomai":"sz002093"}
+          path = pathlib.Path('market-quotes.json')
+          data = json.loads(path.read_text()) if path.exists() else {"mt":["2026-12-11",1.08],"wly":["2026-12-11",-2.06],"nfsq":["2026-12-11",-0.53],"htwy":["2026-12-11",0.57],"yl":["2026-12-11",0.43],"mxbc":["2026-12-11",4.19],"dp":["2026-12-11",2.27],"yum":["2026-12-11",-0.87],"qd":["2026-12-11",0.71],"ali":["2026-12-11",-1.06],"pdd":["2026-12-11",4.64],"meituan":["2026-12-11",6.13],"jd":["2026-12-11",1.04],"anta":["2026-12-11",0.61],"mns":["2026-12-11",0.98],"ply":["2026-12-11",0.82],"laopu":["2026-12-11",-0.07],"catl":["2026-12-11",2.09],"byd":["2026-12-11",0.92],"ctrip":["2026-12-11",0.24],"li":["2026-12-11",4.95],"geely":["2026-12-11",7.48],"xpeng":["2026-12-11",2.75],"nio":["2026-12-11",7.9],"tencent":["2026-12-11",-0.63],"netease":["2026-12-11",0.18],"popmart":["2026-12-11",0.75],"ks":["2026-12-11",1.72],"tme":["2026-12-11",2.81],"bili":["2026-12-11",3.23],"mango":["2026-12-11",-0.75],"xiaomi":["2026-12-11",-0.74],"smic":["2026-12-11",-2.63],"hik":["2026-12-11",-2],"midea":["2026-12-11",0.57],"gree":["2026-12-11",1.51],"haier":["2026-12-11",5.34],"cmb":["2026-12-11",0.09],"pingan":["2026-12-11",-0.04],"nvda":["2026-12-11",1.56],"aapl":["2026-12-11",-0.81],"msft":["2026-12-11",-0.38],"googl":["2026-12-11",-1.15],"amzn":["2026-12-11",1],"meta":["2026-12-11",5.85],"tsla":["2026-12-11",0.37],"mo":["2026-12-11",-2.47],"cola":["2026-12-11",-1.05],"mcd":["2026-12-11",0.16],"sbux":["2026-12-11",-1.37],"cost":["2026-12-11",-1.64],"nke":["2026-12-11",0.21],"unh":["2026-12-11",-1.25],"dis":["2026-12-11",-0.54],"dfe":["2026-12-11",0.92],"guomai":["2026-12-11",-1.72]}
+          url = 'https://qt.gtimg.cn/q=' + ','.join(symbols.values())
+          with urllib.request.urlopen(url, timeout=45) as response:
+              rows = dict(re.findall(r'v_([\w.]+)="([^"]+)"', response.read().decode('gb18030', errors='replace')))
+          count = 0
+          for company, symbol in symbols.items():
+              fields = rows.get(symbol, '').split('~')
+              if len(fields) <= 32 or not fields[32]:
+                  continue
+              date = datetime.datetime.strptime(re.sub(r'\D', '', fields[30])[:8], '%Y%m%d').date().isoformat()
+              if date >= data.get(company, ['', 0])[0]:
+                  data[company] = [date, float(fields[32])]
+                  count += 1
+          if not count:
+              raise RuntimeError('No quotes returned')
+          path.write_text(json.dumps(data, sort_keys=True, indent=2) + '\n')
+      - name: Save quote snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add market-quotes.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update market quote snapshot'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
