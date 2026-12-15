@@ -5,7 +5,8 @@
   const rimEdge = svg.querySelector('#rim-edge');
   const opening=svg.querySelector('#opening');
   const glass = svg.querySelector('#glass');
-  const pearls = document.querySelector('#boba');
+  const rollPearls=pearlRoller(document.querySelector('#boba'),true);
+  let rollOffset=0;
   const surface = document.querySelector('#surface');
   const lines = svg.querySelectorAll('g[stroke-dasharray] path');
   const anchors = svg.querySelectorAll('g[fill="#333"] circle');
@@ -78,7 +79,7 @@
       C33.5 ${162-bend*.65} 27.9 156 27.12 148Z`);
     const transform=new DOMMatrix().translate(60,108).rotate(angle).scale(scale).translate(-60,-108);
     cup.setAttribute('transform',transform.toString());
-    pearls.setAttribute('transform','translate('+water*4+' '+(-2+depth*.25)+')');
+    rollPearls(rollOffset,z);
     const slope=water*8+speed*5;
     const shear=`matrix(1 ${-slope/43} 0 1 0 ${60*slope/43})`;
     surface.setAttribute('transform',shear);
@@ -137,9 +138,10 @@
     }
     speed=(speed+(tilt-water)*.085*dt)*Math.pow(.85,dt);
     water+=speed*dt;
-    if(rippleStart===null && entranceStart===null && Math.abs(targetZ-z)+Math.abs(target-tilt)+Math.abs(target-water)+Math.abs(speed)<.003){
+    rollOffset+=(clamp(water)-rollOffset)*(1-Math.pow(.87,dt));
+    if(rippleStart===null && entranceStart===null && Math.abs(targetZ-z)+Math.abs(target-tilt)+Math.abs(target-water)+Math.abs(speed)+Math.abs(target-rollOffset)<.003){
       z=targetZ;
-      water=tilt=target;
+      rollOffset=water=tilt=target;
       speed=frame=0;
       scheduleRipple();
     }else frame=requestAnimationFrame(animate);
@@ -190,7 +192,7 @@
       cancelAnimationFrame(frame);
       entranceStart=null;
       startX=null;
-      target=targetZ=tilt=z=water=speed=frame=0;
+      rollOffset=target=targetZ=tilt=z=water=speed=frame=0;
       draw();
       return;
     }

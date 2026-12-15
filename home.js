@@ -238,6 +238,27 @@ function offerMenuMotion(button,signal,en){
   dialog.showModal();
 }
 
+// Roll toward the low wall. Stagger a crowded row instead of clipping its edge.
+function pearlRoller(group,detail=false){
+  const balls=Array.from(group.querySelectorAll('circle'),node=>({
+    node,x:Number(node.getAttribute('cx')),y:Number(node.getAttribute('cy'))
+  }));
+  const row=Math.min(4,balls.length);
+  const wall=detail?23:19, floor=detail?155:157, gap=detail?10.6:9.6;
+  return (roll,pitch)=>{
+    const side=Math.sign(roll), amount=Math.min(1,Math.abs(roll)*1.35);
+    balls.forEach(({node,x,y},i)=>{
+      const rank=side>0?row-1-i:i;
+      const upper=i>=row||rank===3;
+      const slot=i>=row ? .5 : rank===3 ? 2.5 : rank;
+      const dx=(60+side*(wall-slot*gap)-x)*amount;
+      const lift=upper ? 4*amount*(1-amount)*4 : 0;
+      const dy=(floor-(upper?gap:0)-y)*amount-lift-Math.max(-.35,pitch)*2.8;
+      node.setAttribute('transform',`translate(${dx} ${dy})`);
+    });
+  };
+}
+
 // One sensor and one settling animation for the visible menu cups.
 let menuTiltGranted=false;
 function enableMenuTilt(grid,sidebar,signal,en){
@@ -275,14 +296,15 @@ function enableMenuTilt(grid,sidebar,signal,en){
     if(available&&!reduced.matches)offerMenuMotion(btn,signal,en);
   }
   if(!available)return;
+  const logoCup=document.querySelector('.topbar .brand-cup');
   // Both moving groups stay clipped inside the fixed outline and rim.
   const cups=Array.from(grid.querySelectorAll('.menu-cup'),body=>({
-    drink:body.querySelector('.menu-liquid'),pearls:body.querySelector('.menu-pearls')
+    drink:body.querySelector('.menu-liquid'),pearls:pearlRoller(body.querySelector('.menu-pearls'))
   }));
   function paint({drink,pearls}){
     const slope=-.25*limit(liquid);
     drink.setAttribute('transform',`matrix(1 ${slope} 0 1 0 ${2.5*z-60*slope})`);
-    pearls.setAttribute('transform',`translate(${3*rollOffset} ${-1.2*z})`);
+    pearls(rollOffset,z);
   }
   function tick(now){
     // Damped surface motion with short steps for both 60 and 120 Hz displays.
@@ -302,6 +324,8 @@ function enableMenuTilt(grid,sidebar,signal,en){
       z=goalZ;
       velocity=lastTick=0;
     }
+    // Only the cup moves behind the stationary chart badge.
+    logoCup?.setAttribute('transform',`translate(0 ${-3*z}) rotate(${10*x} 58 60)`);
     visible.forEach(paint);
     frame=moving?requestAnimationFrame(tick):0;
   }
@@ -326,6 +350,7 @@ function enableMenuTilt(grid,sidebar,signal,en){
       cancelAnimationFrame(frame);
       frame=x=z=liquid=velocity=lastTick=rollOffset=goalX=goalZ=0;
       neutral=null;
+      logoCup?.removeAttribute('transform');
       visible.forEach(paint);
     }
   }

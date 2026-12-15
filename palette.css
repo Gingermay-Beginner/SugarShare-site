@@ -1,23 +1,24 @@
-/* One recipe per company, shared by the menu SVG and the detail page. */
+/* Five distinct hues per recipe, shared by menu, detail and comparison.
+   Use the same defaults for comparison-only companies without a palette. */
+[data-brew]{--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--extra:#99c8f6;--finish:#ffadab}
 :is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin],[data-brew=ant],[data-brew=spcx],[data-brew=mo]){
-  --paper:#f1ebff;--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--boba:#9477cc
+  --paper:#f1ebff;--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--extra:#99c8f6;--finish:#ffadab;--boba:#9477cc
 }
 :is([data-brew=sbux],[data-brew=nvda],[data-brew=byddy],[data-brew=spot],[data-brew=unh]){
-  --paper:#e4f8f0;--tea:#94ddc5;--foam:#fff0bd;--top:#ffb9c7;--boba:#54af97
+  --paper:#e4f8f0;--tea:#94ddc5;--foam:#ffe39a;--top:#ffb9c7;--extra:#bb9cf1;--finish:#99c8f6;--boba:#54af97
 }
 :is([data-brew=nke],[data-brew=amzn],[data-brew=li],[data-brew=baba],[data-brew=brkb]){
-  --paper:#fff0e2;--tea:#ffc28f;--foam:#fff0b8;--top:#ecabbd;--boba:#d98d65
+  --paper:#fff0e2;--tea:#ffc28f;--foam:#a3e3ce;--top:#f7a6c0;--extra:#bb9cf1;--finish:#99c8f6;--boba:#d98d65
 }
 :is([data-brew=wmt],[data-brew=msft],[data-brew=nio],[data-brew=pypl]){
-  --paper:#e6f2ff;--tea:#a4cdf8;--foam:#ffe09d;--top:#c9b9f5;--boba:#709bd2
+  --paper:#e6f2ff;--tea:#a4cdf8;--foam:#ffe09d;--top:#f7abbf;--extra:#94ddc5;--finish:#bb9cf1;--boba:#709bd2
 }
 :is([data-brew=cola],[data-brew=meta],[data-brew=rivn],[data-brew=nflx],[data-brew=pdd]){
-  --paper:#ffe9ef;--tea:#f7abbf;--foam:#ffe0b4;--top:#b1e5d6;--boba:#cd7894
+  --paper:#ffe9ef;--tea:#f7abbf;--foam:#ffe1a5;--top:#94ddc5;--extra:#bb9cf1;--finish:#99c8f6;--boba:#cd7894
 }
 :is([data-brew=cost],[data-brew=googl],[data-brew=mcd],[data-brew=tsm],[data-brew=visa]){
-  --paper:#fff7d9;--tea:#f8d675;--foam:#ffc3a8;--top:#b6ddec;--boba:#c49a41
+  --paper:#fff7d9;--tea:#f8d675;--foam:#f7abbf;--top:#99c8f6;--extra:#bb9cf1;--finish:#94ddc5;--boba:#c49a41
 }
-[data-brew]{--extra:#cbb9ef;--finish:#ffadab}
 #v-learn #cards .drink-name{color:#cbd2c8}
 #v-learn .lc .cupsvg{--glass:#fff}
 #v-learn .cupsvg g[clip-path] circle,#boba{fill:var(--boba,#a295b9)}

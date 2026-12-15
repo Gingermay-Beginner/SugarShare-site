@@ -55,6 +55,13 @@ const watchAlert=`<details><summary>${tr('异动提醒|Performance alerts')}</su
   <div class="risk alert-heading"><b>${alertTitle}</b><span>${tr('模拟消息|Simulated alert')}</span></div>
   <p>${alertCase}</p><h3>${tr('这意味着什么？|What does that mean?')}</h3><p>${alertNote}</p>
 </details>`;
+// Lucide refresh-cw · LICENSE-lucide.txt
+const flipIcon=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-inline-start:5px" aria-hidden="true">
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</svg>`;
 document.querySelector('main').innerHTML=`
 <header><a id="home" href="${homePath}#learn" aria-label="${tr('返回首页|Back to home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><span>${card.ticker}</span><a id="flipBack" hidden href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">
 <svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
@@ -65,7 +72,7 @@ document.querySelector('main').innerHTML=`
   <article><h2>${name}</h2>${entry?`<p class="drink-name">${local(entry.nickname)}</p>`:''}<p class="flavors">${detailTags(id)}</p>
   <div class="mix"></div>
   <aside style="font-weight:400">${entry?local(entry.pitch):tr(card.intro)}</aside></article>
-  <a class="next" href="#check">${tr('翻面看风险、利润和估值 ↻|Flip for risks, profit & valuation ↻')}</a>
+  <a class="next" href="#check">${tr('翻面看风险、利润和估值|Flip for risks, profit & valuation')}${flipIcon}</a>
 </section>
 <section id="check" hidden>
   <article><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}
@@ -84,7 +91,7 @@ document.querySelector('main').innerHTML=`
   ${nvdaPage?`<article><div class="line"><h2>${tr('这杯贵不贵？|Is It Pricey?')}</h2><span class="tag">${valuationLabel}</span></div>
   ${extra('nvdaTimeline')}${extra('nvdaHistory')}</article>`:historicalValuation(id,card.ticker,tr)}
   <article><h2>${tr('下次财报，盯这两件事|Two checks for next quarter')}</h2>${watch}${watchAlert}</article>
-  <a class="next" href="#taste">${tr('翻回正面 ↻|Flip back ↻')}</a>
+  <a class="next" href="#taste">${tr('翻回正面|Flip back')}${flipIcon}</a>
   </div>
 </section>
 <footer>SugarShare · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
