@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="NVIDIA · AI Power Brew | SugarShare">英伟达 · 高能算力杯 | SugarShare B</title>
 <link rel="stylesheet" href="./nvda.css">
-<link rel="stylesheet" href="./brew.css?v=menu28">
+<link rel="stylesheet" href="./brew.css?v=tea11">
 <main class="nv"></main>
 <template id="nvdaMargins">
 <details><summary data-en="Margins &amp; cloud spending">毛利率曲线与四大客户开支</summary>
@@ -26,9 +26,11 @@
 </details>
 </template>
 <template id="nvdaRivals">
-<details><summary data-en="Who could win orders?">谁在分走英伟达的订单？</summary>
+<details class="rival-preview"><summary data-en="Who could win orders?">谁在分走英伟达的订单？</summary>
 <h3 data-en="Google TPU and Amazon Trainium">谷歌 TPU 和亚马逊 Trainium</h3><p data-en="Watch whether customers outside Google and Amazon start using these chips for large training runs.">看自研芯片能否从内部使用，扩展到更多外部客户的大规模训练任务。</p>
-<h3 data-en="AMD and NVIDIA launches">AMD 与英伟达的新品交付</h3><p data-en="Compare launch dates with when customers can actually rent the chips. That gap can span several quarters. Then look for repeat orders.">对照云厂商宣布上线和真正开放租用的时间，再看客户是否追加采购。发布新品和大规模交付之间，可能隔着好几个季度。</p></details>
+<h3 data-en="AMD and NVIDIA launches">AMD 与英伟达的新品交付</h3><p data-en="Compare launch dates with when customers can actually rent the chips. That gap can span several quarters. Then look for repeat orders.">对照云厂商宣布上线和真正开放租用的时间，再看客户是否追加采购。发布新品和大规模交付之间，可能隔着好几个季度。</p>
+<button type="button" class="topping-toggle" aria-expanded="false" aria-label="展开完整预览">
+<svg width="46" height="46" viewBox="0 0 50 48" fill="none" stroke="#262726" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#fff" d="M4 18L8 38Q8.7 42 13 42H31Q35.3 42 36 38L40 18"/><g fill="#262726" stroke="none"><circle cx="12" cy="16" r="3.2"/><circle cx="20" cy="11" r="3.2"/><circle cx="11" cy="24.5" r="3.2"/><circle cx="19.5" cy="20.8" r="3.2"/><circle cx="27" cy="25" r="3.2"/><circle cx="14" cy="33.4" r="3.2"/><circle cx="22" cy="35.5" r="3.2"/><circle cx="30.2" cy="33" r="3.2"/><circle cx="19" cy="28.2" r="3.2"/><circle cx="25.5" cy="17" r="3.2"/></g><circle cx="39" cy="15" r="9.5" fill="#262726" stroke="white"/><path d="M35 15h8" stroke="white"/><path class="plus-stem" d="M39 11v8" stroke="white"/></svg></button></details>
 </template>
 <template id="nvdaTimeline">
 <h1 data-en="About 14 years of earnings">英伟达约 14 年</h1>
@@ -62,9 +64,9 @@
 <template id="nvdaAlerts">
 <details><summary data-en="Sample alert">异动提醒示例</summary><b data-en="Gross margin missed guidance">毛利率低于上季指引</b><p data-en="Suppose management forecast 74–75% and reported 73%. That’s one percentage point below the low end. Look for management’s explanation of launch costs and pricing.">假设上季预计毛利率为 74%–75%，本季实际为 73%，比预期下限低 1 个百分点。下一步看管理层如何解释新品成本和售价变化。</p><small data-en="Sample notification only.">模拟消息，仅供预览。</small></details>
 </template>
-<script src="brews.js?v=menu28"></script>
+<script src="brews.js?v=pitch1"></script>
 <script src="home.js?v=tags28x3"></script>
-<script src="brew-page.js?v=menu28"></script>
+<script src="brew-page.js?v=cup10"></script>
 <script>
 if(english){
   document.documentElement.lang='en';
@@ -72,6 +74,14 @@ if(english){
   document.querySelector('.info').setAttribute('aria-label','Calculation details');
   document.querySelector('#price svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
 }
+const toppingToggle=document.querySelector('.topping-toggle');
+function setPreview(open){
+  toppingToggle.setAttribute('aria-expanded',String(open));
+  toppingToggle.setAttribute('aria-label',english?(open?'Collapse preview':'Show full preview'):(open?'收起完整预览':'展开完整预览'));
+  toppingToggle.closest('details').classList.toggle('revealed',open);
+}
+setPreview(false);
+toppingToggle.onclick=()=>setPreview(toppingToggle.getAttribute('aria-expanded')!=='true');
 const yearEnds=[58.55,114.74,50.65,47.93,37.98];
 const position=years=>years/120*100+'%';
 for(const track of document.querySelectorAll('.track')){
@@ -105,7 +115,7 @@ function calculate(selected){
 choices.forEach(button=>button.onclick=()=>calculate(button));
 calculate(choices[1]);
 </script>
-<script src="brew-front.js?v=menu28"></script>
+<script src="brew-front.js?v=back8"></script>
 <script src="ingredient-notes.js?v=menu28"></script>
 <script src="nvda-cup.js?v=pop1"></script>
 </html>

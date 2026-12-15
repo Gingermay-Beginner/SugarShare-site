@@ -61,8 +61,9 @@ document.querySelector('.ingredients').style.gridTemplateRows='repeat('+ingredie
 const home=document.querySelector('#home');
 home.href=english?'./en/index.html#learn':'./index.html#learn';
 const front=document.querySelector('#taste');
-const nav=document.querySelector('nav');
-const screens=[front,document.querySelector('#check'),document.querySelector('#price')];
+const back=document.querySelector('#check');
+const price=document.querySelector('#price');
+const screens=[front,back];
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let originCard;
 try{
@@ -79,20 +80,21 @@ try{
   }
 }catch{}
 let current;
-function showScreen(){
-  current=screens.find(screen=>'#'+screen.id===location.hash)||front;
-  screens.forEach(screen=>screen.hidden=screen!==current);
-  nav.hidden=current===front;
-  front.dispatchEvent(new Event('visibilitychange'));
-  nav.querySelectorAll('a').forEach(link=>{
-    if(link.hash==='#'+current.id) link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  });
-  window.scrollTo(0,0);
+function positionScreen(){
+  window.scrollTo(0,location.hash==='#price'?window.scrollY+price.getBoundingClientRect().top:0);
+
 }
+function showScreen(){
+  current=['#price','#check'].includes(location.hash)?back:front;
+  screens.forEach(screen=>screen.hidden=screen!==current);
+  document.querySelector('#flipBack').hidden=current===front;
+  front.dispatchEvent(new Event('visibilitychange'));
+  positionScreen();
+}
+
 let flipping=false;
 async function navigate(hash){
-  if(flipping || hash==='#'+current.id) return;
+  if(flipping) return;
   flipping=true;
   const turn=!reduceMotion.matches && (current===front || hash==='#taste');
   const direction=current===front?1:-1;
@@ -113,8 +115,8 @@ async function navigate(hash){
   flipping=false;
 }
 document.querySelector('main').addEventListener('click',event=>{
-  const link=event.target.closest('nav a,a.next');
-  if(!link || !screens.some(screen=>link.hash==="#"+screen.id) || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const link=event.target.closest('a.next,#flipBack');
+  if(!link || !["#taste","#check","#price"].includes(link.hash) || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   navigate(link.hash);
 });
@@ -129,7 +131,7 @@ front.addEventListener('click',event=>{
   press=null;
 });
 window.addEventListener('hashchange',showScreen);
-window.addEventListener('pageshow',()=>requestAnimationFrame(()=>window.scrollTo(0,0)));
+window.addEventListener('pageshow',()=>requestAnimationFrame(positionScreen));
 showScreen();
 if(originCard && current===front && !reduceMotion.matches){
   const rect=front.getBoundingClientRect();

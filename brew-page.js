@@ -12,7 +12,6 @@ const name=tr(card.name);
 const homePath=en?'./en/index.html':'./index.html';
 document.documentElement.lang=en?'en':'zh-CN';
 document.title=name+' · '+(entry?local(entry.nickname):tr(card.title));
-const tabs={taste:'识味|Recipe',check:'体检红黄灯|Risks',price:'小票与估值|Profit & valuation'};
 function percent(i){
   if(!entry)return card.shares[i]+'%';
   const p=entry.parts[i].percent;
@@ -66,8 +65,11 @@ function multipleRow(label,value,past=false){
   return `<div class="${past?'past':''}"><div class="line"><b>${label}</b><strong>${value.toFixed(1)}×</strong></div><div class="track" aria-hidden="true" style="--years:${count};width:${96*value/basePE}%">${'<i></i>'.repeat(count)}</div></div>`;
 }
 document.querySelector('main').innerHTML=`
-<header><a id="home" href="${homePath}#learn">‹ ${tr('首页|Home')}</a><span>${card.ticker}</span></header>
-<nav hidden>${Object.entries(tabs).map(([key,title])=>`<a href="#${key}">${tr(title)}</a>`).join('')}</nav>
+<header><a id="home" href="${homePath}#learn">‹ ${tr('首页|Home')}</a><span>${card.ticker}</span><a id="flipBack" hidden href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
+  <path d="M4 4h20M6 4l2 19q.1 1 1.5 1h9q1.4 0 1.5-1l2-19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <g fill="currentColor"><circle cx="11" cy="18" r="1.45"/><circle cx="14" cy="20.5" r="1.45"/><circle cx="17" cy="17" r="1.45"/></g>
+</svg></a></header>
 <section id="taste">
   <article><h2>${name}</h2>${entry?`<p class="drink-name">${local(entry.nickname)}</p>`:''}<p class="flavors">${detailTags(id)}</p>
   <div class="mix"></div>
@@ -75,11 +77,9 @@ document.querySelector('main').innerHTML=`
   <a class="next" href="#check">${tr('翻面看风险、利润和估值 ↻|Flip for risks, profit & valuation ↻')}</a>
 </section>
 <section id="check" hidden>
-  <article><h2>${tr('体检红黄灯|Risk check')}</h2>${risks}</article>
+  <article><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
   ${extra('nvdaRivals')}
-  <a class="next" href="#price">${tr('看小票和价格甜度|See profit & valuation')} →</a>
-</section>
-<section id="price" hidden>
+  <div id="price">
   <article><h1>${en?`${money(profit)} ${metric.toLowerCase()} on $100 in sales`:`卖 100 元，${metric} ${money(profit)}`}</h1>
   <small>${entry?tr('配方与小票为教学示例|Illustrative mix and receipt'):card.period}
   ${loss?tr(' · 点阵按总支出分配| · Dots show shares of total spending'):''}</small>
@@ -99,7 +99,9 @@ document.querySelector('main').innerHTML=`
   ${extra('nvdaHistory')}
   <article><h2>${tr('下次财报，盯这两件事|Two checks for next quarter')}</h2>${watch}</article>${extra('nvdaAlerts')}
   ${hasDetail?`<a class="next" href="${homePath}#c-${id}">${tr('查看详细数据|Explore the full card')} →</a>`:''}
+  <a class="next" href="#taste">${tr('翻回正面 ↻|Flip back ↻')}</a>
   <a href="${homePath}#learn">‹ ${tr('返回公司列表|Back to companies')}</a>
+  </div>
 </section>
 <footer>SugarShare · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
