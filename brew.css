@@ -157,5 +157,7 @@ html:has(#layerNote[open]){overflow:hidden}
 .own-history .track.current-ratio i,.own-history .range-tube i{background:var(--boba,#897ca6)}
 .own-history .range-tube:after{background:var(--paper,#eeeaf5)}
 .own-history .range-tube i.before-low{background:transparent;box-shadow:inset 0 0 0 1px var(--boba,#897ca6)}
+.own-history .trimmed-start{mask-image:linear-gradient(to right,transparent,#000 12%)}
+.own-history .trimmed-start.past{mask-image:linear-gradient(to right,transparent,#000 12%,#000 86%,#0001)}
 .own-history .past{margin-right:-6px;mask-image:linear-gradient(to right,#000 86%,#0001)}
 .own-history .ratio-year{font-size:14px;padding:3px 0;font-variant-numeric:tabular-nums}

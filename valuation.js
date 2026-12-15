@@ -77,23 +77,26 @@ function historyPlot(valid,now,format,tr,period,metric,benchmark){
   const years=metric==='PE', low=valid[0], high=valid[valid.length-1];
   const middle=benchmark?.value??historyMedian(valid);
   const reference=Math.max(now,middle);
-  // Leave enough space to show the start of the range, even when it exceeds both comparisons.
-  const slots=years?Math.min(52,Math.max(29,Math.ceil(reference),Math.ceil(low)+9,Math.min(42,Math.ceil(high)))):29;
+  // Trim only years shared by every row. Keep one scale across all three tubes.
+  const origin=years&&reference>52?Math.floor(Math.min(now,middle,low)/10)*10:0;
+  const span=reference-origin;
+  const yearStep=[1,2,5,10,20,50,100].find(step=>span<=52*step)??Math.ceil(span/52);
+  const slots=years?Math.min(52,Math.max(29,Math.ceil(span/yearStep),Math.ceil((low-origin)/yearStep)+9,Math.min(42,Math.ceil((high-origin)/yearStep)))):29;
   const target=Math.min(Math.max(reference,high),reference*1.75)/slots;
   const base=10**Math.floor(Math.log10(target));
-  const unit=years?1:[1,1.25,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*base).find(v=>v>=target);
-  const limit=slots*unit;
+  const unit=years?yearStep:[1,1.25,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*base).find(v=>v>=target);
+  const limit=origin+slots*unit;
   const row=(title,value,kind,caption=format(value))=>{
     const range=kind==='range-tube', clipped=value>limit;
-    const count=clipped?slots+1:Math.max(1,Math.round(value/unit));
-    const dots=Array.from({length:count},(_,i)=>range&&(i+1)*unit<low?'<i class="before-low"></i>':'<i></i>').join('');
+    const count=clipped?slots+1:Math.max(1,Math.round((value-origin)/unit));
+    const dots=Array.from({length:count},(_,i)=>range&&origin+(i+1)*unit<low?'<i class="before-low"></i>':'<i></i>').join('');
     return `<div><div class="line"><span>${title}</span><strong>${caption}</strong></div>
-      <div class="${clipped?'past':''}" aria-hidden="true"><div class="track ${kind}" style="--years:${count}">${dots}</div></div></div>`;
+      <div class="${clipped?'past':''}${origin?' trimmed-start':''}" aria-hidden="true"><div class="track ${kind}" style="--years:${count}">${dots}</div></div></div>`;
   };
   const step=Number(unit.toPrecision(4));
-  const key=years?tr('1 颗珍珠 = 1 年|1 pearl = 1 year'):tr('一颗珍珠约代表 |1 pearl ≈ ')+(metric==='price'?'$'+step:step+'×');
+  const key=years?tr('1 颗珍珠 = '+step+' 年|1 pearl = '+step+(step===1?' year':' years')):tr('一颗珍珠约代表 |1 pearl ≈ ')+(metric==='price'?'$'+step:step+'×');
   return `<div class="plot" style="--slots:${slots}">${row(benchmark?.current??'2026-12-15',now,'current-ratio')}${row(benchmark?.title??period+tr('中位数| · median'),middle,'')}${row(benchmark?tr('近五个财年末区间|5 fiscal year-ends'):tr('自身历史区间|Historical range'),high,'range-tube',format(low)+' – '+format(high))}</div>
-  <figcaption>${key}${tr(' · 末行实心段为历史区间| · Range in solid dots')}${Math.max(high,reference)>limit?tr('，渐隐表示超出上限| · Fade = beyond scale'):''}</figcaption>`;
+  <figcaption>${origin?tr('从第 '+origin+' 年起 · |Starts at '+origin+' years · '):''}${key}${low>origin+unit?tr(' · 末行实心段为历史区间| · Range in solid dots'):''}${Math.max(high,reference)>limit?tr('，渐隐表示超出上限| · Fade = beyond scale'):''}</figcaption>`;
 }
 
 function historicalValuation(id, ticker, tr){

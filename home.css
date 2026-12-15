@@ -38,6 +38,7 @@ body:not(.in-card) .topbar .brand b{font:650 22px var(--f-body);letter-spacing:-
 #v-compare .company-slot.picked small{position:static;flex:none}
 #v-compare .slot-bar .company-slot:is(.add,.vacant){width:68px;flex:none}
 #v-compare .slot-bar .company-slot.add{font-size:22px}
+#v-compare .slot-bar .company-slot.add:only-child{width:144px}
 #v-compare .slot-bar #compareJump{flex:none;padding-block:0}
 @media(max-width:390px){
   #v-compare .company-slots{gap:5px}
