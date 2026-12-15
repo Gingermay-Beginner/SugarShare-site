@@ -65,9 +65,21 @@ body:not(.in-card):has(#v-learn:not([hidden])) .brand svg{
 #toggleSearch,.menu-tilt{display:grid;place-items:center;flex:0 0 44px;height:44px;margin:0;padding:0;color:var(--ink);background:white;border:1px solid #e5e6e5;border-left:0;border-radius:0 12px 12px 0;cursor:pointer}
 #toggleSearch svg{width:22px;height:22px}
 #companySearch .pick-head h2{font-family:var(--f-body)}
-#companySearch #searchOut{max-height:45dvh;overflow-y:auto;overscroll-behavior:contain}
+/* Keep search above the software keyboard as the visual viewport moves. */
+:is(#companySearch,#addCompanyPanel)[open]{
+  --room:var(--search-height,100dvh);
+  --gap:clamp(8px,calc(var(--room) * .08),64px);
+  position:fixed;inset:calc(var(--search-offset,0px) + var(--gap)) 0 auto;
+  margin:0 auto;max-height:calc(var(--room) - var(--gap) - 12px);
+  display:flex;flex-direction:column;overflow:hidden;
+  padding-block:clamp(6px,calc(var(--room) * .04),18px)
+}
+:is(#companySearch,#addCompanyPanel) > :is(.pick-head,.search){flex:none}
+:is(#companySearch,#addCompanyPanel) > :is(#searchOut,#compareMatches){
+  min-height:0;max-height:45dvh;overflow-y:auto;overscroll-behavior:contain
+}
 #companySearch #coSearch{font-size:16px;border:1px solid var(--line)}
-html:has(#companySearch[open]){overflow:hidden}
+html:has(#companySearch[open],#addCompanyPanel[open]){overflow:hidden}
 
 #v-know{padding-top:16px}
 #v-know .know{margin-top:0}

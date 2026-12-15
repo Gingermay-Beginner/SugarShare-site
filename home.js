@@ -344,3 +344,21 @@ function enableMenuTilt(grid,sidebar,signal,en){
   reduced.addEventListener('change',sync,{signal});
   signal.addEventListener('abort',()=>{observer.disconnect();sync()},{once:true});
 }
+
+function showSearchDialog(panel){
+  const viewport=window.visualViewport;
+  if(viewport){
+    const fit=()=>{
+      panel.style.setProperty('--search-height',viewport.height+'px');
+      panel.style.setProperty('--search-offset',viewport.offsetTop+'px');
+    };
+    fit();
+    viewport.addEventListener('resize',fit);
+    viewport.addEventListener('scroll',fit);
+    panel.addEventListener('close',()=>{
+      viewport.removeEventListener('resize',fit);
+      viewport.removeEventListener('scroll',fit);
+    },{once:true});
+  }
+  panel.showModal();
+}
