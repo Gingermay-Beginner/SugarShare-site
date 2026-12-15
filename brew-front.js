@@ -53,7 +53,7 @@ for(const [index,[name,share,color,description]] of ingredients.entries()){
   layers.push(layer);
   const [flavor,detail]=description.split('。');
   document.querySelector('.ingredients').insertAdjacentHTML('afterbegin',
-    `<button type="button" data-layer="${index}" aria-haspopup="dialog" aria-controls="layerNote"><small>${ingredients.length>3?"":flavor}${share==null?'':(ingredients.length>3?'':' · ')+share+'%'}</small><b>${name}</b>${detail?'<small>'+detail+'</small>':''}</button>`);
+    `<button type="button" data-layer="${index}" aria-haspopup="dialog" aria-controls="layerNote"><small>${ingredients.length>3?"":flavor}${share==null?'':(ingredients.length>3?'':' · ')+percent(index)}</small><b>${name}</b>${detail?'<small>'+detail+'</small>':''}</button>`);
 }
 
 document.querySelector('#surface').setAttribute('fill',ingredients.at(-1)[2]);

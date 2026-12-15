@@ -1,4 +1,15 @@
 const companyTags = {
+  wmt: ['零售巨头|薄利多销|供应链高手','Retail giant|Thin margins|Supply chain scale'],
+  tsm: ['晶圆代工龙头|先进制程|重资产','Chip foundry|Advanced nodes|Capital intensive'],
+  pltr: ['数据分析平台|政府大单|AI 高预期','Data analytics|Public contracts|High AI hopes'],
+  li: ['家庭 SUV|爆款依赖|智能驾驶','Family SUVs|Hit-driven|Smart driving'],
+  nio: ['高端电车|换电网络|持续亏损','Premium EVs|Battery swaps|Ongoing losses'],
+  rivn: ['电动皮卡|量产爬坡|现金消耗大','Electric trucks|Scaling up|High cash burn'],
+  spot: ['音乐流媒体|会员订阅|版权成本高','Music streaming|Subscriptions|Costly royalties'],
+  baba: ['电商平台|云计算|出海扩张','E-commerce|Cloud computing|Global expansion'],
+  pdd: ['低价电商|商家推广|跨境生意','Value shopping|Merchant ads|Cross-border sales'],
+  pypl: ['数字钱包|交易抽成|竞争激烈','Digital wallet|Transaction fees|Fierce rivalry'],
+  coin: ['加密交易平台|手续费生意|强周期','Crypto exchange|Trading fees|Highly cyclical'],
   nflx: ["追剧订阅杯|会员续费|广告变现","Streaming|Subscriptions|Ad sales"],
   visa: ["过路费杯|支付网络|轻资产","Payment tolls|Card network|Asset-light"],
   nvda: ['AI 算力军火商|高爆发成长|高波动','AI chip supplier|Rapid growth|High volatility'],
@@ -31,7 +42,8 @@ const companyTags = {
   dis: ['娱乐帝国|主题乐园|流媒体','Entertainment|Theme parks|Streaming']
 };
 function companyLabels(id){
-  return companyTags[id][document.documentElement.lang==='en'?1:0].split('|');
+  const tags=companyTags[id==='byddy'?'byd':id];
+  return tags[Number(document.documentElement.lang==='en')].split('|');
 }
 function detailTags(id, className='tag'){
   return companyLabels(id).map(label=>`<span class="${className}">${label}</span>`).join('');
@@ -47,9 +59,109 @@ function brewLink(id,count=0){
   const path=id==='nvda'?'nvda-b.html?':'brew.html?id='+id+'&';
   return prefix+path+'pearls='+count+(en?'&lang=en':'')+'#taste';
 }
-const featuredBrews = ['msft','googl','amzn','meta','ant','spcx','brkb','mo','mcd','nke','unh','dis'];
-function homeCardOrder(ids){
-  return [...new Set([...featuredBrews,'nvda',...Object.keys(brews),...ids])];
+const drinkGroups=[
+  ['日常口粮杯','Everyday Staples',['aapl','sbux','cola','mcd','cost','nke','wmt']],
+  ['高能算力杯','AI & Core Tech',['nvda','msft','googl','amzn','meta','tsm','pltr']],
+  ['跨界特调杯','Mobility & Clean Energy',['tsla','byddy','li','nio','rivn']],
+  ['多巴胺气泡杯','Social & Streaming',['nflx','dis','spot','baba','pdd']],
+  ['笔笔抽成杯','Transaction Tolls',['visa','pypl','coin']],
+  ['养生草本杯','Care & Herbal',['unh']],
+  ['其他','Other',['brkb']]
+];
+let menuEvents;
+function renderDrinkMenu(container,renderCard){
+  menuEvents?.abort();
+  menuEvents=new AbortController();
+  const {signal}=menuEvents;
+  const bar=document.querySelector('.topbar');
+  const en=document.documentElement.lang==='en';
+  const rail=document.createElement('div');
+  rail.className='drink-rail';
+  rail.setAttribute('role','group');
+  rail.setAttribute('aria-label',en?'Drink categories':'饮品分类');
+  const grid=document.createElement('div');
+  const sections=[];
+  grid.id='drink-list';
+  grid.setAttribute('role','region');
+  const buttons=drinkGroups.map((group,index)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.id='drink-group-'+index;
+    const section=document.createElement('div');
+    section.className='drink-section';
+    section.id='drink-section-'+index;
+    section.setAttribute('role','region');
+    section.setAttribute('aria-labelledby',button.id);
+    button.setAttribute('aria-controls',section.id);
+    if(index){
+      const title=document.createElement('h2');
+      title.textContent=group[Number(en)];
+      section.append(title);
+    }
+    const cards=document.createElement('div');
+    cards.className='list-grid';
+    cards.innerHTML=group[2].map(renderCard).join('');
+    section.append(cards);
+    sections.push(section);
+    grid.append(section);
+    const label=document.createElement('span');
+    label.textContent=group[Number(en)];
+    button.append(label);
+    button.onclick=()=>jump(index);
+    rail.append(button);
+    return button;
+  });
+  let current=-1;
+  function reveal(button){
+    const top=button.offsetTop;
+    const bottom=top+button.offsetHeight;
+    if(top<rail.scrollTop-1)rail.scrollTop=top;
+    else if(bottom>rail.scrollTop+rail.clientHeight+1)rail.scrollTop=bottom-rail.clientHeight;
+  }
+  function select(index){
+    if(current===index)return;
+    current=index;
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+    reveal(buttons[index]);
+    try{sessionStorage.setItem('drink-group',String(index))}catch{}
+  }
+  function jump(index){
+    const y=sections[index].getBoundingClientRect().top-bar.getBoundingClientRect().bottom;
+    window.scrollTo({top:index?window.scrollY+y:0,behavior:'instant'});
+    select(index);
+  }
+  function sync(){
+    if(signal.aborted||!grid.getClientRects().length)return;
+    const line=bar.getBoundingClientRect().bottom+Math.min(160,innerHeight*.22);
+    let index=0;
+    while(index+1<sections.length&&sections[index+1].getBoundingClientRect().top<=line)index++;
+    select(index);
+  }
+  let saved=0;
+  try{saved=Number(sessionStorage.getItem('drink-group'))}catch{}
+  const sidebar=document.createElement('div');
+  sidebar.className='drink-sidebar';
+  sidebar.append(document.getElementById('toggleSearch'),rail);
+  container.replaceChildren(sidebar,grid);
+  const nav=document.querySelector('.bottom');
+  const resize=new ResizeObserver(()=>{
+    sidebar.style.setProperty('--nav-height',nav.offsetHeight+'px');
+    if(!rail.clientHeight)return;
+    const count=Math.max(1,Math.min(buttons.length,Math.floor((rail.clientHeight+3)/(en?120:108))));
+    rail.style.setProperty('--visible',count);
+    sync();
+    if(current>=0)reveal(buttons[current]);
+  });
+  resize.observe(nav);
+  resize.observe(rail);
+  signal.addEventListener('abort',()=>resize.disconnect());
+  requestAnimationFrame(()=>{
+    if(signal.aborted||!grid.getClientRects().length)return;
+    if(!window.scrollY&&saved&&sections[saved])jump(saved);
+    sync();
+    window.addEventListener('scroll',sync,{passive:true,signal});
+    window.addEventListener('pageshow',sync,{signal});
+  });
 }
 function brewOnlyCard(id){
   const en=document.documentElement.lang==='en';
@@ -60,6 +172,17 @@ function brewOnlyCard(id){
     ${brewCup(id,label)}${homeTags(id)}</a>`;
 }
 
+function addMenuSearch(pool,en){
+  for(const [id,entry] of Object.entries(menu28)){
+    const existing=pool.find(item=>item.id===id);
+    if(existing){
+      existing.keys+=' '+entry.name.join(' ')+' '+entry.ticker;
+      continue;
+    }
+    pool.push({id,name:entry.name[Number(en)],mkt:(en?'US':'美股')+' · '+entry.ticker,
+      keys:entry.name.join(' ')+' '+entry.ticker+' '+id,does:entry.pitch[Number(en)],seen:''});
+  }
+}
 // Lucide icons, see LICENSE-lucide.txt
 const searchGlyph=`<svg aria-hidden="true" class="s-ic" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>`;
 const closeGlyph=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg>`;

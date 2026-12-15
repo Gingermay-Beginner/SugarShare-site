@@ -131,3 +131,14 @@ main.nv>header{display:grid;grid-template-columns:1fr auto 1fr}main.nv>header #h
 #layerNote h2{font:650 21px/1.35 var(--f-body)}
 #layerNote p{margin:0;line-height:1.65}
 html:has(#layerNote[open]){overflow:hidden}
+#layerNote.recipe-overview h2{margin:0;font-size:18px}
+#layerNote.recipe-overview>div+div{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#layerNote.recipe-overview strong{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.4}
+#layerNote.recipe-overview strong::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--layer-color)}
+#layerNote.recipe-overview p{margin-top:4px;color:var(--ink-2);font-size:15px;line-height:1.5}
+#taste .drink-name{font-size:16px;line-height:1.4;color:var(--ink-2);margin:-7px 0 12px}
+#layerNote.recipe-overview{overflow-y:auto;overscroll-behavior:contain}
+#layerNote.recipe-overview header{position:sticky;top:-20px;background:var(--surface);padding-top:12px;margin-top:-12px}
+#layerNote.recipe-overview>div{overflow-wrap:anywhere}
+#price h3{overflow-wrap:anywhere}
+@media(max-width:360px){#layerNote.recipe-overview strong{font-size:15px}.mix .ingredients b{font-size:13px}}

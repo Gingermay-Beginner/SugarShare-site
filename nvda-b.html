@@ -4,25 +4,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="NVIDIA · AI Power Brew | SugarShare">英伟达 · 高能算力杯 | SugarShare B</title>
 <link rel="stylesheet" href="./nvda.css">
-<link rel="stylesheet" href="./brew.css?v=intro2">
-<main class="nv">
-<header><a id="home" href="./index.html#learn" data-en="‹ Home">‹ 首页</a><span>NVDA</span></header>
-<nav hidden><a href="#taste" data-en="Recipe">识味</a><a href="#check" data-en="Profit &amp; risks">查账与避坑</a><a href="#price" data-en="Valuation">甜度与复查</a></nav>
-<section id="taste">
-<article>
-<h2 data-en="NVIDIA">英伟达</h2>
-<p class="flavors"></p>
-<div class="mix"></div>
-<aside style="font-weight:400" data-en="NVIDIA supplies AI data centers with chips, networking gear and software. Growth can be explosive, but ">为 AI 数据中心提供核心算力芯片与软件生态的“军火商”。爆发力极强，但<strong data-en="sentiment and share prices can swing sharply">情绪和股价波动也很猛</strong><span data-en=". Consider how much volatility you can handle before investing.">，小白进场前必须先看清波动风险。</span></aside>
-</article>
-<a class="next" href="#check" data-en="Flip for profits, risks &amp; valuation ↻">翻面看利润、风险和估值 ↻</a>
-</section>
-<section id="check" hidden>
-<article>
-<h1 data-en="$56 profit on $100 in sales">卖 100 元，净赚 56 元</h1>
-<div class="bill"><div class="dots" aria-hidden="true"></div><div class="key"></div></div>
-<small data-en="Each dot represents $1 in this example.">每个点代表 1 元，按示例分配。</small>
-</article>
+<link rel="stylesheet" href="./brew.css?v=menu28">
+<main class="nv"></main>
+<template id="nvdaMargins">
 <details><summary data-en="Margins &amp; cloud spending">毛利率曲线与四大客户开支</summary>
 <b data-en="How much of each $100 is left after product costs?">每卖 100 美元，扣完产品成本还剩多少？</b>
 <svg viewBox="0 0 300 113" role="img" aria-label="英伟达2025财年第一至第四季度美国会计准则毛利率依次为78.4%、75.1%、74.6%、73.0%">
@@ -40,21 +24,13 @@
 <tr><td>Meta</td><td data-en="Did Meta raise its full-year spending plans?">全年资本开支指引有没有上调？</td></tr></table>
 <small data-en="Capital spending also covers land, construction and power. Only part goes toward chips.">资本开支还包括土地、建筑和供电，只有一部分会变成芯片订单。</small>
 </details>
-<article>
-<h2 data-en="Risk check">体检红黄灯</h2>
-<small data-en="Red means check first. Amber means keep watching.">红灯优先查，黄灯持续观察</small>
-<div class="risk"><b data-en="A handful of big buyers">大客户高度集中</b><p data-en="If several cloud providers postpone expansion, chip orders could slip too.">少数客户能影响一大块生意。如果几家云厂商同时推迟扩建，芯片订单也可能往后挪。</p></div>
-<div class="risk"><b data-en="High expectations">市场预期打得满</b><p data-en="Imagine investors expect profits to double and they grow 40%. Earnings are up, but disappointed investors could still push the price down.">假设大家等着利润翻倍，结果只涨了四成。公司依然多赚了钱，失望的投资者却可能压低股价。</p></div>
-<div class="risk amber"><b data-en="New chips and new rivals">技术换代与自研替代</b><p data-en="Production issues can delay deliveries. Customers may also move more work to their own chips.">新芯片量产不顺，可能拖慢交货。客户自己造的芯片越来越好用，也可能分走订单。</p></div>
-</article>
+</template>
+<template id="nvdaRivals">
 <details><summary data-en="Who could win orders?">谁在分走英伟达的订单？</summary>
 <h3 data-en="Google TPU and Amazon Trainium">谷歌 TPU 和亚马逊 Trainium</h3><p data-en="Watch whether customers outside Google and Amazon start using these chips for large training runs.">看自研芯片能否从内部使用，扩展到更多外部客户的大规模训练任务。</p>
 <h3 data-en="AMD and NVIDIA launches">AMD 与英伟达的新品交付</h3><p data-en="Compare launch dates with when customers can actually rent the chips. That gap can span several quarters. Then look for repeat orders.">对照云厂商宣布上线和真正开放租用的时间，再看客户是否追加采购。发布新品和大规模交付之间，可能隔着好几个季度。</p></details>
-<a class="next" href="#price" data-en="How sweet is the price? →">看完风险，再看价格甜度 →</a>
-</section>
-<section id="price" hidden>
-<article>
-<div class="line"><h2 data-en="Valuation">价格甜度</h2><span class="tag" data-en="Low vs. history">自身历史偏低</span></div>
+</template>
+<template id="nvdaTimeline">
 <h1 data-en="About 14 years of earnings">英伟达约 14 年</h1>
 <figure class="timeline">
 <h3><span data-en="Payback timeline">回本年限对比</span><button class="info" popovertarget="method" aria-label="查看计算口径">ⓘ</button></h3>
@@ -69,8 +45,8 @@
 <figcaption data-en="1 dot = 1 year · Fading dots continue off the chart">一颗珍珠代表一年，渐隐处表示超出图表范围</figcaption>
 </figure>
 <p class="history-note" data-en="Based on the past year’s earnings, that’s about 9 years less than the S&amp;P 500 and below NVIDIA’s level at each of the last five fiscal year-ends.">按过去一年的利润算，比美股大盘少约 9 年，也低于自己过去五个财年末的水平。</p>
-
-</article>
+</template>
+<template id="nvdaHistory">
 <details><summary data-en="History &amp; growth scenarios">近五年估值与增长情景</summary>
 <h3 data-en="Five years of valuation">过去五年，价格甜度怎么变？</h3>
 <div id="history-bars"></div>
@@ -82,47 +58,19 @@
 <p id="gap"></p>
 <small data-en="Illustration only. Divide 14 by next year’s earnings per share relative to this year’s. The scenarios show how attractive the price looks against expectations.">教学推演 · 用约 14 倍除以明年每股利润相对今年的倍数。增速为假设值，甜度表示相对原预期的价格吸引力。</small>
 </details>
-<article><h2 data-en="Two checks for next quarter">下次财报，复查两件事</h2>
-<h3 data-en="Are big buyers spending more?">金主们还愿意加码吗？</h3>
-<p data-en="Compare spending plans with last quarter’s. If several cloud companies cut budgets, check whether NVIDIA’s data center growth slows too.">对照四家云厂商上次和这次的资本开支计划。如果多家同时下调，接着看英伟达的数据中心收入增速有没有放慢。</p>
-<h3 data-en="Are chips shipping on time at healthy margins?">新品交得出，毛利守得住吗？</h3>
-<p data-en="Compare shipments with last quarter’s promises. On-time deliveries and steady margins suggest costs are under control. Investigate delays paired with falling margins.">把实际出货进度和上季承诺对照。如果新品按时放量、毛利率也稳住，说明成本压力可控。若交货推迟、毛利率连降，就要查原因。</p></article>
+</template>
+<template id="nvdaAlerts">
 <details><summary data-en="Sample alert">异动提醒示例</summary><b data-en="Gross margin missed guidance">毛利率低于上季指引</b><p data-en="Suppose management forecast 74–75% and reported 73%. That’s one percentage point below the low end. Look for management’s explanation of launch costs and pricing.">假设上季预计毛利率为 74%–75%，本季实际为 73%，比预期下限低 1 个百分点。下一步看管理层如何解释新品成本和售价变化。</p><small data-en="Sample notification only.">模拟消息，仅供预览。</small></details>
-<a class="next" href="#taste" data-en="Back to the recipe ↑">回看这杯的配方 ↑</a>
-</section>
-<footer data-en="SugarShare · Preview B · For learning only">SugarShare · B 版预览 · 仅供学习</footer>
-</main>
-<script src="home.js?v=labels2"></script>
+</template>
+<script src="brews.js?v=menu28"></script>
+<script src="home.js?v=tags28x3"></script>
+<script src="brew-page.js?v=menu28"></script>
 <script>
-const english=new URLSearchParams(location.search).get('lang')==='en';
 if(english){
   document.documentElement.lang='en';
   document.querySelectorAll('[data-en]').forEach(node=>node.firstChild.textContent=node.dataset.en);
   document.querySelector('.info').setAttribute('aria-label','Calculation details');
-  document.querySelector('#check svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
-}
-document.querySelector('.flavors').innerHTML=detailTags('nvda');
-const ingredients = english ? [
-  ['Data center',88,'var(--c5)','Base。AI chips & networking'],
-  ['Gaming',9,'var(--c2)','Classic。Graphics cards'],
-  ['Other',3,'var(--c4)','Extras。Pro graphics & auto']
-] : [
-  ['数据中心',88,'var(--c5)','绝对浓底。AI 芯片与网络设备。'],
-  ['游戏显卡',9,'var(--c2)','传统底子。老本行，增长贡献较小。'],
-  ['专业图形、汽车等',3,'var(--c4)','前沿小料。工业仿真与智能汽车。']
-];
-const expenses = english ? [['Net profit',56,'var(--c2)'],['Products',25,'#e1ddd6'],['Ops & tax',19,'var(--c4)']] : [['净利润',56,'var(--c2)'],['产品成本',25,'#e1ddd6'],['开支与税费',19,'var(--c4)']];
-function label(name,amount,color){
-  return `<div class="line"><b><i style="background:${color}"></i>${name}</b><strong>${amount}</strong></div>`;
-}
-function dots(count,color){
-  return `<i style="background:${color}"></i>`.repeat(count);
-}
-const receipt=document.querySelector('.key');
-receipt.innerHTML=english ? '<div class="line"><b>Sales</b><strong>$100</strong></div>' : '<div class="line"><b>营业收入</b><strong>100元</strong></div>';
-for(const [name,amount,color] of [...expenses.slice(1),expenses[0]]){
-  document.querySelector(".dots").innerHTML += dots(amount,color);
-  receipt.innerHTML+=label(name,(name===expenses[0][0]?'':'−')+(english?'$'+amount:amount+'元'),color);
+  document.querySelector('#price svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
 }
 const yearEnds=[58.55,114.74,50.65,47.93,37.98];
 const position=years=>years/120*100+'%';
@@ -157,7 +105,7 @@ function calculate(selected){
 choices.forEach(button=>button.onclick=()=>calculate(button));
 calculate(choices[1]);
 </script>
-<script src="brew-front.js?v=pop1"></script>
-<script src="ingredient-notes.js"></script>
-<script src="./nvda-cup.js?v=pop1"></script>
+<script src="brew-front.js?v=menu28"></script>
+<script src="ingredient-notes.js?v=menu28"></script>
+<script src="nvda-cup.js?v=pop1"></script>
 </html>
