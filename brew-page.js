@@ -56,18 +56,14 @@ const watchAlert=`<details><summary>${tr('异动提醒|Performance alerts')}</su
   <p>${alertCase}</p><h3>${tr('这意味着什么？|What does that mean?')}</h3><p>${alertNote}</p>
 </details>`;
 // Lucide refresh-cw · LICENSE-lucide.txt
-const flipIcon=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-inline-start:5px" aria-hidden="true">
+const flipIcon=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
   <path d="M21 3v5h-5" />
   <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
   <path d="M8 16H3v5" />
 </svg>`;
 document.querySelector('main').innerHTML=`
-<header><a id="home" href="${homePath}#learn" aria-label="${tr('返回首页|Back to home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><span>${card.ticker}</span><a id="flipBack" hidden href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">
-<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
-  <path d="M4 4h20M6 4l2 19q.1 1 1.5 1h9q1.4 0 1.5-1l2-19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-  <g fill="currentColor"><circle cx="11" cy="18" r="1.45"/><circle cx="14" cy="20.5" r="1.45"/><circle cx="17" cy="17" r="1.45"/></g>
-</svg></a></header>
+<header><a id="home" href="${homePath}#learn" aria-label="${tr('返回首页|Back to home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><span>${card.ticker}</span><a id="flipBack" hidden href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">${flipIcon}</a></header>
 <section id="taste">
   <article><h2>${name}</h2>${entry?`<p class="drink-name">${local(entry.nickname)}</p>`:''}<p class="flavors">${detailTags(id)}</p>
   <div class="mix"></div>

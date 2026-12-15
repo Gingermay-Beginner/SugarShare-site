@@ -18,7 +18,8 @@ a{color:var(--accent);text-underline-offset:4px}
 header a,small,footer{font-size:13px;color:var(--ink-2);font-weight:400}
 .nv .next,button{flex:1;text-decoration:none;text-align:center;border:1px solid var(--line);border-radius:14px;padding:11px 2px;line-height:1.5;font-family:inherit;font-size:14px;font-weight:600;color:inherit;background:var(--surface);cursor:pointer}
 .nv .next,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-.nv .next{border-radius:40px;padding:14px;display:block;margin:14px 0}
+.nv .next{border-radius:40px;padding:14px 8px;display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0;text-wrap:balance}
+.nv .next svg{width:18px;height:18px;flex:none}
 article{--card-pad:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;padding:var(--card-pad);margin-top:0}
 h1,h2,h3,p{margin:0 0 10px}
 h1{font-size:23px;line-height:1.35}
@@ -144,7 +145,8 @@ html:has(#layerNote[open]){overflow:hidden}
 #price h3{overflow-wrap:anywhere}
 @media(max-width:360px){#layerNote.recipe-overview strong{font-size:15px}.mix .ingredients b{font-size:13px}}
 
-#flipBack{justify-self:end;padding:8px;margin:-8px -8px -8px 0;color:var(--ink);line-height:0}
+#flipBack svg{width:18px;height:18px}
+#flipBack{justify-self:end;padding:13px;margin:-8px -8px -8px 0;color:var(--ink);line-height:0}
 .nv article > details{margin:18px 0 0;padding:0;border:0;background:transparent}
 .nv article > details::before{content:"";display:block;height:1px;margin:0 calc(-1 * var(--card-pad)) 16px;background:repeating-linear-gradient(to right,#aaa 0 5px,transparent 5px 12px)}
 .nv article:has(> details[open]){background:linear-gradient(to top,#f0f6e8,white 145px)}
