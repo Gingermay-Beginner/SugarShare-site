@@ -36,3 +36,12 @@ nav.bottom .tabs a[data-v="compare"][aria-current="page"] svg rect:last-child{fi
 #v-compare .scale .bar{background:linear-gradient(90deg,#65d2af,#b8efdc,#f1ecf8,#ffd2df,#ff92a7)}
 html:lang(en) #v-compare .scale .bar{background:linear-gradient(90deg,#ff92a7,#ffd2df,#f1ecf8,#b8efdc,#65d2af)}
 #v-compare{--map-red:#ff92a7;--map-green:#65d2af;--map-neutral:#f1ecf8;--map-pink:#ffe8ed;--map-mint:#e3faf0}
+
+#compareResults .compare-revenue .mb{background:transparent;padding:0;justify-content:flex-end}
+.coins-row,.bill{--c2:#f8d675;--c4:#b6ddec;--receipt-loss:#f7abbf}
+.coins-row .ck.loss i{background:var(--receipt-loss)}
+.coins-row .spending-note{font-size:12px;color:var(--ink-2)}
+.coins-row :is(.coins i.co,.ck.co i){background:#e1ddd6}
+.coins-row .coins{grid-template-rows:repeat(10,1fr);aspect-ratio:1;max-width:100%}
+.coins-row .coins i{width:75%;height:auto;place-self:center;border-radius:50%}
+.coins-row .ck i{width:8px;height:8px;border-radius:50%;margin-top:7px}

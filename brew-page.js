@@ -32,7 +32,7 @@ const loss=profit<0;
 const metric=loss?tr('净亏损|Net loss'):tr('净赚|Net profit');
 const rows=entry?entry.receipt:card.receipt;
 const labels=entry?[tr('营业成本|Cost of sales'),tr('开支与税费|Ops & tax'),metric]:[...card.labels.map(tr),metric];
-const colors=['#e1ddd6','var(--c4)',loss?'var(--up)':'var(--c2)'];
+const colors=['#e1ddd6','var(--c4)',loss?'var(--receipt-loss)':'var(--c2)'];
 const money=x=>en?'$'+Math.abs(x):Math.abs(x)+' 元';
 // Losses are shown separately. The two expense groups fill the grid in proportion to total spend.
 let used=0;
