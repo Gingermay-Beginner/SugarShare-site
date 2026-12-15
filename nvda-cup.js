@@ -37,6 +37,20 @@
   let startX=null, startY=0, requested=false;
   let z=0, targetZ=0, neutral=null;
   const shadow=svg.querySelector('ellipse');
+  let idleTimer, rippleStart=null, wave=0, dragged=false;
+  function pauseRipple(){
+    clearTimeout(idleTimer);
+    rippleStart=null;
+    wave=0;
+  }
+  function scheduleRipple(){
+    clearTimeout(idleTimer);
+    if(reduced.matches || front.hidden || document.hidden || frame || startX!==null) return;
+    idleTimer=setTimeout(()=>{
+      rippleStart=performance.now();
+      frame=requestAnimationFrame(animate);
+    },5000+Math.random()*3000);
+  }
 
   function draw(){
     const angle=tilt*8;
@@ -74,7 +88,10 @@
       const y=level+2;
       const radius=43-(y-44)*11/113;
       const left=60-radius, right=60+radius;
-      const edge=`M${left} ${y} ${arc(radius,true)} ${right} ${y}`;
+      // A small, volume-balanced wave along the top layer only.
+      const edge=wave && index===layers.length-1
+        ? `M${left} ${y} C${60-radius*.45} ${y-wave} ${60+radius*.45} ${y+wave} ${right} ${y}`
+        : `M${left} ${y} ${arc(radius,true)} ${right} ${y}`;
       layer.setAttribute('transform',shear);
       layer.setAttribute('d',edge+` H110 V180 H10 V${y}Z`);
       if(index===layers.length-1) surface.setAttribute('d',edge+` ${arc(radius,true)} ${left} ${y}Z`);
@@ -89,23 +106,29 @@
       lines[index].setAttribute('d','M'+left+' '+top+' H109 L133 '+end+' H147');
     });
   }
-  let entranceStart=null;
+  let entranceStart=null, tapping=false;
   function animate(now){
     const dt=Math.min(2, (now-last)/16.67 || 1);
     last=now;
+    if(rippleStart!==null){
+      const t=Math.min(1,Math.max(0,now-rippleStart)/1550);
+      wave=4*Math.sin(Math.PI*t)**2*Math.sin(2*Math.PI*t);
+      if(t===1) pauseRipple();
+    }
     if(entranceStart!==null){
       const elapsed=Math.max(0,now-entranceStart);
-      const attack=210, settle=820;
+      const attack=tapping?115:210, settle=tapping?540:820;
+      const peakTilt=tapping ? .42:1.22, peakDepth=tapping ? .36:1.32;
       if(elapsed<attack){
         const rise=1-(1-elapsed/attack)**2;
-        z=1.32*rise;
-        tilt=1.22*rise;
+        z=peakDepth*rise;
+        tilt=peakTilt*rise;
       }else{
         const t=Math.min(1,(elapsed-attack)/settle);
         const envelope=(1-t*t)**3;
         const phase=t*2*Math.PI;
-        tilt=1.22*Math.cos(phase)*envelope;
-        z=1.32*(.55+.45*Math.cos(phase))*envelope;
+        tilt=peakTilt*Math.cos(phase)*envelope;
+        z=peakDepth*(.55+.45*Math.cos(phase))*envelope;
         if(t===1) entranceStart=null;
       }
     }else{
@@ -114,28 +137,39 @@
     }
     speed=(speed+(tilt-water)*.085*dt)*Math.pow(.85,dt);
     water+=speed*dt;
-    if(entranceStart===null && Math.abs(targetZ-z)+Math.abs(target-tilt)+Math.abs(target-water)+Math.abs(speed)<.003){
+    if(rippleStart===null && entranceStart===null && Math.abs(targetZ-z)+Math.abs(target-tilt)+Math.abs(target-water)+Math.abs(speed)<.003){
       z=targetZ;
       water=tilt=target;
       speed=frame=0;
+      scheduleRipple();
     }else frame=requestAnimationFrame(animate);
     draw();
   }
   function move(value,forward=0){
+    pauseRipple();
     targetZ=clamp(forward);
     target=clamp(value);
     if(!frame) frame=requestAnimationFrame(animate);
   }
   svg.onpointerdown=event=>{
+    if(!event.isPrimary || event.button!==0 || reduced.matches)return;
+    pauseRipple();
+    dragged=false;
     entranceStart=null;
     startY=event.clientY;
     startX=event.clientX;
     svg.setPointerCapture(event.pointerId);
   };
   svg.onpointermove=event=>{
-    if(startX!==null) move((event.clientX-startX)/65,(startY-event.clientY)/75);
+    if(startX===null || !event.isPrimary)return;
+    if(Math.hypot(event.clientX-startX,event.clientY-startY)>6)dragged=true;
+    if(dragged)move((event.clientX-startX)/65,(startY-event.clientY)/75);
   };
-  svg.onlostpointercapture=()=>{startX=null;move(0)};
+  svg.onlostpointercapture=event=>{
+    if(!event.isPrimary || startX===null)return;
+    startX=null;
+    move(0);
+  };
   function orient(event){
     if(entranceStart!==null) return;
     if(event.gamma===null || event.beta===null) return;
@@ -145,21 +179,36 @@
     const pitch=event.beta*Math.cos(angle)-event.gamma*Math.sin(angle);
     const roll=event.gamma*Math.cos(angle)+event.beta*Math.sin(angle);
     if(neutral?.rotation!==rotation) neutral={pitch,roll,rotation};
-    if(startX===null) move((roll-neutral.roll)/30,(neutral.pitch-pitch)/28);
+    const x=clamp((roll-neutral.roll)/30), y=clamp((neutral.pitch-pitch)/28);
+    if(startX===null && Math.hypot(x-target,y-targetZ)>.025) move(x,y);
   }
   function syncMotion(){
     neutral=null;
-    if(front.hidden && entranceStart!==null){
-      entranceStart=null;
-      move(0);
-    }
+    pauseRipple();
     window.removeEventListener('deviceorientation',orient);
+    if(front.hidden || document.hidden || reduced.matches){
+      cancelAnimationFrame(frame);
+      entranceStart=null;
+      startX=null;
+      target=targetZ=tilt=z=water=speed=frame=0;
+      draw();
+      return;
+    }
+    scheduleRipple();
     if(!front.hidden && !reduced.matches && window.isSecureContext && window.DeviceOrientationEvent){
       if(!DeviceOrientationEvent.requestPermission || granted) window.addEventListener('deviceorientation',orient);
     }
   }
   let granted=false;
   svg.addEventListener('pointerup',async event=>{
+    if(!event.isPrimary || startX===null || reduced.matches)return;
+    if(!dragged && Math.hypot(event.clientX-startX,event.clientY-startY)<=6){
+      // Nudge the cup, then let the liquid and pearls settle independently.
+      tapping=true;
+      entranceStart=performance.now();
+      move(0);
+      return;
+    }
     if(requested || reduced.matches || event.pointerType!=='touch' || startX===null ||
        Math.hypot(event.clientX-startX,event.clientY-startY)<8 ||
        !window.isSecureContext || !window.DeviceOrientationEvent?.requestPermission) return;
@@ -170,6 +219,8 @@
     }catch{ /* Dragging remains available without sensor access. */ }
   });
   front.addEventListener('visibilitychange',syncMotion);
+  document.addEventListener('visibilitychange',syncMotion);
+  reduced.addEventListener('change',syncMotion);
   window.addEventListener('pageshow',syncMotion);
   window.addEventListener('pagehide',()=>window.removeEventListener('deviceorientation',orient));
   if(originCard && !front.hidden && !reduced.matches){

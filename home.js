@@ -145,6 +145,7 @@ function renderDrinkMenu(container,renderCard){
   sidebar.className='drink-sidebar';
   sidebar.append(document.getElementById('toggleSearch'),rail);
   container.replaceChildren(sidebar,grid);
+  enableMenuTilt(grid,sidebar,signal,en);
   const nav=document.querySelector('.bottom');
   const resize=new ResizeObserver(()=>{
     sidebar.style.setProperty('--nav-height',nav.offsetHeight+'px');
@@ -205,4 +206,83 @@ function animateCompareSelection(render){
   const offset=before-center();
   if(offset)slots.animate([{transform:'translateX('+offset+'px)'},{transform:'translateX(0)'}],timing);
   if(wasHidden&&!action.hidden)action.animate([{opacity:0,transform:'translateX('+offset+'px)'},{opacity:1,transform:'translateX(0)'}],timing);
+}
+
+// One sensor and one settling animation for the visible menu cups.
+let menuTiltGranted=false;
+function enableMenuTilt(grid,sidebar,signal,en){
+  const sensor=window.DeviceOrientationEvent;
+  if(!window.isSecureContext || !sensor || !window.IntersectionObserver)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const visible=new Set();
+  let allowed=menuTiltGranted || !sensor.requestPermission,neutral=null,frame=0,x=0,z=0,liquid=0,goalX=0,goalZ=0;
+  const cups=Array.from(grid.querySelectorAll('.menu-cup'),body=>({
+    body,drink:body.querySelector('.menu-liquid'),pearls:body.querySelector('.menu-pearls')
+  }));
+  function paint(cup){
+    const scale=1+.035*z;
+    cup.body.setAttribute('transform',`translate(60 115) rotate(${5*x}) scale(${scale}) translate(-60 -115)`);
+    const slope=-.0875*liquid;
+    cup.drink.setAttribute('transform',`matrix(1 ${slope} 0 1 0 ${-60*slope})`);
+    cup.pearls.setAttribute('transform',`translate(${3*liquid} 0)`);
+  }
+  function tick(){
+    x+=(goalX-x)*.18;
+    z+=(goalZ-z)*.18;
+    liquid+=(x-liquid)*.13;
+    visible.forEach(paint);
+    frame=Math.abs(goalX-x)+Math.abs(goalZ-z)+Math.abs(x-liquid)>.002?requestAnimationFrame(tick):0;
+  }
+  const limit=n=>Math.max(-1,Math.min(1,n));
+  function orient(e){
+    if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
+    const rotation=screen.orientation?.angle??window.orientation??0;
+    const a=rotation*Math.PI/180;
+    const roll=e.gamma*Math.cos(a)+e.beta*Math.sin(a);
+    const pitch=e.beta*Math.cos(a)-e.gamma*Math.sin(a);
+    if(neutral?.rotation!==rotation)neutral={rotation,roll,pitch};
+    const nextX=limit((roll-neutral.roll)/28),nextZ=limit((neutral.pitch-pitch)/32);
+    if(Math.hypot(nextX-goalX,nextZ-goalZ)<.025)return;
+    goalX=nextX;goalZ=nextZ;
+    if(!frame)frame=requestAnimationFrame(tick);
+  }
+  function sync(){
+    window.removeEventListener('deviceorientation',orient);
+    if(!signal.aborted && allowed && !document.hidden && !reduced.matches && visible.size){
+      window.addEventListener('deviceorientation',orient);
+    }else{
+      cancelAnimationFrame(frame);
+      frame=x=z=liquid=goalX=goalZ=0;
+      neutral=null;
+      visible.forEach(paint);
+    }
+  }
+  const items=new Map(cups.map(c=>[c.body.ownerSVGElement,c]));
+  const observer=new IntersectionObserver(entries=>{
+    if(signal.aborted)return;
+    for(const entry of entries){
+      const c=items.get(entry.target);
+      if(entry.isIntersecting){visible.add(c);paint(c)}
+      else visible.delete(c);
+    }
+    sync();
+  });
+  items.forEach((_,svg)=>observer.observe(svg));
+  if(!allowed){
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='menu-tilt';
+    btn.title=en?'Enable cup tilt':'开启奶茶杯倾斜效果';
+    btn.setAttribute('aria-label',btn.title);
+    btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g transform="rotate(24 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 10q0-5 5-7M21 14q0 5-5 7"/></svg>';
+    btn.onclick=async()=>{
+      try{allowed=await sensor.requestPermission()==='granted'}catch{allowed=false}
+      menuTiltGranted=allowed;
+      btn.remove();
+      sync();
+    };
+    sidebar.insertBefore(btn,sidebar.lastElementChild);
+  }
+  document.addEventListener('visibilitychange',sync,{signal});
+  reduced.addEventListener('change',sync,{signal});
+  signal.addEventListener('abort',()=>{observer.disconnect();sync()},{once:true});
 }

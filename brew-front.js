@@ -127,7 +127,7 @@ front.addEventListener('pointermove',event=>{
 });
 front.addEventListener('pointercancel',()=>press=null);
 front.addEventListener('click',event=>{
-  if(press && !event.target.closest('a,button')) navigate('#check');
+  if(press && !event.target.closest('a,button,.mix svg')) navigate('#check');
   press=null;
 });
 window.addEventListener('hashchange',showScreen);
