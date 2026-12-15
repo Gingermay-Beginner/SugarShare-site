@@ -17,8 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.alt{background:var(--milk)}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
 h1{font-size:clamp(30px,5vw,48px)}
@@ -30,7 +29,6 @@ p{margin:0 0 12px;max-width:68ch}
 .small{font-size:14px}
 .tiny{font-size:13px;color:var(--ink2)}
 .lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
-.hero{background:var(--milk);border-bottom:1px solid var(--line)}
 .cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
 .cupcard{text-align:center}
 .cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
@@ -116,7 +114,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 </style>
 
 <style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}body,body h1,body h2,body h3,body p,body li,.tbar b,body button,body select,body input{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}body p,body li{line-height:1.75}</style>
-<link rel="stylesheet" href="./basics.css?v=light51">
+<link rel="stylesheet" href="./basics.css?v=spacing53">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>跟踪一家公司</b><span></span></div></header>
 
 <section class="band hero"><div class="wrap">
@@ -139,7 +137,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p class="small muted">比如英伟达，它的四家大客户 2026 年 7 到 9 月花在机房上的钱比去年同期多了 108%：比价格要的约 15% 高，比过去两年平均约 58% 高，最近三季 81%、87%、108%，还在加快。<a href="./nvda-check.html">英伟达的三个数</a></p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>证据从哪来，按靠谱程度排</h2>
   <div class="lad"><span class="n" style="background:var(--sugar);">1</span><p><b>店自己的账本</b><span class="small">公司每季公布的财报有审计、有法律责任，最靠得住。</span></p><span class="n" style="background:var(--sugar2);">2</span><p><b>客户和对手的账本</b><span class="small">隔壁店也公布销量，就能比谁多卖了。比如英伟达的份额，就拿博通的 AI 芯片收入来比。</span></p><span class="n" style="background:var(--surface2);">3</span><p><b>身边看得到的信号</b><span class="small">门口排队的人多不多、隔壁是不是又开了新店。零散，只能当小信号。</span></p><span class="n" style="background:transparent;border:1px solid var(--line)">4</span><p><b>别人的猜测，只作参考</b><span class="small">新闻里说「不及预期」，是没达到分析师的猜测，不是店变差了。可以看，别拿它当标准。</span></p></div>
 </div></section>
@@ -151,7 +149,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <ul class="small muted" style="margin:10px 0 0;padding-left:20px"><li>英伟达预告 2026 年 8 到 10 月毛利率 74.0%，实际 74.8%。</li><li>微软 7 月说 Azure 7 到 9 月约涨 45%，实际 48%。</li></ul></div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>用这套方法看过的公司</h2>
   <p>每家按它在赌的事拆出几个数（英伟达、谷歌、微软、苹果正好都是三件，Meta 是两件），各配三种尺子，每季公布后可以自己勾：达标、没达标，或者看不懂。看不懂也是一个答案，就是下一季要多看一点的地方。</p>
   <div class="grid3" style="margin-top:12px"><div class="panel co"><a href="./nvda-check.html"><h3>英伟达</h3><ol><li>四家大客户花在机房上的钱涨多少</li><li>数据中心多收的钱，跟博通比</li><li>毛利率</li></ol><span class="go">看这三个数 →</span></a></div><div class="panel co"><a href="./googl-check.html"><h3>谷歌</h3><ol><li>搜索收入涨多少</li><li>谷歌云多收的钱，跟亚马逊、微软比</li><li>云收入涨得有没有花钱快</li></ol><span class="go">看这三个数 →</span></a></div><div class="panel co"><a href="./msft-check.html"><h3>微软</h3><ol><li>Azure 收入涨多少</li><li>还没交付的合同有没有缩水</li><li>Azure 涨得有没有花钱快</li></ol><span class="go">看这三个数 →</span></a></div><div class="panel co"><a href="./meta-check.html"><h3>Meta</h3><ol><li>收入（几乎全是广告）涨多少</li><li>每收进来 $100 现金，花掉多少盖机房</li></ol><span class="go">看这两个数 →</span></a></div><div class="panel co"><a href="./aapl-check.html"><h3>苹果</h3><ol><li>服务收入涨多少</li><li>iPhone 收入涨多少</li><li>毛利率</li></ol><span class="go">看这三个数 →</span></a></div></div>

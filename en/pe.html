@@ -17,8 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 Manrope,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.alt{background:var(--milk)}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{font-family:Newsreader,"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
 h1{font-size:clamp(30px,5vw,48px)}
@@ -30,7 +29,6 @@ p{margin:0 0 12px;max-width:68ch}
 .small{font-size:14px}
 .tiny{font-size:13px;color:var(--ink2)}
 .lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
-.hero{background:var(--milk);border-bottom:1px solid var(--line)}
 .cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
 .cupcard{text-align:center}
 .cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
@@ -117,7 +115,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 
 <style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-.005em}
 </style>
-<link rel="stylesheet" href="../basics.css?v=light51">
+<link rel="stylesheet" href="../basics.css?v=spacing53">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>P/E</b><span></span></div></header>
 
 <section class="band hero"><div class="wrap">
@@ -151,7 +149,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p style="margin-top:14px">The faster earnings grow, the further apart the three numbers are. NVIDIA, for example: about 14 years on the last 12 months, about 9 years on analysts’ estimate for next year (<a href="./nvda-payback.html">how NVIDIA’s is worked out</a>). The forward number rests on a forecast, and forecasts can miss. To compare two companies, use the same kind for both.</p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>When the number misleads</h2>
   <div class="grid3" style="margin-top:12px"><div class="panel trap"><h3>A one-off in earnings</h3><p class="small" style="margin:0">This year the shop sold the unit next door for an extra $100K, so earnings were $200K and it looks like 5 years. But the unit can only be sold once.</p><p class="small muted ex">Google looks like about 14 years on the last 12 months, but $130.7B of its earnings came from outside the core business, mostly paper gains on stocks it holds, which can’t be counted on next year. On analysts’ estimate for next year it’s about 20. <a href="./googl-payback.html">How Google’s is worked out</a></p></div><div class="panel trap"><h3>The company is losing money</h3><p class="small" style="margin:0">With negative earnings, the division means nothing. Apps often show a negative number, “loss” or a blank. Look at something else instead, like how fast sales grow and when it might start earning.</p><p class="small muted ex">Anthropic lost about $41.97B in 2025, of which about $34.31B was value changes on paper.</p></div><div class="panel trap"><h3>Profit at a peak</h3><p class="small" style="margin:0">A big fair came to town this year and the shop earned $250K, so it looks like 4 years. When the fair leaves, business goes back to normal.</p><p class="small muted ex">In up-and-down industries like chips, steel and shipping, the years look shortest at the profit peak; once profit falls back, the same price takes more years to earn back.</p></div></div>
 </div></section>
@@ -163,7 +161,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p class="tiny" style="margin-top:10px">Prices at the close on Dec 11, 2026; the US market is the S&P 500, per FactSet on Dec 11, 2026. Tap a name to see how each is worked out.</p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>How many years is a lot?</h2>
   <p>The number of years alone doesn’t say whether something is pricey. A company that stops growing from next year is worth about 10 to 12.5 years of earnings; see <a href="./discount.html">Discounting: future money gets a discount</a> for where that comes from. Far more than that means the market expects the company to earn more later; about the same means the price is saying it won’t grow much.</p>
   <p class="tiny">The years only show what the market expects. They don’t mean pricey or cheap, and they aren’t advice to buy or sell.</p>

@@ -17,8 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.alt{background:var(--milk)}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
 h1{font-size:clamp(30px,5vw,48px)}
@@ -30,7 +29,6 @@ p{margin:0 0 12px;max-width:68ch}
 .small{font-size:14px}
 .tiny{font-size:13px;color:var(--ink2)}
 .lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
-.hero{background:var(--milk);border-bottom:1px solid var(--line)}
 .cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
 .cupcard{text-align:center}
 .cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
@@ -116,7 +114,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 </style>
 
 <style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}body,body h1,body h2,body h3,body p,body li,.tbar b,body button,body select,body input{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}body p,body li{line-height:1.75}</style>
-<link rel="stylesheet" href="./basics.css?v=light51">
+<link rel="stylesheet" href="./basics.css?v=spacing53">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>市盈率</b><span></span></div></header>
 
 <section class="band hero"><div class="wrap">
@@ -150,7 +148,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p style="margin-top:14px">净赚涨得越快，三个数差得越多。比如英伟达：按过去 12 个月约 14 年回本，按分析师预计的明年约 9 年（<a href="./nvda-payback.html">英伟达的算法</a>）。预计的那个靠预测，预测可能落空。两家公司放一起比，要用同一种。</p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>这个数什么时候会骗人</h2>
   <div class="grid3" style="margin-top:12px"><div class="panel trap"><h3>净赚里有一次性的钱</h3><p class="small" style="margin:0">店今年把隔壁铺面卖了，多赚 $10 万，这一年净赚变成 $20 万，看起来 5 年就回本。可铺面只能卖一次。</p><p class="small muted ex">谷歌按过去 12 个月约 14 年回本，可净赚里有 $1,307 亿是主业以外的，主要是手里股票的账面涨价，明年不能指望再来。按分析师预计的明年，约 20 年。<a href="./googl-payback.html">谷歌的算法</a></p></div><div class="panel trap"><h3>公司还在亏钱</h3><p class="small" style="margin:0">净赚是负数时，除出来的数没有意义。软件上常显示负数、「亏损」或者空着。这时要换别的看法，比如看收入涨得多快、什么时候能开始赚钱。</p><p class="small muted ex">Anthropic 2025 年净亏损约 $419.7 亿，其中约 $343.1 亿是账面上的估值变动。</p></div><div class="panel trap"><h3>利润正在山顶</h3><p class="small" style="margin:0">店旁边今年办了一场大展会，生意特别好，一年赚 $25 万，看起来 4 年回本。展会散了，生意回到原样。</p><p class="small muted ex">芯片、钢铁、航运这类有起有落的行业，利润在山顶时年数显得最短，回落后同样的价钱要更多年才赚得回来。</p></div></div>
 </div></section>
@@ -162,7 +160,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p class="tiny" style="margin-top:10px">股价按 2026 年 12 月 11 日收盘；美股大盘是标普 500，按 FactSet 2026 年 12 月 11 日。点公司名看每家怎么算的。</p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>多少年算多？</h2>
   <p>年数本身说明不了贵不贵。一家从明年起不再增长的公司，大约值 10 到 12.5 年的净赚，这个数从哪来，见 <a href="./discount.html">折现：未来的钱要打个折</a>。比它长很多，是市场在等这家公司以后赚更多；跟它差不多，市场给的价钱像是在说，以后不怎么长了。</p>
   <p class="tiny">年数长短只说明市场的预期，不代表贵或便宜，也不是买卖建议。</p>

@@ -17,8 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.alt{background:var(--milk)}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
 h1{font-size:clamp(30px,5vw,48px)}
@@ -30,7 +29,6 @@ p{margin:0 0 12px;max-width:68ch}
 .small{font-size:14px}
 .tiny{font-size:13px;color:var(--ink2)}
 .lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
-.hero{background:var(--milk);border-bottom:1px solid var(--line)}
 .cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
 .cupcard{text-align:center}
 .cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
@@ -116,7 +114,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 </style>
 
 <style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}body,body h1,body h2,body h3,body p,body li,.tbar b,body button,body select,body input{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}body p,body li{line-height:1.75}</style>
-<link rel="stylesheet" href="./basics.css?v=light51">
+<link rel="stylesheet" href="./basics.css?v=spacing53">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>市值</b><span></span></div></header>
 
 <section class="band hero"><div class="wrap">
@@ -139,7 +137,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p class="small muted">比如 2024 年 6 月，英伟达把 1 股拆成 10 股：股价一下子变成原来的十分之一，股数变成 10 倍，市值没变。</p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>一个真实的例子</h2>
   <div class="panel"><div class="eq"><div><span data-coin="$" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$127.53</b><span>股价<br>（一股）</span></div><div class="op">×</div><div><span data-shares="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">≈ 241 亿股</b><span>股数</span></div><div class="op">=</div><div><span data-cup="0" data-tag="$3.07万亿" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$3.07 万亿</b><span>市值</span></div></div><p class="small" style="margin:14px 0 0">英伟达：股价 $127.53（2026 年 12 月 11 日收盘）× 约 241 亿股 ≈ $3.07 万亿。</p></div>
 </div></section>
@@ -151,7 +149,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p>知道了整家公司的标价，再除以它一年净赚多少，就是几年回本，见 <a href="./pe.html">市盈率：几年回本</a>。</p>
 </div></section>
 
-<section class="band alt"><div class="wrap foot">
+<section class="band"><div class="wrap foot">
   <p>奶茶店的数字都是示意。来源：</p>
   <ul><li>英伟达股价 $127.53、股数约 241 亿股、市值约 $3.07 万亿：见 <a href="./nvda-payback.html">英伟达「看懂贵不贵」</a> 页底的来源</li><li>英伟达 1 拆 10：<a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-first-quarter-fiscal-2025">英伟达 2025 财年一季度财报新闻稿，2024 年 5 月 22 日</a>（6 月 10 日起按拆股后价格交易）</li></ul>
   <p>本页只用于学习理解，不构成任何投资建议。</p>

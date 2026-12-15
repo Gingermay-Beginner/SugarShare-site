@@ -17,8 +17,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 Manrope,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.alt{background:var(--milk)}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1120px;margin:0 auto}
 h1,h2,h3{font-family:Newsreader,"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
 h1{font-size:clamp(30px,5vw,48px)}
@@ -30,7 +29,6 @@ p{margin:0 0 12px;max-width:68ch}
 .small{font-size:14px}
 .tiny{font-size:13px;color:var(--ink2)}
 .lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
-.hero{background:var(--milk);border-bottom:1px solid var(--line)}
 .cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
 .cupcard{text-align:center}
 .cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
@@ -117,7 +115,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 
 <style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-.005em}
 </style>
-<link rel="stylesheet" href="../basics.css?v=light51">
+<link rel="stylesheet" href="../basics.css?v=spacing53">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>Tracking a company</b><span></span></div></header>
 
 <section class="band hero"><div class="wrap">
@@ -140,7 +138,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <p class="small muted">NVIDIA, for example: its four biggest customers spent 108% more on data centres in July–September 2026 than a year earlier. That’s above the roughly 15% the price needs, above the 2-year average of about 58%, and the last three quarters (81%, 87%, 108%) are speeding up. <a href="./nvda-check.html">NVIDIA’s three numbers</a></p>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>Where evidence comes from, most reliable first</h2>
   <div class="lad"><span class="n" style="background:var(--sugar);">1</span><p><b>The shop’s own books</b><span class="small">Quarterly reports are audited and carry legal liability, so they are the most reliable.</span></p><span class="n" style="background:var(--sugar2);">2</span><p><b>Customers’ and rivals’ books</b><span class="small">If the shop next door reports its sales too, you can see who sold more. NVIDIA’s share, for example, is compared with Broadcom’s AI chip revenue.</span></p><span class="n" style="background:var(--surface2);">3</span><p><b>Signals you can see around you</b><span class="small">How long the queue is, whether another shop opened next door. Scattered, so only a small signal.</span></p><span class="n" style="background:transparent;border:1px solid var(--line)">4</span><p><b>Other people’s guesses, for reference only</b><span class="small">“Missed expectations” in the news means it fell short of analysts’ guesses, not that the shop got worse. Look, but don’t use it as the bar.</span></p></div>
 </div></section>
@@ -152,7 +150,7 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
   <ul class="small muted" style="margin:10px 0 0;padding-left:20px"><li>NVIDIA forecast a 74.0% gross margin for Aug–Oct 2026; it came in at 74.8%.</li><li>In July, Microsoft said Azure would grow about 45% in Jul–Sep; it grew 48%.</li></ul></div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>Companies checked this way</h2>
   <p>Each one is split into the numbers for its own bets (NVIDIA, Google, Microsoft and Apple happen to have three each; Meta has two), and each number gets three yardsticks. After every quarter’s results you can tick: on track, not on track, or can’t tell. “Can’t tell” is an answer too: it’s where to look harder next quarter.</p>
   <div class="grid3" style="margin-top:12px"><div class="panel co"><a href="./nvda-check.html"><h3>NVIDIA</h3><ol><li>How much more the four big customers spend on data centres</li><li>Added data centre revenue, against Broadcom</li><li>Gross margin</li></ol><span class="go">See the three numbers →</span></a></div><div class="panel co"><a href="./googl-check.html"><h3>Google</h3><ol><li>How much search revenue grows</li><li>Added Google Cloud revenue, against Amazon and Microsoft</li><li>Is cloud revenue growing as fast as spending?</li></ol><span class="go">See the three numbers →</span></a></div><div class="panel co"><a href="./msft-check.html"><h3>Microsoft</h3><ol><li>How much Azure revenue grows</li><li>Has the backlog of contracts shrunk?</li><li>Is Azure growing as fast as spending?</li></ol><span class="go">See the three numbers →</span></a></div><div class="panel co"><a href="./meta-check.html"><h3>Meta</h3><ol><li>How much revenue (almost all ads) grows</li><li>Of every $100 of cash in, how much goes into data centres</li></ol><span class="go">See the two numbers →</span></a></div><div class="panel co"><a href="./aapl-check.html"><h3>Apple</h3><ol><li>How much services revenue grows</li><li>How much iPhone revenue grows</li><li>Gross margin</li></ol><span class="go">See the three numbers →</span></a></div></div>
