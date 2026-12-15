@@ -68,12 +68,41 @@ const valuationNotes={
   wmt:'如果顾客买更多低利润食品，销售额上涨也可能只多赚一点。|A shift toward low-margin groceries could limit profit growth.'
 };
 
+function historyMedian(values){
+  const middle=values.length/2;
+  return (values[Math.floor(middle)]+values[Math.ceil(middle)-1])/2;
+}
+
+function historyPlot(valid,now,format,tr,period,metric,benchmark){
+  const years=metric==='PE', low=valid[0], high=valid[valid.length-1];
+  const middle=benchmark?.value??historyMedian(valid);
+  const reference=Math.max(now,middle);
+  // Leave enough space to show the start of the range, even when it exceeds both comparisons.
+  const slots=years?Math.min(52,Math.max(29,Math.ceil(reference),Math.ceil(low)+9,Math.min(42,Math.ceil(high)))):29;
+  const target=Math.min(Math.max(reference,high),reference*1.75)/slots;
+  const base=10**Math.floor(Math.log10(target));
+  const unit=years?1:[1,1.25,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*base).find(v=>v>=target);
+  const limit=slots*unit;
+  const row=(title,value,kind,caption=format(value))=>{
+    const range=kind==='range-tube', clipped=value>limit;
+    const count=clipped?slots+1:Math.max(1,Math.round(value/unit));
+    const dots=Array.from({length:count},(_,i)=>range&&(i+1)*unit<low?'<i class="before-low"></i>':'<i></i>').join('');
+    return `<div><div class="line"><span>${title}</span><strong>${caption}</strong></div>
+      <div class="${clipped?'past':''}" aria-hidden="true"><div class="track ${kind}" style="--years:${count}">${dots}</div></div></div>`;
+  };
+  const step=Number(unit.toPrecision(4));
+  const key=years?tr('1 颗珍珠 = 1 年|1 pearl = 1 year'):tr('一颗珍珠约代表 |1 pearl ≈ ')+(metric==='price'?'$'+step:step+'×');
+  return `<div class="plot" style="--slots:${slots}">${row(benchmark?.current??'2026-12-15',now,'current-ratio')}${row(benchmark?.title??period+tr('中位数| · median'),middle,'')}${row(benchmark?tr('近五个财年末区间|5 fiscal year-ends'):tr('自身历史区间|Historical range'),high,'range-tube',format(low)+' – '+format(high))}</div>
+  <figcaption>${key}${tr(' · 末行实心段为历史区间| · Range in solid dots')}${Math.max(high,reference)>limit?tr('，渐隐表示超出上限| · Fade = beyond scale'):''}</figcaption>`;
+}
+
 function historicalValuation(id, ticker, tr){
   const {metric,now,past,fy,start,end}=valuations[id];
   const prices=metric==='price';
   const valid=past.filter(Number.isFinite).sort((a,b)=>a-b);
   const n=valid.length;
-  const median=(valid[Math.floor((n-1)/2)]+valid[Math.floor(n/2)])/2;
+  const median=historyMedian(valid);
+  const plotFormat=x=>metric==='PE'?Number(x.toFixed(2))+tr(' 年| yrs'):format(x);
   const format=x=>prices?'$'+x.toFixed(2):x.toFixed(2)+'×';
   const metricName=tr({PE:'滚动市盈率|Trailing P/E',PS:'市销率|Price to sales',PB:'市净率|Price to book',price:'收盘价（美元）|Closing price (USD)'}[metric]);
   const period=prices?tr('前 15 个交易日|Previous 15 sessions'):tr('近五个财年末|Last 5 fiscal year-ends');
@@ -84,18 +113,16 @@ function historicalValuation(id, ticker, tr){
   const intro=prices?tr('缺少可比的财年末估值。这里只比较近期股价，不能据此判断贵不贵。|Comparable year-end valuations are unavailable. Recent share prices alone cannot tell you if the stock is expensive.'):
     tr('与自身过去的'+n+'个可比财年末相比，'+metricName+'比中位数'+(delta>0?'高约 ':delta<0?'低约 ':'持平')+(delta===0?'':diff)+'。|The current multiple is '+(delta===0?'equal to':diff+(delta>0?' above':' below'))+' the median of '+n+' comparable fiscal year-ends.');
   const note=prices?'':tr(valuationNotes[id]);
-  const basis=tr({PE:'股价除以过去十二个月每股收益。|Price divided by trailing twelve-month earnings per share.',PS:'盈利波动或可比年份较少，用市值除以过去十二个月的收入。收入不等于利润。|With uneven earnings history, compare market cap to trailing sales. Sales are not profit.',PB:'市值除以股东权益。|Market cap divided by shareholders’ equity.',price:'仅比较美元收盘价。|USD closing prices only.'}[metric]);
+  const basis=tr({PE:'股价除以过去十二个月每股收益，按利润不变折算成年数，珍珠取整。实际回本时间会有差异。|Price divided by trailing twelve-month earnings per share, expressed as years at flat earnings. Pearls are rounded. Actual payback may differ.',PS:'盈利波动或可比年份较少，用市值除以过去十二个月的收入。收入不等于利润。|With uneven earnings history, compare market cap to trailing sales. Sales are not profit.',PB:'市值除以股东权益。|Market cap divided by shareholders’ equity.',price:'仅比较美元收盘价。|USD closing prices only.'}[metric]);
   const dates=prices?start+' – '+end:'FY'+(fy-4)+' – FY'+fy;
   const missing=prices?'':past.map((v,i)=>v===null?'FY'+(fy-i):'').filter(Boolean).join(', ');
-  const row=(title,x,active)=>`<div><div class="line"><span>${title}</span><strong>${format(x)}</strong></div><div aria-hidden="true" class="ratio-string${active?' current-ratio':''}" style="width:${100*x/Math.max(now,median)}%"></div></div>`;
   const growth=tr({PE:'每股收益|earnings per share',PS:'每股营收|sales per share',PB:'每股净资产|book value per share',price:'股价|share price'}[metric]);
   return `<article class="own-history"><div class="line"><h2>${tr('这杯贵不贵？|Is It Pricey?')}</h2><span class="tag">${label}</span></div>
   <p>${intro}</p><figure class="timeline">
-  <h3>${metricName}<button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></h3>
+  <h3>${metric==='PE'?tr('回本年限对比|Payback timeline'):metricName}<button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></h3>
   <div popover id="method"><small>${dates} · ${basis} ${prices?'':tr('每个财年末取一次，区间不含年内波动。|One observation per fiscal year-end. Intrayear extremes are excluded.')} ${missing?missing+tr(' 缺少有效倍数，已剔除。| excluded because the multiple was unavailable.'):''}
   <a href="${url}" target="_blank" rel="noopener">Stock Analysis · ${ticker}</a></small></div>
-  <div class="plot">${row('2026-12-15',now,true)}${row(period+tr('中位数| · median'),median,false)}</div>
-  <figcaption>${tr('自身历史区间|Historical range')} · ${format(valid[0])} – ${format(valid[n-1])}</figcaption></figure>
+  ${historyPlot(valid,now,plotFormat,tr,period,metric)}</figure>
   ${note?'<p>'+note+'</p>':''}
   ${prices?'':`<details><summary>${tr('历史估值与增长情景|Valuation history &amp; growth')}</summary>
   <h3>${tr('过去五年，估值怎么变？|How has the multiple changed?')}</h3>

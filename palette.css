@@ -18,12 +18,12 @@
   --paper:#fff7d9;--tea:#f8d675;--foam:#ffc3a8;--top:#b6ddec;--boba:#c49a41
 }
 [data-brew]{--extra:#cbb9ef;--finish:#ffadab}
-#v-learn #cards .drink-name{color:#a5aea2}
+#v-learn #cards .drink-name{color:#cbd2c8}
 #v-learn .lc .cupsvg{--glass:#fff}
 #v-learn .cupsvg g[clip-path] circle,#boba{fill:var(--boba,#a295b9)}
 html[data-brew]{--c5:var(--tea);--c2:var(--foam);--c4:var(--top)}
-.track[data-years="14"] i,.past .track i{background:var(--boba)}
-.past .track:after{background:var(--paper)}
+.track.current-ratio i,.past .range-tube i{background:var(--boba)}
+.past .range-tube:after{background:var(--paper)}
 .own-history .current-ratio{background-image:radial-gradient(circle at center,var(--boba) 5.5px,transparent 6px)}
 
 nav.bottom .tabs{--c1:#c4aff7;--c3:#94ddc5;--c2:#f8d675}

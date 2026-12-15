@@ -70,14 +70,14 @@ button.info{background:none;border:none;padding:0;width:36px;height:36px;font:18
 .plot{display:grid;gap:16px;margin:0 2px 12px}
 .plot .line{font-size:14px;line-height:1.3;margin-bottom:7px}
 .plot strong{white-space:nowrap}
-.track{display:grid;grid-template-columns:repeat(var(--years),1fr);align-items:center;justify-items:center;height:22px;width:calc((100% - 6px) * var(--years) / 29 + 6px);padding-left:6px;position:relative;isolation:isolate}
+.track{display:grid;grid-template-columns:repeat(var(--years),1fr);align-items:center;justify-items:center;height:22px;width:calc((100% - 6px) * var(--years) / var(--slots,29) + 6px);padding-left:6px;position:relative;isolation:isolate}
 .track:before,.track:after{content:"";position:absolute;inset:0 -6px 0 0;background:var(--ink);clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);z-index:-2}
 .track:after{inset:1px -4.7px 1px 1px;background:#f6f6f4;z-index:-1}
 .track i{width:72%;height:auto;aspect-ratio:1;background:var(--ink);margin:0}
 .track[data-years="14"] i{background:#897ca6}
 .past{overflow:hidden;mask-image:linear-gradient(to right,#000 65%,#0004 100%)}
-.past .track:after{background:#eeeaf5}
-.past .track i{background:#897ca6}
+.past .range-tube:after{background:#eeeaf5}
+.past .range-tube i{background:#897ca6}
 .timeline figcaption{text-align:center;color:var(--ink-2)}
 .history-row{display:grid;grid-template-columns:44px 1fr 56px;gap:8px;align-items:center;margin:9px 0;font-size:14px;font-variant-numeric:tabular-nums}
 .history-pearls{position:relative;height:11px;min-width:0;overflow:hidden}
@@ -153,6 +153,9 @@ html:has(#layerNote[open]){overflow:hidden}
 .alert-heading span{flex:none;background:#eff1ef;color:#505350;font-size:12px;padding:3px 8px;border-radius:4px}
 .own-history .tag{flex:none}
 .own-history .line{flex-wrap:wrap}
-.own-history .ratio-string{height:14px;background:radial-gradient(circle at center,#252625 5.5px,transparent 6px) left center/10px 14px repeat-x;border-radius:8px}
-.own-history .current-ratio{background-image:radial-gradient(circle at center,#897ca6 5.5px,transparent 6px)}
+.own-history .plot{padding-right:6px}
+.own-history .track.current-ratio i,.own-history .range-tube i{background:var(--boba,#897ca6)}
+.own-history .range-tube:after{background:var(--paper,#eeeaf5)}
+.own-history .range-tube i.before-low{background:transparent;box-shadow:inset 0 0 0 1px var(--boba,#897ca6)}
+.own-history .past{margin-right:-6px;mask-image:linear-gradient(to right,#000 86%,#0001)}
 .own-history .ratio-year{font-size:14px;padding:3px 0;font-variant-numeric:tabular-nums}

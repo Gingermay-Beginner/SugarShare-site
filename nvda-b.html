@@ -4,8 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="NVIDIA · AI Power Brew | SugarShare">英伟达 · 高能算力杯 | SugarShare B</title>
 <link rel="stylesheet" href="./nvda.css">
-<link rel="stylesheet" href="./brew.css?v=history42">
-<link id="light-palette" rel="stylesheet" href="./palette.css?v=1">
+<link rel="stylesheet" href="./brew.css?v=tube57">
+<link id="light-palette" rel="stylesheet" href="./palette.css?v=tube57">
 <main class="nv"></main>
 <template id="nvdaMargins">
 <details><summary data-en="Margins &amp; cloud spending">毛利率曲线与四大客户开支</summary>
@@ -37,17 +37,10 @@
 </template>
 <template id="nvdaTimeline">
 <p data-en="Based on the past year’s earnings, that’s about 9 years less than the S&amp;P 500 and below NVIDIA’s level at each of the last five fiscal year-ends.">按过去一年的利润算，比美股大盘少约 9 年，也低于自己过去五个财年末的水平。</p>
-<figure class="timeline">
+<figure class="timeline own-history">
 <h3><span data-en="Payback timeline">回本年限对比</span><button class="info" popovertarget="method" aria-label="查看计算口径">ⓘ</button></h3>
 <div popover id="method"><small data-en="Dec 11, 2026 · Approximate trailing P/E ratios expressed as years of flat earnings. Actual payback can vary. Fading dots indicate values beyond the chart.">2026 年 12 月 11 日 · 美股大盘取标普 500 约数。年数按滚动市盈率换算，假设利润不变，实际回本时间会有差异。珍珠渐隐表示年数超出图表范围。</small></div>
-<div class="plot">
-<div><div class="line"><span data-en="NVIDIA today">英伟达现在</span><strong data-en="14 years">14 年</strong></div><div class="track" data-years="14"></div></div>
-<div><div class="line"><span data-en="S&amp;P 500">美股大盘 · 标普 500</span><strong data-en="23 years">23 年</strong></div><div class="track" data-years="23"></div></div>
-<div><div class="line"><span data-en="NVIDIA · Last 5 fiscal year-ends">英伟达 · 近五个财年末</span><strong data-en="38–115 yrs">38–115 年</strong></div>
-<div class="past"><div class="track" data-years="38"></div></div>
-</div>
-</div>
-<figcaption data-en="1 pearl = 1 year">一颗珍珠代表一年</figcaption>
+<div id="nvda-plot"></div>
 </figure>
 <h3 data-en="Why does it look cheap when expectations are so high?">为什么看起来便宜，市场预期却很高？</h3>
 <p data-en="Strong earnings over the past year make the price look low relative to profits. Investors still expect profits to grow quickly, so even slower growth could disappoint.">过去一年利润高，算出来的市盈率就低。投资者还期待利润继续快涨，所以即使利润在增长，涨得慢了也可能让市场失望。</p>
@@ -71,7 +64,7 @@
 <script src="home.js?v=tags28x3"></script>
 <script src="brew-previews.js?v=alerts34"></script>
 <link rel="stylesheet" href="./toppings.css?v=1"><script src="./toppings.js?v=1"></script>
-<script src="valuation.js?v=history42"></script>
+<script src="valuation.js?v=tube57"></script>
 <script src="brew-page.js?v=light50"></script>
 <script>
 if(english){
@@ -80,13 +73,12 @@ if(english){
   document.querySelector('.info').setAttribute('aria-label','Calculation details');
   document.querySelector('#price svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
 }
-const yearEnds=[58.55,114.74,50.65,47.93,37.98];
+const yearEnds=valuations.nvda.past.slice().reverse();
 const position=years=>years/120*100+'%';
-for(const track of document.querySelectorAll('.track')){
-  const years=Number(track.dataset.years);
-  track.style.setProperty('--years',years);
-  track.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>'.repeat(years));
-}
+document.querySelector('#nvda-plot').innerHTML=historyPlot(
+  yearEnds.slice().sort((a,b)=>a-b),14,x=>Math.round(x)+tr(' 年| yrs'),tr,'','PE',
+  {current:tr('英伟达现在|NVIDIA today'),title:tr('美股大盘 · 标普 500|S&P 500'),value:23}
+);
 document.querySelector('#history-bars').innerHTML=yearEnds.map((years,index)=>
   `<div class="history-row"><span>${2022+index}</span><div class="history-pearls" aria-hidden="true" style="width:${position(years)}"></div><b>${years.toFixed(1)} ${english?'yrs':'年'}</b></div>`
 ).join('');
