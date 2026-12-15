@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-en="NVIDIA · AI Power Brew | SugarShare">英伟达 · 高能算力杯 | SugarShare B</title>
 <link rel="stylesheet" href="./nvda.css">
-<link rel="stylesheet" href="./brew.css?v=tea11">
+<link rel="stylesheet" href="./brew.css?v=alerts34">
 <main class="nv"></main>
 <template id="nvdaMargins">
 <details><summary data-en="Margins &amp; cloud spending">毛利率曲线与四大客户开支</summary>
@@ -17,26 +17,28 @@
 <small data-en="FY2025 · GAAP gross margin · ">2025 财年 · GAAP 毛利率 · <a href="https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2025/" data-en="NVIDIA results">英伟达财报</a></small>
 <p data-en="Gross profit fell by $5.40 per $100 of sales from Q1 to Q4. Check production costs for new chips and the mix of products sold.">从第一季到第四季，每 100 美元收入留下的毛利少了 5.4 美元。要结合新品量产成本和销售组合一起看。</p>
 <h3 data-en="Four big buyers to watch next quarter">四大云厂商 · 下季开支追踪清单</h3>
+<p data-en="How much of Microsoft’s budget goes to servers versus buildings? How much new capacity will Google run on its own chips?">微软的预算里，有多少用来买服务器，又有多少花在建机房上？谷歌新增的算力里，自研芯片占多少？</p>
+<div hidden>
 <table><tr><th data-en="Company">公司</th><th data-en="What to look for">读财报时找什么</th></tr>
 <tr><td data-en="Microsoft">微软</td><td data-en="How much goes to servers versus buildings?">服务器采购和机房建设各占多少？</td></tr>
 <tr><td data-en="Google">谷歌</td><td data-en="How much new capacity uses its own TPUs?">新增算力里，自研 TPU 用了多少？</td></tr>
 <tr><td data-en="Amazon">亚马逊</td><td data-en="When will new AWS capacity go live?">AWS 新增容量何时投入使用？</td></tr>
 <tr><td>Meta</td><td data-en="Did Meta raise its full-year spending plans?">全年资本开支指引有没有上调？</td></tr></table>
 <small data-en="Capital spending also covers land, construction and power. Only part goes toward chips.">资本开支还包括土地、建筑和供电，只有一部分会变成芯片订单。</small>
+</div>
 </details>
 </template>
 <template id="nvdaRivals">
-<details class="rival-preview"><summary data-en="Who could win orders?">谁在分走英伟达的订单？</summary>
+<details><summary data-en="Who could win orders?">谁在分走英伟达的订单？</summary>
 <h3 data-en="Google TPU and Amazon Trainium">谷歌 TPU 和亚马逊 Trainium</h3><p data-en="Watch whether customers outside Google and Amazon start using these chips for large training runs.">看自研芯片能否从内部使用，扩展到更多外部客户的大规模训练任务。</p>
 <h3 data-en="AMD and NVIDIA launches">AMD 与英伟达的新品交付</h3><p data-en="Compare launch dates with when customers can actually rent the chips. That gap can span several quarters. Then look for repeat orders.">对照云厂商宣布上线和真正开放租用的时间，再看客户是否追加采购。发布新品和大规模交付之间，可能隔着好几个季度。</p>
-<button type="button" class="topping-toggle" aria-expanded="false" aria-label="展开完整预览">
-<svg width="46" height="46" viewBox="0 0 50 48" fill="none" stroke="#262726" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#fff" d="M4 18L8 38Q8.7 42 13 42H31Q35.3 42 36 38L40 18"/><g fill="#262726" stroke="none"><circle cx="12" cy="16" r="3.2"/><circle cx="20" cy="11" r="3.2"/><circle cx="11" cy="24.5" r="3.2"/><circle cx="19.5" cy="20.8" r="3.2"/><circle cx="27" cy="25" r="3.2"/><circle cx="14" cy="33.4" r="3.2"/><circle cx="22" cy="35.5" r="3.2"/><circle cx="30.2" cy="33" r="3.2"/><circle cx="19" cy="28.2" r="3.2"/><circle cx="25.5" cy="17" r="3.2"/></g><circle cx="39" cy="15" r="9.5" fill="#262726" stroke="white"/><path d="M35 15h8" stroke="white"/><path class="plus-stem" d="M39 11v8" stroke="white"/></svg></button></details>
+</details>
 </template>
 <template id="nvdaTimeline">
-<h1 data-en="About 14 years of earnings">英伟达约 14 年</h1>
+<p data-en="Based on the past year’s earnings, that’s about 9 years less than the S&amp;P 500 and below NVIDIA’s level at each of the last five fiscal year-ends.">按过去一年的利润算，比美股大盘少约 9 年，也低于自己过去五个财年末的水平。</p>
 <figure class="timeline">
 <h3><span data-en="Payback timeline">回本年限对比</span><button class="info" popovertarget="method" aria-label="查看计算口径">ⓘ</button></h3>
-<div popover id="method"><small data-en="Dec 11, 2026 · Approximate trailing P/E ratios expressed as years of flat earnings. Actual payback can vary.">2026 年 12 月 11 日 · 美股大盘取标普 500 约数。年数按滚动市盈率换算，假设利润不变，实际回本时间会有差异。</small></div>
+<div popover id="method"><small data-en="Dec 11, 2026 · Approximate trailing P/E ratios expressed as years of flat earnings. Actual payback can vary. Fading dots indicate values beyond the chart.">2026 年 12 月 11 日 · 美股大盘取标普 500 约数。年数按滚动市盈率换算，假设利润不变，实际回本时间会有差异。珍珠渐隐表示年数超出图表范围。</small></div>
 <div class="plot">
 <div><div class="line"><span data-en="NVIDIA today">英伟达现在</span><strong data-en="14 years">14 年</strong></div><div class="track" data-years="14"></div></div>
 <div><div class="line"><span data-en="S&amp;P 500">美股大盘 · 标普 500</span><strong data-en="23 years">23 年</strong></div><div class="track" data-years="23"></div></div>
@@ -44,29 +46,30 @@
 <div class="past"><div class="track" data-years="38"></div></div>
 </div>
 </div>
-<figcaption data-en="1 dot = 1 year · Fading dots continue off the chart">一颗珍珠代表一年，渐隐处表示超出图表范围</figcaption>
+<figcaption data-en="1 pearl = 1 year">一颗珍珠代表一年</figcaption>
 </figure>
-<p class="history-note" data-en="Based on the past year’s earnings, that’s about 9 years less than the S&amp;P 500 and below NVIDIA’s level at each of the last five fiscal year-ends.">按过去一年的利润算，比美股大盘少约 9 年，也低于自己过去五个财年末的水平。</p>
+<h3 data-en="Why does it look cheap when expectations are so high?">为什么看起来便宜，市场预期却很高？</h3>
+<p data-en="Strong earnings over the past year make the price look low relative to profits. Investors still expect profits to grow quickly, so even slower growth could disappoint.">过去一年利润高，算出来的市盈率就低。投资者还期待利润继续快涨，所以即使利润在增长，涨得慢了也可能让市场失望。</p>
 </template>
 <template id="nvdaHistory">
 <details><summary data-en="History &amp; growth scenarios">近五年估值与增长情景</summary>
-<h3 data-en="Five years of valuation">过去五年，价格甜度怎么变？</h3>
+<h3 data-en="Five years of valuation">过去五年，估值怎么变？</h3>
 <div id="history-bars"></div>
 <small data-en="One reading per fiscal year-end. Values can move outside this range during the year. ">每个财年末取一个样本，单位为年。区间只覆盖这五个时点，年内高低点可能超出两端。<a href="https://stockanalysis.com/stocks/nvda/financials/ratios/" data-en="Historical P/E ratios">查看历年市盈率</a></small>
 <h3 data-en="What if growth falls short?">如果增长没跟上预期呢？</h3>
-<p data-en="Hold the share price steady. Suppose investors expect earnings per share to grow 50% next year. Change growth to see how many years of earnings the same price buys.">假设股价不变，原本期待明年每股利润增长 50%。切换实际增速，看看同一买价对应多少年的利润。</p>
+<p data-en="If earnings grow more slowly than expected and the share price stays the same, how much more are you paying for each dollar of earnings?">股价不变时，如果明年每股利润的增速低于预期，同样花一块钱，能买到的利润会少多少？</p>
+<div hidden>
 <div class="actions"><button data-growth="50" data-en="Fast +50%">高增 +50%</button><button data-growth="10" data-en="Slow +10%">放缓 +10%</button><button data-growth="0" data-en="Flat 0%">持平 0%</button></div>
 <output aria-live="polite"></output>
 <p id="gap"></p>
-<small data-en="Illustration only. Divide 14 by next year’s earnings per share relative to this year’s. The scenarios show how attractive the price looks against expectations.">教学推演 · 用约 14 倍除以明年每股利润相对今年的倍数。增速为假设值，甜度表示相对原预期的价格吸引力。</small>
+<small data-en="Illustration only. Divide 14 by next year’s earnings per share relative to this year’s. The scenarios show how attractive the price looks against expectations.">教学推演 · 用约 14 倍除以明年每股利润相对今年的倍数。增速为假设值，用来对比不同增长情景下的估值。</small>
+</div>
 </details>
 </template>
-<template id="nvdaAlerts">
-<details><summary data-en="Sample alert">异动提醒示例</summary><b data-en="Gross margin missed guidance">毛利率低于上季指引</b><p data-en="Suppose management forecast 74–75% and reported 73%. That’s one percentage point below the low end. Look for management’s explanation of launch costs and pricing.">假设上季预计毛利率为 74%–75%，本季实际为 73%，比预期下限低 1 个百分点。下一步看管理层如何解释新品成本和售价变化。</p><small data-en="Sample notification only.">模拟消息，仅供预览。</small></details>
-</template>
-<script src="brews.js?v=pitch1"></script>
+<script src="brews.js?v=valuation29"></script>
 <script src="home.js?v=tags28x3"></script>
-<script src="brew-page.js?v=cup10"></script>
+<script src="brew-previews.js?v=alerts34"></script>
+<script src="brew-page.js?v=alerts34"></script>
 <script>
 if(english){
   document.documentElement.lang='en';
@@ -74,14 +77,6 @@ if(english){
   document.querySelector('.info').setAttribute('aria-label','Calculation details');
   document.querySelector('#price svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
 }
-const toppingToggle=document.querySelector('.topping-toggle');
-function setPreview(open){
-  toppingToggle.setAttribute('aria-expanded',String(open));
-  toppingToggle.setAttribute('aria-label',english?(open?'Collapse preview':'Show full preview'):(open?'收起完整预览':'展开完整预览'));
-  toppingToggle.closest('details').classList.toggle('revealed',open);
-}
-setPreview(false);
-toppingToggle.onclick=()=>setPreview(toppingToggle.getAttribute('aria-expanded')!=='true');
 const yearEnds=[58.55,114.74,50.65,47.93,37.98];
 const position=years=>years/120*100+'%';
 for(const track of document.querySelectorAll('.track')){
@@ -90,8 +85,16 @@ for(const track of document.querySelectorAll('.track')){
   track.insertAdjacentHTML('beforeend','<i aria-hidden="true"></i>'.repeat(years));
 }
 document.querySelector('#history-bars').innerHTML=yearEnds.map((years,index)=>
-  `<div class="history-row"><span>${2022+index}</span><div style="width:${position(years)}"></div><b>${years.toFixed(1)} ${english?'yrs':'年'}</b></div>`
+  `<div class="history-row"><span>${2022+index}</span><div class="history-pearls" aria-hidden="true" style="width:${position(years)}"></div><b>${years.toFixed(1)} ${english?'yrs':'年'}</b></div>`
 ).join('');
+const pearlRows=new ResizeObserver(entries=>{
+  for(const {target,contentRect:{width}} of entries){
+    if(!width)continue;
+    const count=Math.min(80,Math.max(2,1+Math.round((width-11)/8.5)));
+    target.innerHTML=Array.from({length:count},(_,i)=>`<i style="left:calc((100% - 11px) * ${i/(count-1)})"></i>`).join('');
+  }
+});
+document.querySelectorAll('.history-pearls').forEach(row=>pearlRows.observe(row));
 const choices=document.querySelectorAll('[data-growth]');
 function calculate(selected){
   choices.forEach(button=>button.setAttribute('aria-pressed',button===selected));
@@ -99,15 +102,15 @@ function calculate(selected){
   const years=14/(1+growth/100);
   const extra=years-14/1.5;
   if(english){
-    const result=growth===50?'As expected':growth===10?'Less sweet':'Even less sweet';
+    const result=growth===50?'As expected':growth===10?'Below expectations':'No earnings growth';
     document.querySelector('output').textContent=years.toFixed(1)+' years · '+result;
     document.querySelector('#gap').textContent=extra===0
       ? 'At 50% growth, the same price buys 9.3 years of earnings instead of 14.'
       : 'That’s '+extra.toFixed(1)+' more years than the expected 9.3. The same price buys less profit.';
     return;
   }
-  const taste=growth===50?'甜度符合预期':growth===10?'甜度下降':'甜度进一步下降';
-  document.querySelector('output').textContent=`约 ${years.toFixed(1)} 年 · ${taste}`;
+  const outcome=growth===50?'增长符合预期':growth===10?'增长低于预期':'利润没有增长';
+  document.querySelector('output').textContent=`约 ${years.toFixed(1)} 年 · ${outcome}`;
   document.querySelector('#gap').textContent=extra===0
     ? '利润如期增长，同样的买价从约 14 年降到约 9.3 年。'
     : `比原先预想的 9.3 年多约 ${extra.toFixed(1)} 年。同样的买价，能换来的利润少于预期。`;
@@ -115,7 +118,7 @@ function calculate(selected){
 choices.forEach(button=>button.onclick=()=>calculate(button));
 calculate(choices[1]);
 </script>
-<script src="brew-front.js?v=back8"></script>
+<script src="brew-front.js?v=sticky24"></script>
 <script src="ingredient-notes.js?v=menu28"></script>
 <script src="nvda-cup.js?v=pop1"></script>
 </html>

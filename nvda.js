@@ -8,14 +8,14 @@ function renderNvidia(root, {english, step, tabs, cup, layers, amounts, onShelf}
     <h2>${t('AI 时代的「算力军火商」','The chip supplier behind the AI boom')}</h2>
     ${t('高速成长 · 技术护城河深 · 高波动','Fast growth · High switching costs · Volatile')}</div>${cup}</header>
     <p>${t('AI 掀起淘金热，英伟达卖铲子。科技巨头建数据中心，找它买芯片和网络设备。开发者用惯了它的 CUDA 工具，也更难换到别家。','In the AI gold rush, NVIDIA sells the shovels. Tech giants buy its chips and networking gear for data centers. Developers who rely on its CUDA tools face a costly switch.')}</p>
-    <section class="nv-risk"><h3>${t('喝前须知 · 这杯很甜，先看三个坑','Before you sip · Three risks')}</h3>
+    <section class="nv-risk"><h3>${t('饮用须知 · 先看三个坑','Before you sip · Three risks')}</h3>
     ${row(t('太依赖几个大金主','A few big spenders'),t('几家大客户只要把机房建设往后推，芯片订单就可能跟着推迟。','If major customers delay building data centers, chip orders could slip too.'))}
     ${row(t('客户也在抢生意','Customers compete, too'),t('谷歌、亚马逊一边买芯片，一边自己造。自研芯片能接下的任务越多，留给英伟达的订单就可能越少。','Google and Amazon design chips of their own. Each workload they move in-house could mean fewer orders for NVIDIA.'))}
     ${row(t('赚得太好，也容易看走眼','Peak profits can fool you'),t('如果今年恰好是利润高峰，拿这一年的利润算，股价就容易显得便宜。','If earnings are at a peak, using them to judge the price can make shares look cheap.'))}</section>
     <aside>${t('这杯最怕什么？AI 依然很火，但大客户觉得手里的芯片暂时够用了。','The biggest worry? AI stays popular, but customers decide they have enough chips for now.')}</aside>
     <h3>${t('配料表 · 钱从哪里来？','Ingredients · Who pays?')}</h3>${layers}
     <p>${t('每 100 美元收入，约 88 美元来自数据中心，包括算力芯片和网络设备。游戏显卡这个老本行，如今只占约 9 美元。','Data centers account for about $88 of every $100 in sales, including chips and networking. Gaming, once the main business, contributes about $9.')}</p>
-    <section class="nv-ticket"><h3>${t('利润小票 · 超高糖','Profit receipt · Extra sweet')}</h3>
+    <section class="nv-ticket"><h3>${t('利润小票','Profit receipt')}</h3>
     ${[[t('营业收入','Sales'),100],[t('产品成本','Cost of sales'),-cost],[t('其余净支出（含研发、税费）','Other net costs incl. R&D and tax'),-other],[t('净利润','Net income'),profit]].map(([label,value])=>`<div>${label}<b>${value<0?'−':''}$${Math.abs(value)}</b></div>`).join('')}</section>
     <small>${t('配料与小票按','Rounded figures from')} <a href="https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2025/">${t('英伟达 2025 财年业绩','NVIDIA FY2025 results')}</a> ${t('估算，单位为美元。','(USD).')}</small>
     <details><summary>${t('招牌秘方 · 客户为什么难换芯片？','Secret recipe · Why is switching hard?')}</summary>
@@ -42,10 +42,10 @@ function renderNvidia(root, {english, step, tabs, cup, layers, amounts, onShelf}
     <h2>${t('这杯在赌什么？','What needs to go right?')}</h2>
     ${row(t('AI 的胃口还会变大','Demand keeps growing'),t('科技巨头愿意继续扩建机房，新增预算也能变成芯片订单。','Tech giants keep building data centers and that spending translates into chip orders.'))}
     ${row(t('招牌依然够硬','Customers stick around'),t('即使大客户自己做芯片，关键任务仍愿意交给英伟达。','Customers still choose NVIDIA for key workloads even as they build their own chips.'))}
-    ${row(t('这杯还能保持高甜度','Margins hold up'),t('竞争加剧时，英伟达仍有能力守住售价，消化新品带来的成本。','NVIDIA can defend prices and absorb the costs of new products as competition grows.'))}
+    ${row(t('毛利率能否稳住','Margins hold up'),t('竞争加剧时，英伟达仍有能力守住售价，消化新品带来的成本。','NVIDIA can defend prices and absorb the costs of new products as competition grows.'))}
     <h3>${t('下次财报，盯紧两个信号','Two checks for next quarter')}</h3>
     ${row(t('大客户还愿意砸钱吗？','Are customers still spending?'),t('看微软、谷歌、亚马逊和 Meta 的资本开支计划。多家一起下调预算，订单可能承压。即使预算增加，也要看有多少花在芯片上。','Compare spending plans from Microsoft, Google, Amazon and Meta. Broad cuts could hurt orders. If budgets rise, check how much goes to chips.'))}
-    ${row(t('英伟达还能保持这么甜吗？','Can NVIDIA keep its edge?'),t('对照数据中心收入增速和公司毛利率。收入增长、毛利率稳定是好信号。如果增速放缓、毛利率连降，留意降价压力和新品成本。','Check data center growth alongside company gross margin. Growth with steady margins is encouraging. Slower growth and falling margins call for a closer look at pricing and launch costs.'))}
+    ${row(t('英伟达还能守住优势吗？','Can NVIDIA keep its edge?'),t('对照数据中心收入增速和公司毛利率。收入增长、毛利率稳定是好信号。如果增速放缓、毛利率连降，留意降价压力和新品成本。','Check data center growth alongside company gross margin. Growth with steady margins is encouraging. Slower growth and falling margins call for a closer look at pricing and launch costs.'))}
     <aside>${t('一句话记住这杯：英伟达靠算力赚钱，最值得追问的是，大客户下一笔预算会花在哪家的芯片上？','Remember this cup by asking one question. Whose chips will customers spend their next dollar on?')}</aside>
     <button class="btn" ${onShelf?'data-nav="jar"':'data-add="nvda"'}>${onShelf?t('查看奶茶架','View shelf'):t('加入自选 · 放上奶茶架','Add to my shelf')}</button>
     <a class="nv-next" href="./nvda-check.html">${t('查看财报复查清单','Open earnings checklist')} →</a>`;

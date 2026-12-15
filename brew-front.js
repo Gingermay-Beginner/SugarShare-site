@@ -81,7 +81,7 @@ try{
 }catch{}
 let current;
 function positionScreen(){
-  window.scrollTo(0,location.hash==='#price'?window.scrollY+price.getBoundingClientRect().top:0);
+  window.scrollTo(0,location.hash==='#price'?window.scrollY+price.getBoundingClientRect().top-document.querySelector('main > header').offsetHeight:0);
 
 }
 function showScreen(){
