@@ -41,3 +41,5 @@ html[data-lesson="discount"]{--rose:#a4cdf8;--rose2:#e6f2ff;--roseInk:#365f8e}
 html[data-lesson="discount"] .eq{--rose:#f8d675;--rose2:#fff0bd}
 html[data-lesson="discount"] .strip{--sugar:#a4cdf8}
 html[data-lesson="track"]{--sugar:#94ddc5;--sugar2:#e4f8f0;--roseInk:#994669}
+
+html[data-lesson="mcap"] .cap-math [data-cup]{--pearl:#f3a96e}
