@@ -190,3 +190,19 @@ const searchGlyph=`<svg aria-hidden="true" class="s-ic" xmlns="http://www.w3.org
 const closeGlyph=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg>`;
 const nextGlyph=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg>`;
 const addGlyph=`<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>`;
+
+// Move the selection as one unit so long names never cross the add button.
+function animateCompareSelection(render){
+  const slots=document.getElementById('compareOptions');
+  const action=document.getElementById('compareJump');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !slots.offsetWidth)return render();
+  const center=()=>slots.getBoundingClientRect().left+slots.offsetWidth/2;
+  const before=center();
+  const wasHidden=action.hidden;
+  slots.getAnimations().forEach(animation=>animation.cancel());
+  render();
+  const timing={duration:260,easing:'cubic-bezier(.2,.75,.3,1)'};
+  const offset=before-center();
+  if(offset)slots.animate([{transform:'translateX('+offset+'px)'},{transform:'translateX(0)'}],timing);
+  if(wasHidden&&!action.hidden)action.animate([{opacity:0,transform:'translateX('+offset+'px)'},{opacity:1,transform:'translateX(0)'}],timing);
+}

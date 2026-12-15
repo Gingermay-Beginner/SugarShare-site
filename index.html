@@ -2,7 +2,7 @@
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
-.compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::before{content:"";position:absolute;right:min(14px,10%);top:min(14px,10%);width:min(24px,65%);height:auto;aspect-ratio:1;border-radius:50%;background:#000 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%0A%3C%2Fsvg%3E") center/76% no-repeat;z-index:1;pointer-events:none}.tile[aria-pressed=true].has-card::after{display:none}#compareTitlebar{border-bottom:0}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
+.compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::before{content:"";position:absolute;right:min(14px,10%);top:min(14px,10%);width:min(24px,65%);height:auto;aspect-ratio:1;border-radius:50%;background:#000 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%0A%3C%2Fsvg%3E") center/76% no-repeat;z-index:1;pointer-events:none}.tile[aria-pressed=true].has-card::after{display:none}#compareTitlebar{border-bottom:0;padding-inline:max(0px,calc(50% - 244px))}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
 
 .slot-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot.picked{padding-top:20px}.company-slot small{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#000;color:#fff;font:600 13px/1 sans-serif}.slot-bar #compareJump{margin:0;white-space:nowrap}
 :is(#addCompanyPanel,#companySearch){box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:80dvh;margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}:is(#addCompanyPanel,#companySearch)::backdrop{background:rgba(38,32,29,.42)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick-head h2{margin:0;font-size:19px}.pick-head button{border:0;border-radius:50%;width:32px;height:32px;background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer}#addCompanyPanel .compare-matches{max-height:45dvh}
@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc,#v-know .kc .topic-description,#v-know .kc p,#v-know .kc span{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=pills38"><script src="./brews.js?v=valuation29"></script><script src="./home.js?v=cups2"></script><link rel="stylesheet" href="./toppings.css?v=1"><script src="./toppings.js?v=1"></script></head><body>
+<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=compare48"><script src="./brews.js?v=valuation29"></script><script src="./home.js?v=compare48"></script><link rel="stylesheet" href="./toppings.css?v=1"><script src="./toppings.js?v=1"></script></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -396,8 +396,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
   </section>
 
   <!-- ============ KNOW ============ -->
-  <section id="v-know" class="wrap" hidden>
-    <h1>小知识</h1>
+  <section id="v-know" class="wrap" aria-label="小知识" hidden>
     <div class="know">
       <a class="kc" href="./mcap.html">
         <svg aria-hidden="true" class="lucide lucide-tag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#BDB4D0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /> </svg>
@@ -418,14 +417,13 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
     </div>
   </section>
 
-  <section id="v-compare" class="wrap" hidden>
-    <h1>公司对比</h1>
+  <section id="v-compare" class="wrap" aria-label="公司对比" hidden>
     <div class="slot-bar"><div id="compareOptions" class="company-slots" role="group" aria-label="选择两家公司对比"></div><button class="btn" id="compareJump" type="button" hidden>对比</button></div>
     <dialog id="addCompanyPanel" aria-labelledby="addCompanyTitle"><header class="pick-head"><h2 id="addCompanyTitle">添加公司</h2><button type="button" id="dismissPicker" aria-label="关闭"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></header><div class="search"><svg aria-hidden="true" class="s-ic" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><input id="compareSearch" type="search" placeholder="搜索公司名称、拼音或股票代码" aria-label="搜索公司名称、拼音或股票代码" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
       <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div></dialog>
     <section class="compare-map" aria-label="公司选择地图">
 
-      <p class="sub">点公司方块选择，再点一次取消。</p>
+      <p class="sub" id="compareHint" aria-live="polite">点「＋」添加公司，或在下方选两家公司对比。</p>
     <div class="map" id="map" aria-label="公司地图"></div>
     <div class="legend">
       <div class="scale"><span>跌 5%</span><div class="bar"></div><span>涨 5%</span></div>
@@ -1686,7 +1684,7 @@ function drawMap(){
   const groups=Object.entries(set).map(([sec,arr])=>({sec,v:arr.reduce((s,r)=>s+r[2],0)}));
   let html="";
   squarify(groups,{x:0,y:0,w:W,h:H}).forEach(g=>{
-    const gap=2;const lab=g.h>70?fitLabel(g.sec,g.w-gap*2):null;const top=lab?18:gap;
+    const gap=2;const lab=g.h>70?fitLabel(g.sec,g.w-gap*2):null;const top=lab?25:gap;
     if(lab)html+=`<div class="grp-label" style="left:${g.x+gap}px;top:${g.y}px;width:${g.w-gap*2}px" title="${esc(g.sec)}">${esc(lab)}</div>`;
     const inner={x:g.x+gap,y:g.y+top,w:Math.max(g.w-gap*2,1),h:Math.max(g.h-top-gap,1)};
     const items=set[g.sec].map(r=>({id:r[0],v:r[2]}));
@@ -1753,7 +1751,7 @@ function miniBars(vals,years,color,title,range=[Math.min(...vals,0),Math.max(...
     if(years[i])s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="10" fill="var(--ink-2)" font-family="var(--f-num)">${"'"+years[i].slice(2)}</text>`});
   const up=vals[n-1]>vals[0];
   const cropTop=exactHeight?Math.max(0,y0-Math.max(...vals,0)/sp*ch-top):0;
-  return `<div class="mb"><div class="mb-t">${title}${n>1?`<b class="${up?"up":"dn"}">${up?"变大了":"变小了"}</b>`:""}</div><svg viewBox="0 ${cropTop} ${W} ${H-cropTop}" role="img" aria-label="${title}${n>1?(up?"变大了":"变小了"):""}"><line x1="0" x2="${W}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--line)"/>${s}</svg></div>`;
+  return `<div class="mb">${exactHeight && n===1 ? "" : `<div class="mb-t">${title}${n>1?`<b class="${up?"up":"dn"}">${up?"变大了":"变小了"}</b>`:""}</div>`}<svg viewBox="0 ${cropTop} ${W} ${H-cropTop}" role="img" aria-label="${title}${n>1?(up?"变大了":"变小了"):""}"><line x1="0" x2="${W}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="var(--line)"/>${s}</svg></div>`;
 }
 
 /* ---------------- cards：每家公司是一杯奶茶 ---------------- */
@@ -2090,6 +2088,7 @@ function profitGrid(k,unit=k.currency||"块"){
 }
 
 const COMPARE_LIMIT=2;
+const compareHints=[$("#compareHint").textContent,"点「＋」或下方方块，再选一家公司。","点「对比」查看结果，点「×」可更换公司。"];
 const compareSelection=new Set();
 function updateCompareOffset(){
   $("#compareResults").style.setProperty("--compare-topbar",$("#compareTitlebar").getBoundingClientRect().height+"px");
@@ -2154,7 +2153,7 @@ function renderCompareResults(){
     selected.map(id=>'<div class="compare-company">'+(CARDS[id]?'<a href="#c-'+id+'">'+esc(CARDS[id].name)+'</a><div class="sub">'+esc(CARDS[id].mkt)+'</div>':esc(ALL[id].name))+'</div>').join('')+
     '</div></div></div>'+
     '<div class="compare-scroll" tabindex="0" role="region" aria-label="公司对比图表"><div class="compare-table">'+
-    '<h2>市值</h2>'+caps.map(company=>cell('<p class="sub">地图市值 · 示例约数</p><strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+miniBars([capValue(company)],[""],"var(--c2)","市值",capRange,true)," compare-revenue")).join('')+
+    '<h2>市值 <small class="sub">· 示例约数</small></h2>'+caps.map(company=>cell('<strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+miniBars([capValue(company)],[""],"var(--c2)","市值",capRange,true)," compare-revenue")).join('')+
     '<h2>钱从哪来</h2>'+financialRow(card=>cell(incomeLayers(card)+'<p class="src">'+esc(card.pieTitle)+'</p>'))+
     '<h2>利润率</h2>'+financialRow(card=>cell('<strong class="compare-value">'+card.per100[2]+'%</strong>'+profitGrid(card,compareCurrency(card))))+
     '</div></div>'+
@@ -2198,7 +2197,7 @@ function renderCompare(){
     return '<button type="button" class="company-slot picked" data-remove="'+esc(id)+'" aria-label="移除 '+name+'"><span>'+name+'</span><small aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 5.5l5 5m0-5l-5 5"/></svg></small></button>';
   });
   if(slots.length<COMPARE_LIMIT)slots.push('<button type="button" class="company-slot add" data-pick aria-label="添加公司" title="添加公司">＋</button>');
-  while(slots.length<COMPARE_LIMIT)slots.push('<span class="company-slot vacant" aria-hidden="true"></span>');
+  $("#compareHint").textContent=compareHints[compareSelection.size];
   $("#compareOptions").innerHTML=slots.join('');
   $("#map").querySelectorAll('.tile').forEach(tile=>tile.setAttribute('aria-pressed',compareSelection.has(tile.dataset.id)));
   renderCompareResults();
@@ -2208,7 +2207,7 @@ function toggleCompareCompany(id){
   if(compareSelection.has(id))compareSelection.delete(id);
   else if(compareSelection.size>=COMPARE_LIMIT){toast("最多选 2 家，请先移除一家。");return;}
   else compareSelection.add(id);
-  renderCompare();
+  animateCompareSelection(renderCompare);
 }
 $("#compareJump").onclick=()=>{if(compareSelection.size===COMPARE_LIMIT)location.hash="compare-results/"+[...compareSelection].join(",");};
 $("#compareOptions").onclick=event=>{

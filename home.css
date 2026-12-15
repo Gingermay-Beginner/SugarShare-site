@@ -1,4 +1,4 @@
-html:has(#v-know:not([hidden])){background:#f5f6f5}
+html:has(:is(#v-know,#v-compare,#v-compare-results):not([hidden])){background:#f5f6f5}
 body:has(:is(#v-learn,#v-know,#v-compare,#v-compare-results):not([hidden])):not(.in-card){
   --tile-ink:#191a19;--surface2:#eff1ef;--btn:#191a19;
   --bg:#f5f6f5;--surface:#fff;--surface-2:#eff1ef;--ink:#191a19;--ink-2:#505350;
@@ -9,7 +9,6 @@ body:has(:is(#v-learn,#v-know,#v-compare,#v-compare-results):not([hidden])):not(
 html:has(body:not(.in-card) #v-learn:not([hidden])){background:#fff}
 body:not(.in-card):has(#v-learn:not([hidden])){--bg:#fff}
 body:not(.in-card) .topbar .brand b{font:650 22px var(--f-body);letter-spacing:-.4px}
-body #v-compare > h1{font:550 21px/1.3 var(--f-body);letter-spacing:-.5px;margin:12px 0 16px;max-width:none}
 #learnHead .search{background:none;box-shadow:none;border:0}
 #v-learn .list-grid{gap:12px;margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #v-learn .lc{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;background:#f8fbf5;border:1px solid #e8ebe6;border-radius:12px;gap:0;--card-side:13px;--card-bottom:8px;padding:10px var(--card-side) var(--card-bottom);align-items:stretch}
@@ -28,8 +27,11 @@ body #v-compare > h1{font:550 21px/1.3 var(--f-body);letter-spacing:-.5px;margin
 #learnHead #coSearch{border-radius:10px;box-shadow:none;background:#fff}
 #v-learn .lc-top{position:relative;z-index:1}
 
-#v-compare .slot-bar{margin:6px 0 12px}
-#v-compare .company-slots{display:flex;align-items:center;flex:1;min-width:0;gap:8px}
+#v-compare .compare-map>.sub{text-align:center;margin:0 0 18px;text-wrap:balance}
+#v-compare{padding-top:8px}
+#v-compare .slot-bar{margin:0;justify-content:center}
+#v-compare .slot-bar #compareJump{margin-inline:0}
+#v-compare .company-slots{display:flex;align-items:center;flex:0 1 auto;min-width:0;gap:8px}
 #v-compare .slot-bar .company-slot,#v-compare .slot-bar #compareJump{box-sizing:border-box;height:42px;aspect-ratio:auto;border-radius:999px}
 #v-compare .slot-bar .company-slot.picked{display:flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:0;padding:0 10px 0 14px;font-size:14px;font-weight:600}
 #v-compare .company-slot.picked span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -45,7 +47,7 @@ body #v-compare > h1{font:550 21px/1.3 var(--f-body);letter-spacing:-.5px;margin
 #v-compare .company-slot.vacant{background:#fff;border:1px solid var(--line);opacity:1}
 #v-compare .company-slot.add{border-color:var(--ink)}
 #v-compare .company-slot.picked{background:#f8fbf5;border-color:var(--ink)}
-#v-compare .compare-map{margin-top:12px}
+#v-compare .compare-map{margin-top:2px}
 #v-compare .tile{border-radius:10px;font-family:var(--f-body)}
 #v-compare #compareJump{background:var(--ink);color:white;border-radius:30px}
 #v-compare #compareSearch{background:white;border:1px solid var(--line);border-radius:10px;box-shadow:none}
@@ -66,7 +68,8 @@ body:not(.in-card):has(#v-learn:not([hidden])) .brand svg{
 #companySearch #coSearch{font-size:16px;border:1px solid var(--line)}
 html:has(#companySearch[open]){overflow:hidden}
 
-body #v-know>h1{font:550 21px/1.3 var(--f-body);letter-spacing:-.5px;margin:12px 0 16px}
+#v-know{padding-top:16px}
+#v-know .know{margin-top:0}
 #v-know .kc{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;align-items:center;gap:0 13px;padding:17px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
 #v-know .kc:hover,#v-know .kc:focus-visible{border-color:var(--ink)}
 #v-know .kc svg{grid-row:1/3;width:48px;height:48px}
