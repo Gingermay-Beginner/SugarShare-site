@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc,#v-know .kc .topic-description,#v-know .kc p,#v-know .kc span{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=motion70"><script src="./brews.js?v=shared71"></script><script src="./home.js?v=motion70"></script><link rel="stylesheet" href="./toppings.css?v=1"><script src="./toppings.js?v=1"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=shared71">
+<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=motion76"><script src="./brews.js?v=shared71"></script><script src="./home.js?v=motion78"></script><link rel="stylesheet" href="./toppings.css?v=1"><script src="./toppings.js?v=1"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=shared71">
 </head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1688,7 +1688,7 @@ function cupSVG(id,w,opt){
   const recipeCup=opt.full&&Object.hasOwn(brews,id);
   const layerColors=recipeCup?recipeColors:LAYER_C;
   const bands=recipeCup?brewBands(id):k.pie.map(p=>p[1]);
-  if(st.l){let y=bot;bands.forEach((share,i)=>{const h=(bot-liqTop)*share/100;fill+=`<rect x="0" y="${(y-h).toFixed(1)}" width="120" height="${(h+0.6+(recipeCup && i===0?4:0)).toFixed(1)}" fill="${layerColors[i%5]}"/>`;y-=h})}
+  if(st.l){let y=bot;bands.forEach((share,i)=>{const h=(bot-liqTop)*share/100;fill+=`<rect x="0" y="${(y-h).toFixed(1)}" width="120" height="${(h+0.6+(opt.full && i===0?14:0)).toFixed(1)}" fill="${layerColors[i%5]}"/>`;y-=h})}
   else if(st.b)fill=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(bot-liqTop).toFixed(1)}" fill="${LAYER_C[0]}"/>`;
   // 糖分：杯面上的糖霜，糖越多越厚
   if(!recipeCup&&st.s&&sg.b>0)fill+=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(sg.b*2.2).toFixed(1)}" fill="#fff" opacity=".85"/>`;

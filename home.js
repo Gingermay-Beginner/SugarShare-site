@@ -217,8 +217,8 @@ function offerMenuMotion(button,signal,en){
   dialog.setAttribute('aria-labelledby','motion-title');
   dialog.setAttribute('aria-describedby','motion-copy');
   dialog.innerHTML=`<div class="motion-mark" aria-hidden="true">${button.querySelector('svg').outerHTML}</div>
-    <h2 id="motion-title">${en?'Make your tea move?':'让奶茶动起来？'}</h2>
-    <p id="motion-copy">${en?'Allow motion access to see the tea and pearls sway when you tilt your phone.':'允许访问手机的动作与方向，轻轻倾斜手机，茶液和珍珠就会跟着晃动。'}</p>
+    <h2 id="motion-title" tabindex="-1" autofocus>${en?'Make your tea move?':'晃一晃，珍珠跳起来！'}</h2>
+    <p id="motion-copy">${en?'Allow motion access to see the tea and pearls sway when you tilt your phone.':'允许访问手机的动作与方向。'}</p>
     <div><button type="button">${en?'Not now':'暂不'}</button>
     <button type="button" class="enable">${en?'Enable motion':'开启'}</button></div>`;
   document.body.append(dialog);
@@ -247,7 +247,7 @@ function enableMenuTilt(grid,sidebar,signal,en){
   if(!available&&!touch)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const visible=new Set();
-  let allowed=available&&(menuTiltGranted || !sensor.requestPermission),neutral=null,frame=0,x=0,z=0,liquid=0,rollOffset=0,goalX=0,goalZ=0;
+  let allowed=available&&(menuTiltGranted || !sensor.requestPermission),neutral=null,frame=0,x=0,z=0,liquid=0,velocity=0,lastTick=0,rollOffset=0,goalX=0,goalZ=0;
   if(!allowed){
     const btn=document.createElement('button');
     btn.type='button';
@@ -271,7 +271,7 @@ function enableMenuTilt(grid,sidebar,signal,en){
       sync();
       toast(en?'Motion enabled. Tilt your phone.':'动效已开启，试试倾斜手机。');
     };
-    sidebar.insertBefore(btn,sidebar.lastElementChild);
+    sidebar.prepend(btn);
     if(available&&!reduced.matches)offerMenuMotion(btn,signal,en);
   }
   if(!available)return;
@@ -280,17 +280,30 @@ function enableMenuTilt(grid,sidebar,signal,en){
     drink:body.querySelector('.menu-liquid'),pearls:body.querySelector('.menu-pearls')
   }));
   function paint({drink,pearls}){
-    const slope=-.0875*liquid;
-    drink.setAttribute('transform',`matrix(1 ${slope} 0 1 0 ${1.5*z-60*slope})`);
+    const slope=-.25*limit(liquid);
+    drink.setAttribute('transform',`matrix(1 ${slope} 0 1 0 ${2.5*z-60*slope})`);
     pearls.setAttribute('transform',`translate(${3*rollOffset} ${-1.2*z})`);
   }
-  function tick(){
-    x+=(goalX-x)*.18;
-    z+=(goalZ-z)*.18;
-    liquid+=(x-liquid)*.13;
-    rollOffset+=(liquid-rollOffset)*.12;
+  function tick(now){
+    // Damped surface motion with short steps for both 60 and 120 Hz displays.
+    const dt=lastTick?Math.min((now-lastTick)/1000,.05):1/60;
+    lastTick=now;
+    const steps=Math.max(1,Math.ceil(dt*120)),h=dt/steps;
+    for(let i=0;i<steps;i++){
+      x+=(goalX-x)*(1-Math.exp(-32*h));
+      z+=(goalZ-z)*(1-Math.exp(-14*h));
+      velocity+=((x-liquid)*324-19*velocity)*h;
+      liquid+=velocity*h;
+      rollOffset+=(limit(liquid)-rollOffset)*(1-Math.exp(-8*h));
+    }
+    const moving=Math.abs(goalX-x)+Math.abs(goalZ-z)+Math.abs(x-liquid)+Math.abs(velocity)/18+Math.abs(limit(liquid)-rollOffset)>.002;
+    if(!moving){
+      x=liquid=rollOffset=goalX;
+      z=goalZ;
+      velocity=lastTick=0;
+    }
     visible.forEach(paint);
-    frame=Math.abs(goalX-x)+Math.abs(goalZ-z)+Math.abs(x-liquid)+Math.abs(liquid-rollOffset)>.002?requestAnimationFrame(tick):0;
+    frame=moving?requestAnimationFrame(tick):0;
   }
   const limit=n=>Math.max(-1,Math.min(1,n));
   function orient(e){
@@ -300,7 +313,7 @@ function enableMenuTilt(grid,sidebar,signal,en){
     const roll=e.gamma*Math.cos(a)+e.beta*Math.sin(a);
     const pitch=e.beta*Math.cos(a)-e.gamma*Math.sin(a);
     if(neutral?.rotation!==rotation)neutral={rotation,roll,pitch};
-    const nextX=limit((roll-neutral.roll)/28),nextZ=limit((neutral.pitch-pitch)/32);
+    const nextX=limit((roll-neutral.roll)/18),nextZ=limit((pitch-neutral.pitch)/22);
     if(Math.hypot(nextX-goalX,nextZ-goalZ)<.025)return;
     goalX=nextX;goalZ=nextZ;
     if(!frame)frame=requestAnimationFrame(tick);
@@ -311,7 +324,7 @@ function enableMenuTilt(grid,sidebar,signal,en){
       window.addEventListener('deviceorientation',orient);
     }else{
       cancelAnimationFrame(frame);
-      frame=x=z=liquid=rollOffset=goalX=goalZ=0;
+      frame=x=z=liquid=velocity=lastTick=rollOffset=goalX=goalZ=0;
       neutral=null;
       visible.forEach(paint);
     }

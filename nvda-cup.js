@@ -179,7 +179,7 @@
     const pitch=event.beta*Math.cos(angle)-event.gamma*Math.sin(angle);
     const roll=event.gamma*Math.cos(angle)+event.beta*Math.sin(angle);
     if(neutral?.rotation!==rotation) neutral={pitch,roll,rotation};
-    const x=clamp((roll-neutral.roll)/30), y=clamp((neutral.pitch-pitch)/28);
+    const x=clamp((roll-neutral.roll)/30), y=clamp((pitch-neutral.pitch)/28);
     if(startX===null && Math.hypot(x-target,y-targetZ)>.025) move(x,y);
   }
   function syncMotion(){
