@@ -13,35 +13,25 @@ const name=tr(card.name);
 const homePath=en?'./en/index.html':'./index.html';
 document.documentElement.lang=en?'en':'zh-CN';
 document.title=name+' · '+(entry?local(entry.nickname):tr(card.title));
+const financials=brewFinancials(id,en);
 function percent(i){
-  if(!entry)return card.shares[i]+'%';
-  const p=entry.parts[i].percent;
-  if(p.startsWith('<'))return (en?'<':'低于 ')+p.slice(1);
-  if(p.startsWith('≤'))return p;
-  if(p.includes('–')||p.endsWith('+'))return p;
-  return (en?'~':'约 ')+p;
+  const value=financials.pie[i][2];
+  return entry && /^[\d.]+%$/.test(value)?(en?'~':'约 ')+value:value;
 }
-const ingredients=card.shares.map((share,i)=>{
-  const part=entry?.parts[i];
-  const label=part?(en?part.short:part.label[0]):tr(card.recipe).split('、')[i];
-  const flavor=share===Math.max(...card.shares)?tr('茶底|Base'):share>=15?tr('配料|Blend'):tr('小料|Extras');
-  return [label,share,recipeColors[i],flavor];
+const ingredients=financials.pie.map(([label,share],i)=>{
+  const flavor=share===Math.max(...financials.pie.map(p=>p[1]))?tr('茶底|Base'):share>=15?tr('配料|Blend'):tr('小料|Extras');
+  return [en&&entry?entry.parts[i].short:label,share,recipeColors[i],flavor];
 });
-const profit=entry?entry.receipt[2]:card.net;
+const rows=financials.per100;
+const profit=rows[2];
 const loss=profit<0;
 const metric=loss?tr('净亏损|Net loss'):tr('净赚|Net profit');
-const rows=entry?entry.receipt:card.receipt;
-const labels=entry?[tr('营业成本|Cost of sales'),tr('开支与税费|Ops & tax'),metric]:[...card.labels.map(tr),metric];
+const labels=[...financials.per100Labels,metric];
 const colors=['#e1ddd6','var(--c4)',loss?'var(--receipt-loss)':'var(--c2)'];
 const money=x=>en?'$'+Math.abs(x):Math.abs(x)+' 元';
-// Losses are shown separately. The two expense groups fill the grid in proportion to total spend.
-let used=0;
-const dots=rows.map((amount,i)=>{
-  if(loss&&i===2)return '';
-  const before=Math.round(used);
-  used+=amount*100/(loss?100-profit:100);
-  return `<i style="background:${colors[i]}"></i>`.repeat(Math.round(used)-before);
-}).join('');
+const dots=receiptCounts(rows).map((count,i)=>
+  `<i style="background:${colors[i]}"></i>`.repeat(count)
+).join('');
 const receiptLines=rows.map((amount,i)=>
   `<div class="line"><b><i style="background:${colors[i]}"></i>${labels[i]}</b><strong>${i===2&&!loss?'':'−'}${money(amount)}</strong></div>`
 ).join('');
@@ -87,7 +77,7 @@ document.querySelector('main').innerHTML=`
   <div class="bill"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
   ${receiptLines}</div></div>
-  <p>${entry?local(entry.note):tr(card.note)}</p>
+  <p>${financials.per100Note}</p>
   ${!entry?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
   ${extra('nvdaMargins')}
   </article>

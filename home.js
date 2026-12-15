@@ -208,30 +208,89 @@ function animateCompareSelection(render){
   if(wasHidden&&!action.hidden)action.animate([{opacity:0,transform:'translateX('+offset+'px)'},{opacity:1,transform:'translateX(0)'}],timing);
 }
 
+function offerMenuMotion(button,signal,en){
+  const key='sugarshare-motion-intro-v1';
+  try{if(localStorage.getItem(key))return}catch{}
+  const dialog=document.createElement('dialog');
+  if(!dialog.showModal||document.querySelector('dialog[open]'))return;
+  dialog.id='motion-intro';
+  dialog.setAttribute('aria-labelledby','motion-title');
+  dialog.setAttribute('aria-describedby','motion-copy');
+  dialog.innerHTML=`<div class="motion-mark" aria-hidden="true">${button.querySelector('svg').outerHTML}</div>
+    <h2 id="motion-title">${en?'Make your tea move?':'让奶茶动起来？'}</h2>
+    <p id="motion-copy">${en?'Allow motion access to see the tea and pearls sway when you tilt your phone.':'允许访问手机的动作与方向，轻轻倾斜手机，茶液和珍珠就会跟着晃动。'}</p>
+    <div><button type="button">${en?'Not now':'暂不'}</button>
+    <button type="button" class="enable">${en?'Enable motion':'开启'}</button></div>`;
+  document.body.append(dialog);
+  const dismiss=()=>{
+    try{localStorage.setItem(key,'1')}catch{}
+    dialog.close();
+    dialog.remove();
+  };
+  dialog.oncancel=event=>{event.preventDefault();dismiss()};
+  dialog.querySelector('button').onclick=dismiss;
+  dialog.querySelector('.enable').onclick=()=>{
+    dismiss();
+    // Keep the native request in this same tap, before any asynchronous work.
+    button.click();
+  };
+  signal.addEventListener('abort',()=>dialog.remove(),{once:true});
+  dialog.showModal();
+}
+
 // One sensor and one settling animation for the visible menu cups.
 let menuTiltGranted=false;
 function enableMenuTilt(grid,sidebar,signal,en){
   const sensor=window.DeviceOrientationEvent;
-  if(!window.isSecureContext || !sensor || !window.IntersectionObserver)return;
+  const available=!!(window.isSecureContext && sensor && window.IntersectionObserver);
+  const touch=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
+  if(!available&&!touch)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const visible=new Set();
-  let allowed=menuTiltGranted || !sensor.requestPermission,neutral=null,frame=0,x=0,z=0,liquid=0,goalX=0,goalZ=0;
+  let allowed=available&&(menuTiltGranted || !sensor.requestPermission),neutral=null,frame=0,x=0,z=0,liquid=0,rollOffset=0,goalX=0,goalZ=0;
+  if(!allowed){
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='menu-tilt';
+    btn.title=en?'Enable motion for tea and pearls':'开启动效，倾斜手机让茶液与珍珠晃动';
+    btn.setAttribute('aria-label',btn.title);
+    btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g transform="rotate(24 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 10q0-5 5-7M21 14q0 5-5 7"/></svg>';
+    btn.append(en?'Tilt':'开启动效');
+    if(!en)btn.classList.add('zh');
+    btn.onclick=async()=>{
+      if(!window.isSecureContext)return toast(en?'Open this page over HTTPS to enable motion.':'请用 HTTPS 打开此页，再开启动效。');
+      if(!available)return toast(en?'Motion is unavailable in this browser.':'当前浏览器不支持动作感应。');
+      if(reduced.matches)return toast(en?'Reduce Motion is on.':'系统已开启减少动态效果。');
+      btn.disabled=true;
+      try{allowed=await sensor.requestPermission()==='granted'}catch{allowed=false}
+      btn.disabled=false;
+      menuTiltGranted=allowed;
+      if(signal.aborted)return;
+      if(!allowed)return toast(en?'Allow motion access in browser settings, then retry.':'请在浏览器设置中允许动作感应，再重试。');
+      btn.remove();
+      sync();
+      toast(en?'Motion enabled. Tilt your phone.':'动效已开启，试试倾斜手机。');
+    };
+    sidebar.insertBefore(btn,sidebar.lastElementChild);
+    if(available&&!reduced.matches)offerMenuMotion(btn,signal,en);
+  }
+  if(!available)return;
+  // Both moving groups stay clipped inside the fixed outline and rim.
   const cups=Array.from(grid.querySelectorAll('.menu-cup'),body=>({
-    body,drink:body.querySelector('.menu-liquid'),pearls:body.querySelector('.menu-pearls')
+    drink:body.querySelector('.menu-liquid'),pearls:body.querySelector('.menu-pearls')
   }));
-  function paint(cup){
-    const scale=1+.035*z;
-    cup.body.setAttribute('transform',`translate(60 115) rotate(${5*x}) scale(${scale}) translate(-60 -115)`);
+  function paint({drink,pearls}){
     const slope=-.0875*liquid;
-    cup.drink.setAttribute('transform',`matrix(1 ${slope} 0 1 0 ${-60*slope})`);
-    cup.pearls.setAttribute('transform',`translate(${3*liquid} 0)`);
+    drink.setAttribute('transform',`matrix(1 ${slope} 0 1 0 ${1.5*z-60*slope})`);
+    pearls.setAttribute('transform',`translate(${3*rollOffset} ${-1.2*z})`);
   }
   function tick(){
     x+=(goalX-x)*.18;
     z+=(goalZ-z)*.18;
     liquid+=(x-liquid)*.13;
+    rollOffset+=(liquid-rollOffset)*.12;
     visible.forEach(paint);
-    frame=Math.abs(goalX-x)+Math.abs(goalZ-z)+Math.abs(x-liquid)>.002?requestAnimationFrame(tick):0;
+    frame=Math.abs(goalX-x)+Math.abs(goalZ-z)+Math.abs(x-liquid)+Math.abs(liquid-rollOffset)>.002?requestAnimationFrame(tick):0;
   }
   const limit=n=>Math.max(-1,Math.min(1,n));
   function orient(e){
@@ -252,12 +311,12 @@ function enableMenuTilt(grid,sidebar,signal,en){
       window.addEventListener('deviceorientation',orient);
     }else{
       cancelAnimationFrame(frame);
-      frame=x=z=liquid=goalX=goalZ=0;
+      frame=x=z=liquid=rollOffset=goalX=goalZ=0;
       neutral=null;
       visible.forEach(paint);
     }
   }
-  const items=new Map(cups.map(c=>[c.body.ownerSVGElement,c]));
+  const items=new Map(cups.map(c=>[c.drink.ownerSVGElement,c]));
   const observer=new IntersectionObserver(entries=>{
     if(signal.aborted)return;
     for(const entry of entries){
@@ -268,20 +327,6 @@ function enableMenuTilt(grid,sidebar,signal,en){
     sync();
   });
   items.forEach((_,svg)=>observer.observe(svg));
-  if(!allowed){
-    const btn=document.createElement('button');
-    btn.type='button';btn.className='menu-tilt';
-    btn.title=en?'Enable cup tilt':'开启奶茶杯倾斜效果';
-    btn.setAttribute('aria-label',btn.title);
-    btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g transform="rotate(24 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 10q0-5 5-7M21 14q0 5-5 7"/></svg>';
-    btn.onclick=async()=>{
-      try{allowed=await sensor.requestPermission()==='granted'}catch{allowed=false}
-      menuTiltGranted=allowed;
-      btn.remove();
-      sync();
-    };
-    sidebar.insertBefore(btn,sidebar.lastElementChild);
-  }
   document.addEventListener('visibilitychange',sync,{signal});
   reduced.addEventListener('change',sync,{signal});
   signal.addEventListener('abort',()=>{observer.disconnect();sync()},{once:true});

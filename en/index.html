@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=slot59"><script src="../brews.js?v=receipt64"></script><script src="../home.js?v=tilt52"></script><link rel="stylesheet" href="../toppings.css?v=1"><script src="../toppings.js?v=1"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=compare64">
+<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=motion70"><script src="../brews.js?v=shared71"></script><script src="../home.js?v=motion70"></script><link rel="stylesheet" href="../toppings.css?v=1"><script src="../toppings.js?v=1"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=shared71">
 </head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -841,31 +841,7 @@ const CARDS = {
       "Viewers who only watch rocket livestreams",
       "Suppliers that sell parts to SpaceX"
     ],
-    "pieTitle": "2025 combined revenue was about $18.67B, split by the business segments in the IPO prospectus",
-    "pie": [
-      [
-        "Connectivity (mostly Starlink)",
-        61
-      ],
-      [
-        "Space",
-        21.9
-      ],
-      [
-        "AI (incl. xAI and X)",
-        17.1
-      ]
-    ],
-    "per100": [
-      50.6,
-      75.8,
-      -26.4
-    ],
-    "per100Labels": [
-      "Cost of revenue",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "In 2025, every $100 of revenue came with about $26.4 of combined net loss. The 100-dot grid shows what the total net spending was made of. The combined net loss and the Connectivity segment's operating profit are measured differently.",
+    ...brewFinancials("spcx",true),
     "years": [
       "2023",
       "2024",
@@ -958,39 +934,7 @@ const CARDS = {
       "Users who only use the free iCloud storage",
       "Suppliers that deliver parts to Apple"
     ],
-    "pieTitle": "Fiscal 2026 revenue was about $478.83B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "iPhone",
-        53
-      ],
-      [
-        "Services",
-        26
-      ],
-      [
-        "Mac",
-        8
-      ],
-      [
-        "Wearables, home and accessories",
-        7
-      ],
-      [
-        "iPad",
-        6
-      ]
-    ],
-    "per100": [
-      51.2,
-      21.2,
-      27.6
-    ],
-    "per100Labels": [
-      "Cost of revenue",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $51.2 is the direct cost labeled below, $21.2 is other costs, expenses and adjustments, and $27.6 is net profit.",
+    ...brewFinancials("aapl",true),
     "years": [
       "2024",
       "2025",
@@ -1083,31 +1027,7 @@ const CARDS = {
       "Users who only scroll the free feed",
       "Users who only send free messages"
     ],
-    "pieTitle": "2025 revenue was about $200.97B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Advertising",
-        97.6
-      ],
-      [
-        "Other app revenue",
-        1.3
-      ],
-      [
-        "Reality Labs",
-        1.1
-      ]
-    ],
-    "per100": [
-      18,
-      51.9,
-      30.1
-    ],
-    "per100Labels": [
-      "Cost of revenue",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $18 is the direct cost labeled below, $51.9 is other costs, expenses and adjustments, and $30.1 is net profit.",
+    ...brewFinancials("meta",true),
     "years": [
       "2023",
       "2024",
@@ -1200,31 +1120,7 @@ const CARDS = {
       "Suppliers that sell battery materials to Tesla",
       "Visitors who only browse the car pages"
     ],
-    "pieTitle": "2025 revenue was about $94.83B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Automotive",
-        73.3
-      ],
-      [
-        "Energy generation and storage",
-        13.5
-      ],
-      [
-        "Services and other",
-        13.2
-      ]
-    ],
-    "per100": [
-      82,
-      14,
-      4
-    ],
-    "per100Labels": [
-      "Cost of revenue",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $82 is the direct cost labeled below, $14 is other costs, expenses and adjustments, and $4 is net profit.",
+    ...brewFinancials("tsla",true),
     "years": [
       "2023",
       "2024",
@@ -1317,28 +1213,7 @@ const CARDS = {
       "Visitors who only use the free version of Claude",
       "Cloud providers that charge for computing power"
     ],
-    "pieTitle": "2025 revenue was about $4.59B, split by the regions in the prospectus",
-    "pie": [
-      [
-        "United States",
-        73.3
-      ],
-      [
-        "International",
-        26.7
-      ]
-    ],
-    "pieOther": "Other regions not listed separately",
-    "per100": [
-      60.5,
-      954.8,
-      -915.3
-    ],
-    "per100Labels": [
-      "Cost of serving customers",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Every $100 of revenue came with about $915.3 of GAAP net loss. The 100-dot grid shows what the total net spending was made of. The loss includes changes in the fair value of financial instruments.",
+    ...brewFinancials("ant",true),
     "years": [
       "2023",
       "2024",
@@ -1431,39 +1306,7 @@ const CARDS = {
       "Shareholders selling BRK.B on the stock market",
       "People who only read the shareholder letter"
     ],
-    "pieTitle": "2025 revenue was about $371.44B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Goods and services from insurance and other segments",
-        53.7
-      ],
-      [
-        "Insurance premiums",
-        23.9
-      ],
-      [
-        "Railroad, utilities and energy",
-        13.4
-      ],
-      [
-        "Interest, dividends and other investment income",
-        6.3
-      ],
-      [
-        "Leasing",
-        2.7
-      ]
-    ],
-    "per100": [
-      43.1,
-      38.9,
-      18
-    ],
-    "per100Labels": [
-      "Cost of goods and services sold",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $43.1 is the direct cost labeled below, $38.9 is other costs, expenses and adjustments, and $18 is net profit.",
+    ...brewFinancials("brkb",true),
     "years": [
       "2023",
       "2024",
@@ -1556,28 +1399,7 @@ const CARDS = {
       "Suppliers that provide its packaging",
       "Agencies that write tobacco rules"
     ],
-    "pieTitle": "2025 revenue was about $23.28B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Smokeable products",
-        88
-      ],
-      [
-        "Oral tobacco and nicotine products",
-        12
-      ]
-    ],
-    "pieOther": "E-vapor",
-    "per100": [
-      24,
-      46.2,
-      29.8
-    ],
-    "per100Labels": [
-      "Cost of sales (excise taxes counted separately)",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $24 is the direct cost labeled below, $46.2 is other costs, expenses and adjustments, and $29.8 is net profit.",
+    ...brewFinancials("mo",true),
     "years": [
       "2023",
       "2024",
@@ -1670,28 +1492,7 @@ const CARDS = {
       "Packaging makers that only supply empty bottles",
       "Suppliers that repair drink coolers"
     ],
-    "pieTitle": "2025 revenue was about $47.94B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Concentrate operations",
-        59
-      ],
-      [
-        "Finished product operations",
-        41
-      ]
-    ],
-    "pieOther": "Corporate services",
-    "per100": [
-      38.4,
-      34.3,
-      27.3
-    ],
-    "per100Labels": [
-      "Cost of revenue",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $38.4 is the direct cost labeled below, $34.3 is other costs, expenses and adjustments, and $27.3 is net profit.",
+    ...brewFinancials("cola",true),
     "years": [
       "2023",
       "2024",
@@ -1784,31 +1585,7 @@ const CARDS = {
       "Suppliers selling ingredients to restaurants",
       "Other shops renting space nearby"
     ],
-    "pieTitle": "2025 revenue was about $26.89B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Franchised restaurant revenue",
-        61.6
-      ],
-      [
-        "Company-run restaurant sales",
-        36
-      ],
-      [
-        "Other revenue",
-        2.4
-      ]
-    ],
-    "per100": [
-      40.5,
-      27.6,
-      31.9
-    ],
-    "per100Labels": [
-      "Company-run restaurant and franchised property costs",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $40.5 is the direct cost labeled below, $27.6 is other costs, expenses and adjustments, and $31.9 is net profit.",
+    ...brewFinancials("mcd",true),
     "years": [
       "2023",
       "2024",
@@ -1901,31 +1678,7 @@ const CARDS = {
       "Farmers who grow coffee beans for the stores",
       "Contractors who only fit out stores"
     ],
-    "pieTitle": "Fiscal 2026 revenue was about $37.91B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Company-operated stores",
-        81.6
-      ],
-      [
-        "Licensed stores",
-        12.2
-      ],
-      [
-        "Other channels",
-        6.2
-      ]
-    ],
-    "per100": [
-      32.3,
-      61,
-      6.7
-    ],
-    "per100Labels": [
-      "Product and distribution costs",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $32.3 is the direct cost labeled below, $61 is other costs, expenses and adjustments, and $6.7 is net profit.",
+    ...brewFinancials("sbux",true),
     "years": [
       "2024",
       "2025",
@@ -2018,27 +1771,7 @@ const CARDS = {
       "Makers that supply goods to Costco",
       "Landlords that rent sites to Costco"
     ],
-    "pieTitle": "Fiscal 2026 revenue was about $303.15B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Merchandise sales",
-        98.1
-      ],
-      [
-        "Membership fees",
-        1.9
-      ]
-    ],
-    "per100": [
-      87.2,
-      9.8,
-      3.0
-    ],
-    "per100Labels": [
-      "Cost of the goods sold",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $87.2 is the direct cost labeled below, $9.8 is other costs, expenses and adjustments, and $3 is net profit.",
+    ...brewFinancials("cost",true),
     "years": [
       "2024",
       "2025",
@@ -2131,31 +1864,7 @@ const CARDS = {
       "Factories that make the shoes and clothes",
       "Companies that make in-store ads"
     ],
-    "pieTitle": "Fiscal 2026 revenue was about $46.40B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Nike brand footwear",
-        63.6
-      ],
-      [
-        "Nike brand apparel",
-        29
-      ],
-      [
-        "Equipment, Converse and other",
-        7.4
-      ]
-    ],
-    "per100": [
-      57.1,
-      36.2,
-      6.7
-    ],
-    "per100Labels": [
-      "Cost of revenue",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $57.1 is the direct cost labeled below, $36.2 is other costs, expenses and adjustments, and $6.7 is net profit.",
+    ...brewFinancials("nke",true),
     "years": [
       "2024",
       "2025",
@@ -2248,31 +1957,7 @@ const CARDS = {
       "Suppliers selling food to the parks",
       "Contractors who only edit shows"
     ],
-    "pieTitle": "Fiscal 2026 revenue was about $102.34B, split or grouped by the business categories in the annual report",
-    "pie": [
-      [
-        "Entertainment",
-        44.9
-      ],
-      [
-        "Experiences",
-        38.7
-      ],
-      [
-        "Sports",
-        16.4
-      ]
-    ],
-    "per100": [
-      62,
-      28.3,
-      9.7
-    ],
-    "per100Labels": [
-      "Cost of services and products",
-      "Other costs, expenses and adjustments (net)"
-    ],
-    "per100Note": "Out of every $100 of revenue, about $62 is the direct cost labeled below, $28.3 is other costs, expenses and adjustments, and $9.7 is net profit.",
+    ...brewFinancials("dis",true),
     "years": [
       "2024",
       "2025",
@@ -2365,39 +2050,7 @@ const CARDS = {
       "Visitors who only compare prices and never order",
       "Suppliers that only get paid by Amazon"
     ],
-    "pieTitle": "2025 net sales were about $716.9B, grouped by the revenue categories in the annual report, with shares rounded",
-    "pie": [
-      [
-        "Online stores",
-        38
-      ],
-      [
-        "Third-party seller services",
-        24
-      ],
-      [
-        "AWS cloud services",
-        18
-      ],
-      [
-        "Ads and subscriptions",
-        16
-      ],
-      [
-        "Physical stores and other",
-        4
-      ]
-    ],
-    "per100": [
-      49.7,
-      39.5,
-      10.8
-    ],
-    "per100Labels": [
-      "Cost of sales",
-      "Other expenses and adjustments"
-    ],
-    "per100Note": "In 2025, out of every $100 of net sales, about $49.7 was cost of sales (including the goods themselves and some shipping), about $39.5 was other spending and adjustments (net), and about $10.8 was net profit. Net profit includes non-operating items.",
+    ...brewFinancials("amzn",true),
     "years": [
       "2021",
       "2022",
@@ -2500,39 +2153,7 @@ const CARDS = {
       "Users who only use free search and free videos",
       "Website owners whose pages show up in search results"
     ],
-    "pieTitle": "Alphabet's 2025 revenue was about $402.8B, split by the revenue categories in the annual report, with shares rounded",
-    "pie": [
-      [
-        "Search and other Google-owned ads",
-        56
-      ],
-      [
-        "Google Cloud",
-        15
-      ],
-      [
-        "Subscriptions, platforms and devices",
-        12
-      ],
-      [
-        "YouTube ads",
-        10
-      ],
-      [
-        "Network ads and other (net)",
-        7
-      ]
-    ],
-    "per100": [
-      40.3,
-      26.9,
-      32.8
-    ],
-    "per100Labels": [
-      "Cost of revenue",
-      "Other expenses and adjustments"
-    ],
-    "per100Note": "In 2025, out of every $100 of revenue, about $40.3 was cost of revenue, including payments to partners for traffic, content licenses and data center depreciation. Other expenses and adjustments were about $26.9 (net), and net profit was about $32.8.",
+    ...brewFinancials("googl",true),
     "years": [
       "2021",
       "2022",
@@ -2635,31 +2256,7 @@ const CARDS = {
       "Visitors who only use the free web version of Office",
       "Visitors who only read free posts on LinkedIn"
     ],
-    "pieTitle": "Microsoft's fiscal 2026 revenue was about $331.8B, split by the three business segments in the annual report",
-    "pie": [
-      [
-        "Productivity and Business Processes",
-        42.2
-      ],
-      [
-        "Intelligent Cloud",
-        41.5
-      ],
-      [
-        "More Personal Computing",
-        16.3
-      ]
-    ],
-    "per100": [
-      32.1,
-      27.6,
-      40.3
-    ],
-    "per100Labels": [
-      "Cost of revenue",
-      "Other expenses and adjustments"
-    ],
-    "per100Note": "In fiscal 2026, out of every $100 of revenue, about $32.1 was cost of revenue, about $27.6 was other expenses and adjustments (net), and about $40.3 was net profit. Net profit includes non-operating items.",
+    ...brewFinancials("msft",true),
     "years": [
       "2022",
       "2023",
@@ -2766,35 +2363,7 @@ const CARDS = {
         "Employer health plans, Medicare Advantage, Optum clinics and pharmacy services"
       ]
     ],
-    "pieTitle": "2025 combined revenue was about $447.6B, split by the revenue lines in the annual report",
-    "pie": [
-      [
-        "Insurance premiums",
-        79
-      ],
-      [
-        "Product sales (mostly drug-related)",
-        12
-      ],
-      [
-        "Services",
-        8
-      ],
-      [
-        "Investment and other income",
-        1
-      ]
-    ],
-    "per100": [
-      81.5,
-      15.8,
-      2.7
-    ],
-    "per100Labels": [
-      "Medical and product costs",
-      "Other spending and adjustments"
-    ],
-    "per100Note": "Based on the 2025 annual report, out of every $100 of revenue, about $81.5 was medical and product costs, about $15.8 was other spending and adjustments (including operating costs, interest and taxes), and about $2.7 was net profit for common shareholders.",
+    ...brewFinancials("unh",true),
     "years": [
       "2021",
       "2022",
@@ -3723,27 +3292,7 @@ const CARDS = {
         "Sold directly to big companies. Graphics cards are sold in computer stores and online"
       ]
     ],
-    "pieTitle": "Fiscal 2025 revenue was about $130.5B, split by business",
-    "pie": [
-      [
-        "Data center (AI chips)",
-        88
-      ],
-      [
-        "Gaming graphics cards",
-        9
-      ],
-      [
-        "Pro graphics, automotive and more",
-        3
-      ]
-    ],
-    "per100": [
-      25,
-      18,
-      57
-    ],
-    "per100Note": "About $57 of every $100 in FY2025 sales was net income, after $25 in cost of sales and $18 in other net costs.",
+    ...brewFinancials("nvda",true),
     "years": [
       "2021",
       "2022",
@@ -3878,6 +3427,16 @@ function fitTile(c,w,h,dot){
 }
 function fitLabel(sec,w){for(const t of [sec,SECSHORT[sec]]){if(t&&tw(t,11)+t.length*.5+8<=w)return t}return null}
 const isGlobalCompany=id=>ALL[id]?.region==="gl";
+const canCompare=id=>isGlobalCompany(id)||Object.hasOwn(brews,id);
+function compareCard(id){
+  if(!Object.hasOwn(brews,id))return CARDS[id];
+  const brew=brews[id];
+  return {
+    ...(CARDS[id]??brewFinancials(id,true)),
+    name:brew.name.split('|')[1],mkt:"US · "+brew.ticker,currency:"$"
+  };
+}
+
 function drawMap(){
   const el=$("#map");if(!el.clientWidth)return;const W=el.clientWidth||360;const H=Math.round(Math.min(W*1.5,640));
   el.style.height=H+"px";
@@ -4260,7 +3819,7 @@ function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
   $("#learnHead").innerHTML=`<button id="toggleSearch" aria-controls="companySearch" aria-haspopup="dialog" aria-label="Search companies">${SEARCH_IC}</button><dialog id="companySearch" aria-labelledby="companySearchTitle"><header class="pick-head"><h2 id="companySearchTitle">Search companies</h2><button type="button" id="closeHomeSearch" aria-label="Close">${closeGlyph}</button></header>${searchBoxHTML()}</dialog>`;
   $("#toggleSearch").onclick=openHomeSearch;
-  renderDrinkMenu($("#cards"),id=>{const k=CARDS[id];if(!k)return brewOnlyCard(id,cupSVG);const sc=stepCount(id);
+  renderDrinkMenu($("#cards"),id=>{const k=compareCard(id);if(!CARDS[id])return brewOnlyCard(id,cupSVG);const sc=stepCount(id);
     return `<a class="lc" href="${brewLink(id,cupGrowth(k).count)||"#c-"+id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt.includes("·")||!TICK[id]?k.mkt:k.mkt+" · "+TICK[id]}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
       ${homeTags(id)}
       ${sealed(id)||sc?`<span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Got it":`Step ${sc} of 6`}</span>`:""}</a>`});
@@ -4281,14 +3840,14 @@ function quizHTML(id){
 }
 function incomeLayers(k,colors=LAYER_C){
   return `<div class="layers-row"><div class="layers">${k.pie.map((p,i)=>`<div style="flex:${p[1]};background:${colors[i%5]}"></div>`).join("")}</div>
-        <div class="layer-k">${k.pie.slice().map((p,i)=>`<div><i style="background:${colors[i%5]}"></i><span>${esc(p[0])}</span><em>${p[1]}%</em></div>`).reverse().join("")}</div></div>`;
+        <div class="layer-k">${k.pie.slice().map((p,i)=>`<div><i style="background:${colors[i%5]}"></i><span>${esc(p[0])}</span><em>${esc(p[2]??(p[1]+"%"))}</em></div>`).reverse().join("")}</div></div>`;
 }
 function profitGrid(k,unit=k.currency||"¥"){
   const m=v=>unit+v;
   const [cost,exp,prof]=k.per100;
   const loss=prof<0;
-  const costEnd=Math.round(loss?100*cost/(cost+exp):cost);
-  const expenseEnd=loss?100:Math.round(cost+exp);
+  const [costEnd,otherCount]=receiptCounts(k.per100);
+  const expenseEnd=costEnd+otherCount;
   return `<div class="coins-row"><div class="coins" role="img" aria-label="${loss?"What total net spending was made of: ":"How every "+m(100)+" of revenue splits: "}costs ${m(cost)}, other ${m(exp)}, ${loss?"net loss "+m(Math.abs(prof)):"net profit "+m(prof)}">${Array.from({length:100},(_,i)=>`<i class="${i<costEnd?"co":i<expenseEnd?"ex":"pr"}"></i>`).join("")}</div>
         <div class="coin-k"><div class="ck co"><i></i><div><b>${m(cost)}</b><span>${esc(k.per100Labels?.[0] ?? "Cost of making things")}</span></div></div><div class="ck ex"><i></i><div><b>${m(exp)}</b><span>${esc(k.per100Labels?.[1] ?? "Stores, marketing, staff and taxes")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${m(Math.abs(prof))}</b><span>${loss?"Net loss per "+m(100)+" of revenue":"Left over as profit"}</span></div></div></div>${loss?'<small class="spending-note">Dots show shares of total spending.</small>':''}</div>`;
 }
@@ -4345,21 +3904,21 @@ $("#compareResults").addEventListener('change',e=>{
 });
 function renderCompareResults(){
   const selected=[...compareSelection];
-  const cards=selected.map(id=>CARDS[id]);
+  const cards=selected.map(compareCard);
   $("#compareJump").hidden=selected.length<COMPARE_LIMIT;
   const results=$("#compareResults");
   if(cards.length<COMPARE_LIMIT){results.innerHTML="";return;}
   const cell=(i,content,extra="")=>'<div data-brew="'+esc(selected[i])+'" class="compare-cell'+extra+'">'+content+'</div>';
   const caps=[...compareSelection].map(id=>ALL[id]);
   const capValue=company=>compareInCNY(company.cap,company.region==="cn"?"¥":"$");
-  const capRange=[0,Math.max(...caps.map(capValue))];
+  const capRange=[0,Math.max(...caps.filter(Boolean).map(capValue),0)];
   const financialRow=render=>cards.map((card,i)=>cell(i,card?render(card):'<p class="sub">Financial data unavailable</p>')).join('');
   results.style.setProperty("--companies",cards.length);
   results.innerHTML='<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
-    selected.map(id=>'<div class="compare-company">'+(CARDS[id]?'<a href="#c-'+id+'">'+esc(CARDS[id].name)+'</a><div class="sub">'+esc(CARDS[id].mkt)+'</div>':esc(ALL[id].name))+'</div>').join('')+
+    selected.map((id,i)=>'<div class="compare-company">'+(cards[i]?'<a href="#c-'+id+'">'+esc(cards[i].name)+'</a><div class="sub">'+esc(cards[i].mkt)+'</div>':esc(ALL[id].name))+'</div>').join('')+
     '</div></div></div>'+
     '<div class="compare-scroll" tabindex="0" role="region" aria-label="Company comparison charts"><div class="compare-table">'+
-    '<h2>Market value <small class="sub">· Approximate example</small></h2>'+caps.map((company,i)=>cell(i,'<strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+miniBars([capValue(company)],[""],"var(--tea,#c4aff7)","Market value",capRange,true)," compare-revenue")).join('')+
+    '<h2>Market value <small class="sub">· Approximate example</small></h2>'+caps.map((company,i)=>cell(i,!company?'<span class="sub">Market value unavailable</span>':'<strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+(caps.every(Boolean)?miniBars([capValue(company)],[""],"var(--tea,#c4aff7)","Market value",capRange,true):"")," compare-revenue")).join('')+
     '<h2>Where the money comes from</h2>'+financialRow(card=>incomeLayers(card,recipeColors)+'<p class="src">'+esc(card.pieTitle)+'</p>')+
     '<h2>Profit margin</h2>'+financialRow(card=>'<strong class="compare-value">'+card.per100[2]+'%</strong>'+profitGrid(card,compareCurrency(card)))+
     '</div></div>'+
@@ -4385,8 +3944,8 @@ function renderCompareMatches(){
   const query=compareSearch.value.trim();
   if(compareSelection.size>=COMPARE_LIMIT){compareMatches.innerHTML="";return;}
   const ids=[...new Set((query?searchCompanies(query).map(company=>company.id):CARD_ORDER))]
-    .filter(id=>isGlobalCompany(id)&&!compareSelection.has(id)).slice(0,8);
-  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span>'+addGlyph+'</button>').join('')
+    .filter(id=>canCompare(id)&&!compareSelection.has(id)).slice(0,8);
+  compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((compareCard(id)||ALL[id]).name)+'</b> <span class="tag">'+esc(compareCard(id)?.mkt||'')+'</span></span>'+addGlyph+'</button>').join('')
     || '<div class="sr none">No matching companies to add.</div>';
 }
 function closeCompanySearch(){if(addCompanyPanel.open)addCompanyPanel.close();compareSearch.value="";}
@@ -4399,7 +3958,7 @@ addCompanyPanel.onkeydown=e=>{if(e.key==='Escape'){closeCompanySearch();$("#comp
 function renderCompare(){
   closeCompanySearch();
   const slots=Array.from(compareSelection,id=>{
-    const name=esc((CARDS[id]||ALL[id]).name);
+    const name=esc((compareCard(id)||ALL[id]).name);
     return '<button type="button" class="company-slot picked" data-remove="'+esc(id)+'" aria-label="Remove '+name+'"><span>'+name+'</span><small aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 5.5l5 5m0-5l-5 5"/></svg></small></button>';
   });
   if(slots.length<COMPARE_LIMIT)slots.push('<button type="button" class="company-slot add" data-pick aria-label="Add a company" title="Add a company">＋</button>');
@@ -4409,7 +3968,7 @@ function renderCompare(){
   renderCompareResults();
 }
 function toggleCompareCompany(id){
-  if(!isGlobalCompany(id))return;
+  if(!canCompare(id))return;
   if(compareSelection.has(id))compareSelection.delete(id);
   else if(compareSelection.size>=COMPARE_LIMIT){toast("You can compare two companies. Remove one to add another.");return;}
   else compareSelection.add(id);
@@ -4596,7 +4155,7 @@ function show(h){
   if(section && STEP_PAGES[section[1]]?.[section[2]]){companyStep=section[2]==="price"?1:2;h="c-"+section[1]}
   if(h&&h.indexOf("c-")===0&&CARDS[h.slice(2)]){v="learn";learnDetail=h.slice(2)}
   if(h.startsWith("compare-results/")){
-    const ids=[...new Set(h.slice("compare-results/".length).split(","))].filter(isGlobalCompany).slice(0,COMPARE_LIMIT);
+    const ids=[...new Set(h.slice("compare-results/".length).split(","))].filter(canCompare).slice(0,COMPARE_LIMIT);
     compareSelection.clear();
     ids.forEach(id=>compareSelection.add(id));
     v=ids.length===COMPARE_LIMIT?"compare-results":"compare";

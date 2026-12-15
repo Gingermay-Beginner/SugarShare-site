@@ -1,0 +1,37 @@
+// Run from the site root with node tests/brew-consistency.cjs
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const read = file => readFileSync(file,'utf8');
+const data = read('brews.js');
+const home = read('home.js');
+for(const [lang,file] of ['index.html','en/index.html'].entries()){
+  const html = read(file);
+  const constants = html.match(/const CARDS = \{[\s\S]*?\n};/)[0];
+  const compare = html.match(/function compareCard\(id\)\{[\s\S]*?\n}/)[0];
+  const menu = home.match(/const drinkGroups=\[[\s\S]*?\n\];/)[0];
+  const lib = new Function(data+'\n'+constants+'\n'+compare+'\n'+menu+
+    '\nreturn {brews,menu28,brewFinancials,brewBands,receiptCounts,compareCard,drinkGroups}')();
+  const ids = Object.keys(lib.brews);
+  const listed=lib.drinkGroups.flatMap(group=>group[2]);
+  assert.equal(listed.length,new Set(listed).size);
+  for(const id of listed)assert.ok(lib.brews[id],id);
+  for(const id of ids){
+    const detail=lib.brewFinancials(id,Boolean(lang));
+    const card=lib.compareCard(id);
+    const bands=lib.brewBands(id);
+    assert.deepEqual(card.pie,detail.pie,id);
+    assert.deepEqual(card.pie.map(p=>p[1]),bands,id);
+    assert.ok(Math.abs(bands.reduce((a,b)=>a+b)-100)<1e-6,id);
+    assert.ok(card.pie.length<=5&&card.pie.every(([label,weight,text])=>label&&weight>0&&text.includes('%')),id);
+    for(const p of lib.menu28[id]?.parts??[])assert.ok(p.short&&p.copy[lang],id);
+    assert.deepEqual(card.per100,detail.per100,id);
+    assert.deepEqual(card.per100Labels,detail.per100Labels,id);
+    assert.ok(Math.abs(card.per100.reduce((a,b)=>a+b)-100)<0.001,id);
+    const counts=lib.receiptCounts(card.per100);
+    assert.equal(counts.reduce((a,b)=>a+b),100,id);
+    assert.ok(counts.every(n=>Number.isInteger(n)&&n>=0),id);
+    if(card.per100[2]<0)assert.equal(counts[2],0,id);
+  }
+  assert.deepEqual(lib.brewBands('amzn'),[38,24,18,16,4]);
+  console.log(file,listed.length,'home cards,',ids.length,'company recipes and receipts passed');
+}

@@ -7,13 +7,16 @@ const menu28 = {
     nickname: ["生态奶盖鲜奶茶","The Ecosystem Cream Latte"],
     tags: ["稳健主食杯 · 生态粘性强","Steady Staple · Ecosystem Lock-In"],
     pitch: ["苹果先卖给你手机和电脑，再靠应用商店抽成和云存储订阅持续赚钱，所以大家晚点换机，它也还有收入。","Sells everyday devices like iPhones and Macs first, then collects high-margin recurring fees from the App Store, iCloud, and subscriptions—steady overall, though not immune to slowdowns."],
+    period: "FY2026",
     parts: [
-      {"label":["iPhone","iPhone"],"short":"iPhone","percent":"53%","weight":53,"copy":["整杯的茶底。新机上市后，用户是立刻换机还是把旧手机再用一年，直接影响当年的销售。","The base brew. Each launch tests whether owners upgrade now or keep their phones another year."]},
-      {"label":["服务","Services"],"short":"Services","percent":"26%","weight":26,"copy":["利润丰厚的奶盖。用户按月买 iCloud 空间，开发者也会为部分应用交易付佣金。","A rich layer of cream. Customers pay for iCloud storage each month and developers pay commissions on eligible sales."]},
-      {"label":["Mac、iPad 与穿戴设备","Mac, iPad & Wearables"],"short":"Mac, iPad & Wearables","percent":"21%","weight":21,"copy":["让口味更完整的配料。手表、平板和电脑共用照片与应用，换掉整套设备就更麻烦。","The finishing toppings. Shared photos and apps make switching an entire set of devices more work."]}
+      {"label":["iPhone","iPhone"],"short":"iPhone","weight":53,"copy":["整杯的茶底。新机上市后，用户是立刻换机还是把旧手机再用一年，直接影响当年的销售。","The base brew. Each launch tests whether owners upgrade now or keep their phones another year."]},
+      {"label":["服务","Services"],"short":"Services","weight":26,"copy":["利润丰厚的奶盖。用户按月买 iCloud 空间，开发者也会为部分应用交易付佣金。","A rich layer of cream. Customers pay for iCloud storage each month and developers pay commissions on eligible sales."]},
+      {"label":["Mac","Mac"],"short":"Mac","copy":["醇厚的咖啡底味。个人和企业购买电脑，换机节奏影响销量。","A shot of espresso. Computer sales depend on when people and businesses replace their Macs."],"weight":8},
+      {"label":["穿戴、家居及配件","Wearables, home & accessories"],"short":"Wearables & more","copy":["搭配主茶的珍珠。手表、耳机和家居设备让用户在手机之外继续购买苹果产品。","Pearls that pair with the tea. Watches, earphones and home devices give iPhone owners more reasons to shop with Apple."],"weight":7},
+      {"label":["iPad","iPad"],"short":"iPad","copy":["清爽的果冻。学生、家庭和创作者购买平板，新品和开学季会影响需求。","A scoop of jelly. New models and back-to-school shopping can shift tablet demand."],"weight":6}
     ],
     risks: [{"red":true,"text":[["换机依赖","新机吸引力减弱，整年销售都会受影响。"],["iPhone Concentration","Over half of revenue still ties to iPhone, so softer upgrade cycles can slow the whole business."]]},{"red":false,"text":[["平台监管","应用商店抽成规则变化可能压低利润。"],["App Store & Regulatory Pressure","Global antitrust rulings and platform rule shifts could trim high-margin service fees."]]},{"red":false,"text":[["规模效应","体量越大，维持原有增速越难。"],["Mega-Cap Valuation Sensitivity","At massive scale, slower top-line growth can trigger valuation pullbacks."]]}],
-    receipt: [53,19,28],
+    receipt: [51.2,21.2,27.6],
     note: ["高毛利服务能缓冲硬件成本波动。","High-margin services help cushion hardware cost swings and keep profit retention solid."],
     valuationLabel: ["估值偏高", "Above usual range"],
     view: ["市场愿意为稳定性多付钱，估值在自身历史区间偏高。","Trades at a steady-quality premium versus the ~23-year market payback benchmark and sits toward the warmer end of its own historical range."],
@@ -25,13 +28,15 @@ const menu28 = {
     nickname: ["经典门店现调杯","The Storefront Classic Brew"],
     tags: ["经典门店杯 · 依赖同店热度","Storefront Staple · Traffic-Driven"],
     pitch: ["星巴克靠卖咖啡、茶饮和点心赚钱，一家店每天能卖多少杯，决定了付完房租和工资还能剩多少。","Runs coffee and tea shops worldwide selling drinks and food—familiar everywhere, though store labor, rent, and customer traffic directly shape how much money sticks."],
+    period: "FY2026",
     parts: [
-      {"label":["饮品","Beverages"],"short":"Beverages","percent":"59%","weight":59,"copy":["门店的招牌茶底。早高峰能多做几杯拿铁或冷萃，直接影响一天的流水。","The signature brew. How many lattes and cold brews a store serves during the morning rush matters for daily sales."]},
-      {"label":["其他收入","Other Revenue"],"short":"Other Revenue","percent":"21%","weight":21,"copy":["可以带回家的茶包。顾客还会买包装咖啡和杯子，授权门店也会交费。","A take-home sachet. Packaged coffee, mugs and fees from licensed stores bring in extra sales."]},
-      {"label":["食品","Food"],"short":"Food","percent":"20%","weight":20,"copy":["配咖啡的小点心。点单时多加一份三明治，客流不变也能提高每单收入。","A pastry on the side. A breakfast sandwich lifts the average ticket without another customer walking in."]}
+      {"label":["直营门店","Company-operated stores"],"short":"Company stores","weight":81.6,"copy":["门店的招牌茶底。早高峰能多做几杯拿铁或冷萃，直接影响一天的流水。","The signature brew. How many lattes and cold brews a store serves during the morning rush matters for daily sales."]},
+      {"label":["授权门店","Licensed stores"],"short":"Licensed stores","copy":["交给伙伴冲泡的茶。合作方负责开店，星巴克收取授权费并向门店销售原料。","Tea brewed by partners. Operators run the stores and pay Starbucks for licenses and supplies."],"weight":12.2},
+      {"label":["其他渠道","Other channels"],"short":"Other channels","copy":["带回家的茶包。超市里的包装咖啡和即饮产品也能带来收入。","A take-home blend. Packaged coffee and ready-to-drink products reach shoppers beyond the cafés."],"weight":6.2}
     ],
     risks: [{"red":true,"text":[["门店成本","客流下降，房租和排班成本却很难同步下降。"],["Sticky Store Costs & Traffic","Fixed rent, wages, and ingredient costs squeeze profits whenever same-store traffic or ticket size softens."]]},{"red":false,"text":[["同行竞争","咖啡和茶饮品牌打折，顾客容易转去别家。"],["Fierce Coffee & Tea Competition","Rivals and specialty chains compete for daily visits, requiring constant menu innovation."]]},{"red":false,"text":[["区域分化","不同市场的门店恢复速度不一。"],["Uneven Regional Recovery","Key overseas and domestic markets can recover at different speeds, creating uneven momentum."]]}],
-    receipt: [71,21,8],
+    receipt: [32.3,61,6.7],
+    costLabel: "商品及配送成本|Products & distribution",
     note: ["租金和人工会吃掉相当一部分销售收入。","Store-level labor, ingredients, and rent keep net margin modest compared with asset-light tech."],
     valuationLabel: ["关注门店复苏", "Store recovery"],
     view: ["对照大盘和自身近年水平，现有定价需要老店恢复盈利。","Evaluated against market averages and its own multi-year range around store-recovery and margin-rebound expectations."],
@@ -43,13 +48,13 @@ const menu28 = {
     nickname: ["百年经典甜茶杯","The Century Classic Fizz"],
     tags: ["百年甜茶杯 · 抗跌稳健派","Defensive Classic · Pricing Power"],
     pitch: ["可口可乐把浓缩液卖给各地的装瓶厂，再借它们把饮料送进大街小巷，生意稳，增长却通常不快。","Uses iconic brands and a massive global distribution network to sell beverage concentrates and drinks—steady and defensive, though built for slow compounding rather than fireworks."],
+    period: "FY2025",
     parts: [
-      {"label":["碳酸饮料","Sparkling Soft Drinks"],"short":"Sparkling drinks","percent":"68%","weight":68,"copy":["招牌气泡底。装瓶商买浓缩液，在当地加水、装瓶和配送，品牌方靠全球渠道扩大销量。","The signature fizz. Bottlers buy concentrate, add water and distribute locally, extending the reach of each brand."]},
-      {"label":["果汁、乳品与植物饮料","Juice, Dairy & Plant-Based"],"short":"Juice, dairy & plants","percent":"16%","weight":16,"copy":["换口味的果奶层。早餐果汁和乳饮料让品牌进入汽水较少出现的消费场景。","A fruity milk layer. Juice and dairy drinks reach breakfast tables where soda is less common."]},
-      {"label":["水、运动饮料、茶与咖啡","Hydration, Sports, Tea & Coffee"],"short":"Water, tea & more","percent":"16%","weight":16,"copy":["清爽的补水层。运动补水和通勤提神带来不同于聚餐的购买需求。","A refreshing splash. Workouts and morning commutes create demand outside regular mealtimes."]}
+      {"label":["浓缩液业务","Concentrates"],"short":"Concentrates","weight":59,"copy":["招牌气泡底。装瓶商买浓缩液，在当地加水、装瓶和配送，品牌方靠全球渠道扩大销量。","The signature fizz. Bottlers buy concentrate, add water and distribute locally, extending the reach of each brand."]},
+      {"label":["成品饮料业务","Finished beverages"],"short":"Finished beverages","copy":["调好就能喝的整杯。公司把成品饮料卖给零售商或分销商，也要负担更多生产和运输成本。","The ready-to-drink cup. Selling finished drinks to retailers and distributors also brings manufacturing and shipping costs."],"weight":41}
     ],
     risks: [{"red":true,"text":[["控糖趋势","消费者减少含糖饮料，经典产品可能失去销量。"],["Health & Sugar Shifts","Changing consumer tastes and lower-sugar habits can weigh on traditional sugary drink volumes over time."]]},{"red":false,"text":[["汇率与原料","美元走强或包装涨价会挤压利润。"],["FX & Input Cost Swings","Currency moves and packaging/ingredient costs can create quarterly noise in reported results."]]},{"red":false,"text":[["成熟市场","销量增长慢，提价也有上限。"],["Mature Growth Pace","As a global staple, explosive growth is rare—returns lean more defensive than high-octane."]]}],
-    receipt: [39,37,24],
+    receipt: [38.4,34.3,27.3],
     note: ["品牌议价能力和装瓶分工有助于保留利润。","Strong brand pricing helps keep net margin healthy for a consumer staple."],
     valuationLabel: ["稳定溢价", "Stability premium"],
     view: ["稳定需求常带来高于大盘的溢价，和自身常见水平较接近。","Often carries a defensive quality cushion versus broad market benchmarks and sits near its typical historical staple range."],
@@ -61,13 +66,15 @@ const menu28 = {
     nickname: ["加盟收租汉堡杯","The Franchise Royalty Cup"],
     tags: ["加盟收租杯 · 性价比拉锯战","Franchise Cash Cow · Value Tug-of-War"],
     pitch: ["你在麦当劳买汉堡，很多时候是加盟商收钱，麦当劳再向店主收租金，并按销售额抽成。","Looks like a burger chain on every corner, yet much of its profit comes from collecting royalties and rent from franchisees—asset-light in structure, though currently balancing value deals with margins."],
+    period: "FY2025",
     parts: [
-      {"label":["加盟餐厅","Franchised Restaurants"],"short":"Franchises","percent":"62%","weight":62,"copy":["持续回甘的浓缩糖浆。加盟商经营门店，麦当劳收租金和按销售额计算的特许权使用费。","A syrup with a lasting finish. Franchisees run the stores and pay rent and royalties linked to sales."]},
-      {"label":["直营餐厅","Company-Operated Sales"],"short":"Company stores","percent":"36%","weight":36,"copy":["自己现调的茶底。顾客付的整笔餐费都计入收入，食材和店员工资也由公司承担。","The house brew. The full check counts as revenue, while the company pays for food and labor."]},
-      {"label":["其他收入","Other Revenues"],"short":"Other","percent":"2%","weight":2,"copy":["杯沿的一点糖。部分加盟商还会为门店技术和支持服务付费。","A dusting of sugar. Some franchisees also pay for restaurant technology and support."]}
+      {"label":["加盟餐厅","Franchised Restaurants"],"short":"Franchises","weight":61.6,"copy":["持续回甘的浓缩糖浆。加盟商经营门店，麦当劳收租金和按销售额计算的特许权使用费。","A syrup with a lasting finish. Franchisees run the stores and pay rent and royalties linked to sales."]},
+      {"label":["直营餐厅","Company-Operated Sales"],"short":"Company stores","weight":36,"copy":["自己现调的茶底。顾客付的整笔餐费都计入收入，食材和店员工资也由公司承担。","The house brew. The full check counts as revenue, while the company pays for food and labor."]},
+      {"label":["其他收入","Other Revenues"],"short":"Other","weight":2.4,"copy":["杯沿的一点糖。部分加盟商还会为门店技术和支持服务付费。","A dusting of sugar. Some franchisees also pay for restaurant technology and support."]}
     ],
     risks: [{"red":true,"text":[["低价拉客","套餐降价可能先压缩门店利润。"],["Value vs. Margin Tug-of-War","Pushy value combos help bring back budget-conscious diners, but aggressive discounting can pressure restaurant margins."]]},{"red":false,"text":[["客流争夺","外卖和其他快餐店都在抢同一顿饭。"],["Consumer Traffic & Delivery Rivals","Tighter household budgets and food-delivery competition test same-store traffic."]]},{"red":false,"text":[["债务与汇率","融资成本和海外收入折算会影响利润。"],["Debt & FX Sensitivity","Refinancing debt at higher rates and currency swings can affect net earnings."]]}],
-    receipt: [43,25,32],
+    receipt: [40.5,27.6,31.9],
+    costLabel: "直营及加盟物业成本|Store & property costs",
     note: ["加盟商负担日常运营，租金和特许费让总部留存更多利润。","Heavy franchising gives McDonald's much higher profit retention than typical restaurant chains."],
     valuationLabel: ["加盟溢价", "Franchise premium"],
     view: ["加盟模式带来一定溢价，能否维持要看客流和门店盈利。","Priced with a franchise-quality premium against market averages and its own historical range, contingent on traffic stabilizing."],
@@ -79,12 +86,14 @@ const menu28 = {
     nickname: ["会员精算奶盖杯","The Membership Precision Cup"],
     tags: ["会员精算杯 · 续费定乾坤","Membership Engine · Renewal-Driven"],
     pitch: ["好市多卖货只赚一点点，靠低价让大家常来囤货，也让老会员愿意年年掏钱续卡。","Keeps product prices razor-thin to pack warehouses with shoppers, while a huge share of operating profit comes from annual membership fees and high renewal rates."],
+    period: "FY2026",
     parts: [
-      {"label":["商品销售","Net Sales"],"short":"Net Sales","percent":"98%","weight":98,"copy":["大容量的茶底。食品、日用品和汽油卖得多，进货成本也高，单件赚得薄。","A big pour of tea. Groceries, household goods and fuel sell in volume but leave little profit per item."]},
-      {"label":["会员费","Membership Fees"],"short":"Membership Fees","percent":"2%","weight":2,"copy":["小份却浓郁的奶盖。年费换来进店资格，老会员愿不愿意续费决定明年能收回多少。","A small, rich cap. Annual fees buy access to the warehouse. Renewals determine how much comes back next year."]}
+      {"label":["商品销售","Net Sales"],"short":"Net Sales","weight":98.1,"copy":["大容量的茶底。食品、日用品和汽油卖得多，进货成本也高，单件赚得薄。","A big pour of tea. Groceries, household goods and fuel sell in volume but leave little profit per item."]},
+      {"label":["会员费","Membership Fees"],"short":"Membership Fees","weight":1.9,"copy":["小份却浓郁的奶盖。年费换来进店资格，老会员愿不愿意续费决定明年能收回多少。","A small, rich cap. Annual fees buy access to the warehouse. Renewals determine how much comes back next year."]}
     ],
     risks: [{"red":true,"text":[["估值偏高","增长略低于预期，溢价就可能收缩。"],["Rich Valuation Expectations","High multiples leave little room for a growth stumble compared with broader market payback norms."]]},{"red":false,"text":[["会员流失","续费率下降要靠更多新客填补。"],["Renewal & Sign-Up Pace","Any dip in renewal rates or new member sign-ups would challenge the core profit model."]]},{"red":false,"text":[["老店放缓","同店销量走弱会拖累扩张效果。"],["Comp Sales Moderation","As scale grows, keeping strong comparable sales without relying only on price hikes takes steady execution."]]}],
-    receipt: [87,10,3],
+    receipt: [87.2,9.8,3],
+    costLabel: "商品成本|Merchandise",
     note: ["商品利润薄，会员费对盈利格外重要。","Classic low-margin, ultra-high-turnover warehouse retail backed by sticky membership fees."],
     valuationLabel: ["高预期", "High expectations"],
     view: ["相对大盘溢价明显，也靠近自身历史高位，对增长要求高。","Often trades at a steep premium above market norms and near the upper end of its own historical range due to high predictability."],
@@ -96,13 +105,14 @@ const menu28 = {
     nickname: ["运动潮牌调杯","The Sneaker Reset Brew"],
     tags: ["运动潮牌杯 · 正处于调整期","Brand Reset · Margin Rebuild"],
     pitch: ["耐克靠卖运动鞋和衣服赚钱，经典款卖得没以前好时，就得靠新款吸引顾客原价买单。","A global athletic-wear icon working through a reset after leaning too hard on classic franchises and direct channels—focused on fresh product energy and margin recovery."],
+    period: "FY2026",
     parts: [
-      {"label":["批发","Wholesale"],"short":"Wholesale","percent":"59%","weight":59,"copy":["成批出杯的茶底。零售商先下单进货，库存堆高时下一季就可能少订。","The batch brew. Retail partners order ahead and may cut next season’s orders if stock piles up."]},
-      {"label":["耐克直营","Nike Direct"],"short":"Nike Direct","percent":"38%","weight":38,"copy":["门店现调的浓茶。官网和自营店直接收款，也要承担配送、获客和清库存的费用。","A direct pour. Nike collects the retail price online and in stores but pays for shipping, marketing and markdowns."]},
-      {"label":["匡威","Converse"],"short":"Converse","percent":"3%","weight":3,"copy":["复古风味的小料。经典帆布鞋有自己的客群，销量也受潮流更替影响。","A retro topping. Classic canvas shoes have a distinct audience whose tastes change with fashion."]}
+      {"label":["耐克品牌鞋类","Nike footwear"],"short":"Nike footwear","copy":["主打茶底。跑鞋和运动鞋既卖给零售商，也通过自营店和官网直接卖给消费者。","The base brew. Nike sells shoes through retail partners, its stores and its website."],"weight":63.6},
+      {"label":["耐克品牌服装","Nike apparel"],"short":"Nike apparel","copy":["搭配茶底的奶盖。运动服和休闲服的销量会随季节、赛事和潮流变化。","A layer of foam. Demand for sportswear shifts with seasons, events and fashion."],"weight":29},
+      {"label":["装备、匡威及其他","Equipment, Converse & other"],"short":"Gear & other","copy":["混合小料。运动装备和匡威等业务补充耐克品牌的鞋服收入。","A mix of extras. Equipment and Converse add sales beyond Nike-branded shoes and apparel."],"weight":7.4}
     ],
     risks: [{"red":true,"text":[["折扣清货","销售放慢又要打折，利润会受双重挤压。"],["Top-Line & Margin Reset","Sluggish revenue and compressed margins show the turnaround is still in progress rather than finished."]]},{"red":false,"text":[["品牌竞争","新兴跑鞋品牌可能抢走货架和顾客。"],["Crowded Athletic Rivals","Faster-moving running and lifestyle competitors are contesting shelf space and attention."]]},{"red":false,"text":[["渠道疲软","中国市场和直营销售恢复慢会拖累收入。"],["China & Direct Channel Softness","Uneven demand in key markets like Greater China and digital channels slows recovery."]]}],
-    receipt: [57,37,6],
+    receipt: [57.1,36.2,6.7],
     note: ["折扣、广告和渠道调整会压低每单利润。","Profit retention sits below past peak years while discounts, product mix shifts, and brand spending weigh on results."],
     valuationLabel: ["关注复苏", "Recovery watch"],
     view: ["处于业务调整期，估值回到过去水平需要销量和利润率一起恢复。","Reflects a transition phase where valuation depends on whether margins and sales can climb back toward historical norms."],
@@ -132,10 +142,11 @@ const menu28 = {
     nickname: ["高能算力抹茶杯","The High-Octane AI Matcha"],
     tags: ["高能算力杯 · 波动剧烈","High Volatility · AI Powerhouse"],
     pitch: ["英伟达是 AI 时代的“算力军火商”，科技巨头抢着买芯片建机房时它赚得多，市场预期一变，股价也容易大起大落。","Acts as the main hardware and software supplier for AI data centers—huge earnings power when AI builds out fast, but sharp swings when expectations shift."],
+    period: "FY2025",
     parts: [
-      {"label":["数据中心 / AI 芯片","Data Center / AI Chips"],"short":"Data Center / AI Chips","percent":"88%","weight":88,"copy":["决定这杯奶茶主味的浓厚茶底。云厂商搭建 AI 数据中心，既要买 GPU 训练和运行模型，也要买高速网络设备把芯片连起来。英伟达的增长和业绩波动，大多来自这块业务。","The heavy base flavor that defines the drink. Cloud providers buy GPUs to train and run models and fast networking to connect them. Most of the company’s growth and swings ride on this."]},
-      {"label":["游戏显卡","Gaming GPUs"],"short":"Gaming GPUs","percent":"9%","weight":9,"copy":["经典老配方。玩家升级电脑时会换显卡，让游戏画面更细腻、更流畅。这块业务相对稳健，对整体业绩的影响远小于数据中心。","The classic foundation. Gamers upgrade graphics cards for smoother play. This steadier business moves the overall needle much less than data centers."]},
-      {"label":["专业图形与汽车等","Pro & Auto"],"short":"Pro & Auto","percent":"3%","weight":3,"copy":["占比不大的一份小料。设计师用专业显卡做三维建模，车厂用车载计算平台处理摄像头信号，能看出英伟达正在哪些领域做长线布局。","A smaller side topping. Designers use professional GPUs for 3D modeling and automakers use onboard computing to process camera feeds. These are longer-term bets."]}
+      {"label":["数据中心 / AI 芯片","Data Center / AI Chips"],"short":"Data Center / AI Chips","weight":88,"copy":["决定这杯奶茶主味的浓厚茶底。云厂商搭建 AI 数据中心，既要买 GPU 训练和运行模型，也要买高速网络设备把芯片连起来。英伟达的增长和业绩波动，大多来自这块业务。","The heavy base flavor that defines the drink. Cloud providers buy GPUs to train and run models and fast networking to connect them. Most of the company’s growth and swings ride on this."]},
+      {"label":["游戏显卡","Gaming GPUs"],"short":"Gaming GPUs","weight":9,"copy":["经典老配方。玩家升级电脑时会换显卡，让游戏画面更细腻、更流畅。这块业务相对稳健，对整体业绩的影响远小于数据中心。","The classic foundation. Gamers upgrade graphics cards for smoother play. This steadier business moves the overall needle much less than data centers."]},
+      {"label":["专业图形与汽车等","Pro & Auto"],"short":"Pro & Auto","weight":3,"copy":["占比不大的一份小料。设计师用专业显卡做三维建模，车厂用车载计算平台处理摄像头信号，能看出英伟达正在哪些领域做长线布局。","A smaller side topping. Designers use professional GPUs for 3D modeling and automakers use onboard computing to process camera feeds. These are longer-term bets."]}
     ],
     risks: [{"red":true,"text":[["大客户集中","少数云厂商推迟扩建，订单就可能跟着放缓。"],["Customer Concentration","Heavy reliance on a handful of Big Tech and cloud buyers means spending slowdowns can cool orders fast."]]},{"red":true,"text":[["预期过高","即使利润还在涨，增速低于预期也可能引发回调。"],["High Expectations Risk","When growth expectations are priced high, even good growth that misses whisper targets can spark sharp pullbacks."]]},{"red":false,"text":[["自研芯片","客户把部分计算任务交给自研芯片，可能减少采购。"],["Custom Chips & Competition","Cloud rivals' custom silicon and fast product transitions test long-term share."]]}],
     receipt: [25,19,56],
@@ -150,13 +161,14 @@ const menu28 = {
     nickname: ["企业级全能奶盖杯","The Enterprise Cloud Cream Latte"],
     tags: ["企业全能杯 · 云与办公双引擎","Steady Staple · Cloud & AI Engine"],
     pitch: ["微软靠企业长期订阅办公软件、租用云服务赚钱，客户用惯了很难换，但微软做 AI 也得花大钱建机房。","Pairs must-have workplace software and subscriptions with cloud computing and AI tools—durable enterprise stickiness, paired with massive AI spending."],
+    period: "FY2026",
     parts: [
-      {"label":["智能云","Intelligent Cloud"],"short":"Intelligent Cloud","percent":"42%","weight":42,"copy":["越泡越浓的茶底。企业租用 Azure 算力和存储，用量越大，账单通常越高。","A brew that gets stronger as it steeps. Azure customers generally pay more as they use more computing power and storage."]},
-      {"label":["办公与商业应用","Productivity & Business Processes"],"short":"Productivity","percent":"38%","weight":38,"copy":["绵密的奶盖。企业按员工人数采购 Microsoft 365，增聘员工或升级套餐都会增加订阅费。","A smooth cream cap. Hiring staff or upgrading Microsoft 365 plans adds paid seats or raises revenue per seat."]},
-      {"label":["个人计算","More Personal Computing"],"short":"Personal computing","percent":"20%","weight":20,"copy":["随季节变化的小料。电脑厂商购买 Windows 授权，玩家购买 Xbox 游戏和订阅，换机和新作上市影响销量。","Seasonal toppings. PC makers license Windows and gamers buy Xbox titles and subscriptions, so upgrade cycles and releases matter."]}
+      {"label":["办公与商业应用","Productivity & Business Processes"],"short":"Productivity","weight":42.2,"copy":["绵密的奶盖。企业按员工人数采购 Microsoft 365，增聘员工或升级套餐都会增加订阅费。","A smooth cream cap. Hiring staff or upgrading Microsoft 365 plans adds paid seats or raises revenue per seat."]},
+      {"label":["智能云","Intelligent Cloud"],"short":"Intelligent Cloud","weight":41.5,"copy":["越泡越浓的茶底。企业租用 Azure 算力和存储，用量越大，账单通常越高。","A brew that gets stronger as it steeps. Azure customers generally pay more as they use more computing power and storage."]},
+      {"label":["个人计算","More Personal Computing"],"short":"Personal computing","weight":16.3,"copy":["随季节变化的小料。电脑厂商购买 Windows 授权，玩家购买 Xbox 游戏和订阅，换机和新作上市影响销量。","Seasonal toppings. PC makers license Windows and gamers buy Xbox titles and subscriptions, so upgrade cycles and releases matter."]}
     ],
     risks: [{"red":true,"text":[["基建折旧","机房先投入，新增收入可能赶不上折旧。"],["Heavy AI CapEx & Depreciation","Huge data-center spending raises depreciation and tests how fast AI revenue scales to match."]]},{"red":false,"text":[["付费转化","企业试用 AI 后未必愿意全面采购。"],["Enterprise & AI Monetization Pace","Slower corporate IT budgets or slower AI add-on adoption can temper growth expectations."]]},{"red":false,"text":[["消费周期","电脑换机与游戏销量会起伏。"],["PC & Gaming Cyclicality","Consumer hardware and gaming swings add moderate noise."]]}],
-    receipt: [31,34,35],
+    receipt: [32.1,27.6,40.3],
     note: ["软件订阅利润较厚，云基础设施投资会逐步计入成本。","Strong enterprise margins support healthy net profit despite heavy AI and data-center investment."],
     valuationLabel: ["估值偏高", "Above usual range"],
     view: ["企业续约稳定带来溢价，在自身历史区间处于中上水平。","Commands a quality premium over broad market benchmarks and sits in the upper-middle part of its own historical valuation range."],
@@ -168,14 +180,16 @@ const menu28 = {
     nickname: ["搜索广告与云双拼杯","The Search & Cloud Twin Brew"],
     tags: ["流量印钞杯 · 转型看点足","Cash Engine · AI Search Shift"],
     pitch: ["你用谷歌搜东西、看 YouTube，商家花钱让你看到广告，AI 改变搜索习惯后，广告也得跟着变。","Turns massive search and YouTube attention into big cash flow while scaling cloud computing—strong profitability today, with AI reshaping how people search."],
+    period: "FY2025",
     parts: [
-      {"label":["搜索及其他","Google Search & Other"],"short":"Search","percent":"57%","weight":57,"copy":["招牌浓茶底。用户搜商品时，商家竞价购买搜索结果旁的广告位，点击量和单价共同决定收入。","The signature base. Merchants bid for ads beside search results. Click volume and price per click both matter."]},
-      {"label":["YouTube 广告与订阅","YouTube Ads & Subscriptions"],"short":"YouTube","percent":"13%","weight":13,"copy":["双味奶盖。广告主买视频曝光，观众也能付费去广告，平台还要与创作者分成。","A two-flavor cap. Advertisers buy exposure and viewers can pay to skip ads. Creators share in the proceeds."]},
-      {"label":["谷歌云","Google Cloud"],"short":"Cloud","percent":"13%","weight":13,"copy":["正在加浓的一层。企业为算力、数据工具和 Workspace 付费，迁入更多业务会带动用量。","A strengthening layer. Moving more work to Google Cloud increases demand for computing, data tools and Workspace."]},
-      {"label":["广告联盟及其他","Google Network & Other"],"short":"Network & other","percent":"17%","weight":17,"copy":["混合小料。网站接入广告网络后能分得广告费，应用商店和硬件也贡献收入。","Mixed toppings. Partner sites share advertising proceeds, while app sales and devices add other revenue."]}
+      {"label":["搜索及其他","Google Search & Other"],"short":"Search","weight":56,"copy":["招牌浓茶底。用户搜商品时，商家竞价购买搜索结果旁的广告位，点击量和单价共同决定收入。","The signature base. Merchants bid for ads beside search results. Click volume and price per click both matter."]},
+      {"label":["谷歌云","Google Cloud"],"short":"Cloud","weight":15,"copy":["正在加浓的一层。企业为算力、数据工具和 Workspace 付费，迁入更多业务会带动用量。","A strengthening layer. Moving more work to Google Cloud increases demand for computing, data tools and Workspace."]},
+      {"label":["订阅、平台与设备","Subscriptions, platforms & devices"],"short":"Subscriptions & more","copy":["三拼小料。会员订阅、应用商店分成和硬件销售都算在这里，包括 YouTube 订阅。","A trio of toppings. This includes YouTube subscriptions, app store fees and device sales."],"weight":12},
+      {"label":["YouTube 广告","YouTube ads"],"short":"YouTube ads","copy":["视频上的奶盖。广告主为视频曝光付费，平台还要与创作者分成。","The video topping. Advertisers pay to reach viewers and YouTube shares revenue with creators."],"weight":10},
+      {"label":["广告联盟及其他","Network & other"],"short":"Network & other","copy":["最后一勺混合小料。合作网站展示谷歌广告，平台与网站分成，这一层还包括其他业务和调整。","A final spoonful. Google shares ad revenue with partner sites. This layer also includes other operations and adjustments."],"weight":7}
     ],
     risks: [{"red":true,"text":[["搜索替代","用户直接看 AI 摘要，可能减少广告点击。"],["AI Search Disruption Risk","New AI assistants and answer engines could challenge traditional search ad clicks or pricing over time."]]},{"red":true,"text":[["机房投入","更多计算需求推高设备与电力开支。"],["Surging AI Infrastructure Spend","Heavy data-center CapEx raises long-term cost and return-on-investment questions."]]},{"red":false,"text":[["反垄断","默认搜索协议或广告规则可能改变。"],["Antitrust & Regulatory Scrutiny","Ongoing global regulatory and search-distribution cases create headline and business risk."]]}],
-    receipt: [41,30,29],
+    receipt: [40.3,26.9,32.8],
     note: ["广告贡献利润，云业务扩张和 AI 运算也要花钱。","High operating margins keep net profit strong even as AI infrastructure ramps up."],
     valuationLabel: ["关注搜索转型", "Search transition"],
     view: ["广告利润支撑估值，搜索转型和监管限制了溢价。","Reflects strong current margins weighed against AI-search and regulatory uncertainty relative to market benchmarks and its own history."],
@@ -187,13 +201,19 @@ const menu28 = {
     nickname: ["电商底盘 + 云与广告双料杯","The Cloud & Ad Double-Topping"],
     tags: ["云与广告双料杯 · 投入周期长","Heavy CapEx · Cloud & Ad Profit"],
     pitch: ["亚马逊什么都卖，但很大一部分利润来自出租云服务器和卖广告，扩建 AI 机房又得花一大笔钱。","Looks like an everything-store on the outside, while AWS cloud and advertising drive much of the profit—and massive AI/data-center spending is front and center."],
+    // FY2025 product and service sales (USD millions), rounded after grouping: 269287, 172162, 128725, 68635+49619, 22561+5935.
+    // https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm
+    period: "FY2025",
     parts: [
-      {"label":["北美零售","North America Retail"],"short":"N. America retail","percent":"56%","weight":56,"copy":["本土大杯茶底。自营商品按售价入账，第三方卖家则支付佣金、仓储费和配送费。","The home-market base. Amazon records its own sales at retail prices and collects commissions and fulfillment fees from marketplace sellers."]},
-      {"label":["国际零售","International Retail"],"short":"Global retail ex-US","percent":"21%","weight":21,"copy":["因地调味的第二层。海外订单越集中，仓库和配送路线的固定成本越容易摊薄。","A regional blend. Denser orders help spread the fixed cost of overseas warehouses and delivery routes."]},
-      {"label":["AWS 云服务","AWS Cloud"],"short":"AWS","percent":"23%","weight":23,"copy":["浓缩的利润奶盖。企业按需租服务器、数据库和存储，机房利用率直接影响利润。","A concentrated cream cap. Customers rent servers, databases and storage on demand. How busy the data centers stay affects margins."]}
+      {"label":["线上商店","Online stores"],"short":"Online stores","copy":["整杯的茶底。顾客买亚马逊自营的商品，亚马逊把商品售价计入收入。","The tea base. When Amazon sells its own inventory online, it counts the full selling price as revenue."],"weight":38},
+      {"label":["第三方卖家服务","Third-party seller services"],"short":"Seller services","copy":["卖家点的加料。商家在平台开店，按成交付佣金，还可付费让亚马逊仓储、打包和配送。","Toppings for sellers. Merchants pay commissions on sales and can pay Amazon to store, pack and ship orders."],"weight":24},
+      {"label":["AWS 云服务","AWS Cloud"],"short":"AWS","weight":18,"copy":["浓缩的云服务夹层。企业按需租服务器、数据库和存储，机房利用率直接影响利润。","A rich middle layer. Customers rent servers, databases and storage on demand. How busy the data centers stay affects margins."]},
+      {"label":["广告与订阅","Ads & subscriptions"],"short":"Ads & subscriptions","copy":["双拼奶盖。品牌花钱争取商品曝光，会员定期付费享受 Prime 配送和影音服务。","A double topping. Brands pay for visibility, while Prime members pay for delivery and streaming benefits."],"weight":16},
+      {"label":["实体店及其他","Physical stores & other"],"short":"Stores & other","copy":["杯口的一点小料。顾客在 Whole Foods 等门店挑选商品，此外还有授权等收入。","A sprinkle of extras. This includes purchases made in stores such as Whole Foods, along with other revenue such as licensing fees."],"weight":4}
     ],
     risks: [{"red":true,"text":[["现金压力","仓库和机房扩建会占用现金。"],["Massive CapEx & Cash Flow Strain","Huge AI and fulfillment capital spending pressures free cash flow and tests return timelines."]]},{"red":true,"text":[["消费放缓","订单减少时，配送网络仍有固定成本。"],["Consumer & Retail Sensitivity","Shifts in consumer spending and retail competition can swing growth and fulfillment efficiency."]]},{"red":false,"text":[["双线竞争","云服务降价和广告竞争都会影响利润。"],["Cloud & Ad Competition","Rivals push hard in cloud infrastructure and digital ad budgets."]]}],
-    receipt: [51,39,10],
+    receipt: [49.7,39.5,10.8],
+    costLabel: "销售成本|Cost of sales",
     note: ["零售成本高，云服务和广告改善整体利润。","Retail scale keeps overall net margin modest compared with pure software, though AWS and ads lift operating profitability."],
     valuationLabel: ["增长溢价", "Growth premium"],
     view: ["市场给云业务增长一定溢价，也会衡量大笔投入后的现金回报。","Market balances strong operating profit and AWS growth against heavy capital spending relative to market averages and its own history."],
@@ -205,12 +225,14 @@ const menu28 = {
     nickname: ["社交流量 + AI 投放引擎杯","The Social Ad Algorithm Cup"],
     tags: ["社交广告杯 · 效率敏感度高","Ad Powerhouse · Spend-Sensitive"],
     pitch: ["你免费刷脸书和 Instagram，商家付钱请 Meta 把广告送到可能买单的人面前，广告预算一缩，它就少赚了。","Turns daily time spent on Instagram, Facebook, and WhatsApp into targeted ad revenue—high-margin ad cash flow, though sensitive to ad budgets and heavy AI spending."],
+    period: "FY2025",
     parts: [
-      {"label":["应用广告","Family of Apps Ads"],"short":"App ads","percent":"97%","weight":97,"copy":["整杯的浓茶底。商家买 Facebook 和 Instagram 的广告位，展示次数和平均单价决定收入。","The main brew. Ad impressions and average prices on Facebook and Instagram determine how much advertisers spend."]},
-      {"label":["其他应用收入与现实实验室","Family of Apps Other & Reality Labs"],"short":"Other & Reality Labs","percent":"3%","weight":3,"copy":["试验口味的小料。企业为部分 WhatsApp 商业消息付费，Quest 头显和智能眼镜还需要持续研发。","Experimental toppings. Businesses pay for some WhatsApp messages, while Quest headsets and smart glasses require ongoing research."]}
+      {"label":["应用广告","Family of Apps Ads"],"short":"App ads","weight":97.6,"copy":["整杯的浓茶底。商家买 Facebook 和 Instagram 的广告位，展示次数和平均单价决定收入。","The main brew. Ad impressions and average prices on Facebook and Instagram determine how much advertisers spend."]},
+      {"label":["其他应用收入","Other app revenue"],"short":"Other app revenue","copy":["一小勺糖浆。企业会为部分 WhatsApp 商业消息付费，用户也可订阅认证服务。","A dash of syrup. Businesses pay for certain WhatsApp messages and users can subscribe to verification."],"weight":1.3},
+      {"label":["现实实验室","Reality Labs"],"short":"Reality Labs","copy":["试验口味的小料。头显和智能眼镜能带来销售收入，研发这些设备仍要花钱。","An experimental topping. Headsets and smart glasses generate sales while development still costs money."],"weight":1.1}
     ],
     risks: [{"red":true,"text":[["预算周期","经济降温时商家可能先砍广告。"],["Ad Budget Cyclicality","Because revenue is heavily ad-driven, economic slowdowns or tighter ad budgets can hit growth quickly."]]},{"red":false,"text":[["长期投入","AI 设备和虚拟现实研发可能迟迟收不回成本。"],["AI & Reality Labs Spending","Large AI infrastructure and hardware investments require sustained returns to keep investors comfortable."]]},{"red":false,"text":[["隐私监管","数据使用和青少年保护规则影响广告投放。"],["Privacy & Youth/Global Rules","Stricter privacy rules and global regulations can affect ad targeting and product rollouts."]]}],
-    receipt: [19,45,36],
+    receipt: [18,51.9,30.1],
     note: ["广告利润要支撑算法、机房和新设备研发。","High ad margins generate strong net profit even with hefty R&D and AI outlays."],
     valuationLabel: ["关注投入回报", "Return on spending"],
     view: ["广告赚钱能力强，持续增加的资本开支也限制了估值空间。","Reflects strong ad profitability weighed against high AI/CapEx outlays relative to market norms and its own historical swings."],
@@ -259,13 +281,14 @@ const menu28 = {
     nickname: ["高能故事特调杯","The Story & EV Special"],
     tags: ["故事特调杯 · 情绪起伏大","High Volatility · Story & EVs"],
     pitch: ["特斯拉靠卖电动车和储能设备赚钱，股价却常常跟着大家对自动驾驶和机器人的期待一起涨跌。","Sells electric cars and energy storage while carrying big market bets on self-driving and robotics—swings often come more from future expectations than today's car sales."],
+    period: "FY2025",
     parts: [
-      {"label":["汽车","Automotive"],"short":"Automotive","percent":"73%","weight":73,"copy":["主打茶底。每交付一辆车都带来收入，降价能拉动订单，也可能压低单车利润。","The main pour. A price cut may attract orders but reduce profit on each delivery."]},
-      {"label":["发电与储能","Energy Generation & Storage"],"short":"Energy","percent":"13%","weight":13,"copy":["加速起味的第二层。家庭和电网买电池把电存起来，项目交付时间影响季度收入。","A fast-growing layer. Homes and utilities buy batteries to store electricity. Project handovers shape quarterly sales."]},
-      {"label":["服务及其他","Services & Other"],"short":"Services & other","percent":"13%","weight":13,"copy":["用车后的续杯。维修、充电和二手车交易让交车之后仍有生意可做。","A refill after delivery. Repairs, charging and used-car sales bring in money after a new car leaves the lot."]}
+      {"label":["汽车","Automotive"],"short":"Automotive","weight":73.3,"copy":["主打茶底。每交付一辆车都带来收入，降价能拉动订单，也可能压低单车利润。","The main pour. A price cut may attract orders but reduce profit on each delivery."]},
+      {"label":["发电与储能","Energy Generation & Storage"],"short":"Energy","weight":13.5,"copy":["加速起味的第二层。家庭和电网买电池把电存起来，项目交付时间影响季度收入。","A fast-growing layer. Homes and utilities buy batteries to store electricity. Project handovers shape quarterly sales."]},
+      {"label":["服务及其他","Services & Other"],"short":"Services & other","weight":13.2,"copy":["用车后的续杯。维修、充电和二手车交易让交车之后仍有生意可做。","A refill after delivery. Repairs, charging and used-car sales bring in money after a new car leaves the lot."]}
     ],
     risks: [{"red":true,"text":[["价格战","降价换销量可能压低每辆车的利润。"],["EV Price Wars & Margin Pressure","Price competition and incentives directly squeeze automotive gross and net margins."]]},{"red":true,"text":[["自动驾驶预期","量产和商业化推迟会改变市场定价。"],["High Autonomy/AI Expectations","Valuation embeds big hopes for autonomy and robotics, so delays can spark sharp swings."]]},{"red":false,"text":[["全球竞争","更多车型上市会分走订单。"],["Fierce Global EV Rivals","Legacy automakers and low-cost EV makers intensify competition worldwide."]]}],
-    receipt: [82,10,8],
+    receipt: [82,14,4],
     note: ["制造成本高，销量增长未必能抵消降价。","Auto price cuts and manufacturing costs keep net margin thinner than in peak EV margin years."],
     valuationLabel: ["高预期", "High expectations"],
     view: ["估值高于传统车企和大盘，未来业务要兑现更多利润。","Trades at a much higher multiple than traditional automakers or broad market averages, swinging widely across its own history on growth and AI narratives."],
@@ -363,13 +386,15 @@ const menu28 = {
     nickname: ["IP 乐园混合杯","The Theme Park & IP Brew"],
     tags: ["IP 乐园杯 · 乐园顶梁柱","IP & Parks · Mixed Media Shift"],
     pitch: ["迪士尼把同一个故事拍成电影、搬进乐园、放上自家视频平台，游客买门票和周边贡献了不少利润。","Combines iconic characters and theme parks with streaming and TV sports—physical parks and experiences often carry the profit load while media transitions."],
+    period: "FY2026",
     parts: [
-      {"label":["娱乐","Entertainment"],"short":"Entertainment","percent":"45%","weight":45,"copy":["一茶多泡的底味。一部作品可以先卖电影票，再带动流媒体订阅，还能授权电视台播放。","A base steeped several times. A film can sell tickets, attract streaming subscribers and earn TV licensing fees."]},
-      {"label":["乐园与体验","Experiences"],"short":"Experiences","percent":"39%","weight":39,"copy":["厚实的奶盖。游客除了买门票，也会付住宿、餐饮和纪念品的钱，邮轮还带来船票收入。","A thick cream cap. Park guests pay for rooms, food and souvenirs as well as tickets. Cruises add fares."]},
-      {"label":["体育","Sports"],"short":"Sports","percent":"16%","weight":16,"copy":["限时供应的特调。ESPN 靠转播吸引订户和广告主，买下赛事版权也要先花一大笔钱。","A limited-time blend. Live games attract ESPN subscribers and advertisers but require expensive rights deals."]}
+      {"label":["娱乐","Entertainment"],"short":"Entertainment","weight":44.9,"copy":["一茶多泡的底味。一部作品可以先卖电影票，再带动流媒体订阅，还能授权电视台播放。","A base steeped several times. A film can sell tickets, attract streaming subscribers and earn TV licensing fees."]},
+      {"label":["乐园与体验","Experiences"],"short":"Experiences","weight":38.7,"copy":["厚实的奶盖。游客除了买门票，也会付住宿、餐饮和纪念品的钱，邮轮还带来船票收入。","A thick cream cap. Park guests pay for rooms, food and souvenirs as well as tickets. Cruises add fares."]},
+      {"label":["体育","Sports"],"short":"Sports","weight":16.4,"copy":["限时供应的特调。ESPN 靠转播吸引订户和广告主，买下赛事版权也要先花一大笔钱。","A limited-time blend. Live games attract ESPN subscribers and advertisers but require expensive rights deals."]}
     ],
     risks: [{"red":true,"text":[["重投入","拍片和扩建乐园往往要提前多年花钱。"],["Heavy CapEx & Content Costs","Expanding parks/cruises and funding hits requires huge ongoing capital and content cash."]]},{"red":true,"text":[["电视转型","传统电视订户减少，体育版权却越来越贵。"],["Linear TV & Sports Rights Pressure","Traditional TV cord-cutting and rising sports rights costs weigh on legacy media economics."]]},{"red":false,"text":[["出游波动","家庭预算和电影票房都会起伏。"],["Consumer Travel & Box-Office Swings","Discretionary park spending and hit-or-miss releases create periodic swings."]]}],
-    receipt: [64,27,9],
+    receipt: [62,28.3,9.7],
+    costLabel: "服务及产品成本|Services & products",
     note: ["乐园贡献利润，内容制作和版权采购也消耗资金。","Heavy content costs, sports rights, and park operations keep net margin moderate."],
     valuationLabel: ["关注业务转型", "Business transition"],
     view: ["乐园和流媒体盈利改善，与传统电视下滑及投入压力相抵。","Reflects streaming profit progress and strong parks balanced against media headwinds and heavy CapEx relative to its own history."],
@@ -485,13 +510,17 @@ const menu28 = {
     nickname: ["保险浮存金 + 实业压舱杯","The Vault & Anchor Brew"],
     tags: ["稳健压舱杯 · 现金储备极厚","Cash Fortress · Diversified Anchor"],
     pitch: ["伯克希尔把收到后暂时不用赔付的保费拿去投资，还靠铁路运货、卖电和开工厂赚钱，收入来源比较分散。","Combines insurance float, railroads, energy, and manufacturing with a massive cash pile—built for steady resilience and downside protection rather than fast tech hype."],
+    period: "FY2025",
     parts: [
-      {"label":["保险与投资","Insurance & Investments"],"short":"Insurance","percent":"25–30%","weight":27.5,"copy":["慢慢浸出的茶底。保费先收、赔款后付，中间可用于投资的资金叫浮存金，承保亏损会抵消部分收益。","A slow-steeped base. Premiums arrive before claims are paid. That float can earn investment income, though underwriting losses can offset it."]},
-      {"label":["铁路、能源与公用事业","Railroad, Energy & Utilities"],"short":"Rail & utilities","percent":"15–20%","weight":17.5,"copy":["厚实的第二层。BNSF 按货运服务收费，能源公司供电收款，轨道和电网都需要持续维护。","A substantial second layer. BNSF collects freight charges and utilities sell power. Tracks and grids need ongoing investment."]},
-      {"label":["制造、服务与零售","Manufacturing, Service & Retailing"],"short":"Industry & retail","percent":"50%+","weight":50,"copy":["多种原料拼成的大杯。工业零件、消费品和零售门店面向不同客户，需求周期也不完全同步。","A large mixed pour. Industrial parts, consumer products and stores serve different buyers whose spending cycles can diverge."]}
+      {"label":["商品与服务","Goods & services"],"short":"Goods & services","weight":53.7,"copy":["多种原料拼成的大杯。工业零件、消费品和零售门店面向不同客户，需求周期也不完全同步。","A large mixed pour. Industrial parts, consumer products and stores serve different buyers whose spending cycles can diverge."]},
+      {"label":["保险保费","Insurance premiums"],"short":"Insurance premiums","copy":["先泡好的茶底。保险公司先收保费再赔款，赔付成本决定承保业务能否赚钱。","A brew made in advance. Insurers collect premiums before paying claims. Claim costs affect underwriting profit."],"weight":23.9},
+      {"label":["铁路、能源与公用事业","Railroad, Energy & Utilities"],"short":"Rail & utilities","weight":13.4,"copy":["厚实的第二层。BNSF 按货运服务收费，能源公司供电收款，轨道和电网都需要持续维护。","A substantial second layer. BNSF collects freight charges and utilities sell power. Tracks and grids need ongoing investment."]},
+      {"label":["投资收入","Investment income"],"short":"Investment income","copy":["慢慢浸出的茶香。持有债券和股票会收到利息和股息，和市场价格涨跌要分开看。","A slow infusion. Bonds pay interest and shares can pay dividends, separately from changes in market prices."],"weight":6.3},
+      {"label":["租赁","Leasing"],"short":"Leasing","copy":["续杯的小料。客户租用设备，租期和使用率影响租金收入。","A refill. Customers rent equipment, so utilization and contract length affect rental revenue."],"weight":2.7}
     ],
     risks: [{"red":true,"text":[["承保与周期","巨灾赔付和货运需求下降都会影响利润。"],["Insurance & Cyclical Exposure","Catastrophes, softer insurance pricing, or slower rail/industrial activity can dent operating profit."]]},{"red":false,"text":[["资金配置","现金规模大，找到合适项目和顺利交班都很重要。"],["Huge Cash Deployment & Succession","Putting a massive cash reserve to work at attractive returns—and sustaining culture across leadership transitions—are long-term watchpoints."]]},{"red":false,"text":[["账面波动","持股涨跌会让净利润偏离主营表现。"],["Market Mark-to-Market Noise","Accounting swings on stock holdings can make quarterly net income look erratic."]]}],
-    receipt: [75,7,18],
+    receipt: [43.1,38.9,18],
+    costLabel: "商品及服务成本|Goods & services",
     note: ["投资市值变化会影响净利润，判断实业表现还要看经营利润。","Operating profit and cash flow tell the real story better than headline net income, which swings with equity mark-to-market moves."],
     valuationLabel: ["关注经营利润", "Operating earnings"],
     view: ["可结合自身历史市净率和经营利润衡量定价，单季净利润容易失真。","Trades around its historical book/operating-earnings range as a defensive anchor rather than a high-multiple growth stock."],
@@ -511,7 +540,6 @@ const brews = {
     ],
     "period": "FY2025",
     "revenue": 4.585,
-    "net": -915.3,
     "receipt": [
       60.5,
       954.8,
@@ -543,7 +571,6 @@ const brews = {
     ],
     "period": "FY2025",
     "revenue": 18.674,
-    "net": -26.4,
     "receipt": [
       50.6,
       75.8,
@@ -574,7 +601,6 @@ const brews = {
     ],
     "period": "FY2025",
     "revenue": 23.279,
-    "net": 29.8,
     "receipt": [
       24,
       46.2,
@@ -602,7 +628,6 @@ const brews = {
     "shares": [79, 12, 8, 1],
     "period": "FY2025",
     "revenue": 447.567,
-    "net": 2.7,
     "receipt": [
       81.5,
       15.8,
@@ -637,4 +662,33 @@ function brewBands(id){
   const {shares}=brews[id];
   const total=shares.reduce((a,b)=>a+b,0);
   return shares.map(value=>value*100/total);
+}
+
+// The menu, recipe dialog and comparison all use these rows in bottom-to-top order.
+// A range describes the label. Its representative weight is only for drawing.
+function brewFinancials(id,en){
+  const card=brews[id], entry=menu28[id];
+  const lang=Number(en), translate=s=>s.split('|')[lang];
+  const period=entry?.period||card.period;
+  const labels=entry?entry.parts.map(p=>p.label[lang]):translate(card.recipe).split('、');
+  const bands=brewBands(id);
+  const pie=labels.map((label,i)=>{
+    const part=entry?.parts[i];
+    const percent=part?.percent??(card.shares[i]+'%');
+    const display=percent.startsWith('<')&&!en?'低于 '+percent.slice(1):percent;
+    return [label,bands[i],display];
+  });
+  const per100Labels=entry?[translate(entry.costLabel||'营业成本|Cost of sales'),translate('开支与税费等|Other costs & tax')]:card.labels.map(translate);
+  return {
+    pie,period,per100Labels,per100:entry?.receipt??card.receipt,
+    pieTitle:period?period+translate(' · 营收占比（约数）| · Revenue mix (rounded)'):translate('营收占比估算，层厚为示意|Estimated revenue mix. Layer sizes are approximate.'),
+    per100Note:entry?entry.note[lang]:translate(card.note)
+  };
+}
+
+// A loss is a separate result, not a third slice of total spending.
+function receiptCounts([cost,expenses,profit]){
+  const first=Math.round(profit<0?100*cost/(cost+expenses):cost);
+  const second=profit<0?100:Math.round(cost+expenses);
+  return [first,second-first,100-second];
 }

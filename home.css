@@ -121,24 +121,30 @@ body.in-card #cards .drink-sidebar{display:none}
 }
 #cards .drink-rail{
   --visible:4;--gap:3px;flex:1;
-  display:flex;flex-direction:column;gap:var(--gap);position:relative;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;
+  display:flex;flex-direction:column;gap:var(--gap);position:relative;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
   scrollbar-width:none;scroll-snap-type:y mandatory;touch-action:pan-y pinch-zoom
 }
 #cards .drink-rail button{
-  box-sizing:border-box;min-height:0;
+  position:relative;overflow:hidden;width:100%;box-sizing:border-box;min-height:0;
   flex:0 0 calc((100% + var(--gap)) / var(--visible) - var(--gap));scroll-snap-align:start;
   appearance:none;margin:0;padding:0;display:grid;place-items:center;
   font:600 14px/1.15 var(--f-body);letter-spacing:.1em;color:var(--ink);
   border:1px solid #e5e6e5;border-left:0;border-radius:0 12px 12px 0;
   background:white;cursor:pointer;container-type:size
 }
-#cards .drink-rail span{writing-mode:vertical-rl;white-space:nowrap}
+#cards .drink-rail span{
+  writing-mode:vertical-rl;white-space:nowrap;text-align:center;pointer-events:none;
+  justify-self:center;align-self:center
+}
 #cards .drink-rail button[aria-pressed=true]{background:#151515;color:white;border-color:#151515}
 #cards .drink-rail button:focus-visible{outline:2px solid #899888;outline-offset:-4px}
+/* Lay English out vertically inside the button. Avoid rotated, oversized scroll boxes on iOS. */
+html:lang(en) #cards .drink-rail button{
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;padding-right:1px
+}
 html:lang(en) #cards .drink-rail span{
-  writing-mode:horizontal-tb;transform:rotate(90deg);position:absolute;
-  width:calc(100cqh - 24px);text-align:center;white-space:normal;text-wrap:balance;
-  font-size:12px;line-height:1.2;letter-spacing:0
+  text-orientation:sideways;inline-size:calc(100cqh - 20px);block-size:max-content;
+  white-space:normal;text-wrap:balance;font-size:12px;line-height:15px;letter-spacing:0
 }
 #v-learn #cards .list-grid{margin:0;gap:10px;min-width:0}
 #v-learn #cards .lc{min-width:0;--card-side:clamp(8px,2.5vw,12px)}
@@ -180,4 +186,17 @@ html:lang(en) #cards .drink-name{
   #cards .drink-name,html:lang(en) #cards .drink-name{font-size:14px}
   #v-learn #cards .lc .cupsvg{transform:scale(1.32)}
 }
-@media (prefers-reduced-motion:reduce), (hover:hover) and (pointer:fine){.menu-tilt{display:none}}
+#cards .menu-tilt{
+  flex-basis:56px;height:56px;background:#e4f8f0;border-color:#b3dfd0;
+  font:600 11px/1.2 var(--f-body);align-content:center;gap:3px;text-align:center
+}
+#cards .menu-tilt.zh{flex-basis:64px;height:64px;padding-inline:7px;text-wrap:balance}
+
+#motion-intro{box-sizing:border-box;width:min(340px,calc(100% - 40px));margin:auto;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);font-family:var(--f-body);text-align:center}
+#motion-intro::backdrop{background:rgb(20 25 22 / 32%)}
+#motion-intro .motion-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:auto;background:#e4f8f0}
+#motion-intro h2{margin:14px 0 8px;font:650 21px/1.3 var(--f-body)}
+#motion-intro p{margin:0 0 20px;color:var(--ink-2);font-size:15px;line-height:1.55;text-wrap:pretty}
+#motion-intro div:last-child{display:flex;gap:10px}
+#motion-intro button{flex:1;min-height:44px;padding:7px;border:1px solid var(--line);border-radius:24px;background:#fff;color:var(--ink);font:600 14px/1.25 var(--f-body);cursor:pointer}
+#motion-intro .enable{background:#191a19;border-color:#191a19;color:#fff}

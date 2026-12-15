@@ -1,5 +1,5 @@
 /* One recipe per company, shared by the menu SVG and the detail page. */
-:is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin]){
+:is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin],[data-brew=ant],[data-brew=spcx],[data-brew=mo]){
   --paper:#f1ebff;--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--boba:#9477cc
 }
 :is([data-brew=sbux],[data-brew=nvda],[data-brew=byddy],[data-brew=spot],[data-brew=unh]){
@@ -45,3 +45,7 @@ html:lang(en) #v-compare .scale .bar{background:linear-gradient(90deg,#ff92a7,#f
 .coins-row .coins{grid-template-rows:repeat(10,1fr);aspect-ratio:1;max-width:100%}
 .coins-row .coins i{width:75%;height:auto;place-self:center;border-radius:50%}
 .coins-row .ck i{width:8px;height:8px;border-radius:50%;margin-top:7px}
+
+#compareResults .layer-k span{min-width:0;overflow-wrap:anywhere}
+#compareResults .layer-k i{flex:none}
+#compareResults .layer-k em{padding-left:0}
