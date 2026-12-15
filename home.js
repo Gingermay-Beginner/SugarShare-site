@@ -75,7 +75,7 @@ function renderDrinkMenu(container,renderCard){
   menuEvents?.abort();
   menuEvents=new AbortController();
   const {signal}=menuEvents;
-  const bar=document.querySelector('.topbar');
+  const menuTop=()=>sidebar.getBoundingClientRect().top;
   const en=document.documentElement.lang==='en';
   const rail=document.createElement('div');
   rail.className='drink-rail';
@@ -128,13 +128,13 @@ function renderDrinkMenu(container,renderCard){
     try{sessionStorage.setItem('drink-group',String(index))}catch{}
   }
   function jump(index){
-    const y=sections[index].getBoundingClientRect().top-bar.getBoundingClientRect().bottom;
+    const y=sections[index].getBoundingClientRect().top-menuTop();
     window.scrollTo({top:index?window.scrollY+y:0,behavior:'instant'});
     select(index);
   }
   function sync(){
     if(signal.aborted||!grid.getClientRects().length)return;
-    const line=bar.getBoundingClientRect().bottom+Math.min(160,innerHeight*.22);
+    const line=menuTop()+Math.min(160,innerHeight*.22);
     let index=0;
     while(index+1<sections.length&&sections[index+1].getBoundingClientRect().top<=line)index++;
     select(index);

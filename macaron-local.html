@@ -26,7 +26,7 @@ main[data-mode=a] #new,main:is([data-mode=b],[data-mode=c]) #old{display:none}
 </style>
 <main data-mode="pair">
 <header><strong>SugarShare</strong>
-<div class="switch" id="page"><button value="learn">首页</button><button value="compare">地图</button></div>
+<div class="switch" id="page"><button value="learn">首页</button><button value="compare">地图</button><button value="know">小知识</button></div>
 <div class="switch" id="mode"><button value="a">原版</button><button value="pair">并排</button><button value="b">B 马卡龙</button><button value="c">C 轻彩</button></div>
 </header>
 <section id="panes">
@@ -36,6 +36,14 @@ main[data-mode=a] #new,main:is([data-mode=b],[data-mode=c]) #old{display:none}
 </main>
 <script>
 const main=document.querySelector('main'),frames=[...document.querySelectorAll('iframe')];
+const icons=`
+nav.bottom .tabs{--c1:#c4aff7;--c3:#94ddc5;--c2:#f8d675}
+nav.bottom .tabs a[data-v="compare"][aria-current="page"] svg rect:last-child{fill:#f7abbf}
+#v-know .lucide-tag{--topic-color:#c4aff7!important}
+#v-know .lucide-calculator{--topic-color:#ffc28f!important}
+#v-know .lucide-clock{--topic-color:#a4cdf8!important}
+#v-know .lucide-calendar-check{--topic-color:#94ddc5!important}
+`;
 const theme=`
 html:has(:is(#v-compare,#v-learn):not([hidden])){background:#fffcf9}
 body:has(:is(#v-learn,#v-compare):not([hidden])):not(.in-card){
@@ -78,14 +86,33 @@ const tones=[
  ['cost','googl','mcd','tsm','visa']
 ];
 const colors=theme.split('\n').filter(line=>line.startsWith('#v-learn .lc:nth-child'));
-const light=tones.map((ids,i)=>ids.map(id=>'#v-learn .lc[href*="'+(id==='nvda'?'nvda-b.html':'?id='+id+'&')+'"]').join(',')+colors[i].slice(colors[i].indexOf('{'))).join('\n')+
+const light="#v-learn #cards .drink-name{color:#a5aea2}\n"+tones.map((ids,i)=>ids.map(id=>'#v-learn .lc[href*="'+(id==='nvda'?'nvda-b.html':'?id='+id+'&')+'"]').join(',')+colors[i].slice(colors[i].indexOf('{'))).join('\n')+
  '\n'+theme.split('\n').filter(line=>line.startsWith('#v-learn .lc .cupsvg')&&!line.includes('stroke')||line.includes('#v-compare .scale')||line.includes('#v-compare .keys')).join('\n');
 let variant='c';
 function applyVariant(){
  const f=frames[1],label=variant==='c'?'C · 轻彩':'B · 马卡龙';
  document.querySelector('#variant').textContent=f.title=label;
  const style=f.contentDocument?.getElementById('preview-colors');
- if(style)style.textContent=variant==='c'?light:theme;
+ if(style)style.textContent=detailTheme(f.contentDocument)||icons+(variant==='c'?light:theme);
+}
+function detailTheme(doc){
+ const url=new URL(doc.URL);
+ const id=url.pathname.endsWith('/nvda-b.html')?'nvda':url.searchParams.get('id');
+ const index=tones.findIndex(group=>group.includes(id));
+ if(index<0)return '';
+ const vars=colors[index].slice(colors[index].indexOf('{'));
+ const fills=['var(--tea)','var(--foam)','var(--top)','#cbb9ef','#ffadab'];
+ return ':root'+vars+fills.map((fill,i)=>
+   '#layers path:nth-last-child('+(i+1)+'){fill:'+fill+'}'+
+   '#layerNote.recipe-overview>div:nth-of-type('+(i+1)+'){--layer-color:'+fill+'!important}'
+ ).join('')+`
+ #surface{fill:${fills[doc.querySelectorAll('#layers path').length-1]||'var(--top)'}}
+ #boba{fill:var(--boba)}
+ :root{--c5:var(--tea);--c2:var(--foam);--c4:var(--top)}
+ .track[data-years="14"] i,.past .track i{background:var(--boba)}
+ .past .track:after{background:var(--paper)}
+ .own-history .current-ratio{background-image:radial-gradient(circle at center,var(--boba) 5.5px,transparent 6px)}
+ `;
 }
 function tint(doc){
  const style=doc.createElement('style');style.id='preview-colors';doc.head.append(style);applyVariant();
@@ -101,7 +128,8 @@ function tint(doc){
  paint();new MutationObserver(paint).observe(map,{childList:true,subtree:true});
 }
 const palette={learn:[['bdb4d0','dcc59c','b5c0c9','d99aa0'],['c4aff7','94ddc5','ffc28f','a4cdf8','f7abbf','f8d675']],compare:[['7f9c8c','c9d5cd','e9c3be','c97770'],['65d2af','b8efdc','ffd2df','ff92a7']]};
-let page=location.hash==='#compare'?'compare':'learn';
+palette.know=[['bdb4d0','dcc59c','b5c0c9','a7b08c'],['c4aff7','ffc28f','a4cdf8','94ddc5']];
+let page=Object.hasOwn(palette,location.hash.slice(1))?location.hash.slice(1):'learn';
 function size(){
  for(const f of frames){
  const box=f.parentElement,w=box.clientWidth;if(!w)continue;
@@ -124,7 +152,7 @@ function changePage(p){
 frames.forEach((f,i)=>{f.onload=()=>{
  const doc=f.contentDocument;if(!doc)return;
  if(i)tint(doc);
- doc.addEventListener('click',e=>{const a=e.target.closest('nav.bottom a');if(a&&['#learn','#compare'].includes(a.hash)){e.preventDefault();changePage(a.hash.slice(1))}},true);
+ doc.addEventListener('click',e=>{const a=e.target.closest('nav.bottom a');if(a&&['#learn','#compare','#know'].includes(a.hash)){e.preventDefault();changePage(a.hash.slice(1))}},true);
  const win=f.contentWindow;win.addEventListener('scroll',()=>{
  const other=frames[1-i];if(main.dataset.mode==='pair'&&other.offsetWidth&&Math.abs(other.contentWindow.scrollY-win.scrollY)>1)other.contentWindow.scrollTo(0,win.scrollY);
  },{passive:true});
