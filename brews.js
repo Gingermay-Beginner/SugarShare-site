@@ -637,18 +637,3 @@ function brewBands(id){
   const total=shares.reduce((a,b)=>a+b,0);
   return shares.map(value=>value*100/total);
 }
-function brewCup(id, label, pearls=0) {
-  const shares=brewBands(id);
-  let level=163;
-  const stripes=(shares.length?shares:[100]).map((share,i)=>{
-    const height=share*1.05;
-    level-=height;
-    return `<rect x="15" y="${level}" width="90" height="${height+.1}" fill="${brewColors[i]}"/>`;
-  }).join('');
-  const boba=Array.from({length:pearls},(_,i)=>
-    `<circle cx="${60+(i-(pearls-1)/2)*11}" cy="${i%2?151:155}" r="4.5" fill="#A295B9"/>`).join('');
-  return `<svg class="cupsvg" role="img" aria-label="${label}" viewBox="0 0 120 174">
-    <title>${label}</title><defs><clipPath id="glass-${id}"><path d="M18 44H102L92 155Q91 164 83 164H37Q29 164 28 155Z"/></clipPath></defs>
-    <g clip-path="url(#glass-${id})"><rect width="120" height="170" fill="white"/>${stripes}${boba}</g>
-    <path d="M15 44H105 M18 44L28 155Q29 164 37 164H83Q91 164 92 155L102 44" stroke="#262726" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>`;
-}

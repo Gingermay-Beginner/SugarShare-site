@@ -49,7 +49,9 @@ function detailTags(id, className='tag'){
   return companyLabels(id).map(label=>`<span class="${className}">${label}</span>`).join('');
 }
 function homeTags(id){
-  return `<div class="flavor-tags">${detailTags(id,'flavor-tag')}</div>`;
+  const names=menu28[id]?.nickname ?? ['养生草本杯','The Herbal Care Brew'];
+  const name=names[Number(document.documentElement.lang==='en')];
+  return `<span class="drink-name">${name}</span><div class="flavor-tags">${detailTags(id,'flavor-tag')}</div>`;
 }
 
 function brewLink(id,count=0){
@@ -163,13 +165,13 @@ function renderDrinkMenu(container,renderCard){
     window.addEventListener('pageshow',sync,{signal});
   });
 }
-function brewOnlyCard(id){
+function brewOnlyCard(id,cupSVG){
   const en=document.documentElement.lang==='en';
   const card=brews[id];
   const name=card.name.split('|')[Number(en)];
   const label=en?'Revenue growth unavailable':'营收增速数据不足';
   return `<a class="lc" href="${brewLink(id)}"><div class="lc-top"><div><b>${name}</b><br><span class="tag">${en?'US':'美股'} · ${card.ticker}</span></div></div>
-    ${brewCup(id,label)}${homeTags(id)}</a>`;
+    ${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true,recipeOnly:{name,growth:{count:0,label}}})}${homeTags(id)}</a>`;
 }
 
 function addMenuSearch(pool,en){
