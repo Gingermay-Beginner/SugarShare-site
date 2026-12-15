@@ -6,3 +6,10 @@
 .compare-lock .locked-chart{display:flex;gap:12px;height:34px;margin:12px 0 0;mask-image:linear-gradient(#000,transparent)}
 .compare-lock .locked-chart::before,.compare-lock .locked-chart::after{content:"";flex:1;border:1px solid #ddd;border-radius:12px;background:linear-gradient(#e6e8e6 0 0) 12px 13px/54% 10px no-repeat}
 .compare-lock .topping-toggle{color:#505350;cursor:pointer;font-family:inherit}
+
+#topping-required{box-sizing:border-box;width:min(320px,calc(100% - 40px));margin:auto;padding:26px 22px 22px;border:1px solid #e1e5df;border-radius:20px;text-align:center;color:#191a19;background:linear-gradient(#fff 35%,#f0f6e8);font-family:inherit}
+#topping-required::backdrop{background:rgb(20 25 22 / 32%)}
+#topping-required svg{display:block;width:46px;height:46px;margin:0 auto}
+#topping-required h2{font:inherit;font-size:20px;font-weight:650;line-height:1.4;margin:12px 0 5px;color:inherit}
+#topping-required p{font-size:14px;line-height:1.5;margin:0 0 20px;color:#505350}
+#topping-required button{width:100%;min-height:44px;padding:8px;border:0;border-radius:24px;background:#191a19;color:white;font:inherit;font-weight:600;cursor:pointer}
