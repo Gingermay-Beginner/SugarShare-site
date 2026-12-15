@@ -116,13 +116,12 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 </style>
 
 <style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}body,body h1,body h2,body h3,body p,body li,.tbar b,body button,body select,body input{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}body p,body li{line-height:1.75}</style>
-<link rel="stylesheet" href="./basics.css">
+<link rel="stylesheet" href="./basics.css?v=gold41">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>市盈率</b><span></span></div></header>
 
 <section class="band hero"><div class="wrap">
-  <h1>花 $100 万买家店，10 年回本</h1>
-  <p class="lead">街角有家奶茶店要卖，开价 $100 万。它一年净赚（财报里叫净利润）$10 万。买下来以后，光靠它每年赚的钱，10 年能把买价赚回来。这个「几年回本」，就叫<b>市盈率</b>。</p>
-  <p class="lead" style="margin-top:6px">股票也一样：<b>市盈率 = 公司的价钱 ÷ 一年净赚</b>。先按整家店算，下面再换成按一股算。</p>
+  <h1>同一家店，怎么算都是 10 倍？</h1>
+  <p class="lead">奶茶店市值 100 万美元，一年净赚 10 万美元。买下它的全部股份，相当于付了它 10 年的利润，这就是<b>市盈率 10 倍</b>。利润会变，也未必全分给股东，所以不保证 10 年回本。</p>
   <div class="panel" style="margin-top:22px"><div class="eq"><div><span data-cup="0" data-tag="$100 万" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$100 万</b><span>店的价钱</span></div><div class="op">÷</div><div><span data-one="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$10 万</b><span>一年净赚</span></div><div class="op">=</div><div><span data-clock="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">10 年</b><span>几年回本<br>（市盈率）</span></div></div></div>
   <div class="panel" style="margin-top:18px">
     <div class="ctrl"><span class="lab small">这家店一年净赚</span><input type="range" id="earn" min="5" max="25" step="1" value="10" aria-label="这家店一年净赚"><b id="earnV"></b></div>
@@ -131,7 +130,16 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
       <div class="key" style="justify-content:flex-start;margin-top:14px"><span><i style="background:none;border:2px solid var(--ink2)"></i>杯子 = 店的价钱 $100 万</span><span><i style="background:var(--pearl);border-radius:50%"></i>一颗珍珠 = 一年净赚</span></div>
     </div></div>
   </div>
-  <div class="panel" style="margin-top:18px"><h3 style="margin:0">换成股票：分两步算</h3><p class="small" style="margin:6px 0 0">股票没有「店的价钱」，要先查出来。以英伟达为例：</p><p style="margin:16px 0 0"><b>第一步：先查市值，就是整家公司的标价。英伟达约 $3.07 万亿（怎么算见 <a href="./mcap.html">市值：整家公司标价多少</a>）。</b></p><p style="margin:18px 0 0"><b>第二步：市值 ÷ 一年净赚</b></p><div class="eq"><div><span data-cup="0" data-tag="$3.07万亿" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$3.07 万亿</b><span>市值</span></div><div class="op">÷</div><div><span data-one="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$2,263 亿</b><span>一年净赚<br>（近 12 个月）</span></div><div class="op">=</div><div><span data-clock="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">≈ 14 年</b><span>几年回本<br>（市盈率）</span></div></div><p class="small" style="margin:18px 0 0">也可以一步算：股价 ÷ 每股一年净赚（$127.53 ÷ $9.31 ≈ 14 年），炒股软件上的市盈率就是这么算的，结果一样。股价按 2026 年 12 月 11 日收盘。<a href="./nvda-payback.html">英伟达的算法</a></p></div>
+  <div class="panel math-pair">
+    <h3>整家店和一股，算出来一样吗？</h3>
+    <p>假设股数一直是 100 万股，每股 1 美元。拖动上面的滑杆，看看两种算法怎么一起变。</p>
+    <p>① 整家店 · 市值 ÷ 一年净赚</p>
+    <strong id="wholePE"></strong>
+    <p>② 一股 · 股价 ÷ 每股收益</p>
+    <strong id="sharePE"></strong>
+    <p class="small muted">把整家店的标价和利润都除以 100 万股，两者的比例不会变。</p>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3 style="margin:0">换成股票：分两步算</h3><p class="small" style="margin:6px 0 0">股票没有「店的价钱」，要先查出来。以英伟达为例：</p><p style="margin:16px 0 0"><b>第一步：先查市值，就是整家公司的标价。英伟达约 $3.07 万亿（怎么算见 <a href="./mcap.html">市值：整家公司标价多少</a>）。</b></p><p style="margin:18px 0 0"><b>第二步：市值 ÷ 一年净赚</b></p><div class="eq"><div><span data-cup="0" data-tag="$3.07万亿" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$3.07 万亿</b><span>市值</span></div><div class="op">÷</div><div><span data-one="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$2,263 亿</b><span>一年净赚<br>（近 12 个月）</span></div><div class="op">=</div><div><span data-clock="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">≈ 14 年</b><span>几年回本<br>（市盈率）</span></div></div><p class="small" style="margin:18px 0 0">也可以一步算：股价 ÷ 每股一年净赚（$127.53 ÷ $9.31 ≈ 14 年），炒股软件上的市盈率就是这么算的，两种算法取整后都约为 14 倍。股价按 2026 年 12 月 11 日收盘。<a href="./nvda-payback.html">英伟达的算法</a></p></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -207,7 +215,10 @@ document.querySelectorAll('[data-clock]').forEach(el=>{el.innerHTML=ICON.clock()
 /*end icons*/
 
 const drawCup=e=>{const n=100/e;$('cup').innerHTML=cupSvg(n,11,L.zh?'杯子是店的价钱，每颗珍珠是一年净赚，要 '+yr(n)+' 颗':'The cup is the shop’s price; each pearl is a year of earnings; it takes '+yr(n)+' pearls','','pc')};
-const upd=()=>{const e=+E.value;$('earnV').textContent=money(e);$('yrsV').textContent=(100/e%1?'≈ ':'')+yr(100/e)+' '+L.yrs;$('yrsF').textContent=money(100)+' ÷ '+money(e)+(100/e%1?' ≈ ':' = ')+yr(100/e);drawCup(e)};
+const upd=()=>{const e=+E.value;$('earnV').textContent=money(e);$('yrsV').textContent=(100/e%1?'≈ ':'')+yr(100/e)+' '+L.yrs;$('yrsF').textContent=money(100)+' ÷ '+money(e)+(100/e%1?' ≈ ':' = ')+yr(100/e);const result=(100%e?' ≈ ':' = ')+yr(100/e)+(L.zh?' 倍':'×');
+  $('wholePE').textContent=money(100)+' ÷ '+money(e)+result;
+  $('sharePE').textContent='$1 ÷ $'+(e/100).toFixed(2)+result;
+  drawCup(e)};
 E.addEventListener('input',upd);upd();
 const HB=$('hb');
 const drawHb=()=>{

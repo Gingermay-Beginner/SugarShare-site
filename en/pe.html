@@ -117,13 +117,12 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 
 <style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-.005em}
 </style>
-<link rel="stylesheet" href="../basics.css">
+<link rel="stylesheet" href="../basics.css?v=gold41">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>P/E</b><span></span></div></header>
 
 <section class="band hero"><div class="wrap">
-  <h1>Buy a shop for $1M, earn it back in 10 years</h1>
-  <p class="lead">A boba shop on the corner is for sale at $1M. It earns $100K a year (net income in its accounts). If you bought it, its yearly earnings alone would pay the price back in 10 years. That “years to earn it back” is the <b>P/E ratio</b>.</p>
-  <p class="lead" style="margin-top:6px">Stocks work the same way: <b>P/E = the company’s price ÷ a year of earnings</b>. First the whole shop, then per share below.</p>
+  <h1>Why do both methods give 10×?</h1>
+  <p class="lead">The shop has a market cap of $1 million and earns $100,000 a year. Its shares cost 10 times its annual earnings. That’s a <b>P/E of 10</b>. Profits can change and may stay in the business, so a ten-year payback is not guaranteed.</p>
   <div class="panel" style="margin-top:22px"><div class="eq"><div><span data-cup="0" data-tag="$1M" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$1M</b><span>Price of the shop</span></div><div class="op">÷</div><div><span data-one="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$100K</b><span>Earnings per year</span></div><div class="op">=</div><div><span data-clock="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">10 years</b><span>Years to earn it back<br>(P/E)</span></div></div></div>
   <div class="panel" style="margin-top:18px">
     <div class="ctrl"><span class="lab small">The shop earns per year</span><input type="range" id="earn" min="5" max="25" step="1" value="10" aria-label="The shop earns per year"><b id="earnV"></b></div>
@@ -132,7 +131,16 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
       <div class="key" style="justify-content:flex-start;margin-top:14px"><span><i style="background:none;border:2px solid var(--ink2)"></i>Cup = price of the shop, $1M</span><span><i style="background:var(--pearl);border-radius:50%"></i>One pearl = a year of earnings</span></div>
     </div></div>
   </div>
-  <div class="panel" style="margin-top:18px"><h3 style="margin:0">For a stock: two steps</h3><p class="small" style="margin:6px 0 0">A stock has no “price of the shop”, so look it up first. NVIDIA as the example:</p><p style="margin:16px 0 0"><b>Step 1: look up the market value, the price tag on the whole company. NVIDIA: about $3.07T (how it’s worked out: <a href="./mcap.html">Market value: the price tag on the whole company</a>).</b></p><p style="margin:18px 0 0"><b>Step 2: market value ÷ a year of earnings</b></p><div class="eq"><div><span data-cup="0" data-tag="$3.07T" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$3.07T</b><span>Market value</span></div><div class="op">÷</div><div><span data-one="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$226.3B</b><span>Earnings per year<br>(last 12 months)</span></div><div class="op">=</div><div><span data-clock="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">≈ 14 years</b><span>Years to earn it back<br>(P/E)</span></div></div><p class="small" style="margin:18px 0 0">Or in one step: share price ÷ earnings per share ($127.53 ÷ $9.31 ≈ 14 years). That’s how stock apps work out P/E, and the answer is the same. Price at the close on Dec 11, 2026. <a href="./nvda-payback.html">How NVIDIA’s is worked out</a></p></div>
+  <div class="panel math-pair">
+    <h3>The whole shop or one share?</h3>
+    <p>Assume one million shares at $1 each throughout. Move the slider above to change annual earnings for both calculations.</p>
+    <p>① Market cap ÷ annual earnings</p>
+    <strong id="wholePE"></strong>
+    <p>② Share price ÷ earnings per share</p>
+    <strong id="sharePE"></strong>
+    <p class="small muted">Dividing both the price and earnings by one million shares leaves their ratio unchanged.</p>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3 style="margin:0">For a stock: two steps</h3><p class="small" style="margin:6px 0 0">A stock has no “price of the shop”, so look it up first. NVIDIA as the example:</p><p style="margin:16px 0 0"><b>Step 1: look up the market value, the price tag on the whole company. NVIDIA: about $3.07T (how it’s worked out: <a href="./mcap.html">Market value: the price tag on the whole company</a>).</b></p><p style="margin:18px 0 0"><b>Step 2: market value ÷ a year of earnings</b></p><div class="eq"><div><span data-cup="0" data-tag="$3.07T" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$3.07T</b><span>Market value</span></div><div class="op">÷</div><div><span data-one="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$226.3B</b><span>Earnings per year<br>(last 12 months)</span></div><div class="op">=</div><div><span data-clock="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">≈ 14 years</b><span>Years to earn it back<br>(P/E)</span></div></div><p class="small" style="margin:18px 0 0">Or in one step: share price ÷ earnings per share ($127.53 ÷ $9.31 ≈ 14 years). That’s how stock apps work out P/E, and both figures round to 14×. Price at the close on Dec 11, 2026. <a href="./nvda-payback.html">How NVIDIA’s is worked out</a></p></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -208,7 +216,10 @@ document.querySelectorAll('[data-clock]').forEach(el=>{el.innerHTML=ICON.clock()
 /*end icons*/
 
 const drawCup=e=>{const n=100/e;$('cup').innerHTML=cupSvg(n,11,L.zh?'杯子是店的价钱，每颗珍珠是一年净赚，要 '+yr(n)+' 颗':'The cup is the shop’s price; each pearl is a year of earnings; it takes '+yr(n)+' pearls','','pc')};
-const upd=()=>{const e=+E.value;$('earnV').textContent=money(e);$('yrsV').textContent=(100/e%1?'≈ ':'')+yr(100/e)+' '+L.yrs;$('yrsF').textContent=money(100)+' ÷ '+money(e)+(100/e%1?' ≈ ':' = ')+yr(100/e);drawCup(e)};
+const upd=()=>{const e=+E.value;$('earnV').textContent=money(e);$('yrsV').textContent=(100/e%1?'≈ ':'')+yr(100/e)+' '+L.yrs;$('yrsF').textContent=money(100)+' ÷ '+money(e)+(100/e%1?' ≈ ':' = ')+yr(100/e);const result=(100%e?' ≈ ':' = ')+yr(100/e)+(L.zh?' 倍':'×');
+  $('wholePE').textContent=money(100)+' ÷ '+money(e)+result;
+  $('sharePE').textContent='$1 ÷ $'+(e/100).toFixed(2)+result;
+  drawCup(e)};
 E.addEventListener('input',upd);upd();
 const HB=$('hb');
 const drawHb=()=>{

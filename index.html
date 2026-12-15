@@ -2,9 +2,9 @@
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .know{display:grid;gap:12px;margin-top:14px}.kc{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.kc b{display:block;font-size:16px;margin-bottom:4px}.kc span{font-size:13.5px;color:var(--ink-2);line-height:1.55}.kc.soon{background:transparent}.kc.soon b{color:var(--ink-2)}.kc em{font-style:normal;font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .seg.mseg{background:none;border-bottom:1px solid var(--line);border-radius:0;padding:0;gap:0;margin-top:4px}.seg.mseg button{border-radius:0;padding:9px 6px}.seg.mseg button[aria-pressed="true"]{background:none;box-shadow:inset 0 -2px 0 var(--accent)}
-.compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::before{content:"";position:absolute;right:min(14px,10%);top:min(14px,10%);width:min(24px,65%);height:auto;aspect-ratio:1;border-radius:50%;background:#000 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%0A%3C%2Fsvg%3E") center/76% no-repeat;z-index:1;pointer-events:none}.tile[aria-pressed=true].has-card::after{display:none}#compareResults:not(:empty){margin-top:24px}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
+.compare-map{margin-top:24px}.compare-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.compare-controls p{margin:0}.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-4px}.tile[aria-pressed=true]::before{content:"";position:absolute;right:min(14px,10%);top:min(14px,10%);width:min(24px,65%);height:auto;aspect-ratio:1;border-radius:50%;background:#000 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%20%3Cpath%20d%3D%22M20%206%209%2017l-5-5%22%2F%3E%0A%3C%2Fsvg%3E") center/76% no-repeat;z-index:1;pointer-events:none}.tile[aria-pressed=true].has-card::after{display:none}#compareTitlebar{border-bottom:0}#compareSearch{padding-inline:16px}#compareJump[hidden],#compareMapJump[hidden]{display:none}
 
-.slot-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot.picked{padding-top:20px}.company-slot small{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--surface2);color:var(--ink-2);font:600 13px/1 sans-serif}.company-slot.picked:hover small,.company-slot.picked:focus-visible small{color:var(--ink);background:var(--line)}.slot-bar #compareJump{margin:0;white-space:nowrap}
+.slot-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot.picked{padding-top:20px}.company-slot small{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#000;color:#fff;font:600 13px/1 sans-serif}.slot-bar #compareJump{margin:0;white-space:nowrap}
 :is(#addCompanyPanel,#companySearch){box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:80dvh;margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}:is(#addCompanyPanel,#companySearch)::backdrop{background:rgba(38,32,29,.42)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick-head h2{margin:0;font-size:19px}.pick-head button{border:0;border-radius:50%;width:32px;height:32px;background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer}#addCompanyPanel .compare-matches{max-height:45dvh}
 .rev-controls{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.rev-controls select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}.rev-original{display:block}.rev-history{background:var(--surface2);border-radius:10px;width:100%;margin-top:auto}.rev-history text{text-anchor:middle;fill:var(--ink-2);font:9px sans-serif}.app:has(#v-compare-results:not([hidden]))>.topbar,body:has(#v-compare-results:not([hidden])) nav.bottom{display:none}body:has(#v-compare-results:not([hidden])) .app{padding-bottom:env(safe-area-inset-bottom,0px)}.rev-controls label{display:inline-flex;gap:8px;align-items:center}.native-select{position:relative;display:inline-flex}.rev-controls .native-select select{appearance:none;-webkit-appearance:none;min-height:36px;padding:5px 38px 5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.native-select svg{pointer-events:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}.native-select select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.market-toolbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}.market-toolbar .mseg{flex:1 1 250px;margin:0}.market-toolbar .chip{white-space:nowrap}.in-card .steps{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:4;background:var(--bg);margin:0;padding:6px 0}.company-reading{display:block;border:0;width:100%;height:calc(100dvh - 150px)}
 .in-card .steps{align-items:stretch}.in-card .steps li{min-height:44px;display:grid;place-items:stretch;padding:0}.in-card .steps li>a,.in-card .steps li>b{display:grid;place-items:center;padding:6px 4px;text-align:center;line-height:1.2;overflow-wrap:anywhere}.in-card .steps li b{font-size:clamp(12px,3vw,14px);text-wrap:balance}.map-quote-date{margin-top:12px;text-align:center}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap&amp;text=%E5%85%AC%E5%8F%B8%E5%AF%B9%E6%AF%94%E5%B0%8F%E7%9F%A5%E8%AF%86%E5%83%8F%E9%80%89%E5%A5%B6%E8%8C%B6%E4%B8%80%E6%A0%B7%E7%9C%8B%E5%85%AC%E5%8F%B8%20%E5%B8%82%E5%80%BC%20%E5%B8%82%E7%9B%88%E7%8E%87%20%E6%8A%98%E7%8E%B0%20%E8%B7%9F%E8%B8%AA%E4%B8%80%E5%AE%B6%E5%85%AC%E5%8F%B8">
@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc,#v-know .kc .topic-description,#v-know .kc p,#v-know .kc span{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=names10"><script src="./brews.js?v=valuation29"></script><script src="./home.js?v=cups2"></script></head><body>
+<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=pills38"><script src="./brews.js?v=valuation29"></script><script src="./home.js?v=cups2"></script><link rel="stylesheet" href="./toppings.css?v=1"><script src="./toppings.js?v=1"></script></head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -420,7 +420,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 
   <section id="v-compare" class="wrap" hidden>
     <h1>公司对比</h1>
-    <div class="slot-bar"><div id="compareOptions" class="company-slots" role="group" aria-label="最多选择三家公司"></div><button class="btn" id="compareJump" type="button" hidden>对比</button></div>
+    <div class="slot-bar"><div id="compareOptions" class="company-slots" role="group" aria-label="选择两家公司对比"></div><button class="btn" id="compareJump" type="button" hidden>对比</button></div>
     <dialog id="addCompanyPanel" aria-labelledby="addCompanyTitle"><header class="pick-head"><h2 id="addCompanyTitle">添加公司</h2><button type="button" id="dismissPicker" aria-label="关闭"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></header><div class="search"><svg aria-hidden="true" class="s-ic" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><input id="compareSearch" type="search" placeholder="搜索公司名称、拼音或股票代码" aria-label="搜索公司名称、拼音或股票代码" aria-controls="compareMatches" autocomplete="off" spellcheck="false"></div>
       <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div></dialog>
     <section class="compare-map" aria-label="公司选择地图">
@@ -1747,9 +1747,9 @@ function miniBars(vals,years,color,title,range=[Math.min(...vals,0),Math.max(...
   let s="";vals.forEach((v,i)=>{const x=4+i*step+(step-bw)/2;const h=Math.abs(v)/sp*ch;const y=v>=0?y0-h:y0;
     const op=i===n-1?1:.55;
     if(v<0){s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,1.5).toFixed(1)}" rx="4" fill="var(--down)" opacity="${op}"/>`}
-    else{ // 每根柱子画成一杯奶茶：直筒杯身 + 杯盖，最后一杯插吸管
+    else{ // 每根柱子画成一杯奶茶：直筒杯身 + 杯盖
       const hh=exactHeight?h:Math.max(h,3),ins=0,r=Math.min(3,hh/2),f=n=>n.toFixed(exactHeight?3:1);
-      s+=`<g opacity="${op}"><path d="M${f(x)} ${f(y)} L${f(x+bw)} ${f(y)} L${f(x+bw-ins)} ${f(y+hh-r)} Q${f(x+bw-ins)} ${f(y+hh)} ${f(x+bw-ins-r)} ${f(y+hh)} L${f(x+ins+r)} ${f(y+hh)} Q${f(x+ins)} ${f(y+hh)} ${f(x+ins)} ${f(y+hh-r)} Z" fill="${color}"/><rect x="${f(x-2.5)}" y="${f(y-2.2)}" width="${f(bw+5)}" height="2.2" rx="1.1" fill="${color}"/>${i===n-1?`<line x1="${f(x+bw*0.58)}" y1="${f(y-2)}" x2="${f(x+bw*0.78)}" y2="${f(y-15)}" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>`:""}</g>`}
+      s+=`<g opacity="${op}"><path d="M${f(x)} ${f(y)} L${f(x+bw)} ${f(y)} L${f(x+bw-ins)} ${f(y+hh-r)} Q${f(x+bw-ins)} ${f(y+hh)} ${f(x+bw-ins-r)} ${f(y+hh)} L${f(x+ins+r)} ${f(y+hh)} Q${f(x+ins)} ${f(y+hh)} ${f(x+ins)} ${f(y+hh-r)} Z" fill="${color}"/><rect x="${f(x-2.5)}" y="${f(y-2.2)}" width="${f(bw+5)}" height="2.2" rx="1.1" fill="${color}"/></g>`}
     if(years[i])s+=`<text x="${(x+bw/2).toFixed(1)}" y="${H-5}" text-anchor="middle" font-size="10" fill="var(--ink-2)" font-family="var(--f-num)">${"'"+years[i].slice(2)}</text>`});
   const up=vals[n-1]>vals[0];
   const cropTop=exactHeight?Math.max(0,y0-Math.max(...vals,0)/sp*ch-top):0;
@@ -2089,6 +2089,7 @@ function profitGrid(k,unit=k.currency||"块"){
         <div class="coin-k"><div class="ck ${loss?"":"pr"}"><i></i><div><b>${Math.abs(prof)}</b> ${unit}<span>${loss?"每 100 收入对应的净亏损":"留下来，变成利润"}</span></div></div><div class="ck co"><i></i><div><b>${cost}</b> ${unit}<span>${esc(k.per100Labels?.[0] ?? "做东西的成本")}</span></div></div><div class="ck ex"><i></i><div><b>${exp}</b> ${unit}<span>${esc(k.per100Labels?.[1] ?? "开店、营销、员工和交税")}</span></div></div></div></div>`;
 }
 
+const COMPARE_LIMIT=2;
 const compareSelection=new Set();
 function updateCompareOffset(){
   $("#compareResults").style.setProperty("--compare-topbar",$("#compareTitlebar").getBoundingClientRect().height+"px");
@@ -2140,26 +2141,14 @@ $("#compareResults").addEventListener('change',e=>{
 function renderCompareResults(){
   const selected=[...compareSelection];
   const cards=selected.map(id=>CARDS[id]);
-  const available=cards.filter(Boolean);
-  $("#compareJump").hidden=selected.length<2;
+  $("#compareJump").hidden=selected.length<COMPARE_LIMIT;
   const results=$("#compareResults");
-  if(cards.length<2){results.innerHTML="";return;}
+  if(cards.length<COMPARE_LIMIT){results.innerHTML="";return;}
   const cell=(content,extra="")=>'<div class="compare-cell'+extra+'">'+content+'</div>';
-  const revenueRange=[0,Math.max(0,...available.flatMap(revenueInCNY))];
   const caps=[...compareSelection].map(id=>ALL[id]);
   const capValue=company=>compareInCNY(company.cap,company.region==="cn"?"元":"美元");
   const capRange=[0,Math.max(...caps.map(capValue))];
-  const mixedCurrencies=new Set(caps.map(company=>company.region)).size>1 || new Set(available.map(compareCurrency)).size>1;
   const financialRow=render=>cards.map(card=>card?render(card):cell('<p class="sub">暂无财务数据</p>')).join('');
-  const chartCell=(card,key,color,title)=>{
-    const currency=compareCurrency(card);
-    const peers=available.filter(other=>compareCurrency(other)===currency);
-    const last=card.years.length-1;
-    const revenue=key==="rev";
-    const values=revenue?revenueInCNY(card):card[key];
-    const scale=revenue?revenueRange:compareRange(peers,key);
-    return cell('<p class="sub">'+esc(card.years[last])+' 年 · 亿'+currency+'</p><strong class="compare-value">'+compareAmount(card[key][last])+'</strong>'+miniBars(values,card.years,color,title,scale,revenue),revenue?" compare-revenue":"");
-  };
   results.style.setProperty("--companies",cards.length);
   results.innerHTML='<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
     selected.map(id=>'<div class="compare-company">'+(CARDS[id]?'<a href="#c-'+id+'">'+esc(CARDS[id].name)+'</a><div class="sub">'+esc(CARDS[id].mkt)+'</div>':esc(ALL[id].name))+'</div>').join('')+
@@ -2168,9 +2157,9 @@ function renderCompareResults(){
     '<h2>市值</h2>'+caps.map(company=>cell('<p class="sub">地图市值 · 示例约数</p><strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+miniBars([capValue(company)],[""],"var(--c2)","市值",capRange,true)," compare-revenue")).join('')+
     '<h2>钱从哪来</h2>'+financialRow(card=>cell(incomeLayers(card)+'<p class="src">'+esc(card.pieTitle)+'</p>'))+
     '<h2>利润率</h2>'+financialRow(card=>cell('<strong class="compare-value">'+card.per100[2]+'%</strong>'+profitGrid(card,compareCurrency(card))))+
-    revenueComparison(selected,cards)+
-    '<h2>年收入平均增长率</h2>'+financialRow(card=>cell('<strong class="compare-value compare-growth">'+fmtPct(sizeOf(card).g*100)+'</strong><p class="sub">'+esc(card.years[0])+'–'+esc(card.years[card.years.length-1])+' 年 · 复合年增长率</p>'))+
-    '<h2>利润 <small class="sub">（自然年或财年）</small></h2>'+financialRow(card=>chartCell(card,"prof","var(--grape)","利润"))+'</div></div>';
+    '</div></div>'+
+    '<div class="compare-lock"><h2>营收、增长率与利润</h2><div class="locked-chart" aria-hidden="true"></div></div>';
+  addToppingPrompt(results.querySelector(".compare-lock"));
   const heading=results.querySelector(".compare-heading-scroll");
   const charts=results.querySelector(".compare-scroll");
   charts.addEventListener("scroll",()=>{heading.scrollLeft=charts.scrollLeft;},{passive:true});
@@ -2189,7 +2178,7 @@ const compareMatches=$("#compareMatches");
 const addCompanyPanel=$("#addCompanyPanel");
 function renderCompareMatches(){
   const query=compareSearch.value.trim();
-  if(compareSelection.size>=3){compareMatches.innerHTML="";return;}
+  if(compareSelection.size>=COMPARE_LIMIT){compareMatches.innerHTML="";return;}
   const ids=[...new Set((query?searchCompanies(query).map(company=>company.id):CARD_ORDER))]
     .filter(id=>isGlobalCompany(id)&&!compareSelection.has(id)).slice(0,8);
   compareMatches.innerHTML=ids.map(id=>'<button type="button" class="sr" data-compare-add="'+esc(id)+'"><span class="sr-m"><b>'+esc((CARDS[id]||ALL[id]).name)+'</b> <span class="tag">'+esc(CARDS[id]?.mkt||'')+'</span></span>'+addGlyph+'</button>').join('')
@@ -2206,10 +2195,10 @@ function renderCompare(){
   closeCompanySearch();
   const slots=Array.from(compareSelection,id=>{
     const name=esc((CARDS[id]||ALL[id]).name);
-    return '<button type="button" class="company-slot picked" data-remove="'+esc(id)+'" aria-label="移除 '+name+'"><span>'+name+'</span><small aria-hidden="true">×</small></button>';
+    return '<button type="button" class="company-slot picked" data-remove="'+esc(id)+'" aria-label="移除 '+name+'"><span>'+name+'</span><small aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 5.5l5 5m0-5l-5 5"/></svg></small></button>';
   });
-  if(slots.length<3)slots.push('<button type="button" class="company-slot add" data-pick aria-label="添加公司" title="添加公司">＋</button>');
-  while(slots.length<3)slots.push('<span class="company-slot vacant" aria-hidden="true"></span>');
+  if(slots.length<COMPARE_LIMIT)slots.push('<button type="button" class="company-slot add" data-pick aria-label="添加公司" title="添加公司">＋</button>');
+  while(slots.length<COMPARE_LIMIT)slots.push('<span class="company-slot vacant" aria-hidden="true"></span>');
   $("#compareOptions").innerHTML=slots.join('');
   $("#map").querySelectorAll('.tile').forEach(tile=>tile.setAttribute('aria-pressed',compareSelection.has(tile.dataset.id)));
   renderCompareResults();
@@ -2217,11 +2206,11 @@ function renderCompare(){
 function toggleCompareCompany(id){
   if(!isGlobalCompany(id))return;
   if(compareSelection.has(id))compareSelection.delete(id);
-  else if(compareSelection.size>=3){toast("最多选 3 家，先移除一家。");return;}
+  else if(compareSelection.size>=COMPARE_LIMIT){toast("最多选 2 家，请先移除一家。");return;}
   else compareSelection.add(id);
   renderCompare();
 }
-$("#compareJump").onclick=()=>{if(compareSelection.size>=2)location.hash="compare-results/"+[...compareSelection].join(",");};
+$("#compareJump").onclick=()=>{if(compareSelection.size===COMPARE_LIMIT)location.hash="compare-results/"+[...compareSelection].join(",");};
 $("#compareOptions").onclick=event=>{
   const button=event.target.closest('button');
   if(!button)return;
@@ -2402,12 +2391,12 @@ function show(h){
   if(section && STEP_PAGES[section[1]]?.[section[2]]){companyStep=section[2]==="price"?1:2;h="c-"+section[1]}
   if(h&&h.indexOf("c-")===0&&CARDS[h.slice(2)]){v="learn";learnDetail=h.slice(2)}
   if(h.startsWith("compare-results/")){
-    const ids=[...new Set(h.slice("compare-results/".length).split(","))].filter(isGlobalCompany).slice(0,3);
+    const ids=[...new Set(h.slice("compare-results/".length).split(","))].filter(isGlobalCompany).slice(0,COMPARE_LIMIT);
     compareSelection.clear();
     ids.forEach(id=>compareSelection.add(id));
-    v=ids.length>=2?"compare-results":"compare";
+    v=ids.length===COMPARE_LIMIT?"compare-results":"compare";
   }
-  if(v==="compare-results"&&compareSelection.size<2)v="compare";
+  if(v==="compare-results"&&compareSelection.size<COMPARE_LIMIT)v="compare";
   if(!VIEWS.includes(v))v="learn";
   $(".topbar").hidden=v!=="learn"||!!learnDetail;
   $("nav.bottom").hidden=v==="compare-results";

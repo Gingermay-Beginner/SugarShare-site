@@ -117,14 +117,16 @@ svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
 
 <style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-.005em}
 </style>
-<link rel="stylesheet" href="../basics.css">
+<link rel="stylesheet" href="../basics.css?v=gold41">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>Market value</b><span></span></div></header>
 
 <section class="band hero"><div class="wrap">
-  <h1>Price of one share × number of shares = price of the whole company</h1>
-  <p class="lead">The corner boba shop is priced at $1M. Split it into 1 million pieces at $1 each, and each piece is <b>a share</b>. Buy one share and you own one millionth of the shop.</p>
-  <p class="lead" style="margin-top:6px">Turn it around: the price of one share times the number of shares is what it costs to buy the whole shop. That’s the <b>market value</b>. The price that moves every day is the price of one share; market value multiplies it back up to the whole company.</p>
-  <div class="panel" style="margin-top:22px"><div class="eq"><div><span data-coin="$" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$1</b><span>Share price<br>(one share)</span></div><div class="op">×</div><div><span data-shares="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">1M shares</b><span>Number of shares</span></div><div class="op">=</div><div><span data-cup="0" data-tag="$1M" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$1M</b><span>Market value<br>(the whole shop)</span></div></div></div>
+  <h1>Two ways to value the same boba shop</h1>
+  <p class="lead">Imagine a boba shop with one million shares outstanding. Each trades at $1. The total market price of all those shares is its <b>market cap</b>.</p>
+  <div class="panel cap-math" style="margin-top:22px"><h3>① Start with one share</h3><div class="eq"><div><span data-coin="$" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$1</b><span>Share price<br>(one share)</span></div><div class="op">×</div><div><span data-shares="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">1M shares</b><span>Number of shares</span></div><div class="op">=</div><div><span data-cup="0" data-tag="$1M" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$1M</b><span>Market value<br>(the whole shop)</span></div></div></div>
+  <p>You can also use earnings and the <a href="./pe.html">P/E ratio</a>. Suppose the shop earned $100,000 last year. At a P/E of 10, the market pays $10 for each $1 of annual earnings.</p>
+  <div class="panel cap-math" style="margin-top:22px"><h3>② Work back from earnings</h3><div class="eq"><div><span data-one="$" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$100K</b><span>Annual earnings</span></div><div class="op">×</div><div><span data-cup="10" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">10×</b><span>P/E ratio</span></div><div class="op">=</div><div><span data-cup="0" data-tag="$1M" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$1M</b><span>Market value<br>(the whole shop)</span></div></div></div>
+  <p class="small muted">Both give $1 million. Match the earnings period and basis used in the P/E. If the company is losing money, use share price times shares outstanding.</p>
 </div></section>
 
 <section class="band"><div class="wrap">

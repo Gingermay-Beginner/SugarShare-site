@@ -29,8 +29,19 @@ body #v-compare > h1{font:550 21px/1.3 var(--f-body);letter-spacing:-.5px;margin
 #v-learn .lc-top{position:relative;z-index:1}
 
 #v-compare .slot-bar{margin:6px 0 12px}
-#v-compare .company-slots{gap:9px}
-#v-compare .slot-bar:not(.compact) .company-slot{border-radius:10px}
+#v-compare .company-slots{display:flex;align-items:center;flex:1;min-width:0;gap:8px}
+#v-compare .slot-bar .company-slot,#v-compare .slot-bar #compareJump{box-sizing:border-box;height:42px;aspect-ratio:auto;border-radius:999px}
+#v-compare .slot-bar .company-slot.picked{display:flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:0;padding:0 10px 0 14px;font-size:14px;font-weight:600}
+#v-compare .company-slot.picked span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-compare .company-slot.picked small{position:static;flex:none}
+#v-compare .slot-bar .company-slot:is(.add,.vacant){width:68px;flex:none}
+#v-compare .slot-bar .company-slot.add{font-size:22px}
+#v-compare .slot-bar #compareJump{flex:none;padding-block:0}
+@media(max-width:390px){
+  #v-compare .company-slots{gap:5px}
+  #v-compare .slot-bar .company-slot.picked{font-size:13px;padding:0 7px 0 10px;gap:5px}
+  #v-compare .slot-bar #compareJump{padding-inline:12px}
+}
 #v-compare .company-slot.vacant{background:#fff;border:1px solid var(--line);opacity:1}
 #v-compare .company-slot.add{border-color:var(--ink)}
 #v-compare .company-slot.picked{background:#f8fbf5;border-color:var(--ink)}
