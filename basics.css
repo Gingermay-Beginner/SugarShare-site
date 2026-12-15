@@ -21,3 +21,19 @@ body .math-pair{margin-top:18px}
 body .math-pair p{margin:14px 0 4px}
 body .math-pair strong{font-size:clamp(16px,4.6vw,21px);font-variant-numeric:tabular-nums}
 body .cap-math + p{margin-top:16px}
+
+/* Match lesson illustrations to their menu icons. Keep money gold. */
+:root{
+  --glass:#fff;--sugar:#f8d675;--sugar2:#fff0bd;
+  --rose:var(--sugar);--rose2:var(--sugar2);--roseInk:#785721;
+  --pearl:#ffc28f;--band:#466e9f;--blueLn:#476ca0;
+  --pearlNv:#54af97;--pearlSp:#9477cc;
+}
+[data-shares]{--surface2:#94ddc5;--milk:#e4f8f0}
+[data-cup][data-tag]{--milk:#c4aff7}
+[data-clock]{--rose:#a4cdf8}
+html[data-lesson="pe"] .hb{--sugar:#ffc28f}
+html[data-lesson="discount"]{--rose:#a4cdf8;--rose2:#e6f2ff;--roseInk:#365f8e}
+html[data-lesson="discount"] .eq{--rose:#f8d675;--rose2:#fff0bd}
+html[data-lesson="discount"] .strip{--sugar:#a4cdf8}
+html[data-lesson="track"]{--sugar:#94ddc5;--sugar2:#e4f8f0;--roseInk:#994669}

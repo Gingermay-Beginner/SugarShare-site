@@ -6,6 +6,7 @@ const tr=text=>local(text.split('|'));
 const requestedId=query.get('id');
 const nvdaPage=!!document.querySelector('#nvdaMargins');
 const id=nvdaPage?'nvda':Object.hasOwn(brews,requestedId)?requestedId:'aapl';
+document.documentElement.dataset.brew=id;
 const card=brews[id];
 const entry=menu28[id];
 const name=tr(card.name);
@@ -24,7 +25,7 @@ const ingredients=card.shares.map((share,i)=>{
   const part=entry?.parts[i];
   const label=part?(en?part.short:part.label[0]):tr(card.recipe).split('、')[i];
   const flavor=share===Math.max(...card.shares)?tr('茶底|Base'):share>=15?tr('配料|Blend'):tr('小料|Extras');
-  return [label,share,brewColors[i],flavor];
+  return [label,share,recipeColors[i],flavor];
 });
 const profit=entry?entry.receipt[2]:card.net;
 const loss=profit<0;

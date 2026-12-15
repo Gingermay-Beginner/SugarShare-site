@@ -7,13 +7,14 @@
 .slot-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot.picked{padding-top:20px}.company-slot small{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#000;color:#fff;font:600 13px/1 sans-serif}.slot-bar #compareJump{margin:0;white-space:nowrap}
 :is(#addCompanyPanel,#companySearch){box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:80dvh;margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}:is(#addCompanyPanel,#companySearch)::backdrop{background:rgba(38,32,29,.42)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick-head h2{margin:0;font-size:19px}.pick-head button{border:0;border-radius:50%;width:32px;height:32px;background:var(--surface2);color:var(--ink);font-size:20px;cursor:pointer}#addCompanyPanel .compare-matches{max-height:45dvh}
 .rev-controls{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.rev-controls select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}.rev-original{display:block}.rev-history{background:var(--surface2);border-radius:10px;width:100%;margin-top:auto}.rev-history text{text-anchor:middle;fill:var(--ink-2);font:9px sans-serif}.app:has(#v-compare-results:not([hidden]))>.topbar,body:has(#v-compare-results:not([hidden])) nav.bottom{display:none}body:has(#v-compare-results:not([hidden])) .app{padding-bottom:env(safe-area-inset-bottom,0px)}.rev-controls label{display:inline-flex;gap:8px;align-items:center}.native-select{position:relative;display:inline-flex}.rev-controls .native-select select{appearance:none;-webkit-appearance:none;min-height:36px;padding:5px 38px 5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.native-select svg{pointer-events:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}.native-select select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.market-toolbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}.market-toolbar .mseg{flex:1 1 250px;margin:0}.market-toolbar .chip{white-space:nowrap}.in-card .steps{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:4;background:var(--bg);margin:0;padding:6px 0}.company-reading{display:block;border:0;width:100%;height:calc(100dvh - 150px)}
-.in-card .steps{align-items:stretch}.in-card .steps li{min-height:44px;display:grid;place-items:stretch;padding:0}.in-card .steps li>a,.in-card .steps li>b{display:grid;place-items:center;padding:6px 4px;text-align:center;line-height:1.2;overflow-wrap:anywhere}.in-card .steps li b{font-size:clamp(12px,3vw,14px);text-wrap:balance}.map-quote-date{margin-top:12px;text-align:center}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap&amp;text=%E5%85%AC%E5%8F%B8%E5%AF%B9%E6%AF%94%E5%B0%8F%E7%9F%A5%E8%AF%86%E5%83%8F%E9%80%89%E5%A5%B6%E8%8C%B6%E4%B8%80%E6%A0%B7%E7%9C%8B%E5%85%AC%E5%8F%B8%20%E5%B8%82%E5%80%BC%20%E5%B8%82%E7%9B%88%E7%8E%87%20%E6%8A%98%E7%8E%B0%20%E8%B7%9F%E8%B8%AA%E4%B8%80%E5%AE%B6%E5%85%AC%E5%8F%B8">
+.in-card .steps{align-items:stretch}.in-card .steps li{min-height:44px;display:grid;place-items:stretch;padding:0}.in-card .steps li>a,.in-card .steps li>b{display:grid;place-items:center;padding:6px 4px;text-align:center;line-height:1.2;overflow-wrap:anywhere}.in-card .steps li b{font-size:clamp(12px,3vw,14px);text-wrap:balance}.map-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;color:var(--ink-2);font-size:12px}.map-note #dayChip{white-space:nowrap}body:not(.disc-off):has(#v-compare:not([hidden])) .disc-foot{display:none}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap&amp;text=%E5%85%AC%E5%8F%B8%E5%AF%B9%E6%AF%94%E5%B0%8F%E7%9F%A5%E8%AF%86%E5%83%8F%E9%80%89%E5%A5%B6%E8%8C%B6%E4%B8%80%E6%A0%B7%E7%9C%8B%E5%85%AC%E5%8F%B8%20%E5%B8%82%E5%80%BC%20%E5%B8%82%E7%9B%88%E7%8E%87%20%E6%8A%98%E7%8E%B0%20%E8%B7%9F%E8%B8%AA%E4%B8%80%E5%AE%B6%E5%85%AC%E5%8F%B8">
 <style>#v-compare > h1,#v-know > h1,#learnHead > h1{font-family:"SugarShare HanziPen","HanziPen SC","Ma Shan Zheng","Kaiti SC",KaiTi,cursive;font-weight:700;font-size:1.6rem;line-height:1.15;margin-block:4px 0}#v-know > h1 + .sub,#learnHead > h1 + *{margin-block-start:8px}#v-compare > h1,#v-know > h1{padding-block-start:16px}#v-compare > h1 + .slot-bar{margin-block-start:16px}</style>
 <style>.know .kc .topic-name{display:block;font-family:"SugarShare HanziPen","HanziPen SC","Ma Shan Zheng",cursive;font-size:1.45rem;line-height:1.2;font-weight:700}.know .kc .topic-description{display:block;margin-top:3px;font:inherit;font-weight:600}</style>
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc,#v-know .kc .topic-description,#v-know .kc p,#v-know .kc span{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=compare48"><script src="./brews.js?v=valuation29"></script><script src="./home.js?v=scroll49"></script><link rel="stylesheet" href="./toppings.css?v=1"><script src="./toppings.js?v=1"></script></head><body>
+<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=compare48"><script src="./brews.js?v=light50"></script><script src="./home.js?v=scroll49"></script><link rel="stylesheet" href="./toppings.css?v=1"><script src="./toppings.js?v=1"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=1">
+</head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -378,11 +379,11 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 <div class="app">
   <header class="topbar wrap">
     <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><clipPath id="bslogo"><path d="M30 30H90L84 98Q83 106 75 106H45Q37 106 36 98Z"/></clipPath></defs>
-<g clip-path="url(#bslogo)"><rect x="0" y="30" width="120" height="80" fill="#ABC37A"/><rect x="0" y="30" width="120" height="14" fill="#FFFFFF"/><rect x="0" y="84" width="120" height="30" fill="#D99AA0"/><circle cx="45.5" cy="95" r="4" fill="#7A6A5D"/><circle cx="55" cy="98" r="4" fill="#7A6A5D"/><circle cx="64.5" cy="95" r="4" fill="#7A6A5D"/><circle cx="74" cy="98" r="4" fill="#7A6A5D"/></g>
+<g clip-path="url(#bslogo)"><rect x="0" y="30" width="120" height="80" fill="#94DDC5"/><rect x="0" y="30" width="120" height="14" fill="#FFFFFF"/><rect x="0" y="84" width="120" height="30" fill="#F7ABBF"/><circle cx="45.5" cy="95" r="4" fill="#66577E"/><circle cx="55" cy="98" r="4" fill="#66577E"/><circle cx="64.5" cy="95" r="4" fill="#66577E"/><circle cx="74" cy="98" r="4" fill="#66577E"/></g>
 <path d="M30 30H90L84 98Q83 106 75 106H45Q37 106 36 98Z" fill="none" stroke="#262726" stroke-width="2.6" stroke-linejoin="round"/>
 <line x1="27" y1="30" x2="93" y2="30" stroke="#262726" stroke-width="2.6" stroke-linecap="round"/>
-<g transform="translate(81 71) scale(1.1) translate(-81 -71)"><rect x="64" y="56" width="34" height="30" rx="4" fill="#FFFDF8" stroke="#262726" stroke-width="2"/>
-<rect x="70.5" y="63" width="5" height="17" rx="1" fill="#68956D"/><rect x="78.5" y="66" width="5" height="14" rx="1" fill="#D47978"/><rect x="86.5" y="61" width="5" height="16" rx="1" fill="#68956D"/></g></svg><div><b>奶茶看公司</b><h1 class="brand-caption">像选奶茶一样看公司</h1></div></div>
+<g transform="translate(81 71) scale(1.1) translate(-81 -71)"><rect x="64" y="56" width="34" height="30" rx="4" fill="#FFFFFF" stroke="#262726" stroke-width="2"/>
+<rect x="70.5" y="63" width="5" height="17" rx="1" fill="#39977E"/><rect x="78.5" y="66" width="5" height="14" rx="1" fill="#E57590"/><rect x="86.5" y="61" width="5" height="16" rx="1" fill="#39977E"/></g></svg><div><b>奶茶看公司</b><h1 class="brand-caption">像选奶茶一样看公司</h1></div></div>
     <!-- lang:toggle --><div class="tb-right"><div class="lang" role="group" aria-label="语言"><span aria-current="true" lang="zh-CN">中</span><a href="./en/index.html" data-lang="en" lang="en" aria-label="Switch to English">EN</a></div></div><script>document.querySelectorAll(".lang a[data-lang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("sugarshare-lang",a.dataset.lang)}catch(e){}a.href=a.getAttribute("href").split("#")[0]+location.hash})});</script><!-- lang:toggle-end -->
   </header>
 
@@ -427,14 +428,8 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
     <div class="map" id="map" aria-label="公司地图"></div>
     <div class="legend">
       <div class="scale"><span>跌 5%</span><div class="bar"></div><span>涨 5%</span></div>
-      <div class="keys">
-        <span><i style="background:#C97770"></i>暖色：今天价格上涨</span>
-        <span><i style="background:#7F9C8C"></i>冷色：今天价格下跌</span>
-        <span>方块越大，公司在市场上越"大"</span>
-      </div>
+      <div class="map-note"><span>方块越大，公司市值越高。</span><span id="dayChip"></span></div>
     </div>
-
-    <div class="map-quote-date"><span class="chip" id="dayChip"></span></div>
     </section>
   </section>
   <section id="v-compare-results" class="wrap" hidden>
@@ -1623,12 +1618,13 @@ function index(set,region){Object.entries(set).forEach(([sec,arr])=>arr.forEach(
 index(CN,"cn");index(GL,"gl");
 const BASE_CHG={};Object.values(ALL).forEach(c=>BASE_CHG[c.id]=c.chg);
 
-function mix(a,b,t){const pa=a.match(/\w\w/g).map(h=>parseInt(h,16)),pb=b.match(/\w\w/g).map(h=>parseInt(h,16));return"#"+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,"0")).join("")}
 function tileColor(chg){
-  if(!Number.isFinite(chg))return "#ECE7E2";
-  const t=Math.min(Math.abs(chg)/4.5,1);
-  if(Math.abs(chg)<0.15) return "#ECE7E2";
-  return chg>0 ? mix("#F3E1DD","#C97770",t) : mix("#E4EAE5","#7F9C8C",t);
+  if(!Number.isFinite(chg))return "var(--map-neutral,#ECE7E2)";
+  const t=Math.min(Math.abs(chg)/5,1);
+  if(Math.abs(chg)<0.15) return "var(--map-neutral,#ECE7E2)";
+  return chg>0 ?
+    `color-mix(in srgb,var(--map-pink,#F3E1DD),var(--map-red,#C97770) ${t*100}%)` :
+    `color-mix(in srgb,var(--map-mint,#E4EAE5),var(--map-green,#7F9C8C) ${t*100}%)`;
 }
 const LOGO_COLORS=["#D99AA0","#DCC59C","#BDB4D0","#B5C0C9","#C9B29C","#E3CFC0"];
 function logoColor(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return LOGO_COLORS[h%LOGO_COLORS.length]}
@@ -1707,7 +1703,7 @@ function applyQuotes(data){
     if(row&&/^\d{4}-\d{2}-\d{2}$/.test(row[0])&&Number.isFinite(row[1])){company.chg=row[1];company.quoteDate=row[0];if(row[0]>latest)latest=row[0];}
     else{company.chg=null;company.quoteDate="";}
   }
-  $("#dayChip").textContent="最新行情 · "+latest;
+  $("#dayChip").textContent=latest?"最新报价 · "+latest:"";
   drawMap();
 }
 async function updateQuotes(){
@@ -1798,8 +1794,9 @@ function cupSVG(id,w,opt){
   const body=`M${f1(cx-half(top))} ${f1(top)} L${f1(cx+half(top))} ${f1(top)} L${f1(cx+half(bot-r))} ${f1(bot-r)} Q${f1(cx+bw/2)} ${bot} ${f1(cx+bw/2-r)} ${bot} L${f1(cx-bw/2+r)} ${bot} Q${f1(cx-bw/2)} ${bot} ${f1(cx-half(bot-r))} ${f1(bot-r)} Z`;
   const liqTop=top+H*0.12,cid="cup"+(++cupSeq);let fill="";
   const recipeCup=opt.full&&Object.hasOwn(brews,id);
+  const layerColors=recipeCup?recipeColors:LAYER_C;
   const bands=recipeCup?brewBands(id):k.pie.map(p=>p[1]);
-  if(st.l){let y=bot;bands.forEach((share,i)=>{const h=(bot-liqTop)*share/100;fill+=`<rect x="0" y="${(y-h).toFixed(1)}" width="120" height="${(h+0.6).toFixed(1)}" fill="${LAYER_C[i%5]}"/>`;y-=h})}
+  if(st.l){let y=bot;bands.forEach((share,i)=>{const h=(bot-liqTop)*share/100;fill+=`<rect x="0" y="${(y-h).toFixed(1)}" width="120" height="${(h+0.6).toFixed(1)}" fill="${layerColors[i%5]}"/>`;y-=h})}
   else if(st.b)fill=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(bot-liqTop).toFixed(1)}" fill="${LAYER_C[0]}"/>`;
   // 糖分：杯面上的糖霜，糖越多越厚
   if(!recipeCup&&st.s&&sg.b>0)fill+=`<rect x="0" y="${liqTop.toFixed(1)}" width="120" height="${(sg.b*2.2).toFixed(1)}" fill="#fff" opacity=".85"/>`;
@@ -1818,7 +1815,7 @@ function cupSVG(id,w,opt){
   const lid=`<line x1="${(cx-half(top)-3).toFixed(1)}" x2="${(cx+half(top)+3).toFixed(1)}" y1="${top.toFixed(1)}" y2="${top.toFixed(1)}" stroke="var(--ink-2)" stroke-width="2.5" stroke-linecap="round" ${st.b?"":'stroke-opacity=".4"'}/>`; // 平口，无盖无吸管；没倒茶底时整杯浅色
   const note=st.n&&!opt.hideRiskBadge?`<g transform="translate(${(cx+bw/2-4).toFixed(1)} ${(bot-22).toFixed(1)})"><circle r="9" fill="#DCC59C" stroke="#fff" stroke-width="2"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="700" fill="#4A423B" font-family="var(--f-num)">!</text></g>`:"";
   const q=!st.b?`<text x="${cx}" y="${(bot-H/2+8).toFixed(1)}" text-anchor="middle" font-size="26" fill="var(--ink-2)" font-family="var(--f-num)">?</text>`:"";
-  return `<svg class="cupsvg" width="${w}" height="${(w*1.45).toFixed(0)}" viewBox="0 0 120 174" role="img" aria-label="${esc(k.name)}这杯奶茶 · ${growth.label}"><title>${esc(k.name)} · ${growth.label}</title><defs><clipPath id="${cid}"><path d="${body}"/></clipPath></defs>
+  return `<svg class="cupsvg" data-brew="${esc(id)}" width="${w}" height="${(w*1.45).toFixed(0)}" viewBox="0 0 120 174" role="img" aria-label="${esc(k.name)}这杯奶茶 · ${growth.label}"><title>${esc(k.name)} · ${growth.label}</title><defs><clipPath id="${cid}"><path d="${body}"/></clipPath></defs>
     <path d="${body}" fill="var(--glass)"/><g clip-path="url(#${cid})">${fill}${pearls}</g>
     <path d="${body}" fill="none" stroke="var(--ink-2)" stroke-width="2.2" stroke-linejoin="round" ${st.b?"":'stroke-opacity=".4"'}/>${lid}${note}${q}</svg>`;
 }

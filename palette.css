@@ -1,0 +1,38 @@
+/* One recipe per company, shared by the menu SVG and the detail page. */
+:is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin]){
+  --paper:#f1ebff;--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--boba:#9477cc
+}
+:is([data-brew=sbux],[data-brew=nvda],[data-brew=byddy],[data-brew=spot],[data-brew=unh]){
+  --paper:#e4f8f0;--tea:#94ddc5;--foam:#fff0bd;--top:#ffb9c7;--boba:#54af97
+}
+:is([data-brew=nke],[data-brew=amzn],[data-brew=li],[data-brew=baba],[data-brew=brkb]){
+  --paper:#fff0e2;--tea:#ffc28f;--foam:#fff0b8;--top:#ecabbd;--boba:#d98d65
+}
+:is([data-brew=wmt],[data-brew=msft],[data-brew=nio],[data-brew=pypl]){
+  --paper:#e6f2ff;--tea:#a4cdf8;--foam:#ffe09d;--top:#c9b9f5;--boba:#709bd2
+}
+:is([data-brew=cola],[data-brew=meta],[data-brew=rivn],[data-brew=nflx],[data-brew=pdd]){
+  --paper:#ffe9ef;--tea:#f7abbf;--foam:#ffe0b4;--top:#b1e5d6;--boba:#cd7894
+}
+:is([data-brew=cost],[data-brew=googl],[data-brew=mcd],[data-brew=tsm],[data-brew=visa]){
+  --paper:#fff7d9;--tea:#f8d675;--foam:#ffc3a8;--top:#b6ddec;--boba:#c49a41
+}
+[data-brew]{--extra:#cbb9ef;--finish:#ffadab}
+#v-learn #cards .drink-name{color:#a5aea2}
+#v-learn .lc .cupsvg{--glass:#fff}
+#v-learn .cupsvg g[clip-path] circle,#boba{fill:var(--boba,#a295b9)}
+html[data-brew]{--c5:var(--tea);--c2:var(--foam);--c4:var(--top)}
+.track[data-years="14"] i,.past .track i{background:var(--boba)}
+.past .track:after{background:var(--paper)}
+.own-history .current-ratio{background-image:radial-gradient(circle at center,var(--boba) 5.5px,transparent 6px)}
+
+nav.bottom .tabs{--c1:#c4aff7;--c3:#94ddc5;--c2:#f8d675}
+nav.bottom .tabs a[data-v="compare"][aria-current="page"] svg rect:last-child{fill:#f7abbf}
+#v-know .lucide-tag{--topic-color:#c4aff7!important}
+#v-know .lucide-calculator{--topic-color:#ffc28f!important}
+#v-know .lucide-clock{--topic-color:#a4cdf8!important}
+#v-know .lucide-calendar-check{--topic-color:#94ddc5!important}
+
+#v-compare .scale .bar{background:linear-gradient(90deg,#65d2af,#b8efdc,#f1ecf8,#ffd2df,#ff92a7)}
+html:lang(en) #v-compare .scale .bar{background:linear-gradient(90deg,#ff92a7,#ffd2df,#f1ecf8,#b8efdc,#65d2af)}
+#v-compare{--map-red:#ff92a7;--map-green:#65d2af;--map-neutral:#f1ecf8;--map-pink:#ffe8ed;--map-mint:#e3faf0}

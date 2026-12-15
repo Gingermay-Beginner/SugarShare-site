@@ -632,6 +632,7 @@ for(const [key,entry] of Object.entries(menu28)){
 }
 
 const brewColors=['#BDB4D0','#DCC59C','#B5C0C9','#D99AA0','#B89C84'];
+const recipeColors=['tea','foam','top','extra','finish'].map((key,i)=>`var(--${key},${brewColors[i]})`);
 function brewBands(id){
   const {shares}=brews[id];
   const total=shares.reduce((a,b)=>a+b,0);
