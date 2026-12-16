@@ -216,7 +216,8 @@ function offerMenuMotion(button,signal,en){
   dialog.id='motion-intro';
   dialog.setAttribute('aria-labelledby','motion-title');
   dialog.setAttribute('aria-describedby','motion-copy');
-  dialog.innerHTML=`<div class="motion-mark" aria-hidden="true">${button.querySelector('svg').outerHTML}</div>
+  dialog.innerHTML=`<button type="button" class="dialog-close" aria-label="${en?'Close':'关闭'}"></button>
+    <div class="motion-mark" aria-hidden="true">${button.querySelector('svg').outerHTML}</div>
     <h2 id="motion-title" tabindex="-1" autofocus>${en?'Make your tea move?':'晃一晃，珍珠跳起来！'}</h2>
     <p id="motion-copy">${en?'Allow motion access to see the tea and pearls sway when you tilt your phone.':'允许访问手机的动作与方向。'}</p>
     <div><button type="button">${en?'Not now':'暂不'}</button>
@@ -228,7 +229,7 @@ function offerMenuMotion(button,signal,en){
     dialog.remove();
   };
   dialog.oncancel=event=>{event.preventDefault();dismiss()};
-  dialog.querySelector('button').onclick=dismiss;
+  dialog.querySelectorAll('button:not(.enable)').forEach(item=>item.onclick=dismiss);
   dialog.querySelector('.enable').onclick=()=>{
     dismiss();
     // Keep the native request in this same tap, before any asynchronous work.

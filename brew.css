@@ -65,7 +65,7 @@ aside{background:var(--bg);padding:12px 14px;border-radius:14px;margin-top:12px}
 .risk p{margin-top:5px}
 .timeline{margin:20px 0 16px;font-size:clamp(11px,3.3vw,14px);font-variant-numeric:tabular-nums}
 button.info{background:none;border:none;padding:0;width:36px;height:36px;font:18px sans-serif;color:var(--ink-2);vertical-align:middle}
-#method{width:min(320px,85vw);padding:18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
+#method{width:min(320px,85vw);padding:18px 52px 18px 18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
 #method::backdrop{background:#0002}
 .timeline h3{text-align:left;font-size:15px;margin-bottom:14px}
 .plot{display:grid;gap:16px;margin:0 2px 12px}
@@ -94,7 +94,7 @@ td,th{padding:8px 3px;border-bottom:1px solid var(--line);text-align:left}
 footer{text-align:center}
 @media(max-width:375px){main{padding-inline:10px}article{--card-pad:13px}.key{font-size:13px}}
 html:lang(zh) .tag[lang="en"]{display:none}
-html:lang(en) summary::after{content:"Extras Preview"}
+html:lang(en) summary::after{content:"Topping Preview"}
 html:lang(en) .ingredients small{font-size:12px;line-height:1.25}
 html:lang(en) .ingredients b{font-size:15px;line-height:1.2;margin:2px 0}
 html:lang(en) .ingredients button{padding-block:4px}
@@ -130,7 +130,8 @@ main.nv>header{height:calc(52px + env(safe-area-inset-top,0px));padding:env(safe
 #layerNote header{padding:0 0 10px}
 #layerNote header small{display:flex;align-items:center;gap:8px}
 #layerNote header small:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--layer-color)}
-#layerNote button{flex:none;display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:var(--surface-2);border:0;padding:0}
+#layerNote.recipe-overview .dialog-close{top:0;right:-12px}
+#layerNote #layerName{padding-right:34px;min-height:24px}
 #layerNote h2{font:650 21px/1.35 var(--f-body)}
 #layerNote p{margin:0;line-height:1.65}
 html:has(#layerNote[open]){overflow:hidden}

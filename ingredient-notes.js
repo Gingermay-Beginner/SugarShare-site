@@ -22,7 +22,7 @@ const ingredientNotes={
   dialog.id='layerNote';
   dialog.className='recipe-overview';
   dialog.setAttribute('aria-labelledby','layerName');
-  dialog.innerHTML=`<header><h2 id="layerName">${english?"Revenue mix":"营收占比"} · ${financials.period||(english?"Estimate":"估算")}</h2><button type="button" autofocus aria-label="${english?'Close':'关闭'}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></header>`;
+  dialog.innerHTML=`<header><h2 id="layerName">${english?"Revenue mix":"营收占比"} · ${financials.period||(english?"Estimate":"估算")}</h2><button type="button" autofocus aria-label="${english?'Close':'关闭'}" class="dialog-close"></button></header>`;
   ingredients.forEach(([name,share,color],i)=>{
     const row=document.createElement('div');
     row.style.setProperty('--layer-color',color);

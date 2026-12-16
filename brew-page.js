@@ -82,7 +82,9 @@ document.querySelector('main').innerHTML=`
   ${receiptLines}</div></div>
   <p>${financials.per100Note}</p>
   ${!entry?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
-  ${extra('nvdaMargins')}
+  ${extra('nvdaMargins') || `<details><summary>${tr('小票里的利润怎么变？|What moves profit?')}</summary>
+    <h3>${tr('如果每卖 100 元，成本多 1 元呢？|What if costs rise by $1 per $100 in sales?')}</h3>
+    <p>${en?`Suppose sales, taxes and other expenses stay the same. For ${name}, a $1 increase in costs would bring the result to ${profit<1?'a net loss of':'net earnings of'} ${money(Number((profit-1).toFixed(2)))} per $100 in sales.`:`假设营收、税费和其他开支不变，${name}每卖 100 元，成本多出 1 元，最后就会${profit<1?'净亏':'净赚'} ${money(Number((profit-1).toFixed(2)))}。对照下季小票，看看是哪笔支出变了。`}</p></details>`}
   </article>
   ${nvdaPage?`<article><div class="line"><h2>${tr('这杯贵不贵？|Is It Pricey?')}</h2><span class="tag">${valuationLabel}</span></div>
   ${extra('nvdaTimeline')}${extra('nvdaHistory')}</article>`:historicalValuation(id,card.ticker,tr)}
@@ -91,6 +93,9 @@ document.querySelector('main').innerHTML=`
   </div>
 </section>
 <footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
+
+document.querySelector('#method')?.insertAdjacentHTML('afterbegin',
+  `<button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="method" popovertargetaction="hide"></button>`);
 
 document.querySelectorAll('#check article > details').forEach(preview=>{
   const tail=preview.querySelector(':scope > p:last-of-type');
