@@ -1,6 +1,6 @@
-/* Five distinct hues per recipe, shared by menu, detail and comparison.
+/* Five distinct hues per recipe, shared by menu, following, detail and comparison.
    Use the same defaults for comparison-only companies without a palette. */
-[data-brew]{--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--extra:#99c8f6;--finish:#ffadab}
+[data-brew]{--cup-ink:#262726;--glass:#fff;--boba:#9477cc;--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--extra:#99c8f6;--finish:#ffadab}
 :is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin],[data-brew=ant],[data-brew=spcx],[data-brew=mo]){
   --paper:#f1ebff;--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--extra:#99c8f6;--finish:#ffadab;--boba:#9477cc
 }
@@ -20,8 +20,8 @@
   --paper:#fff7d9;--tea:#f8d675;--foam:#f7abbf;--top:#99c8f6;--extra:#bb9cf1;--finish:#94ddc5;--boba:#c49a41
 }
 #v-learn #cards .drink-name{color:#cbd2c8}
-#v-learn .lc .cupsvg{--glass:#fff}
-#v-learn .cupsvg g[clip-path] circle,#boba{fill:var(--boba,#a295b9)}
+.cupsvg .menu-pearls,#boba{fill:var(--boba)}
+.compare-cell[data-brew] .layers{border-color:var(--cup-ink);background:var(--glass)}
 html[data-brew]{--c5:var(--tea);--c2:var(--foam);--c4:var(--top)}
 .track.current-ratio i,.past .range-tube i{background:var(--boba)}
 .past .range-tube:after{background:var(--paper)}

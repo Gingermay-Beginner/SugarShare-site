@@ -22,18 +22,18 @@ document.querySelector('.mix').innerHTML=`
 </defs>
 <ellipse cx="60" cy="167" rx="32" ry="3" fill="#222" opacity=".07"/>
 <g id="tumbler">
-<use href="#glass" fill="#fff"/>
+<use href="#glass" fill="var(--glass)"/>
 <g clip-path="url(#cup)">
 <g id="layers" stroke="#fff" stroke-width="1"></g>
 <path id="surface" fill="var(--c4)" stroke="#fff" stroke-width=".8"/>
-<g id="boba" fill="#A295B9">${detailPearls()}</g>
+<g id="boba">${detailPearls()}</g>
 
 </g>
-<use href="#glass" stroke="#252525" stroke-width="${glassStroke}" fill="none"/>
+<use href="#glass" stroke="var(--cup-ink)" stroke-width="${glassStroke}" fill="none"/>
 <g fill="#fff" stroke-linecap="round" stroke-linejoin="round">
-<path id="rim" fill="#eef0ec" stroke="#252525" stroke-width="${rimBand+2*glassStroke}"/>
+<path id="rim" fill="#eef0ec" stroke="var(--cup-ink)" stroke-width="${rimBand+2*glassStroke}"/>
 <path id="rim-edge" fill="none" stroke="#fafbf8" stroke-width="${rimBand}"/>
-<ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#eef0ec" stroke="#454845" stroke-width="1"/>
+<ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#eef0ec" stroke="var(--cup-ink)" stroke-width="1"/>
 </g>
 
 </g>
@@ -59,7 +59,9 @@ for(const [index,[name,share,color,description]] of ingredients.entries()){
 document.querySelector('#surface').setAttribute('fill',ingredients.at(-1)[2]);
 document.querySelector('.ingredients').style.gridTemplateRows='repeat('+ingredients.length+',1fr)';
 const home=document.querySelector('#home');
-home.href=english?'./en/index.html#learn':'./index.html#learn';
+const homeView=new URLSearchParams(location.search).get('from')==='following'?'following':'learn';
+home.href=(english?'./en/index.html#':'./index.html#')+homeView;
+if(homeView==='following')home.setAttribute('aria-label',english?'Back to following':'返回我关注的');
 const front=document.querySelector('#taste');
 const back=document.querySelector('#check');
 const price=document.querySelector('#price');
@@ -69,7 +71,7 @@ let originCard;
 try{
   const saved=JSON.parse(sessionStorage.getItem('brew-origin'));
   sessionStorage.removeItem('brew-origin');
-  if(saved && Date.now()-saved.time<15000 && saved.url.split('#')[0]===document.referrer){
+  if(homeView!=='following' && saved && Date.now()-saved.time<15000 && saved.url.split('#')[0]===document.referrer){
     originCard=saved;
     home.href=saved.url;
     home.onclick=event=>{

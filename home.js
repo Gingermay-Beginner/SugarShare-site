@@ -303,6 +303,22 @@ function motionEnabled(){
   const sensor=window.DeviceOrientationEvent;
   return !!sensor && !readMotionFlag(motionOffKey) && (!sensor.requestPermission || hasMotionGrant());
 }
+// Pass the offset only to the language-switch navigation, even if storage is blocked.
+function switchLanguage(link){
+  try{localStorage.setItem('sugarshare-lang',link.dataset.lang)}catch{}
+  const target=new URL(link.href);
+  target.hash='know';
+  target.searchParams.set('langScroll',Math.max(0,window.scrollY));
+  link.href=target.href;
+}
+function takeLanguageScroll(){
+  const url=new URL(location.href);
+  if(!url.searchParams.has('langScroll'))return 0;
+  const y=Number(url.searchParams.get('langScroll'));
+  url.searchParams.delete('langScroll');
+  history.replaceState(history.state,'',url.href);
+  return url.hash==='#know' && Number.isFinite(y) && y>0 ? y : 0;
+}
 function setupPreferences(){
   const toggle=document.getElementById('tilt-setting');
   const hint=document.getElementById('tilt-hint');
