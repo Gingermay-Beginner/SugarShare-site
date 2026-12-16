@@ -260,7 +260,22 @@ function pearlRoller(group,detail=false){
 }
 
 // One sensor and one settling animation for the visible menu cups.
-let menuTiltGranted=false;
+// A saved grant only lets us try listening. The OS still controls sensor access.
+const motionKey='sugarshare-motion-granted';
+let motionMemory=false;
+function hasMotionGrant(){
+  try{return sessionStorage.getItem(motionKey)==='1'}catch{return motionMemory}
+}
+async function requestCupMotion(){
+  let granted=false;
+  try{granted=await window.DeviceOrientationEvent.requestPermission()==='granted'}catch{}
+  motionMemory=granted;
+  try{
+    if(granted)sessionStorage.setItem(motionKey,'1');
+    else sessionStorage.removeItem(motionKey);
+  }catch{}
+  return granted;
+}
 function enableMenuTilt(grid,sidebar,signal,en){
   const sensor=window.DeviceOrientationEvent;
   const available=!!(window.isSecureContext && sensor && window.IntersectionObserver);
@@ -268,9 +283,11 @@ function enableMenuTilt(grid,sidebar,signal,en){
   if(!available&&!touch)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const visible=new Set();
-  let allowed=available&&(menuTiltGranted || !sensor.requestPermission),neutral=null,frame=0,x=0,z=0,liquid=0,velocity=0,lastTick=0,rollOffset=0,goalX=0,goalZ=0;
-  if(!allowed){
+  let allowed=available&&(hasMotionGrant() || !sensor.requestPermission),neutral=null,frame=0,x=0,z=0,liquid=0,velocity=0,lastTick=0,rollOffset=0,goalX=0,goalZ=0;
+  let retry,received=false,probeTimer;
+  if(!allowed || sensor?.requestPermission){
     const btn=document.createElement('button');
+    retry=btn;
     btn.type='button';
     btn.className='menu-tilt';
     btn.title=en?'Enable motion for tea and pearls':'开启动效，倾斜手机让茶液与珍珠晃动';
@@ -283,17 +300,19 @@ function enableMenuTilt(grid,sidebar,signal,en){
       if(!available)return toast(en?'Motion is unavailable in this browser.':'当前浏览器不支持动作感应。');
       if(reduced.matches)return toast(en?'Reduce Motion is on.':'系统已开启减少动态效果。');
       btn.disabled=true;
-      try{allowed=await sensor.requestPermission()==='granted'}catch{allowed=false}
+      allowed=await requestCupMotion();
       btn.disabled=false;
-      menuTiltGranted=allowed;
       if(signal.aborted)return;
       if(!allowed)return toast(en?'Allow motion access in browser settings, then retry.':'请在浏览器设置中允许动作感应，再重试。');
       btn.remove();
+      received=false;
       sync();
       toast(en?'Motion enabled. Tilt your phone.':'动效已开启，试试倾斜手机。');
     };
-    sidebar.prepend(btn);
-    if(available&&!reduced.matches)offerMenuMotion(btn,signal,en);
+    if(!allowed){
+      sidebar.prepend(btn);
+      if(available&&!reduced.matches)offerMenuMotion(btn,signal,en);
+    }
   }
   if(!available)return;
   const logoCup=document.querySelector('.topbar .brand-cup');
@@ -332,6 +351,11 @@ function enableMenuTilt(grid,sidebar,signal,en){
   const limit=n=>Math.max(-1,Math.min(1,n));
   function orient(e){
     if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
+    if(!received){
+      received=true;
+      clearTimeout(probeTimer);
+      retry?.remove();
+    }
     const rotation=screen.orientation?.angle??window.orientation??0;
     const a=rotation*Math.PI/180;
     const roll=e.gamma*Math.cos(a)+e.beta*Math.sin(a);
@@ -343,9 +367,17 @@ function enableMenuTilt(grid,sidebar,signal,en){
     if(!frame)frame=requestAnimationFrame(tick);
   }
   function sync(){
+    clearTimeout(probeTimer);
     window.removeEventListener('deviceorientation',orient);
+    if(available && sensor.requestPermission && hasMotionGrant()){
+      allowed=true;
+      if(!received)retry?.remove();
+    }
     if(!signal.aborted && allowed && !document.hidden && !reduced.matches && visible.size){
       window.addEventListener('deviceorientation',orient);
+      if(retry&&!received)probeTimer=setTimeout(()=>{
+        if(!received&&!signal.aborted)sidebar.prepend(retry);
+      },1800);
     }else{
       cancelAnimationFrame(frame);
       frame=x=z=liquid=velocity=lastTick=rollOffset=goalX=goalZ=0;
@@ -365,6 +397,7 @@ function enableMenuTilt(grid,sidebar,signal,en){
     sync();
   });
   items.forEach((_,svg)=>observer.observe(svg));
+  window.addEventListener('pageshow',()=>{received=false;sync()},{signal});
   document.addEventListener('visibilitychange',sync,{signal});
   reduced.addEventListener('change',sync,{signal});
   signal.addEventListener('abort',()=>{observer.disconnect();sync()},{once:true});

@@ -108,7 +108,14 @@
     });
   }
   let entranceStart=null, tapping=false;
+  // Card geometry is optional. Start the cup clock on its first visible frame.
+  let entrancePending=!front.hidden && !reduced.matches;
   function animate(now){
+    if(entrancePending){
+      if(document.hidden || front.hidden || reduced.matches){frame=0;return}
+      entrancePending=false;
+      entranceStart=last=now;
+    }
     const dt=Math.min(2, (now-last)/16.67 || 1);
     last=now;
     if(rippleStart!==null){
@@ -156,6 +163,7 @@
   svg.onpointerdown=event=>{
     if(!event.isPrimary || event.button!==0 || reduced.matches)return;
     pauseRipple();
+    entrancePending=false;
     dragged=false;
     entranceStart=null;
     startY=event.clientY;
@@ -173,8 +181,9 @@
     move(0);
   };
   function orient(event){
-    if(entranceStart!==null) return;
-    if(event.gamma===null || event.beta===null) return;
+    if(!Number.isFinite(event.gamma)||!Number.isFinite(event.beta))return;
+    receiving=true;
+    if(entrancePending || entranceStart!==null)return;
 
     const rotation=screen.orientation?.angle ?? window.orientation ?? 0;
     const angle=rotation*Math.PI/180;
@@ -189,6 +198,7 @@
     pauseRipple();
     window.removeEventListener('deviceorientation',orient);
     if(front.hidden || document.hidden || reduced.matches){
+      if(front.hidden || reduced.matches) entrancePending=false;
       cancelAnimationFrame(frame);
       entranceStart=null;
       startX=null;
@@ -196,12 +206,13 @@
       draw();
       return;
     }
+    if(entrancePending && !frame) frame=requestAnimationFrame(animate);
     scheduleRipple();
     if(!front.hidden && !reduced.matches && window.isSecureContext && window.DeviceOrientationEvent){
-      if(!DeviceOrientationEvent.requestPermission || granted) window.addEventListener('deviceorientation',orient);
+      if(!DeviceOrientationEvent.requestPermission || hasMotionGrant()) window.addEventListener('deviceorientation',orient);
     }
   }
-  let granted=false;
+  let receiving=false;
   svg.addEventListener('pointerup',async event=>{
     if(!event.isPrimary || startX===null || reduced.matches)return;
     if(!dragged && Math.hypot(event.clientX-startX,event.clientY-startY)<=6){
@@ -211,12 +222,12 @@
       move(0);
       return;
     }
-    if(requested || reduced.matches || event.pointerType!=='touch' || startX===null ||
+    if(receiving || requested || reduced.matches || event.pointerType!=='touch' || startX===null ||
        Math.hypot(event.clientX-startX,event.clientY-startY)<8 ||
        !window.isSecureContext || !window.DeviceOrientationEvent?.requestPermission) return;
     requested=true;
     try{
-      granted=await DeviceOrientationEvent.requestPermission()==='granted';
+      await requestCupMotion();
       syncMotion();
     }catch{ /* Dragging remains available without sensor access. */ }
   });
@@ -225,8 +236,6 @@
   reduced.addEventListener('change',syncMotion);
   window.addEventListener('pageshow',syncMotion);
   window.addEventListener('pagehide',()=>window.removeEventListener('deviceorientation',orient));
-  if(originCard && !front.hidden && !reduced.matches){
-    entranceStart=performance.now();
-    animate(entranceStart);
-  }else draw();
+  draw();
+  syncMotion();
 })();
