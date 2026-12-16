@@ -66,8 +66,7 @@ function showToppingRequired(){
       <output aria-live="polite"></output>
     </fieldset>
     <small>${t('方案预览，暂未开放订阅，不会扣费。','Preview only. Subscriptions are not open. No charge.')}</small>
-    <button class="pass-free" type="button">${t('继续免费试喝','Continue with Free Sip')}</button>
-    <p class="pass-included">${t('免费保留所有公司基础内容、前三项对比和小知识','Free Sip includes all company basics, the first three comparisons and all lessons.')}</p>`;
+    <button class="pass-free" type="button">${t('继续免费试喝','Continue with Free Sip')}</button>`;
   function updatePeriod(){
     const yearly=dialog.querySelector('input:checked').value==='year';
     dialog.querySelector('output').textContent=yearly
