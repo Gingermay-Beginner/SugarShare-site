@@ -107,6 +107,7 @@
       lines[index].setAttribute('d','M'+left+' '+top+' H109 L133 '+end+' H147');
     });
   }
+  let sway=0, bob=0;
   let entranceStart=null, tapping=false;
   // Card geometry is optional. Start the cup clock on its first visible frame.
   let entrancePending=!front.hidden && !reduced.matches;
@@ -123,6 +124,9 @@
       wave=4*Math.sin(Math.PI*t)**2*Math.sin(2*Math.PI*t);
       if(t===1) pauseRipple();
     }
+    const aim=clamp(target+sway), depthAim=clamp(targetZ+bob);
+    sway*=Math.pow(.87,dt);
+    bob*=Math.pow(.87,dt);
     if(entranceStart!==null){
       const elapsed=Math.max(0,now-entranceStart);
       const attack=tapping?115:210, settle=tapping?540:820;
@@ -137,19 +141,22 @@
         const phase=t*2*Math.PI;
         tilt=peakTilt*Math.cos(phase)*envelope;
         z=peakDepth*(.55+.45*Math.cos(phase))*envelope;
+        // Gradually hand off to the phone position sampled during the entrance.
+        tilt+=aim*(1-envelope);
+        z+=depthAim*(1-envelope);
         if(t===1) entranceStart=null;
       }
     }else{
-      z+=(targetZ-z)*(1-Math.pow(.84,dt));
-      tilt+=(target-tilt)*(1-Math.pow(.8,dt));
+      z+=(depthAim-z)*(1-Math.pow(.84,dt));
+      tilt+=(aim-tilt)*(1-Math.pow(.8,dt));
     }
     speed=(speed+(tilt-water)*.085*dt)*Math.pow(.85,dt);
     water+=speed*dt;
     rollOffset+=(clamp(water)-rollOffset)*(1-Math.pow(.87,dt));
-    if(rippleStart===null && entranceStart===null && Math.abs(targetZ-z)+Math.abs(target-tilt)+Math.abs(target-water)+Math.abs(speed)+Math.abs(target-rollOffset)<.003){
+    if(rippleStart===null && entranceStart===null && Math.abs(sway)+Math.abs(bob)+Math.abs(targetZ-z)+Math.abs(target-tilt)+Math.abs(target-water)+Math.abs(speed)+Math.abs(target-rollOffset)<.003){
       z=targetZ;
       rollOffset=water=tilt=target;
-      speed=frame=0;
+      sway=bob=speed=frame=0;
       scheduleRipple();
     }else frame=requestAnimationFrame(animate);
     draw();
@@ -163,6 +170,7 @@
   svg.onpointerdown=event=>{
     if(!event.isPrimary || event.button!==0 || reduced.matches)return;
     pauseRipple();
+    sway=bob=0;
     entrancePending=false;
     dragged=false;
     entranceStart=null;
@@ -183,21 +191,39 @@
   function orient(event){
     if(!Number.isFinite(event.gamma)||!Number.isFinite(event.beta))return;
     receiving=true;
-    if(entrancePending || entranceStart!==null)return;
+
 
     const rotation=screen.orientation?.angle ?? window.orientation ?? 0;
     const angle=rotation*Math.PI/180;
     const pitch=event.beta*Math.cos(angle)-event.gamma*Math.sin(angle);
     const roll=event.gamma*Math.cos(angle)+event.beta*Math.sin(angle);
     if(neutral?.rotation!==rotation) neutral={pitch,roll,rotation};
-    const x=clamp((roll-neutral.roll)/30), y=clamp((pitch-neutral.pitch)/28);
+    const x=clamp((roll-neutral.roll)/18), y=clamp((pitch-neutral.pitch)/22);
     if(startX===null && Math.hypot(x-target,y-targetZ)>.025) move(x,y);
   }
-  function syncMotion(){
-    neutral=null;
+  // Sideways shakes can have acceleration without a change in orientation.
+  function shake(event){
+    if(startX!==null || !event.acceleration)return;
+    const {x,y,z}=event.acceleration;
+    const a=(screen.orientation?.angle ?? window.orientation ?? 0)*Math.PI/180;
+    const lateral=(x??0)*Math.cos(a)+(y??0)*Math.sin(a);
+    if(Math.abs(lateral)<.9 && Math.abs(z??0)<1.2)return;
+    if(Math.abs(lateral)>=.9)sway=-.85*clamp(lateral/6);
+    if(Math.abs(z)>=1.2)bob=.75*clamp(z/7);
     pauseRipple();
+    if(!frame)frame=requestAnimationFrame(animate);
+  }
+  function stopSensors(){
     window.removeEventListener('deviceorientation',orient);
+    window.removeEventListener('devicemotion',shake);
+    receiving=false;
+    neutral=null;
+    sway=bob=0;
+  }
+  function syncMotion(){
+    pauseRipple();
     if(front.hidden || document.hidden || reduced.matches){
+      stopSensors();
       if(front.hidden || reduced.matches) entrancePending=false;
       cancelAnimationFrame(frame);
       entranceStart=null;
@@ -209,7 +235,10 @@
     if(entrancePending && !frame) frame=requestAnimationFrame(animate);
     scheduleRipple();
     if(!front.hidden && !reduced.matches && window.isSecureContext && window.DeviceOrientationEvent){
-      if(!DeviceOrientationEvent.requestPermission || hasMotionGrant()) window.addEventListener('deviceorientation',orient);
+      if(!window.DeviceOrientationEvent.requestPermission || hasMotionGrant()){
+        window.addEventListener('deviceorientation',orient);
+        window.addEventListener('devicemotion',shake);
+      }
     }
   }
   let receiving=false;
@@ -235,7 +264,7 @@
   document.addEventListener('visibilitychange',syncMotion);
   reduced.addEventListener('change',syncMotion);
   window.addEventListener('pageshow',syncMotion);
-  window.addEventListener('pagehide',()=>window.removeEventListener('deviceorientation',orient));
+  window.addEventListener('pagehide',stopSensors);
   draw();
   syncMotion();
 })();

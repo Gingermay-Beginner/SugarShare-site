@@ -123,9 +123,10 @@ main.nv>header{height:calc(52px + env(safe-area-inset-top,0px));padding:env(safe
 @media (hover:hover){
 .mix .ingredients button:hover::after{content:"";position:absolute;right:10px;top:50%;width:6px;height:6px;border:solid var(--ink-2);border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg)}
 }
-.mix .ingredients button:is(:hover,:focus-visible,:active){background:var(--surface-2)}
+.mix .ingredients button:is(:hover,:focus-visible,:active){background:rgba(25,26,25,.045)}
+.mix .ingredients button{-webkit-tap-highlight-color:transparent}
 #layerNote{width:min(400px,calc(100% - 32px));max-height:80dvh;border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surface);color:var(--ink)}
-#layerNote::backdrop{background:rgba(38,32,29,.42)}
+#layerNote::backdrop{background:rgba(25,26,25,.18)}
 #layerNote header{padding:0 0 10px}
 #layerNote header small{display:flex;align-items:center;gap:8px}
 #layerNote header small:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--layer-color)}
