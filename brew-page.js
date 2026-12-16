@@ -90,7 +90,7 @@ document.querySelector('main').innerHTML=`
   <a class="next" href="#taste">${tr('翻回正面|Flip back')}${flipIcon}</a>
   </div>
 </section>
-<footer>SugarShare · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
+<footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
 document.querySelectorAll('#check article > details').forEach(preview=>{
   const tail=preview.querySelector(':scope > p:last-of-type');
