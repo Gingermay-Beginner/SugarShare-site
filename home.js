@@ -208,9 +208,12 @@ function animateCompareSelection(render){
   if(wasHidden&&!action.hidden)action.animate([{opacity:0,transform:'translateX('+offset+'px)'},{opacity:1,transform:'translateX(0)'}],timing);
 }
 
-function offerMenuMotion(button,signal,en){
+let motionIntroSeen=false;
+function offerMenuMotion(button,signal,en,showRetry){
   const key='sugarshare-motion-intro-v1';
-  try{if(localStorage.getItem(key))return}catch{}
+  if(motionIntroSeen)return false;
+  try{if(localStorage.getItem(key))return false}catch{}
+  try{if(sessionStorage.getItem(key))return false}catch{}
   const dialog=document.createElement('dialog');
   if(!dialog.showModal||document.querySelector('dialog[open]'))return;
   dialog.id='motion-intro';
@@ -224,12 +227,12 @@ function offerMenuMotion(button,signal,en){
     <button type="button" class="enable">${en?'Enable motion':'开启'}</button></div>`;
   document.body.append(dialog);
   const dismiss=()=>{
-    try{localStorage.setItem(key,'1')}catch{}
     dialog.close();
     dialog.remove();
   };
-  dialog.oncancel=event=>{event.preventDefault();dismiss()};
-  dialog.querySelectorAll('button:not(.enable)').forEach(item=>item.onclick=dismiss);
+  const later=()=>{dismiss();showRetry()};
+  dialog.oncancel=event=>{event.preventDefault();later()};
+  dialog.querySelectorAll('button:not(.enable)').forEach(item=>item.onclick=later);
   dialog.querySelector('.enable').onclick=()=>{
     dismiss();
     // Keep the native request in this same tap, before any asynchronous work.
@@ -237,6 +240,10 @@ function offerMenuMotion(button,signal,en){
   };
   signal.addEventListener('abort',()=>dialog.remove(),{once:true});
   dialog.showModal();
+  // Record display now, even if the page reloads before the user responds.
+  motionIntroSeen=true;
+  try{localStorage.setItem(key,'1')}catch{try{sessionStorage.setItem(key,'1')}catch{}}
+  return true;
 }
 
 // Roll toward the low wall. Stagger a crowded row instead of clipping its edge.
@@ -296,23 +303,32 @@ function enableMenuTilt(grid,sidebar,signal,en){
     btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g transform="rotate(24 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 10q0-5 5-7M21 14q0 5-5 7"/></svg>';
     btn.append(en?'Tilt':'开启动效');
     if(!en)btn.classList.add('zh');
+    const showRetry=()=>{
+      if(!signal.aborted && !allowed && !btn.isConnected)sidebar.prepend(btn);
+    };
     btn.onclick=async()=>{
       if(!window.isSecureContext)return toast(en?'Open this page over HTTPS to enable motion.':'请用 HTTPS 打开此页，再开启动效。');
       if(!available)return toast(en?'Motion is unavailable in this browser.':'当前浏览器不支持动作感应。');
-      if(reduced.matches)return toast(en?'Reduce Motion is on.':'系统已开启减少动态效果。');
+      if(reduced.matches){
+        showRetry();
+        return toast(en?'Reduce Motion is on.':'系统已开启减少动态效果。');
+      }
       btn.disabled=true;
       allowed=await requestCupMotion();
       btn.disabled=false;
       if(signal.aborted)return;
-      if(!allowed)return toast(en?'Allow motion access in browser settings, then retry.':'请在浏览器设置中允许动作感应，再重试。');
+      if(!allowed){
+        showRetry();
+        return toast(en?'Allow motion access in browser settings, then retry.':'请在浏览器设置中允许动作感应，再重试。');
+      }
       btn.remove();
       received=false;
       sync();
       toast(en?'Motion enabled. Tilt your phone.':'动效已开启，试试倾斜手机。');
     };
     if(!allowed){
-      sidebar.prepend(btn);
-      if(available&&!reduced.matches)offerMenuMotion(btn,signal,en);
+      const offered=available && !reduced.matches && offerMenuMotion(btn,signal,en,showRetry);
+      if(!offered)showRetry();
     }
   }
   if(!available)return;
