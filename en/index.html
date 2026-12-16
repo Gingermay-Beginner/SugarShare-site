@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=close96"><script src="../brews.js?v=shared71"></script><script src="../home.js?v=motion97"></script><link rel="stylesheet" href="../toppings.css?v=icons98"><script src="../toppings.js?v=icons98"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=layers85">
+<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=more102"><script src="../brews.js?v=shared71"></script><script src="../home.js?v=more102"></script><link rel="stylesheet" href="../toppings.css?v=icons98"><script src="../toppings.js?v=icons98"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=layers85">
 </head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -361,7 +361,7 @@ body.in-card .bottom .tabs{display:none}body.in-card .app{padding-bottom:calc(48
 .tabs{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding:2px max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px))}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--ink-2);font-size:12px;padding:6px 0;border-radius:12px}
 .tabs a svg{width:24px;height:24px}
-.tabs a{opacity:.6}.tabs a svg path,.tabs a svg rect{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tabs a svg circle{fill:currentColor}.tabs a[aria-current="page"]{color:var(--accent);font-weight:700;opacity:1}.tabs a[data-v="learn"][aria-current="page"] svg path:first-child{fill:var(--c1)}.tabs a[data-v="compare"][aria-current="page"] svg rect{fill:var(--c3)}.tabs a[data-v="know"][aria-current="page"] svg path:first-child{fill:var(--c2)}
+.tabs a{opacity:.6}.tabs a svg path,.tabs a svg rect{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tabs a svg circle{fill:currentColor}.tabs a[aria-current="page"]{color:var(--accent);font-weight:700;opacity:1}.tabs a[data-v="learn"][aria-current="page"] svg path:first-child{fill:var(--c1)}.tabs a[data-v="compare"][aria-current="page"] svg rect{fill:var(--c3)}.tabs a[data-v="know"][aria-current="page"] svg rect{fill:var(--c2)}
 .toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @keyframes drop{from{transform:translateY(-140px);opacity:0}to{transform:none;opacity:1}}
@@ -378,7 +378,53 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
   <a class="tb-btn tb-r" href="#learn" data-focus-search aria-label="Search other companies"></a>
 </header>
 <div class="app">
-  <header class="topbar wrap">
+
+
+
+  <!-- ============ MAP ============ -->
+
+  <!-- ============ LEARN ============ -->
+  <section id="v-learn" class="wrap" hidden>
+    <div id="learnHead"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+
+  <!-- ============ KNOW ============ -->
+  <section id="v-know" class="wrap" aria-label="More" hidden>
+    <h2>Settings</h2>
+    <div class="preferences">
+      <div class="pref-row">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#c4aff7"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <b>Language</b>
+        <!-- lang:toggle --><div class="tb-right"><div class="lang" role="group" aria-label="Language"><a href="../index.html" data-lang="zh" lang="zh-CN" aria-label="切换到中文">中</a><span aria-current="true" lang="en">EN</span></div></div><script>document.querySelectorAll(".lang a[data-lang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("sugarshare-lang",a.dataset.lang)}catch(e){}a.href=a.getAttribute("href").split("#")[0]+location.hash})});</script><!-- lang:toggle-end -->
+      </div>
+      <div class="pref-row">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g transform="rotate(24 12 12)"><rect fill="#94ddc5" x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 10q0-5 5-7M21 14q0 5-5 7"/></svg>
+        <div><b id="tilt-label">Tilt effects</b><span id="tilt-hint">Tilt your phone to move the tea and pearls.</span></div>
+        <button type="button" role="switch" id="tilt-setting" aria-checked="false" aria-labelledby="tilt-label" aria-describedby="tilt-hint"></button>
+      </div>
+    </div>
+    <h2>Basics</h2>
+    <div class="know">
+      <a class="kc" href="./mcap.html">
+        <svg aria-hidden="true" class="lucide lucide-tag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#BDB4D0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /> </svg>
+        <b class="topic-name">Market value</b><span class="topic-description">Does a higher share price mean a bigger company?</span>
+      </a>
+      <a class="kc" href="./pe.html">
+        <svg aria-hidden="true" class="lucide lucide-calculator" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#DCC59C" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg>
+        <b class="topic-name">P/E</b><span class="topic-description">Does a P/E of 20 mean you get your money back in 20 years?</span>
+      </a>
+      <a class="kc" href="./discount.html">
+        <svg aria-hidden="true" class="lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#B5C0C9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /> </svg>
+        <b class="topic-name">Discounting</b><span class="topic-description">What is $100 next year worth today?</span>
+      </a>
+      <a class="kc" href="./track.html">
+        <svg aria-hidden="true" class="lucide lucide-calendar-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#A7B08C" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /> </svg>
+        <b class="topic-name">Tracking a company</b><span class="topic-description">What should you check in the next earnings report?</span>
+      </a>
+    </div>
+  <footer class="more-brand">
     <div class="brand"><svg aria-hidden="true" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g transform="translate(0 1)">
 <g class="brand-cup">
@@ -400,39 +446,8 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
 <path d="M72.9286 49H69.0714C68.4797 49 68 49.5531 68 50.2353V68.7647C68 69.4469 68.4797 70 69.0714 70H72.9286C73.5203 70 74 69.4469 74 68.7647V50.2353C74 49.5531 73.5203 49 72.9286 49Z" fill="#39977E"/>
 <path d="M81.9286 54H78.0714C77.4797 54 77 54.5756 77 55.2857V70.7143C77 71.4244 77.4797 72 78.0714 72H81.9286C82.5203 72 83 71.4244 83 70.7143V55.2857C83 54.5756 82.5203 54 81.9286 54Z" fill="#E57590"/>
 <path d="M90.9286 46H87.0714C86.4797 46 86 46.5596 86 47.25V64.75C86 65.4404 86.4797 66 87.0714 66H90.9286C91.5203 66 92 65.4404 92 64.75V47.25C92 46.5596 91.5203 46 90.9286 46Z" fill="#39977E"/>
-</g></svg><div><b>Boba Shares</b><h1 class="brand-caption">Read companies like you pick boba</h1></div></div>
-    <!-- lang:toggle --><div class="tb-right"><div class="lang" role="group" aria-label="Language"><a href="../index.html" data-lang="zh" lang="zh-CN" aria-label="切换到中文">中</a><span aria-current="true" lang="en">EN</span></div></div><script>document.querySelectorAll(".lang a[data-lang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("sugarshare-lang",a.dataset.lang)}catch(e){}a.href=a.getAttribute("href").split("#")[0]+location.hash})});</script><!-- lang:toggle-end -->
-  </header>
-
-
-  <!-- ============ MAP ============ -->
-
-  <!-- ============ LEARN ============ -->
-  <section id="v-learn" class="wrap" hidden>
-    <div id="learnHead"></div>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <!-- ============ KNOW ============ -->
-  <section id="v-know" class="wrap" aria-label="Basics" hidden>
-    <div class="know">
-      <a class="kc" href="./mcap.html">
-        <svg aria-hidden="true" class="lucide lucide-tag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#BDB4D0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /> </svg>
-        <b class="topic-name">Market value</b><span class="topic-description">Does a higher share price mean a bigger company?</span>
-      </a>
-      <a class="kc" href="./pe.html">
-        <svg aria-hidden="true" class="lucide lucide-calculator" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#DCC59C" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="16" height="20" x="4" y="2" rx="2" /> <line x1="8" x2="16" y1="6" y2="6" /> <line x1="16" x2="16" y1="14" y2="18" /> <path d="M16 10h.01" /> <path d="M12 10h.01" /> <path d="M8 10h.01" /> <path d="M12 14h.01" /> <path d="M8 14h.01" /> <path d="M12 18h.01" /> <path d="M8 18h.01" /> </svg>
-        <b class="topic-name">P/E</b><span class="topic-description">Does a P/E of 20 mean you get your money back in 20 years?</span>
-      </a>
-      <a class="kc" href="./discount.html">
-        <svg aria-hidden="true" class="lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#B5C0C9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /> </svg>
-        <b class="topic-name">Discounting</b><span class="topic-description">What is $100 next year worth today?</span>
-      </a>
-      <a class="kc" href="./track.html">
-        <svg aria-hidden="true" class="lucide lucide-calendar-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="-5 -5 34 34" fill="none" style="--topic-color:#A7B08C" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /> </svg>
-        <b class="topic-name">Tracking a company</b><span class="topic-description">What should you check in the next earnings report?</span>
-      </a>
-    </div>
+</g></svg><div><b>Boba Shares</b><p class="brand-caption">Read companies like you pick boba</p></div></div>
+  </footer>
   </section>
 
   <section id="v-compare" class="wrap" aria-label="Compare companies" hidden>
@@ -482,7 +497,7 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
   <div class="tabs">
     <a href="#learn" data-v="learn"><svg class="company-cup" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14l-1.5 15q-.1 1-1.2 1H7.7q-1.1 0-1.2-1Z"/><path d="M3.8 4.8h16.4"/><circle cx="9.6" cy="17.5" r="1.35"/><circle cx="14.4" cy="17.5" r="1.35"/><circle cx="12" cy="14.8" r="1.35"/></svg>Companies</a>
     <a href="#compare" data-v="compare"><svg viewBox="0 0 24 24" aria-hidden="true"><!-- Lucide chart-column-big, ISC --> <path d="M3 3v16a2 2 0 0 0 2 2h16"/><rect x="15" y="5" width="4" height="12" rx="1" fill="none"/><rect x="7" y="8" width="4" height="9" rx="1" fill="none"/></svg>Compare</a>
-    <a href="#know" data-v="know"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Basics</a>
+    <a href="#know" data-v="know"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></svg>More</a>
   </div>
 </nav>
 
@@ -3861,7 +3876,7 @@ const compareSelection=new Set();
 function updateCompareOffset(){
   $("#compareResults").style.setProperty("--compare-topbar",$("#compareTitlebar").getBoundingClientRect().height+"px");
 }
-new ResizeObserver(updateCompareOffset).observe($(".topbar"));
+new ResizeObserver(updateCompareOffset).observe($("#compareTitlebar"));
 const COMPARE_CNY_PER_USD=6.677;
 function compareInCNY(value,currency){
   return currency==="$"?value*COMPARE_CNY_PER_USD:value;
@@ -4147,6 +4162,7 @@ $("#resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.confirm!=="1"){b
   b.dataset.confirm="";b.textContent="Start over";S=fresh();save();updateQuotes();renderJar();drawMap();toast("Cleared")};
 
 /* ---------------- routing ---------------- */
+const refreshPreferences=setupPreferences();
 const VIEWS=["learn","know","compare","compare-results","jar"];
 function show(h){
   const legacyCard=/^c-([^/]+)(?:\/(?:price|bet))?$/.exec(h);
@@ -4171,10 +4187,10 @@ function show(h){
   }
   if(v==="compare-results"&&compareSelection.size<COMPARE_LIMIT)v="compare";
   if(!VIEWS.includes(v))v="learn";
-  $(".topbar").hidden=v!=="learn"||!!learnDetail;
   $("nav.bottom").hidden=v==="compare-results";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===(v==="compare-results"?"compare":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(v==="know")refreshPreferences();
   if(v==="learn")renderLearn();if(v==="compare"){renderCompare();drawMap()}if(v==="compare-results")renderCompareResults();if(v==="jar")renderJar();
   document.body.classList.toggle("in-card",!!learnDetail);
   $("#titleBar").hidden=!learnDetail;

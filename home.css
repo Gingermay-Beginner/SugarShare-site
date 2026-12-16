@@ -8,8 +8,6 @@ body:has(:is(#v-learn,#v-know,#v-compare,#v-compare-results):not([hidden])):not(
 }
 html:has(body:not(.in-card) #v-learn:not([hidden])){background:#fff}
 body:not(.in-card):has(#v-learn:not([hidden])){--bg:#fff}
-body:not(.in-card) .topbar .brand b{font:650 18px var(--f-body);letter-spacing:-.4px}
-html:lang(en) body:not(.in-card) .topbar .brand b{font-size:20px}
 #learnHead .search{background:none;box-shadow:none;border:0}
 #v-learn .list-grid{gap:12px;margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #v-learn .lc{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;background:#f8fbf5;border:1px solid #e8ebe6;border-radius:12px;gap:0;--card-side:13px;--card-bottom:8px;padding:10px var(--card-side) var(--card-bottom);align-items:stretch}
@@ -56,14 +54,12 @@ html:lang(en) body:not(.in-card) .topbar .brand b{font-size:20px}
 #v-compare #addCompanyPanel{font-family:var(--f-body);background:var(--surface);color:var(--ink)}
 #compareTitlebar h1{font:550 21px/1.3 var(--f-body);letter-spacing:-.5px;color:var(--ink)}
 
-.topbar .brand-caption{display:none}
-body:not(.in-card):has(#v-learn:not([hidden])) .brand-caption{
-  display:block;margin:2px 0 0;font:400 11px/1.3 var(--f-body);letter-spacing:0;color:var(--ink-2);text-wrap:balance
-}
-body:not(.in-card):has(#v-learn:not([hidden])) .brand svg{
-  width:60px;height:60px;margin:-10px -7px -11px -11px
-}
-#toggleSearch,.menu-tilt{display:grid;place-items:center;flex:0 0 44px;height:44px;margin:0;padding:0;color:var(--ink);background:white;border:1px solid #e5e6e5;border-left:0;border-radius:0 12px 12px 0;cursor:pointer}
+#v-know .more-brand{display:flex;justify-content:center;padding:26px 0 16px}
+#v-know .brand{gap:6px}
+#v-know .brand svg{width:62px;height:62px;margin:0}
+#v-know .brand b{font:650 18px/1.3 var(--f-body);letter-spacing:-.4px}
+#v-know .brand-caption{margin:3px 0 0;font:400 12px/1.4 var(--f-body);color:var(--ink-2)}
+#toggleSearch{display:grid;place-items:center;flex:0 0 44px;height:44px;margin:0;padding:0;color:var(--ink);background:white;border:1px solid #e5e6e5;border-left:0;border-radius:0 12px 12px 0;cursor:pointer}
 #toggleSearch svg{width:22px;height:22px}
 #companySearch .pick-head h2{font-family:var(--f-body)}
 /* Keep search above the software keyboard as the visual viewport moves. */
@@ -82,9 +78,9 @@ body:not(.in-card):has(#v-learn:not([hidden])) .brand svg{
 #companySearch #coSearch{font-size:16px;border:1px solid var(--line)}
 html:has(#companySearch[open],#addCompanyPanel[open]){overflow:hidden}
 
-#v-know{padding-top:16px}
+#v-know{--icon-col:48px;--item-gap:13px;--item-inset:14px;padding-top:16px}
 #v-know .know{margin-top:0}
-#v-know .kc{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;align-items:center;gap:0 13px;padding:17px 14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+#v-know .kc{display:grid;grid-template-columns:var(--icon-col) minmax(0,1fr) 16px;align-items:center;gap:0 var(--item-gap);padding:17px var(--item-inset);background:#fff;border:1px solid var(--line);border-radius:12px}
 #v-know .kc:hover,#v-know .kc:focus-visible{border-color:var(--ink)}
 #v-know .kc svg{grid-row:1/3;width:48px;height:48px}
 #v-know .kc .topic-name{font:650 17px/1.3 var(--f-body);margin:0;letter-spacing:-.2px}
@@ -119,9 +115,8 @@ body:not(.in-card):has(#v-learn:not([hidden])){
   --rail-width:clamp(42px,11vw,52px);
   --menu-inset:calc(var(--rail-width) + clamp(10px,3vw,16px));
 }
-body:not(.in-card):has(#v-learn:not([hidden])) .topbar.wrap,
 body:not(.in-card) #v-learn.wrap{padding-left:var(--menu-inset)}
-#v-learn #cards{margin-top:6px}
+#v-learn #cards{margin-top:7px}
 #cards .drink-sidebar{
   position:fixed;z-index:6;left:max(0px,calc(50% - 240px));
   top:calc(7px + env(safe-area-inset-top,0px));
@@ -129,11 +124,6 @@ body:not(.in-card) #v-learn.wrap{padding-left:var(--menu-inset)}
   width:var(--rail-width);container:sidebar / size;display:flex;flex-direction:column;gap:3px
 }
 body.in-card #cards .drink-sidebar{display:none}
-@media(max-width:360px){
-  body:not(.in-card):has(#v-learn:not([hidden])) .topbar .brand b{font-size:15px}
-  html:lang(en) body:not(.in-card):has(#v-learn:not([hidden])) .topbar .brand b{font-size:17px}
-  body:not(.in-card):has(#v-learn:not([hidden])) .topbar{gap:4px}
-}
 #cards .drink-rail{
   --visible:4;--gap:3px;flex:1;
   display:flex;flex-direction:column;gap:var(--gap);position:relative;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;
@@ -201,12 +191,6 @@ html:lang(en) #cards .drink-name{
   #cards .drink-name,html:lang(en) #cards .drink-name{font-size:14px}
   #v-learn #cards .lc .cupsvg{transform:scale(1.32)}
 }
-#cards .menu-tilt{
-  flex-basis:56px;height:56px;background:#e4f8f0;border-color:#b3dfd0;
-  font:600 11px/1.2 var(--f-body);align-content:center;gap:3px;text-align:center
-}
-#cards .menu-tilt.zh{flex-basis:64px;height:64px;padding-inline:7px;text-wrap:balance}
-
 #motion-intro{box-sizing:border-box;width:min(340px,calc(100% - 40px));margin:auto;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);font-family:var(--f-body);text-align:center}
 #motion-intro::backdrop{background:rgb(20 25 22 / 32%)}
 #motion-intro .motion-mark{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin:auto;background:#e4f8f0}
@@ -216,3 +200,22 @@ html:lang(en) #cards .drink-name{
 #motion-intro div:last-child{display:flex;gap:10px}
 #motion-intro button{flex:1;min-height:44px;padding:7px;border:1px solid var(--line);border-radius:24px;background:#fff;color:var(--ink);font:600 14px/1.25 var(--f-body);cursor:pointer}
 #motion-intro .enable{background:#191a19;border-color:#191a19;color:#fff}
+
+#v-know h2{font:700 21px/1.3 var(--f-body);margin:6px 2px 12px}
+#v-know .preferences{background:white;border:1px solid var(--line);border-radius:12px;padding:0 var(--item-inset);margin-bottom:26px}
+.pref-row{display:grid;grid-template-columns:var(--icon-col) minmax(0,1fr) auto;align-items:center;gap:var(--item-gap);min-height:66px;padding:13px 0}
+.pref-row+.pref-row{border-top:1px solid var(--line)}
+.pref-row>svg{justify-self:center;width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pref-row b{font:650 16px/1.3 var(--f-body)}
+.pref-row .lang :is(a,span){min-width:40px;min-height:32px;font-size:14px}
+#tilt-hint{display:block;font:400 13px/1.45 var(--f-body);color:var(--ink-2);margin-top:4px}
+#tilt-setting{display:grid;align-items:center;width:50px;height:44px;appearance:none;background:none;border:0;padding:0;cursor:pointer}
+#tilt-setting:before,#tilt-setting:after{content:"";grid-area:1/1;border-radius:20px}
+#tilt-setting:before{width:50px;height:30px;background:#dadeda}
+#tilt-setting:after{width:24px;height:24px;margin-left:3px;background:white}
+#tilt-setting[aria-checked=true]:before{background:#191a19}
+#tilt-setting[aria-checked=true]:after{transform:translateX(20px)}
+#tilt-setting:disabled{opacity:.6;cursor:default}
+@media(prefers-reduced-motion:no-preference){#tilt-setting:after{transition:transform .18s}}
+
+body:not(.disc-off):has(#v-know:not([hidden])) .disc-foot{display:none}

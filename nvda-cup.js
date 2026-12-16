@@ -235,10 +235,10 @@
     if(entrancePending && !frame) frame=requestAnimationFrame(animate);
     scheduleRipple();
     if(!front.hidden && !reduced.matches && window.isSecureContext && window.DeviceOrientationEvent){
-      if(!window.DeviceOrientationEvent.requestPermission || hasMotionGrant()){
+      if(motionEnabled()){
         window.addEventListener('deviceorientation',orient);
         window.addEventListener('devicemotion',shake);
-      }
+      }else stopSensors();
     }
   }
   let receiving=false;
@@ -251,7 +251,7 @@
       move(0);
       return;
     }
-    if(receiving || requested || reduced.matches || event.pointerType!=='touch' || startX===null ||
+    if(readMotionFlag(motionOffKey) || receiving || requested || reduced.matches || event.pointerType!=='touch' || startX===null ||
        Math.hypot(event.clientX-startX,event.clientY-startY)<8 ||
        !window.isSecureContext || !window.DeviceOrientationEvent?.requestPermission) return;
     requested=true;

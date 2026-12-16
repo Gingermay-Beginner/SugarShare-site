@@ -44,21 +44,20 @@ details[open] summary{margin-bottom:16px}
 .line{gap:4px;font-variant-numeric:tabular-nums}
 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
 aside{background:var(--bg);padding:12px 14px;border-radius:14px;margin-top:12px}
-.bill{margin:16px 0;padding:16px 0}
-.dots{display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);width:47%;aspect-ratio:1;gap:3px}
+.bill,.risk{margin-top:18px}
+.bill{margin-bottom:16px;padding:0 6px 16px}
+.dots{display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);width:33%;min-width:0;aspect-ratio:1;gap:2px}
 .dots i{width:75%;height:auto;aspect-ratio:1;margin:0;place-self:center}
-.key{flex:1;min-width:0;padding:14px 7px 18px;background:var(--surface);font-size:clamp(12px,3.45vw,15px);font-variant-numeric:tabular-nums;position:relative}
+.key{flex:1;min-width:0;padding:0 7px 18px;background:var(--surface);font-size:clamp(12px,3.45vw,15px);font-variant-numeric:tabular-nums;position:relative}
 .key:after{content:"";position:absolute;inset:auto 0 -5px;height:6px;background:linear-gradient(135deg,var(--surface) 50%,transparent 51%) 0 0/10px 100%,linear-gradient(225deg,var(--surface) 50%,transparent 51%) 0 0/10px 100%}
 .key .line{padding:5px 0;white-space:nowrap;gap:2px}
-.key .line:first-child{border-bottom:1px dashed #999;margin-bottom:5px}
+.key .line:first-child{padding-top:0;border-bottom:1px dashed #999;margin-bottom:5px}
 .key .line:last-child{border-top:1px dashed #999;margin-top:5px;padding-top:8px;color:var(--accent)}
 .key .line b{font-weight:500}
 .key .line:last-child b{font-weight:750}
-.key i{width:8px;height:8px;margin-right:3px}
+.key i{width:8px;height:8px;margin-right:6px}
 .key strong{font-family:var(--f-num)}
-.bill{padding-inline:6px}
-@media(max-width:360px){.bill{gap:5px}.dots{width:43%}.key{padding-inline:4px}}
-.risk{margin-top:18px}
+@media(max-width:360px){.bill{gap:5px}.key{padding-inline:4px}}
 .risk b{display:flex;align-items:center;gap:7px}
 .risk b:before{content:'';flex:0 0 15px;height:13px;background:var(--up);clip-path:path("M6.3 1.4 Q7.5 -0.7 8.7 1.4 L14.6 11 Q15.7 13 13.4 13 H1.6 Q-0.7 13 0.4 11 Z");transform:translateY(-1px)}
 .risk.amber b:before{background:#d0a34c;clip-path:inset(1.5px 2.5px round 2px);transform:none}
@@ -115,7 +114,11 @@ section{backface-visibility:hidden}
 .nv > section{scroll-margin-top:10rem}
 main.nv>header{height:calc(52px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 0 0;position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:1fr auto 1fr}main.nv>header #home{justify-self:start;display:grid;place-items:center;width:40px;height:40px}
 #home svg{width:22px;height:22px}
-.nv .key .line b{white-space:normal;overflow-wrap:anywhere}.nv .key strong{white-space:nowrap}
+html:lang(zh) .bill .key{min-width:max-content}
+html:lang(zh) .bill .line{gap:6px}
+html:lang(en) .nv .key .line b{white-space:normal;overflow-wrap:anywhere}
+.nv .key strong{white-space:nowrap}
+@media(max-width:360px){html:lang(zh) .bill{padding-inline:0}html:lang(zh) .bill .key{font-size:12px}}
 .mix:has(.ingredients>button:nth-child(4)) .ingredients b{font-size:clamp(12px,4cqw,15px);line-height:1.13;overflow-wrap:anywhere}
 .mix:has(.ingredients>button:nth-child(4)) .ingredients button{padding-block:1px}
 

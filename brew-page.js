@@ -75,7 +75,7 @@ document.querySelector('main').innerHTML=`
     ${riskPreview}
   </article>
   <div id="price">
-  <article><h1>${en?`${money(profit)} ${metric.toLowerCase()} on $100 in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':'净赚'} ${money(profit)}`}</h1>
+  <article><h2>${en?`${money(profit)} ${metric.toLowerCase()} on $100 in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':'净赚'} ${money(profit)}`}</h2>
   ${!entry||loss?`<small>${[!entry&&card.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
   <div class="bill"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>

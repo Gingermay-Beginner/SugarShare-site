@@ -32,7 +32,11 @@ function showToppingRequired(){
   dialog.setAttribute('aria-describedby','topping-copy');
   const icon=art=>`<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#262726" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${art}</svg>`;
   const benefits=[
-    [toppingIcon,
+    [icon(`<g fill="#addecf">
+      <circle cx="14" cy="8.5" r="5"/>
+      <circle cx="8" cy="19" r="5"/>
+      <circle cx="20" cy="19" r="5"/>
+    </g>`),
      t('每杯都能加料','Toppings for every company'),t('拆解业务风险、利润变化和估值假设','Explore risks, profit trends and growth scenarios.')],
     [icon(`<g class="cheers-left">
         <path fill="#fff" d="M1.5 5h9L9.5 22q-.1 1.5-1.5 1.5H4q-1.4 0-1.5-1.5Z"/>

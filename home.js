@@ -145,7 +145,7 @@ function renderDrinkMenu(container,renderCard){
   sidebar.className='drink-sidebar';
   sidebar.append(document.getElementById('toggleSearch'),rail);
   container.replaceChildren(sidebar,grid);
-  enableMenuTilt(grid,sidebar,signal,en);
+  enableMenuTilt(grid,signal,en);
   const nav=document.querySelector('.bottom');
   const resize=new ResizeObserver(()=>{
     sidebar.style.setProperty('--nav-height',nav.offsetHeight+'px');
@@ -209,18 +209,36 @@ function animateCompareSelection(render){
 }
 
 let motionIntroSeen=false;
-function offerMenuMotion(button,signal,en,showRetry){
+function readMotionFlag(key){
+  try{if(localStorage.getItem(key)==='1')return true}catch{}
+  try{
+    if(sessionStorage.getItem(key)==='1'){
+      saveMotionFlag(key,true);
+      return true;
+    }
+  }catch{}
+  return false;
+}
+function saveMotionFlag(key,value){
+  try{
+    if(value)localStorage.setItem(key,'1');
+    else localStorage.removeItem(key);
+  }catch{
+    try{if(value)sessionStorage.setItem(key,'1')}catch{}
+    if(value)return;
+  }
+  try{sessionStorage.removeItem(key)}catch{}
+}
+function offerMenuMotion(signal,en,onEnable){
   const key='sugarshare-motion-intro-v1';
-  if(motionIntroSeen)return false;
-  try{if(localStorage.getItem(key))return false}catch{}
-  try{if(sessionStorage.getItem(key))return false}catch{}
+  if(motionIntroSeen || readMotionFlag(key))return false;
   const dialog=document.createElement('dialog');
   if(!dialog.showModal||document.querySelector('dialog[open]'))return;
   dialog.id='motion-intro';
   dialog.setAttribute('aria-labelledby','motion-title');
   dialog.setAttribute('aria-describedby','motion-copy');
   dialog.innerHTML=`<button type="button" class="dialog-close" aria-label="${en?'Close':'关闭'}"></button>
-    <div class="motion-mark" aria-hidden="true">${button.querySelector('svg').outerHTML}</div>
+    <div class="motion-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g transform="rotate(24 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 10q0-5 5-7M21 14q0 5-5 7"/></svg></div>
     <h2 id="motion-title" tabindex="-1" autofocus>${en?'Make your tea move?':'晃一晃，珍珠跳起来！'}</h2>
     <p id="motion-copy">${en?'Allow motion access to see the tea and pearls sway when you tilt your phone.':'允许访问手机的动作与方向。'}</p>
     <div><button type="button">${en?'Not now':'暂不'}</button>
@@ -230,19 +248,18 @@ function offerMenuMotion(button,signal,en,showRetry){
     dialog.close();
     dialog.remove();
   };
-  const later=()=>{dismiss();showRetry()};
-  dialog.oncancel=event=>{event.preventDefault();later()};
-  dialog.querySelectorAll('button:not(.enable)').forEach(item=>item.onclick=later);
+  dialog.oncancel=event=>{event.preventDefault();dismiss()};
+  dialog.querySelectorAll('button:not(.enable)').forEach(item=>item.onclick=dismiss);
   dialog.querySelector('.enable').onclick=()=>{
     dismiss();
     // Keep the native request in this same tap, before any asynchronous work.
-    button.click();
+    return onEnable();
   };
   signal.addEventListener('abort',()=>dialog.remove(),{once:true});
   dialog.showModal();
   // Record display now, even if the page reloads before the user responds.
   motionIntroSeen=true;
-  try{localStorage.setItem(key,'1')}catch{try{sessionStorage.setItem(key,'1')}catch{}}
+  saveMotionFlag(key,true);
   return true;
 }
 
@@ -272,67 +289,89 @@ function pearlRoller(group,detail=false){
 const motionKey='sugarshare-motion-granted';
 let motionMemory=false;
 function hasMotionGrant(){
-  try{return sessionStorage.getItem(motionKey)==='1'}catch{return motionMemory}
+  return motionMemory || readMotionFlag(motionKey);
 }
 async function requestCupMotion(){
   let granted=false;
   try{granted=await window.DeviceOrientationEvent.requestPermission()==='granted'}catch{}
   motionMemory=granted;
-  try{
-    if(granted)sessionStorage.setItem(motionKey,'1');
-    else sessionStorage.removeItem(motionKey);
-  }catch{}
+  saveMotionFlag(motionKey,granted);
   return granted;
 }
-function enableMenuTilt(grid,sidebar,signal,en){
+const motionOffKey='sugarshare-motion-off';
+function motionEnabled(){
   const sensor=window.DeviceOrientationEvent;
-  const available=!!(window.isSecureContext && sensor && window.IntersectionObserver);
-  const touch=navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches;
-  if(!available&&!touch)return;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const visible=new Set();
-  let allowed=available&&(hasMotionGrant() || !sensor.requestPermission),neutral=null,frame=0,x=0,z=0,liquid=0,velocity=0,lastTick=0,rollOffset=0,goalX=0,goalZ=0;
-  let retry,received=false,probeTimer;
-  if(!allowed || sensor?.requestPermission){
-    const btn=document.createElement('button');
-    retry=btn;
-    btn.type='button';
-    btn.className='menu-tilt';
-    btn.title=en?'Enable motion for tea and pearls':'开启动效，倾斜手机让茶液与珍珠晃动';
-    btn.setAttribute('aria-label',btn.title);
-    btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g transform="rotate(24 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 10q0-5 5-7M21 14q0 5-5 7"/></svg>';
-    btn.append(en?'Tilt':'开启动效');
-    if(!en)btn.classList.add('zh');
-    const showRetry=()=>{
-      if(!signal.aborted && !allowed && !btn.isConnected)sidebar.prepend(btn);
-    };
-    btn.onclick=async()=>{
-      if(!window.isSecureContext)return toast(en?'Open this page over HTTPS to enable motion.':'请用 HTTPS 打开此页，再开启动效。');
-      if(!available)return toast(en?'Motion is unavailable in this browser.':'当前浏览器不支持动作感应。');
-      if(reduced.matches){
-        showRetry();
-        return toast(en?'Reduce Motion is on.':'系统已开启减少动态效果。');
-      }
-      btn.disabled=true;
-      allowed=await requestCupMotion();
-      btn.disabled=false;
-      if(signal.aborted)return;
-      if(!allowed){
-        showRetry();
-        return toast(en?'Allow motion access in browser settings, then retry.':'请在浏览器设置中允许动作感应，再重试。');
-      }
-      btn.remove();
-      received=false;
-      sync();
-      toast(en?'Motion enabled. Tilt your phone.':'动效已开启，试试倾斜手机。');
-    };
-    if(!allowed){
-      const offered=available && !reduced.matches && offerMenuMotion(btn,signal,en,showRetry);
-      if(!offered)showRetry();
+  return !!sensor && !readMotionFlag(motionOffKey) && (!sensor.requestPermission || hasMotionGrant());
+}
+function setupPreferences(){
+  const toggle=document.getElementById('tilt-setting');
+  const hint=document.getElementById('tilt-hint');
+  const intro=hint.textContent;
+  const cup=document.querySelector('.more-brand .brand-cup');
+  let inView=false,origin;
+  function tiltBrand(e){
+    if(!Number.isFinite(e.gamma) || !Number.isFinite(e.beta))return;
+    origin??={x:e.gamma,y:e.beta};
+    const clamp=n=>Math.max(-1,Math.min(1,n));
+    cup.setAttribute('transform',`translate(0 ${-3*clamp((e.beta-origin.y)/22)}) rotate(${10*clamp((e.gamma-origin.x)/18)} 58 60)`);
+  }
+  function syncBrand(){
+    if(!cup)return;
+    if(inView && !document.hidden && toggle.getAttribute('aria-checked')==='true'){
+      window.addEventListener('deviceorientation',tiltBrand);
+    }else{
+      window.removeEventListener('deviceorientation',tiltBrand);
+      origin=null;
+      cup.removeAttribute('transform');
     }
   }
+  if(cup && window.IntersectionObserver){
+    new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncBrand()}).observe(cup.ownerSVGElement);
+    document.addEventListener('visibilitychange',syncBrand);
+  }
+  const en=document.documentElement.lang==='en';
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function refresh(){
+    const unavailable=!window.isSecureContext || !window.DeviceOrientationEvent;
+    toggle.disabled=unavailable || reduced.matches;
+    toggle.setAttribute('aria-checked',String(!toggle.disabled && motionEnabled()));
+    syncBrand();
+    hint.textContent=unavailable ? (en?'Motion is unavailable on this device.':'当前设备或浏览器不支持动效。') :
+      reduced.matches ? (en?'Reduce Motion is on in system settings.':'系统已开启「减少动态效果」。') : intro;
+  }
+  toggle.onclick=async()=>{
+    const enable=!motionEnabled();
+    toggle.disabled=true;
+    saveMotionFlag('sugarshare-motion-intro-v1',true);
+    if(enable && window.DeviceOrientationEvent.requestPermission && !await requestCupMotion()){
+      refresh();
+      hint.textContent=en?'Allow motion access in your device settings and try again.':'请在设备设置中允许动作与方向访问后重试。';
+      return;
+    }
+    saveMotionFlag(motionOffKey,!enable);
+    refresh();
+    window.dispatchEvent(new Event('cup-motion-change'));
+  };
+  reduced.addEventListener('change',refresh);
+  window.addEventListener('pageshow',refresh);
+  return refresh;
+}
+function enableMenuTilt(grid,signal,en){
+  const sensor=window.DeviceOrientationEvent;
+  const available=!!(window.isSecureContext && sensor && window.IntersectionObserver);
   if(!available)return;
-  const logoCup=document.querySelector('.topbar .brand-cup');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const visible=new Set();
+  let neutral=null,frame=0,x=0,z=0,liquid=0,velocity=0,lastTick=0,rollOffset=0,goalX=0,goalZ=0;
+  if(!motionEnabled() && !readMotionFlag(motionOffKey) && !reduced.matches){
+    offerMenuMotion(signal,en,async()=>{
+      const allowed=await requestCupMotion();
+      if(signal.aborted)return;
+      if(!allowed)return toast(en?'Allow motion access in browser settings.':'请在浏览器设置中允许动作感应。');
+      sync();
+      toast(en?'Motion enabled. Tilt your phone.':'动效已开启，试试倾斜手机。');
+    });
+  }
   // Both moving groups stay clipped inside the fixed outline and rim.
   const cups=Array.from(grid.querySelectorAll('.menu-cup'),body=>({
     drink:body.querySelector('.menu-liquid'),pearls:pearlRoller(body.querySelector('.menu-pearls'))
@@ -360,19 +399,12 @@ function enableMenuTilt(grid,sidebar,signal,en){
       z=goalZ;
       velocity=lastTick=0;
     }
-    // Only the cup moves behind the stationary chart badge.
-    logoCup?.setAttribute('transform',`translate(0 ${-3*z}) rotate(${10*x} 58 60)`);
     visible.forEach(paint);
     frame=moving?requestAnimationFrame(tick):0;
   }
   const limit=n=>Math.max(-1,Math.min(1,n));
   function orient(e){
     if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
-    if(!received){
-      received=true;
-      clearTimeout(probeTimer);
-      retry?.remove();
-    }
     const rotation=screen.orientation?.angle??window.orientation??0;
     const a=rotation*Math.PI/180;
     const roll=e.gamma*Math.cos(a)+e.beta*Math.sin(a);
@@ -384,22 +416,13 @@ function enableMenuTilt(grid,sidebar,signal,en){
     if(!frame)frame=requestAnimationFrame(tick);
   }
   function sync(){
-    clearTimeout(probeTimer);
     window.removeEventListener('deviceorientation',orient);
-    if(available && sensor.requestPermission && hasMotionGrant()){
-      allowed=true;
-      if(!received)retry?.remove();
-    }
-    if(!signal.aborted && allowed && !document.hidden && !reduced.matches && visible.size){
+    if(!signal.aborted && motionEnabled() && !document.hidden && !reduced.matches && visible.size){
       window.addEventListener('deviceorientation',orient);
-      if(retry&&!received)probeTimer=setTimeout(()=>{
-        if(!received&&!signal.aborted)sidebar.prepend(retry);
-      },1800);
     }else{
       cancelAnimationFrame(frame);
       frame=x=z=liquid=velocity=lastTick=rollOffset=goalX=goalZ=0;
       neutral=null;
-      logoCup?.removeAttribute('transform');
       visible.forEach(paint);
     }
   }
@@ -414,7 +437,8 @@ function enableMenuTilt(grid,sidebar,signal,en){
     sync();
   });
   items.forEach((_,svg)=>observer.observe(svg));
-  window.addEventListener('pageshow',()=>{received=false;sync()},{signal});
+  window.addEventListener('cup-motion-change',sync,{signal});
+  window.addEventListener('pageshow',sync,{signal});
   document.addEventListener('visibilitychange',sync,{signal});
   reduced.addEventListener('change',sync,{signal});
   signal.addEventListener('abort',()=>{observer.disconnect();sync()},{once:true});
