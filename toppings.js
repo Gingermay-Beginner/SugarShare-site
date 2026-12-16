@@ -57,25 +57,24 @@ function showToppingRequired(){
     <h2 id="topping-title">${t('畅饮卡','Boba Pass')}</h2>
     <p id="topping-copy">${t('一张卡，解锁所有公司的加料内容','One pass unlocks every topping.')}</p>
     <ul>${benefits.map(([graphic,title,copy])=>`<li>${graphic}<b>${title}</b><span>${copy}</span></li>`).join('')}</ul>
-    <fieldset>
-      <legend>${t('畅饮卡 · 试定价格（美元）','Boba Pass · Preview prices (USD)')}</legend>
+    <fieldset aria-label="${t('订阅周期','Billing period')}">
       <div class="pass-plans">
-        <label><input type="radio" name="period" value="month" checked><span>${t('月卡','Monthly')}</span><strong>$4.99</strong></label>
-        <label><input type="radio" name="period" value="year"><span>${t('年卡','Yearly')}</span><strong>$39.99</strong></label>
+        <label><input type="radio" name="period" value="month" checked><span>${t('月卡','Monthly')}</span><strong>US$3.99</strong></label>
+        <label><input type="radio" name="period" value="year"><span>${t('年卡','Yearly')}</span><strong>US$29.99</strong></label>
       </div>
       <output aria-live="polite"></output>
     </fieldset>
-    <small>${t('方案预览，暂未开放订阅，不会扣费。','Preview only. Subscriptions are not open. No charge.')}</small>
+    <button class="pass-coming" type="button" disabled>${t('畅饮卡即将上线','Boba Pass · Coming Soon')}</button>
     <button class="pass-free" type="button">${t('继续免费试喝','Continue with Free Sip')}</button>`;
   function updatePeriod(){
     const yearly=dialog.querySelector('input:checked').value==='year';
     dialog.querySelector('output').textContent=yearly
-      ? t('约 $3.33/月，比连续买 12 个月省 $19.89','About $3.33/mo · Save $19.89 over 12 monthly payments')
-      : t('每月 $4.99，月卡和年卡权益相同','$4.99 per month · Same benefits as yearly');
+      ? t('约 US$2.50/月，比连续买 12 个月省 US$17.89','About US$2.50/mo · Save US$17.89 over 12 monthly payments')
+      : t('每月 US$3.99，月卡和年卡权益相同','US$3.99 per month · Same benefits as yearly');
   }
   dialog.onchange=updatePeriod;
   updatePeriod();
-  dialog.querySelectorAll('button').forEach(button=>button.onclick=()=>dialog.close());
+  dialog.querySelectorAll('button:enabled').forEach(button=>button.onclick=()=>dialog.close());
   dialog.onclick=e=>{
     if(e.target!==dialog)return;
     const r=dialog.getBoundingClientRect();

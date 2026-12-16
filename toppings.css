@@ -22,16 +22,16 @@ html:has(#topping-required[open]){overflow:hidden}
 #topping-required li:first-child svg>path:not(:first-child){stroke:#262726;stroke-width:2.4;transform-origin:39px 15px;transform:scale(1.3)}
 #topping-required li b{font-size:15px}
 #topping-required li span{grid-column:2;font-size:13px;color:#545754}
-#topping-required fieldset{border:0;border-top:1px dashed #c9cec8;padding:10px 0 0;margin:0;min-width:0}
-#topping-required legend{padding:0 8px;font-size:12px;color:#505350;margin:auto}
+#topping-required fieldset{border:0;padding:10px 0 0;margin:0;min-width:0}
 #topping-required .pass-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #topping-required label{display:grid;grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:3px 8px;padding:10px 12px;border:1px solid #dadeda;border-radius:13px;cursor:pointer}
 #topping-required label:has(:checked){background:#f3f8ee;border-color:#191a19;box-shadow:inset 0 0 0 .5px #191a19}
 #topping-required input{margin:0;accent-color:#191a19;width:15px;height:15px}
 #topping-required strong{grid-column:1/-1;font-size:20px}
-#topping-required output,#topping-required small{display:block;font-size:12px;color:#565a56;margin-top:8px;line-height:1.45}
-#topping-required output{color:#34554a}
-#topping-required .pass-free{width:100%;min-height:46px;border-radius:24px;background:#191a19;color:white;font-weight:600;margin-top:14px}
+#topping-required output{display:block;font-size:12px;color:#34554a;margin-top:8px;line-height:1.45}
+#topping-required :is(.pass-coming,.pass-free){width:100%;min-height:46px;border-radius:24px;font-weight:600}
+#topping-required .pass-coming{background:#f0f2ef;color:#858b85;opacity:1;cursor:default;margin-top:14px}
+#topping-required .pass-free{background:#191a19;color:white;margin-top:10px}
 
 /* Keep the visible cross smaller than its touch target. */
 :is(dialog,#method,#sheet,#topping-required) button.dialog-close{
