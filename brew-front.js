@@ -33,7 +33,9 @@ document.querySelector('.mix').innerHTML=`
 <g fill="#fff" stroke-linecap="round" stroke-linejoin="round">
 <path id="rim" fill="#eef0ec" stroke="var(--cup-ink)" stroke-width="${rimBand+2*glassStroke}"/>
 <path id="rim-edge" fill="none" stroke="#fafbf8" stroke-width="${rimBand}"/>
-<ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#eef0ec" stroke="var(--cup-ink)" stroke-width="1"/>
+<ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#eef0ec"/>
+<path id="lid-top" fill="var(--glass)" stroke="var(--cup-ink)" stroke-width="${glassStroke}"/>
+<ellipse id="lid-face" cx="60" cy="34.5" rx="35" ry="0" fill="none" stroke="var(--cup-ink)" stroke-width="1.3"/>
 </g>
 
 </g>

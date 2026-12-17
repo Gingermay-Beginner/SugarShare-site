@@ -2,6 +2,8 @@
   const svg = document.querySelector('.mix svg');
   const cup = document.querySelector('#tumbler');
   const rim = svg.querySelector('#rim');
+  const lidTop = svg.querySelector('#lid-top');
+  const lidFace = svg.querySelector('#lid-face');
   const rimEdge = svg.querySelector('#rim-edge');
   const opening=svg.querySelector('#opening');
   const glass = svg.querySelector('#glass');
@@ -67,6 +69,18 @@
     const lip=ratio>0
       ? `M16 44.5 ${arc(44,false)} 104 44.5 ${arc(44,false)} 16 44.5Z`
       : 'M16 44.5H104';
+    // A rounded shoulder has one continuous silhouette, with an inset concentric top ring.
+    const lidY=34.5,lidBottom=41.5,lidDepth=42*ratio;
+    // Two quarter-ellipse curves preserve the far rim's curvature and smooth tangents.
+    const ellipseK=.55228475;
+    lidTop.setAttribute('d',ratio>0
+      ? `M18 ${lidBottom}V${lidY}
+        C18 ${lidY-lidDepth*ellipseK} ${60-42*ellipseK} ${lidY-lidDepth} 60 ${lidY-lidDepth}
+        C${60+42*ellipseK} ${lidY-lidDepth} 102 ${lidY-lidDepth*ellipseK} 102 ${lidY}
+        V${lidBottom}A42 ${lidDepth} 0 0 1 18 ${lidBottom}Z`
+      : `M18 ${lidBottom}V${lidY+3}Q18 ${lidY} 21 ${lidY}H99Q102 ${lidY} 102 ${lidY+3}V${lidBottom}`);
+    lidFace.setAttribute('ry',35*ratio);
+    lidFace.style.display=ratio>.015?'':'none';
     rim.setAttribute('d',lip);
     rimEdge.setAttribute('d',lip);
     opening.setAttribute('ry',41*ratio);
