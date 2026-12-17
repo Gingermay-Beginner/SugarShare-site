@@ -46,6 +46,13 @@ const watch=entry?entry.watch.map(pair=>{
   const [title,copy]=local(pair);
   return `<h3>${title}</h3><p>${copy}</p>`;
 }).join(''):tr(card.watch).split('/').map(item=>`<h3>${item}</h3>`).join('');
+const earningsPrep=window.SugarEarningsPrep?.get(id,en);
+const rehearsalUrl=new URL('./apple-earnings-rehearsal.html',location.href);
+if(en)rehearsalUrl.searchParams.set('lang','en');
+if(query.get('from')==='following')rehearsalUrl.searchParams.set('from','following');
+if(/^[0-5]$/.test(query.get('pearls')||''))rehearsalUrl.searchParams.set('pearls',query.get('pearls'));
+const rehearsalHref=rehearsalUrl.pathname+rehearsalUrl.search;
+if(id==='aapl' && location.hash==='#earnings-review')location.replace(rehearsalHref);
 const valuationLabel=nvdaPage?local(entry.valuationLabel):'';
 const extra=key=>document.getElementById(key)?.innerHTML||'';
 const [riskQuestion,riskFocus,riskNote,alertTitle,alertCase,alertNote]=local(brewPreviews[id]);
@@ -63,15 +70,15 @@ const flipIcon=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
   <path d="M8 16H3v5" />
 </svg>`;
 document.querySelector('main').innerHTML=`
-<header><a id="home" href="${homePath}#learn" aria-label="${tr('返回首页|Back to home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><span>${card.ticker}</span><a id="flipBack" hidden href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">${flipIcon}</a></header>
+<header><a id="home" href="${homePath}#learn" aria-label="${tr('返回首页|Back to home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><span>${card.ticker}</span></header>
 <section id="taste">
-  <article><h2>${name}</h2>${entry?`<p class="drink-name">${local(entry.nickname)}</p>`:''}<p class="flavors">${detailTags(id)}</p>
+  <article><div class="detail-card-title"><h2>${name}</h2><div class="card-corner-actions"><a id="flipFront" class="card-flip" href="#check" aria-label="${tr('翻到背面|Flip to back')}" title="${tr('翻到背面|Flip to back')}">${flipIcon}</a></div></div>${entry?`<p class="drink-name">${local(entry.nickname)}</p>`:''}<p class="flavors">${detailTags(id)}</p>
   <div class="mix"></div>
-  <aside style="font-weight:400">${entry?local(entry.pitch):tr(card.intro)}</aside></article>
+  <aside style="font-weight:400">${entry?local(entry.pitch):tr(card.intro)}</aside>${earningsPrep?`<div class="earnings-entry-links"><a class="prep-front-link" href="${rehearsalHref}">${tr("本次财报演练|Earnings rehearsal")} ↗</a><a class="prep-front-link" data-earnings-link href="#earnings-watch">${earningsPrep.front} ↗</a></div>`:''}</article>
   <a class="next" href="#check">${tr('翻面看风险、利润和估值|Flip for risks, profit & valuation')}${flipIcon}</a>
 </section>
 <section id="check" hidden>
-  <article><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}
+  <article><div class="detail-card-title"><h2>${tr('饮用须知|Before You Sip')}</h2><a id="flipBack" class="card-flip" href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">${flipIcon}</a></div>${risks}
     ${riskPreview}
   </article>
   <div id="price">
@@ -88,7 +95,7 @@ document.querySelector('main').innerHTML=`
   </article>
   ${nvdaPage?`<article><div class="line"><h2>${tr('这杯贵不贵？|Is It Pricey?')}</h2><span class="tag">${valuationLabel}</span></div>
   ${extra('nvdaTimeline')}${extra('nvdaHistory')}</article>`:historicalValuation(id,card.ticker,tr)}
-  <article><h2>${tr('下次财报，盯这两件事|Two checks for next quarter')}</h2>${watch}${watchAlert}</article>
+  <article id="earnings-watch" tabindex="-1"><h2>${tr('下次财报，盯这两件事|Two checks for next quarter')}</h2>${earningsPrep?SugarEarningsPrep.render(id,en):watch}${watchAlert}</article>
   <a class="next" href="#taste">${tr('翻回正面|Flip back')}${flipIcon}</a>
   </div>
 </section>

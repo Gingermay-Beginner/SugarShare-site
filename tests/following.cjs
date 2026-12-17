@@ -6,7 +6,7 @@ const read=f=>fs.readFileSync(f,'utf8');
 const KEY='sugarshare-following-v1';
 function session({initial,blocked=false}={}){
   const data=new Map(initial===undefined?[]:[[KEY,initial]]),listeners={};
-  const ctx={URL,Intl,Date,CustomEvent:class{constructor(type){this.type=type}},document:{addEventListener(){}},window:{addEventListener(type,fn){(listeners[type]??=[]).push(fn)},dispatchEvent(e){for(const fn of listeners[e.type]??[])fn(e)}}};
+  const ctx={URL,Intl,Date,CustomEvent:class{constructor(type){this.type=type}},document:{addEventListener(){},querySelectorAll(){return []}},window:{addEventListener(type,fn){(listeners[type]??=[]).push(fn)},dispatchEvent(e){for(const fn of listeners[e.type]??[])fn(e)}}};
   ctx.localStorage={getItem(k){if(blocked)throw Error('blocked');return data.get(k)??null},setItem(k,v){if(blocked)throw Error('blocked');data.set(k,v)}};
   vm.createContext(ctx);vm.runInContext(read('brews.js')+read('earnings-follow-data.js')+read('following.js'),ctx);
   return {api:ctx.window.SugarFollow,data,listeners,ctx};
@@ -65,3 +65,16 @@ for(const en of [false,true]){
   assert.match(nodes['.follow-list'].innerHTML,/follow-empty/);
 }
 console.log('Unfollow in place, restore, and remove on revisit passed in both languages.');
+
+for(const en of [false,true]){
+  const {api,ctx}=session();
+  const markup=api.homeCard('aapl','<a class="lc" href="brew.html">Apple</a>',en);
+  assert.match(markup,/<\/a><button/,'Follow must be a sibling of the card link');
+  assert.match(markup,/aria-pressed="false"/);
+  const attrs={};
+  const button={dataset:{homeFollow:'aapl',homeFollowLang:en?'en':'zh'},setAttribute(k,v){attrs[k]=v}};
+  ctx.document.querySelectorAll=()=>[button];
+  api.toggle('aapl');assert.equal(attrs['aria-pressed'],'true');assert.match(attrs['aria-label'],en?/Unfollow Apple/:/取消关注苹果/);
+  api.toggle('aapl');assert.equal(attrs['aria-pressed'],'false');assert.match(attrs['aria-label'],en?/Follow Apple/:/关注苹果/);
+}
+console.log('Home follow actions: separate card link and synchronized bilingual toggle state passed.');

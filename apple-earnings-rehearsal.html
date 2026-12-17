@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>苹果 · 本次财报演练</title>
+<link rel="stylesheet" href="nvda.css"><link rel="stylesheet" href="brew.css?v=receipt97"><link rel="stylesheet" href="earnings-review.css?v=separate117"><link rel="stylesheet" href="earnings-type.css?v=icons122">
+<style>
+.rehearsal-page{max-width:520px;padding-top:0}.rehearsal-top{position:sticky;top:0;z-index:5;background:var(--bg);display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;align-items:center;min-height:56px;padding:env(safe-area-inset-top,0px) 0 0;margin-bottom:12px}.rehearsal-top h1{font:550 16px/1.5 var(--f-body);margin:0;text-align:center}.rehearsal-top a{display:grid;place-items:center;width:40px;min-height:40px;font-size:12px;text-decoration:none}.rehearsal-top svg{width:22px;height:22px}.rehearsal-page>.earnings-review{margin-top:0}.rehearsal-footer{font:12px/1.8 var(--f-body);color:var(--ink-2);text-align:center;margin:22px 0}.rehearsal-footer a{display:inline-block;padding:10px}
+</style>
+<main class="rehearsal-page"><header class="rehearsal-top"><a id="return-card" aria-label="返回苹果卡片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1 id="page-title">苹果 · 财报演练</h1><a id="rehearsal-lang" aria-label="Switch to English">EN</a></header><div id="rehearsal-content"></div><footer class="rehearsal-footer"><a id="return-front">返回苹果卡片</a><p id="learning-note">仅供学习 · 内容演练 · 不构成投资建议</p></footer></main>
+<script src="earnings-review.js?v=separate117"></script>
+<script>
+(() => {
+ const params=new URLSearchParams(location.search),en=params.get('lang')==='en';document.documentElement.lang=en?'en':'zh-CN';
+ const card=new URL('./brew.html',location.href);card.searchParams.set('id','aapl');
+ const pearls=params.get('pearls');if(/^[0-5]$/.test(pearls||''))card.searchParams.set('pearls',pearls);
+ if(en)card.searchParams.set('lang','en');if(params.get('from')==='following')card.searchParams.set('from','following');
+ card.hash='taste';const back=card.pathname+card.search+card.hash;
+ document.querySelector('#return-card').href=back;document.querySelector('#return-front').href=back;
+ document.querySelector('#return-card').setAttribute('aria-label',en?'Back to Apple card':'返回苹果卡片');
+ document.querySelector('#return-front').textContent=en?'Back to Apple card':'返回苹果卡片';
+ document.querySelector('#page-title').textContent=en?'Apple · Earnings rehearsal':'苹果 · 财报演练';document.title=document.querySelector('#page-title').textContent;
+ document.querySelector('#learning-note').textContent=en?'For learning · Content rehearsal · Not investment advice':'仅供学习 · 内容演练 · 不构成投资建议';
+ const lang=new URL(location.href);if(en)lang.searchParams.delete('lang');else lang.searchParams.set('lang','en');
+ const langLink=document.querySelector('#rehearsal-lang');langLink.href=lang.pathname+lang.search;langLink.textContent=en?'中':'EN';langLink.setAttribute('aria-label',en?'切换到中文':'Switch to English');
+ const content=document.querySelector('#rehearsal-content');content.innerHTML=SugarEarningsReview.render('aapl',en);
+ card.hash='earnings-watch';content.querySelector('.er-next').href=card.pathname+card.search+card.hash;content.querySelector('.er-next').removeAttribute('data-earnings-link');
+ SugarEarningsReview.init(content.querySelector('.earnings-review'));
+})();
+</script></html>

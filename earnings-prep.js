@@ -1,0 +1,21 @@
+/* Shared pre-earnings questions. This is preparation, never a results publication. */
+(() => {
+  const copy={aapl:[{
+    period:'FY2027 Q1 · 财报前',title:'手机卖得更多，利润就更厚吗？',intro:'为什么先看这两项？iPhone是收入大头，服务的毛利率较高。一个看核心收入是否增长，一个看收入结构与毛利表现。',
+    signals:[['iPhone收入同比','核心收入还在增长吗？','iPhone收入对整体规模影响大，先和去年同一财季比较。增长也可能来自价格与机型组合，不能直接当成销量增长。'],['服务收入与毛利率','服务增长后，能留下多少？','服务毛利率较高，要把收入增长和毛利率一起看，判断规模与毛利表现。毛利还需扣除经营开支、其他收支与税，才到净利润。']],
+    flow:['收入','扣直接成本','毛利','再核开支与税','净利润'],flowNote:'服务毛利率较高，不代表整家公司的净利润率一定提高。',
+    compare:'与去年同一财季比较',compareNote:'年末假日季与夏季节奏不同，不用上一季的高低代替同比。',back:'财报后回来，还是核对这两组信号。',next:'若两组收入都增长，再看全公司每100元净赚多少，以及变化的原因。',date:'下一次财报日期待公司官宣，页面不做精确倒计时。',source:'苹果财报安排',front:'财报前看什么',cta:'看财报前问题'
+  },{
+    period:'FY2027 Q1 · Before earnings',title:'More sales. More profit per dollar?',intro:'Why start here? iPhone is a major revenue source, while Services has a higher gross margin. Together they help track core revenue growth, revenue mix and gross profitability.',
+    signals:[['iPhone revenue, year over year','Is core revenue still growing?','iPhone has a large effect on total revenue. Compare the same fiscal quarter; growth can reflect prices or product mix, not just unit sales.'],['Services revenue and gross margin','How much remains after direct costs?','Services has a higher gross margin. Read revenue growth alongside gross margin to check scale and gross profitability. Operating expenses, other items and tax still separate gross profit from net profit.']],
+    flow:['Revenue','Less direct costs','Gross profit','Then costs & tax','Net profit'],flowNote:'A high Services gross margin does not guarantee a higher company-wide net margin.',
+    compare:'Compare the same fiscal quarter',compareNote:'Holiday and summer sales follow different patterns. Do not substitute sequential changes for a year-over-year comparison.',back:'Come back after earnings to check these same two signals.',next:'If both revenue streams grow, check the company-wide net profit per $100 and what drove the change.',date:'The next reporting date awaits company confirmation. No exact countdown is shown.',source:'Apple earnings schedule',front:'What to watch before earnings',cta:'Read the earnings questions'
+  }]};
+  const get=(id,en=false)=>copy[id]?.[Number(en)]||null;
+  const icons=['<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 5h4M11 19h2"/>','<path d="M7 17H6a4 4 0 0 1-.5-8A6.5 6.5 0 0 1 18 7a5 5 0 0 1 0 10h-1"/><path d="M9 13v8m6-8v8M7 15l2-2 2 2m2 4 2 2 2-2"/>'];
+  function render(id,en=false){
+    const c=get(id,en);if(!c)return '';
+    return `<div class="earnings-prep"><p class="prep-period">${c.period}</p><p class="prep-intro">${c.intro}</p><div class="prep-signals">${c.signals.map(([metric,question,explain],i)=>`<section class="prep-signal"><span class="prep-step" aria-hidden="true"><svg viewBox="-5 -5 34 34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[i]}</svg></span><h3>${metric}</h3><b>${question}</b><p>${explain}</p></section>`).join('')}</div><div class="prep-knowledge" aria-label="${en?'Quick lessons':'小知识'}"><p class="prep-knowledge-label">${en?'Quick lessons':'小知识'}</p>${[['yoy',en?'Year-over-year comparison':'同比',en?'Why compare with the same quarter last year?':'为什么要和去年同一季比？','<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-12 5h6m-2-2 2 2-2 2"/>'],['profit',en?'Gross and net profit':'毛利与净利润',en?'Is gross profit the money you keep?':'扣完原料的钱，就算赚到了吗？','<path d="M4 3h16v18l-4-2-4 2-4-2-4 2V3Z"/><path d="M8 8h8m-8 4h8m-8 4h4"/>']].map(([topic,name,question,shape])=>`<a class="kc" href="earnings-knowledge.html?topic=${topic}${en?'&lang=en':''}"><svg viewBox="-5 -5 34 34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg><b class="topic-name">${name}</b><span class="topic-description">${question}</span></a>`).join('')}</div><div class="prep-return"><b>${c.back}</b><p>${c.next}</p></div><p class="prep-date">${c.date} <a href="https://www.apple.com/investor/earnings-call/" target="_blank" rel="noopener noreferrer">${c.source} ↗</a></p></div>`;
+  }
+  window.SugarEarningsPrep={get,render};
+})();

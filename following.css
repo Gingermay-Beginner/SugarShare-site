@@ -56,9 +56,38 @@ html:has(#v-following:not([hidden])){background:#fff}
 .follow-choice button[aria-pressed=true]{background:#eff5e7}
 .follow-done{width:100%;margin-top:6px}
 #v-following :is(a,button,input):focus-visible{outline:2px solid #80996b;outline-offset:3px}
-.detail-follow-actions{display:flex;align-items:center;justify-self:end;gap:3px}
-main.nv>header .detail-follow-actions #flipBack{justify-self:auto;margin:0;padding:10px 4px}
 .detail-follow{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:12px/1.3 var(--f-body,system-ui);border:1px solid var(--line);border-radius:24px;min-height:36px;padding:6px 10px;color:var(--ink);background:var(--surface);cursor:pointer}
 .detail-follow svg{width:16px;height:16px;fill:none}.detail-follow[aria-pressed=true] svg{fill:#d3dfc6}
 .detail-follow-message{font:11px/1.5 var(--f-body,system-ui);color:var(--ink-2);margin:0 0 10px}.detail-follow-message:empty{display:none}
 @media(max-width:360px){.follow-card{grid-template-columns:70px minmax(0,1fr);gap:11px;padding:13px 11px}.follow-cup>a{height:87px}.follow-cup .cupsvg{width:68px;height:99px}.following-head h1{font-size:23px}.follow-add{padding-inline:10px}.follow-identity h2{font-size:15px}}
+
+/* Home follow actions are siblings of the card link, never nested inside it. */
+#v-learn .home-follow-card{position:relative;min-width:0;display:grid}
+#v-learn .home-follow-card>.lc{height:100%;box-sizing:border-box}
+#v-learn .home-follow-toggle{position:absolute;z-index:2;top:4px;right:4px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;padding:9px;background:transparent;color:#818b78;cursor:pointer;touch-action:manipulation}
+#v-learn .home-follow-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#v-learn .home-follow-toggle[aria-pressed=true]{color:#647653}
+#v-learn .home-follow-toggle[aria-pressed=true] svg{fill:#d3dfc6}
+#v-learn .home-follow-toggle:hover{background:#eaf0e3}
+#v-learn .home-follow-toggle:focus-visible{outline:2px solid #80996b;outline-offset:-3px}
+#v-learn #cards .home-follow-card .drink-name{margin-top:35px;max-height:115px}
+
+/* Follow belongs to the front card; flipping the card hides the entire control. */
+#taste .detail-card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+#taste .detail-card-title h2{margin:0;min-width:0;overflow-wrap:anywhere}
+#taste .detail-card-title .detail-follow{flex:none;margin-top:0;background:#fff}
+#taste .detail-follow-message{margin:0 0 10px;font-size:10px;line-height:1.6}
+
+main.nv .detail-card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+main.nv .detail-card-title h2{margin:0;min-width:0;overflow-wrap:anywhere}
+.card-corner-actions{display:flex;align-items:center;gap:4px;flex:none}
+main.nv .detail-card-title .card-flip{display:grid;place-items:center;flex:none;width:36px;height:36px;margin:0;padding:8px;border:0;border-radius:50%;color:var(--ink);text-decoration:none;line-height:1}
+main.nv .card-flip svg{width:19px;height:19px}
+main.nv .card-flip:focus-visible{outline:2px solid #8fa576;outline-offset:1px}
+@media(max-width:360px){#taste .detail-card-title{gap:6px}#taste .detail-card-title h2{font-size:24px}.card-corner-actions{gap:1px}.card-corner-actions .detail-follow{padding-inline:8px;font-size:11px}}
+#taste .detail-card-title .detail-follow{color:var(--ink);border-color:var(--line)}
+#taste .detail-card-title .detail-follow[aria-pressed=true] svg{fill:#93ad7c;stroke:#637953}
+
+/* Titlebar follow is available on the front only; card flip controls stay in the card. */
+main.nv>header>.detail-follow{justify-self:end;align-self:center;margin:0 0 0 4px}
+main.nv>header>.detail-follow[hidden]{display:none!important}

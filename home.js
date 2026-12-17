@@ -102,7 +102,7 @@ function renderDrinkMenu(container,renderCard){
     }
     const cards=document.createElement('div');
     cards.className='list-grid';
-    cards.innerHTML=group[2].map(renderCard).join('');
+    cards.innerHTML=group[2].map(id=>window.SugarFollow?SugarFollow.homeCard(id,renderCard(id),en):renderCard(id)).join('');
     section.append(cards);
     sections.push(section);
     grid.append(section);

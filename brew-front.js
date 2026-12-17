@@ -83,11 +83,12 @@ try{
 }catch{}
 let current;
 function positionScreen(){
-  window.scrollTo(0,location.hash==='#price'?window.scrollY+price.getBoundingClientRect().top-document.querySelector('main > header').offsetHeight:0);
+  const target=['#earnings-watch'].includes(location.hash)?document.querySelector(location.hash):location.hash==='#price'?price:null;
+  window.scrollTo(0,target?Math.max(0,window.scrollY+target.getBoundingClientRect().top-document.querySelector('main > header').offsetHeight-12):0);
 
 }
 function showScreen(){
-  current=['#price','#check'].includes(location.hash)?back:front;
+  current=['#price','#check','#earnings-watch'].includes(location.hash)?back:front;
   screens.forEach(screen=>screen.hidden=screen!==current);
   document.querySelector('#flipBack').hidden=current===front;
   front.dispatchEvent(new Event('visibilitychange'));
@@ -117,8 +118,8 @@ async function navigate(hash){
   flipping=false;
 }
 document.querySelector('main').addEventListener('click',event=>{
-  const link=event.target.closest('a.next,#flipBack');
-  if(!link || !["#taste","#check","#price"].includes(link.hash) || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  const link=event.target.closest('a.next,#flipBack,#flipFront,[data-earnings-link]');
+  if(!link || !["#taste","#check","#price","#earnings-watch"].includes(link.hash) || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   navigate(link.hash);
 });
@@ -135,6 +136,7 @@ front.addEventListener('click',event=>{
 window.addEventListener('hashchange',showScreen);
 window.addEventListener('pageshow',()=>requestAnimationFrame(positionScreen));
 showScreen();
+if(['#earnings-watch'].includes(location.hash))document.fonts?.ready.then(()=>{if(['#earnings-watch'].includes(location.hash))positionScreen()});
 if(originCard && current===front && !reduceMotion.matches){
   const rect=front.getBoundingClientRect();
   const dx=originCard.left+originCard.width/2-rect.left-rect.width/2;

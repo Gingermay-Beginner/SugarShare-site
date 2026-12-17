@@ -1,0 +1,52 @@
+/* One text hierarchy shared by the permanent watch section and standalone rehearsal. */
+:root{--earnings-title:23px;--earnings-subtitle:16px;--earnings-body:16px;--earnings-meta:12px;--earnings-chart:14px}
+#earnings-watch>h2,.earnings-review .er-header h2{font-size:var(--earnings-title)!important;line-height:1.5!important;font-weight:550}
+.earnings-prep .prep-intro,.earnings-prep .prep-signal p,.earnings-prep .prep-compare p,.earnings-prep .prep-flow-note,.earnings-prep .prep-return p,.earnings-review .er-historical,.earnings-review .er-insight,.earnings-review .er-oneoff{font-size:var(--earnings-body)!important;line-height:1.7!important}
+.earnings-prep .prep-signal h3,.earnings-prep .prep-signal>b,.earnings-prep .prep-compare>b,.earnings-prep .prep-return>b,.earnings-review .er-chart h3,.earnings-review .er-mix h4{font-size:var(--earnings-subtitle)!important;line-height:1.6!important;font-weight:550}
+.earnings-prep .prep-period,.earnings-prep .prep-date,.earnings-prep .prep-date a,.earnings-review .er-period,.earnings-review .er-header>span,.earnings-review .er-sub,.earnings-review .er-scale,.earnings-review .er-source,.earnings-review .er-source a,.earnings-review .er-source span,.earnings-review .er-oneoff a{font-size:var(--earnings-meta)!important;line-height:1.7!important}
+.earnings-prep .prep-compare>span,.earnings-prep .prep-flow>span,.earnings-review .er-tabs button,.earnings-review .er-row-heading,.earnings-review .er-bridge-row,.earnings-review .er-bridge-row strong,.earnings-review .er-more>summary,.earnings-review .er-next{font-size:var(--earnings-chart)!important;line-height:1.7!important}
+.earnings-review .er-row-heading strong,.earnings-review .er-mix .er-row-heading strong{font-size:var(--earnings-subtitle)!important;line-height:1.5!important}
+.earnings-review .er-bridge-row{grid-template-columns:92px minmax(0,1fr) 54px;gap:7px}.earnings-review .er-bridge-track{height:22px}
+.earnings-prep .prep-flow{gap:5px}.earnings-prep .prep-deduction{max-width:64px}
+@media(max-width:480px){.earnings-prep .prep-signals{grid-template-columns:1fr}.earnings-prep .prep-step{float:left;margin:0 13px 7px 0}.earnings-prep .prep-signal{padding:16px}.earnings-review .er-row-heading{flex-wrap:wrap}.earnings-review .er-bridge-row{grid-template-columns:85px minmax(0,1fr) 50px;gap:5px}}
+
+/* Company cards use the same hierarchy as “Two checks for next quarter”. */
+main.nv{font-family:var(--f-body);font-size:var(--earnings-body);line-height:1.7}
+main.nv article h2,main.nv #taste .detail-card-title h2{font-size:var(--earnings-title)!important;font-weight:550!important;line-height:1.5!important;margin:0 0 12px}
+main.nv article h3{font-size:var(--earnings-subtitle);font-weight:550;line-height:1.6;margin:18px 0 6px}
+main.nv article>p,main.nv .risk p,main.nv #taste aside{font-size:var(--earnings-body);line-height:1.7;margin-top:8px;margin-bottom:8px}
+main.nv .risk b{font-size:var(--earnings-subtitle);font-weight:550;line-height:1.6}
+main.nv .flavors .tag{font-size:var(--earnings-meta)}
+main.nv .detail-card-title{margin-bottom:12px}
+main.nv .detail-card-title h2{margin-bottom:0}
+.earnings-prep .prep-intro{margin-bottom:12px}
+.earnings-prep .prep-signals{margin:14px 0;gap:10px}
+.earnings-prep .prep-signal{padding:14px}
+.earnings-prep .prep-signal h3{margin-bottom:6px!important}
+.earnings-prep .prep-step{font-size:var(--earnings-subtitle);line-height:1.6;margin-bottom:9px}
+.earnings-prep .prep-compare{padding:13px;gap:6px}
+.earnings-prep .prep-return{padding:11px 13px}
+.earnings-review .er-chart{margin-top:14px;padding:16px 14px}
+.earnings-review .er-insight{margin-top:12px!important}
+.earnings-review .er-more{margin-top:14px!important}
+@media(max-width:480px){.earnings-prep .prep-step{float:none;margin:0 0 7px}}
+/* Signals are a vertical reading sequence in both languages, at every width. */
+.earnings-prep .prep-signals{grid-template-columns:minmax(0,1fr)}
+.earnings-prep .prep-signal{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:10px;row-gap:4px;align-items:start;padding:16px}
+.earnings-prep .prep-signal .prep-step{grid-column:1;grid-row:1/4;float:none;margin:0;font-size:var(--earnings-subtitle);line-height:1.6}
+.earnings-prep .prep-signal h3,.earnings-prep .prep-signal>b,.earnings-prep .prep-signal>p{grid-column:2;margin-top:0}
+.earnings-prep .prep-signal h3{margin-bottom:0!important}
+.earnings-prep .prep-signal>p{margin-bottom:0}
+
+.earnings-prep .prep-step svg{display:block;width:48px;height:48px}
+
+/* Reuse the existing quick-lesson entry pattern: icon, concept, question, arrow. */
+.earnings-prep .prep-knowledge{display:grid;gap:10px;margin:18px 0}
+.earnings-prep .prep-knowledge-label{font-size:var(--earnings-meta);color:var(--ink-2);margin:0}
+.earnings-prep .kc{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;align-items:center;gap:0 10px;padding:17px 12px;background:#fff;border:1px solid var(--line,#e1e7d9);border-radius:12px;text-decoration:none;color:inherit}
+.earnings-prep .kc svg{grid-row:1/3;width:48px;height:48px;color:#a297ba;background:#f1edfa;border-radius:50%}
+.earnings-prep .kc:nth-of-type(2) svg{color:#9b8049;background:#f5ecd7}
+.earnings-prep .kc .topic-name{font-size:var(--earnings-subtitle);font-weight:550;line-height:1.6}
+.earnings-prep .kc .topic-description{grid-column:2;font-size:14px;line-height:1.45;margin-top:4px;color:var(--ink-2,#6c7764)}
+.earnings-prep .kc:after{content:"";grid-area:1/3/3/4;width:7px;height:7px;border:solid #7b8870;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+.earnings-prep .kc:hover,.earnings-prep .kc:focus-visible{border-color:var(--ink,#252c23)}

@@ -1,0 +1,28 @@
+.earnings-prep{--prep-mint:#eaf6ee;--prep-lav:#f1edfa;--prep-ink:#3b4e31;color:var(--ink,#252c23)}
+.earnings-prep .prep-period{font:10px/1.5 var(--f-body,system-ui);letter-spacing:1px;color:#7e8e70;margin:0 0 9px}
+.earnings-prep>h2{font-size:23px!important;line-height:1.5!important;margin:0 0 12px!important}
+.earnings-prep .prep-intro{font-size:13px;line-height:1.8;margin:0 0 18px;color:var(--ink-2,#59674e)}
+.prep-signals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:19px 0}
+.prep-signal{border-radius:11px;padding:16px 13px;background:var(--prep-lav);min-width:0}
+.prep-signal:nth-child(2){background:var(--prep-mint)}
+.prep-step{display:block;font:500 24px/1.2 var(--f-body,system-ui);color:#a297ba;margin-bottom:14px}
+.prep-signal:nth-child(2) .prep-step{color:#8cad96}
+.prep-signal h3{font-size:14px!important;line-height:1.5;margin:0 0 9px!important;font-weight:600!important}
+.prep-signal b{display:block;font-size:12px;line-height:1.7;font-weight:550}
+.prep-signal p{font-size:11px;line-height:1.8;margin:7px 0 0;color:#6c7764}
+.prep-compare{display:grid;grid-template-columns:1fr 32px 1fr;align-items:center;gap:8px;text-align:center;border:1px solid #e1e7d9;border-radius:10px;padding:16px}
+.prep-compare>span{font-size:12px;color:#5b6d49;background:#f5f7f0;border-radius:6px;padding:8px 3px}
+.prep-compare svg{width:32px;height:16px;color:#a1af90}.prep-compare b{grid-column:1/-1;font-size:12px;font-weight:550;margin-top:4px}
+.prep-compare p{grid-column:1/-1;font-size:11px;line-height:1.7;color:#7b8870;margin:0}
+.prep-flow{display:flex;align-items:center;justify-content:space-between;gap:3px;margin:23px 0 10px;flex-wrap:wrap}
+.prep-flow span{font-size:10px;line-height:1.5;text-align:center}.prep-money{background:#f3ebd7;border-radius:7px;padding:9px 6px;color:#867039;font-weight:550}.prep-deduction{max-width:42px;color:#8c9583}.prep-flow i{font-size:11px;font-style:normal;color:#a3ac99}
+.prep-flow-note{font-size:11px!important;line-height:1.8!important;color:#79896c!important;margin:0 0 20px!important}
+.prep-return{border-left:3px solid #bdcda9;background:#f5f8f0;border-radius:0 8px 8px 0;padding:12px 13px}.prep-return b{font-size:12px;font-weight:550;line-height:1.7}.prep-return p{font-size:11px;line-height:1.8;color:#7e8b70;margin:5px 0 0}
+.prep-date{font-size:10px!important;line-height:1.8!important;color:#8c9681!important;margin:15px 0 0!important}.prep-date a{font-size:10px!important;color:#75875f!important}
+.prep-front-link{display:block;margin-top:15px;padding:9px 12px;border:1px solid #dde5d4;border-radius:20px;text-align:center;font-size:12px;color:#60754a!important;text-decoration:none;background:#f6f8f1}
+#earnings-watch{scroll-margin-top:calc(65px + env(safe-area-inset-top,0px))}#earnings-watch:focus{outline:none}#earnings-watch>details{margin-top:20px}
+@media(max-width:350px){.prep-signals{gap:7px}.prep-signal{padding:13px 10px}.prep-signal h3{font-size:13px!important}.prep-flow{gap:2px}.prep-flow span{font-size:9px}.prep-money{padding:8px 5px}}
+
+/* The permanent watch section keeps its own title; the seasonal question is supporting copy. */
+.earnings-prep .prep-question{font:550 15px/1.7 var(--f-body,system-ui);color:#4f6540;margin:5px 0 11px}
+#earnings-watch>h2{margin-bottom:16px}
