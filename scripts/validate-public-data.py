@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Dependency-free validation of the public JSON and vessel mapping mirrors."""
+import csv,json,pathlib,re
+root=pathlib.Path(__file__).resolve().parents[1]/'data/v1'
+public=json.loads((root/'companies.public.json').read_text())
+vessels=json.loads((root/'vessel_types.json').read_text())
+schema=json.loads((root/'vessel_type.schema.json').read_text())
+codes={item['code'] for item in vessels['types']}
+assert public['schemaVersion']==vessels['schemaVersion']==1
+assert len(codes)==13 and codes==set(schema['properties']['mappings']['items']['properties']['vessel_type']['enum'])
+assert all(re.fullmatch(r'[a-z]+(?:_[a-z]+)*',code) for code in codes)
+assert len(vessels['mappings'])==29
+mapping={row['ticker']:row['vessel_type'] for row in vessels['mappings']}
+assert len(mapping)==29 and set(mapping)==set(public['companies'])
+assert all(re.fullmatch(r'[A-Z]+(?:\.[A-Z]+)?',ticker) and code in codes for ticker,code in mapping.items())
+for ticker,card in public['companies'].items():
+    assert card['ticker']==ticker and card['status']=='approved' and card['vessel_type']==mapping[ticker]
+    for lang in ('zh','en'):
+        copy=card[lang]
+        assert len(copy['tags'])==2 and all(copy['tags'])
+        assert all(isinstance(copy[key],str) and copy[key].strip() for key in ('company_name','drink_nickname','micro_conclusion','business_logic'))
+with (root/'vessel_type_mapping_29.csv').open(encoding='utf-8-sig',newline='') as f:
+    rows=list(csv.DictReader(f))
+assert len(rows)==29 and {row['ticker'] for row in rows}==set(mapping)
+for row in rows:
+    card=public['companies'][row['ticker']]
+    assert row['vessel_type']==card['vessel_type']
+    for lang in ('zh','en'):
+        assert row['company_name_'+lang]==card[lang]['company_name']
+        assert row['drink_nickname_'+lang]==card[lang]['drink_nickname']
+print('validated schema fields, 29 public cards, vessel mappings and CSV mirror')

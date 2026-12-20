@@ -41,7 +41,7 @@ console.log('Following: persistence, corrupted/blocked storage, cross-tab change
 for(const en of [false,true]){
   const {api,ctx}=session({initial:'["aapl"]'});
   ctx.location={href:'https://example.org/'};
-  ctx.menu28={};
+  ctx.menu29={};
   const nodes={},state={dataset:{},textContent:'Upcoming'};
   const heart={dataset:{followRemove:'aapl'},closest:()=>({querySelector:()=>state}),setAttribute(k,v){this[k]=v}};
   const root={

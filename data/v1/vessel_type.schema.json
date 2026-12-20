@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "types",
+    "mappings"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "types": {
+      "type": "array",
+      "minItems": 13,
+      "maxItems": 13,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "name_zh"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z]+(?:_[a-z]+)*$",
+            "enum": [
+              "fizz",
+              "blend",
+              "jug",
+              "special",
+              "cheese_foam",
+              "latte_brew",
+              "duo",
+              "concentrate_tank",
+              "family_combo",
+              "sweet_tea",
+              "combo",
+              "matcha_shot",
+              "tonic"
+            ]
+          },
+          "name_zh": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "minItems": 29,
+      "maxItems": 29,
+      "items": {
+        "type": "object",
+        "required": [
+          "ticker",
+          "vessel_type"
+        ],
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "pattern": "^[A-Z]+(?:\\.[A-Z]+)?$"
+          },
+          "vessel_type": {
+            "enum": [
+              "fizz",
+              "blend",
+              "jug",
+              "special",
+              "cheese_foam",
+              "latte_brew",
+              "duo",
+              "concentrate_tank",
+              "family_combo",
+              "sweet_tea",
+              "combo",
+              "matcha_shot",
+              "tonic"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

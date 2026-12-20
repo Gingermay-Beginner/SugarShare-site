@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "types": [
+    {
+      "code": "fizz",
+      "name_zh": "气泡饮/气泡水"
+    },
+    {
+      "code": "blend",
+      "name_zh": "特调/搅动饮"
+    },
+    {
+      "code": "jug",
+      "name_zh": "桶/大桶"
+    },
+    {
+      "code": "special",
+      "name_zh": "特饮/招牌"
+    },
+    {
+      "code": "cheese_foam",
+      "name_zh": "奶盖"
+    },
+    {
+      "code": "latte_brew",
+      "name_zh": "现调/酿造饮"
+    },
+    {
+      "code": "duo",
+      "name_zh": "双拼杯"
+    },
+    {
+      "code": "concentrate_tank",
+      "name_zh": "原浆罐/浓缩罐"
+    },
+    {
+      "code": "family_combo",
+      "name_zh": "全家福"
+    },
+    {
+      "code": "sweet_tea",
+      "name_zh": "经典茶饮"
+    },
+    {
+      "code": "combo",
+      "name_zh": "套餐"
+    },
+    {
+      "code": "matcha_shot",
+      "name_zh": "抹茶/浓缩弹"
+    },
+    {
+      "code": "tonic",
+      "name_zh": "草本汤/调理饮"
+    }
+  ],
+  "mappings": [
+    {
+      "ticker": "META",
+      "vessel_type": "fizz"
+    },
+    {
+      "ticker": "NFLX",
+      "vessel_type": "fizz"
+    },
+    {
+      "ticker": "SPOT",
+      "vessel_type": "fizz"
+    },
+    {
+      "ticker": "PDD",
+      "vessel_type": "fizz"
+    },
+    {
+      "ticker": "COIN",
+      "vessel_type": "fizz"
+    },
+    {
+      "ticker": "TSLA",
+      "vessel_type": "blend"
+    },
+    {
+      "ticker": "LI",
+      "vessel_type": "blend"
+    },
+    {
+      "ticker": "NIO",
+      "vessel_type": "blend"
+    },
+    {
+      "ticker": "PYPL",
+      "vessel_type": "blend"
+    },
+    {
+      "ticker": "COST",
+      "vessel_type": "jug"
+    },
+    {
+      "ticker": "WMT",
+      "vessel_type": "jug"
+    },
+    {
+      "ticker": "BRK.B",
+      "vessel_type": "jug"
+    },
+    {
+      "ticker": "NKE",
+      "vessel_type": "special"
+    },
+    {
+      "ticker": "RIVN",
+      "vessel_type": "special"
+    },
+    {
+      "ticker": "V",
+      "vessel_type": "special"
+    },
+    {
+      "ticker": "AAPL",
+      "vessel_type": "cheese_foam"
+    },
+    {
+      "ticker": "MSFT",
+      "vessel_type": "cheese_foam"
+    },
+    {
+      "ticker": "SBUX",
+      "vessel_type": "latte_brew"
+    },
+    {
+      "ticker": "BYDDY",
+      "vessel_type": "latte_brew"
+    },
+    {
+      "ticker": "GOOGL",
+      "vessel_type": "duo"
+    },
+    {
+      "ticker": "AMZN",
+      "vessel_type": "duo"
+    },
+    {
+      "ticker": "TSM",
+      "vessel_type": "concentrate_tank"
+    },
+    {
+      "ticker": "PLTR",
+      "vessel_type": "concentrate_tank"
+    },
+    {
+      "ticker": "DIS",
+      "vessel_type": "family_combo"
+    },
+    {
+      "ticker": "BABA",
+      "vessel_type": "family_combo"
+    },
+    {
+      "ticker": "KO",
+      "vessel_type": "sweet_tea"
+    },
+    {
+      "ticker": "MCD",
+      "vessel_type": "combo"
+    },
+    {
+      "ticker": "NVDA",
+      "vessel_type": "matcha_shot"
+    },
+    {
+      "ticker": "UNH",
+      "vessel_type": "tonic"
+    }
+  ]
+}

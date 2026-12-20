@@ -92,7 +92,7 @@
       find('.follow-list').innerHTML=list.map(id=>{
         const status=schedule(id),[date,kind]=dateParts(status),event=status.event;
         const prep=window.SugarEarningsPrep?.get(id,en);
-        const watch=prep?prep.signals.map(([metric,question])=>[metric,question]):menu28[id]?.watch?.slice(0,2).map(pair=>pair[Number(en)]).map(([title,copy])=>[title,copy])||brews[id].watch?.split('|')[Number(en)].split('/').slice(0,2).map(copy=>['',copy])||[];
+        const watch=prep?prep.signals.map(([metric,question])=>[metric,question]):menu29[id]?.watch?.slice(0,2).map(pair=>pair[Number(en)]).map(([title,copy])=>[title,copy])||brews[id].watch?.split('|')[Number(en)].split('/').slice(0,2).map(copy=>['',copy])||[];
         const destination=new URL(link(id),location.href);destination.searchParams.set('from','following');
         const updated=hasUpdate(id),url=destination.pathname+destination.search+destination.hash,review=updated?event.review:null;
         const source=event?.source||'';

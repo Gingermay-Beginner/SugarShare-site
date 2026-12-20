@@ -1,0 +1,30 @@
+﻿ticker,vessel_type,company_name_zh,company_name_en,drink_nickname_zh,drink_nickname_en
+META,fizz,Meta,Meta,社交广告气泡杯,Social Ad Fizz
+NFLX,fizz,奈飞,Netflix,追剧气泡饮,Binge-Watch Subscription Fizz
+SPOT,fizz,Spotify,Spotify,听歌气泡饮,Audio Stream Fizz
+PDD,fizz,拼多多,PDD Holdings,低价气泡饮,Ultra-Value Group Fizz
+COIN,fizz,Coinbase,Coinbase,牛熊气泡水,Cycle-Sparkling Water
+TSLA,blend,特斯拉,Tesla,高能故事特调,High-Voltage Story Blend
+LI,blend,理想汽车,Li Auto,家用大车特调,Family-SUV House Blend
+NIO,blend,蔚来,NIO,换电补能特调,Battery-Swap Signature
+PYPL,blend,PayPal,PayPal,数字钱包搅动饮,Digital Wallet Shaker
+COST,jug,开市客,Costco,会员精算囤货桶,Bulk-Run Club Jug
+WMT,jug,沃尔玛,Walmart,低价量贩大桶茶,Everyday Value Mega Jug
+BRK.B,jug,伯克希尔·哈撒韦,Berkshire Hathaway,保费底料桶,Premium Float Jug
+NKE,special,耐克,Nike,运动潮牌特饮,Streetwear Drops Special
+RIVN,special,Rivian,Rivian,越野电车特饮,Off-Road EV Special
+V,special,Visa,Visa,刷卡过路费招牌,Toll-Road House Special
+AAPL,cheese_foam,苹果,Apple,生态霸主奶盖,Walled-Garden Cheese Foam
+MSFT,cheese_foam,微软,Microsoft,企业全能奶盖,Enterprise All-In Cheese Foam
+SBUX,latte_brew,星巴克,Starbucks,门店现调拿铁,House-Pour Latte
+BYDDY,latte_brew,比亚迪,BYD,全链新能源饮,Full-Stack EV Brew
+GOOGL,duo,谷歌,Google,搜索广告双拼杯,Search & Cloud Duo
+AMZN,duo,亚马逊,Amazon,算力广告双拼杯,Cloud & Ad Duo
+TSM,concentrate_tank,台积电,TSMC,制程原浆罐,Leading-Edge Base Tank
+PLTR,concentrate_tank,Palantir,Palantir,数据浓缩罐,Gov-AI Concentrate Tank
+DIS,family_combo,迪士尼,Disney,IP 乐园全家福,IP & Park Sampler
+BABA,family_combo,阿里巴巴,Alibaba,电商生态全家福,E-Com & Cloud Mix
+KO,sweet_tea,可口可乐,Coca-Cola,百年经典甜茶,Classic Heritage Sweet Tea
+MCD,combo,麦当劳,McDonald's,加盟收租套餐,Franchise Rent Combo
+NVDA,matcha_shot,英伟达,Nvidia,算力军火抹茶,AI-Compute Matcha Shot
+UNH,tonic,联合健康,UnitedHealth,养生草本汤,Herbal Care Tonic

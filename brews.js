@@ -1,12 +1,13 @@
-// Bilingual copy from 28杯文案. Percent labels retain ranges.
+// Bilingual front copy from the MVP card CSVs. Percent labels retain ranges.
 // Weights are only used to size the illustration. Receipt = costs, expenses, net.
-const menu28 = {
+const menu29 = {
   aapl: {
     ticker: "AAPL",
     name: ["苹果","Apple"],
-    nickname: ["生态奶盖鲜奶茶","The Ecosystem Cream Latte"],
-    tags: ["稳健主食杯 · 生态粘性强","Steady Staple · Ecosystem Lock-In"],
-    pitch: ["苹果先卖给你手机和电脑，再靠应用商店抽成和云存储订阅持续赚钱，所以大家晚点换机，它也还有收入。","Sells everyday devices like iPhones and Macs first, then collects high-margin recurring fees from the App Store, iCloud, and subscriptions—steady overall, though not immune to slowdowns."],
+    nickname: ["生态霸主奶盖","Walled-Garden Cheese Foam"],
+    tags: ["订阅抽成 · 现金奶牛","Sub & Cut · Cash Cow"],
+    takeaway: ["老客留存稳，但体量太大很难再猛冲","Steady hardware base; services pick up the slack when upgrades slow."],
+    pitch: ["先靠手机与电脑占住入口，再借应用商店抽成和云订阅持续收钱。","It hooks buyers with iPhones and Macs, then collects recurring App Store cuts and cloud fees."],
     period: "FY2026",
     parts: [
       {"label":["iPhone","iPhone"],"short":"iPhone","weight":53,"copy":["整杯的茶底。新机上市后，用户是立刻换机还是把旧手机再用一年，直接影响当年的销售。","The base brew. Each launch tests whether owners upgrade now or keep their phones another year."]},
@@ -25,9 +26,10 @@ const menu28 = {
   sbux: {
     ticker: "SBUX",
     name: ["星巴克","Starbucks"],
-    nickname: ["经典门店现调杯","The Storefront Classic Brew"],
-    tags: ["经典门店杯 · 依赖同店热度","Storefront Staple · Traffic-Driven"],
-    pitch: ["星巴克靠卖咖啡、茶饮和点心赚钱，一家店每天能卖多少杯，决定了付完房租和工资还能剩多少。","Runs coffee and tea shops worldwide selling drinks and food—familiar everywhere, though store labor, rent, and customer traffic directly shape how much money sticks."],
+    nickname: ["门店现调拿铁","House-Pour Latte"],
+    tags: ["直营门店 · 会员体系","Store-Operated · Loyalty App"],
+    takeaway: ["客流一涨利润跳得快，但门店固定开支重","Foot traffic drives margins; fixed rent and labor weigh heavy."],
+    pitch: ["靠门店每天卖咖啡和茶饮赚钱，单店出杯量决定付完房租人工还剩多少。","It sells daily coffee and tea in company stores, where cup volume dictates what’s left after rent and wages."],
     period: "FY2026",
     parts: [
       {"label":["直营门店","Company-operated stores"],"short":"Company stores","weight":81.6,"copy":["门店的招牌茶底。早高峰能多做几杯拿铁或冷萃，直接影响一天的流水。","The signature brew. How many lattes and cold brews a store serves during the morning rush matters for daily sales."]},
@@ -45,9 +47,10 @@ const menu28 = {
   cola: {
     ticker: "KO",
     name: ["可口可乐","Coca-Cola"],
-    nickname: ["百年经典甜茶杯","The Century Classic Fizz"],
-    tags: ["百年甜茶杯 · 抗跌稳健派","Defensive Classic · Pricing Power"],
-    pitch: ["可口可乐把浓缩液卖给各地的装瓶厂，再借它们把饮料送进大街小巷，生意稳，增长却通常不快。","Uses iconic brands and a massive global distribution network to sell beverage concentrates and drinks—steady and defensive, though built for slow compounding rather than fireworks."],
+    nickname: ["百年经典甜茶","Classic Heritage Sweet Tea"],
+    tags: ["浓缩液授权 · 全球分销","Concentrate Licensing · Global Bottling"],
+    takeaway: ["抗跌能力强、不容易断粮，但体量太大增速慢","Defensive staple built to weather swings, though growth runs slow."],
+    pitch: ["把浓缩液卖给装瓶厂铺货进大街小巷，靠品牌与渠道稳收钱。","It sells syrup concentrate to local bottlers who distribute drinks everywhere, trading speed for steady scale."],
     period: "FY2025",
     parts: [
       {"label":["浓缩液业务","Concentrates"],"short":"Concentrates","weight":59,"copy":["招牌气泡底。装瓶商买浓缩液，在当地加水、装瓶和配送，品牌方靠全球渠道扩大销量。","The signature fizz. Bottlers buy concentrate, add water and distribute locally, extending the reach of each brand."]},
@@ -63,9 +66,10 @@ const menu28 = {
   mcd: {
     ticker: "MCD",
     name: ["麦当劳","McDonald's"],
-    nickname: ["加盟收租汉堡杯","The Franchise Royalty Cup"],
-    tags: ["加盟收租杯 · 性价比拉锯战","Franchise Cash Cow · Value Tug-of-War"],
-    pitch: ["你在麦当劳买汉堡，很多时候是加盟商收钱，麦当劳再向店主收租金，并按销售额抽成。","Looks like a burger chain on every corner, yet much of its profit comes from collecting royalties and rent from franchisees—asset-light in structure, though currently balancing value deals with margins."],
+    nickname: ["加盟收租套餐","Franchise Rent Combo"],
+    tags: ["加盟收租 · 全球门店","Franchise Rent · Global Footprint"],
+    takeaway: ["轻资产收钱省心，但还得看门店有没有人逛","Asset-light cash collection, still tied to daily store traffic."],
+    pitch: ["前端由加盟商开店收钱，麦当劳再向店主收租金并按销售额抽成。","Franchisees run the grills and take the order, while McDonald’s collects rent and a cut of sales."],
     period: "FY2025",
     parts: [
       {"label":["加盟餐厅","Franchised Restaurants"],"short":"Franchises","weight":61.6,"copy":["持续回甘的浓缩糖浆。加盟商经营门店，麦当劳收租金和按销售额计算的特许权使用费。","A syrup with a lasting finish. Franchisees run the stores and pay rent and royalties linked to sales."]},
@@ -83,9 +87,10 @@ const menu28 = {
   cost: {
     ticker: "COST",
     name: ["开市客","Costco"],
-    nickname: ["会员精算奶盖杯","The Membership Precision Cup"],
-    tags: ["会员精算杯 · 续费定乾坤","Membership Engine · Renewal-Driven"],
-    pitch: ["好市多卖货只赚一点点，靠低价让大家常来囤货，也让老会员愿意年年掏钱续卡。","Keeps product prices razor-thin to pack warehouses with shoppers, while a huge share of operating profit comes from annual membership fees and high renewal rates."],
+    nickname: ["会员精算囤货桶","Bulk-Run Club Jug"],
+    tags: ["会员费 · 薄利多销","Membership Fee · Razor-Thin Margin"],
+    takeaway: ["续卡稳、容错高，但卖货单件几乎不赚钱","Modest top-line pace; near-total renewals anchor wide error margin."],
+    pitch: ["卖货只赚微薄毛利，靠低价吸引高频囤货，让老会员年年掏钱续卡。","It sells staples near cost to pull shoppers back, earning real profit from annual membership renewals."],
     period: "FY2026",
     parts: [
       {"label":["商品销售","Net Sales"],"short":"Net Sales","weight":98.1,"copy":["大容量的茶底。食品、日用品和汽油卖得多，进货成本也高，单件赚得薄。","A big pour of tea. Groceries, household goods and fuel sell in volume but leave little profit per item."]},
@@ -102,9 +107,10 @@ const menu28 = {
   nke: {
     ticker: "NKE",
     name: ["耐克","Nike"],
-    nickname: ["运动潮牌调杯","The Sneaker Reset Brew"],
-    tags: ["运动潮牌杯 · 正处于调整期","Brand Reset · Margin Rebuild"],
-    pitch: ["耐克靠卖运动鞋和衣服赚钱，经典款卖得没以前好时，就得靠新款吸引顾客原价买单。","A global athletic-wear icon working through a reset after leaning too hard on classic franchises and direct channels—focused on fresh product energy and margin recovery."],
+    nickname: ["运动潮牌特饮","Streetwear Drops Special"],
+    tags: ["鞋服品牌 · 新品驱动","Brand Power · Hit-Driven"],
+    takeaway: ["品牌底子厚，但缺爆款时难守原价","When classics cool, fresh launches must defend full-price margins."],
+    pitch: ["靠卖运动鞋和服装赚钱，借品牌溢价与爆款迭代吸引顾客原价买单。","It sells athletic shoes and apparel, relying on brand hype and new drops to keep buyers paying full price."],
     period: "FY2026",
     parts: [
       {"label":["耐克品牌鞋类","Nike footwear"],"short":"Nike footwear","copy":["主打茶底。跑鞋和运动鞋既卖给零售商，也通过自营店和官网直接卖给消费者。","The base brew. Nike sells shoes through retail partners, its stores and its website."],"weight":63.6},
@@ -121,9 +127,10 @@ const menu28 = {
   wmt: {
     ticker: "WMT",
     name: ["沃尔玛","Walmart"],
-    nickname: ["低价量贩大桶茶","The Everyday Value Jug"],
-    tags: ["低价量贩杯 · 抗跌走量王","Scale Value · Traffic Magnet"],
-    pitch: ["沃尔玛一次进货多，能把进价压低，靠便宜的食品和日用品吸引回头客，每件赚得少就靠多卖。","Uses unmatched buying scale and everyday low prices to win grocery and household spending—resilient when budgets tighten, though operating on thin retail margins."],
+    nickname: ["低价量贩大桶茶","Everyday Value Mega Jug"],
+    tags: ["供应链压价 · 薄利多销","Supply Chain · High Volume"],
+    takeaway: ["靠规模和回头客扛得住，但单件利润极薄","Tiny margin per basket; sheer scale and repeat trips build the moat."],
+    pitch: ["用超大采购量压低进价，靠便宜的食品日用品留住高频回头客走量。","Massive buying power keeps wholesale costs low, drawing repeat grocery shoppers to win on volume."],
     parts: [
       {"label":["美国零售","Walmart U.S."],"short":"Walmart US","percent":"68%","weight":68,"copy":["大桶茶的主底。生鲜杂货让顾客经常回店，也带动其他商品销售。","The main brew. Frequent grocery trips can lead to purchases elsewhere in the store."]},
       {"label":["国际零售","Walmart International"],"short":"International","percent":"18%","weight":18,"copy":["各地特调的果茶。海外门店按当地需求选品，汇率变化会影响折成美元后的收入。","A local blend. Overseas stores adapt to local tastes and exchange rates change reported dollar sales."]},
@@ -138,10 +145,11 @@ const menu28 = {
   },
   nvda: {
     ticker: "NVDA",
-    name: ["英伟达","NVIDIA"],
-    nickname: ["高能算力抹茶杯","The High-Octane AI Matcha"],
-    tags: ["高能算力杯 · 波动剧烈","High Volatility · AI Powerhouse"],
-    pitch: ["英伟达是 AI 时代的“算力军火商”，科技巨头抢着买芯片建机房时它赚得多，市场预期一变，股价也容易大起大落。","Acts as the main hardware and software supplier for AI data centers—huge earnings power when AI builds out fast, but sharp swings when expectations shift."],
+    name: ["英伟达","Nvidia"],
+    nickname: ["算力军火抹茶","AI-Compute Matcha Shot"],
+    tags: ["AI 算力 · 高波动","AI Chips · High Volatility"],
+    takeaway: ["顺风时爆发力极强，但预期一降温抖得也凶","Rips higher when spending booms, swings hard when expectations blink."],
+    pitch: ["靠卖核心芯片与算力底座接大厂建机房订单，周期顺风时赚钱极快。","It sells core AI chips and compute gear to cloud giants building data centers during hardware build-outs."],
     period: "FY2025",
     parts: [
       {"label":["数据中心 / AI 芯片","Data Center / AI Chips"],"short":"Data Center / AI Chips","weight":88,"copy":["决定这杯奶茶主味的浓厚茶底。云厂商搭建 AI 数据中心，既要买 GPU 训练和运行模型，也要买高速网络设备把芯片连起来。英伟达的增长和业绩波动，大多来自这块业务。","The heavy base flavor that defines the drink. Cloud providers buy GPUs to train and run models and fast networking to connect them. Most of the company’s growth and swings ride on this."]},
@@ -158,9 +166,10 @@ const menu28 = {
   msft: {
     ticker: "MSFT",
     name: ["微软","Microsoft"],
-    nickname: ["企业级全能奶盖杯","The Enterprise Cloud Cream Latte"],
-    tags: ["企业全能杯 · 云与办公双引擎","Steady Staple · Cloud & AI Engine"],
-    pitch: ["微软靠企业长期订阅办公软件、租用云服务赚钱，客户用惯了很难换，但微软做 AI 也得花大钱建机房。","Pairs must-have workplace software and subscriptions with cloud computing and AI tools—durable enterprise stickiness, paired with massive AI spending."],
+    nickname: ["企业全能奶盖","Enterprise All-In Cheese Foam"],
+    tags: ["软件订阅 · 现金奶牛","Cloud & SaaS · Cash Cow"],
+    takeaway: ["老客户难替换，但重金投入会拉扯利润节奏","High switching costs lock buyers in; heavy AI spend tugs on cash."],
+    pitch: ["靠企业长期订阅办公软件和租用云服务赚钱，用惯了很难替换。","It rents office software and cloud servers to businesses on long subscriptions that are painful to replace."],
     period: "FY2026",
     parts: [
       {"label":["办公与商业应用","Productivity & Business Processes"],"short":"Productivity","weight":42.2,"copy":["绵密的奶盖。企业按员工人数采购 Microsoft 365，增聘员工或升级套餐都会增加订阅费。","A smooth cream cap. Hiring staff or upgrading Microsoft 365 plans adds paid seats or raises revenue per seat."]},
@@ -177,9 +186,10 @@ const menu28 = {
   googl: {
     ticker: "GOOGL",
     name: ["谷歌","Google"],
-    nickname: ["搜索广告与云双拼杯","The Search & Cloud Twin Brew"],
-    tags: ["流量印钞杯 · 转型看点足","Cash Engine · AI Search Shift"],
-    pitch: ["你用谷歌搜东西、看 YouTube，商家花钱让你看到广告，AI 改变搜索习惯后，广告也得跟着变。","Turns massive search and YouTube attention into big cash flow while scaling cloud computing—strong profitability today, with AI reshaping how people search."],
+    nickname: ["搜索广告双拼杯","Search & Cloud Duo"],
+    tags: ["搜索广告 · 云计算","Search Ads · Cloud Infra"],
+    takeaway: ["老牌广告很能打，但搜索入口正被 AI 抢戏","Massive ad cash base; AI is now redrawing how people search."],
+    pitch: ["靠搜索和 YouTube 聚拢高频流量，再向商家收广告费并出租云服务。","It pulls daily traffic through Search and YouTube, charging marketers for ads while renting cloud power."],
     period: "FY2025",
     parts: [
       {"label":["搜索及其他","Google Search & Other"],"short":"Search","weight":56,"copy":["招牌浓茶底。用户搜商品时，商家竞价购买搜索结果旁的广告位，点击量和单价共同决定收入。","The signature base. Merchants bid for ads beside search results. Click volume and price per click both matter."]},
@@ -198,9 +208,10 @@ const menu28 = {
   amzn: {
     ticker: "AMZN",
     name: ["亚马逊","Amazon"],
-    nickname: ["电商底盘 + 云与广告双料杯","The Cloud & Ad Double-Topping"],
-    tags: ["云与广告双料杯 · 投入周期长","Heavy CapEx · Cloud & Ad Profit"],
-    pitch: ["亚马逊什么都卖，但很大一部分利润来自出租云服务器和卖广告，扩建 AI 机房又得花一大笔钱。","Looks like an everything-store on the outside, while AWS cloud and advertising drive much of the profit—and massive AI/data-center spending is front and center."],
+    nickname: ["算力广告双拼杯","Cloud & Ad Duo"],
+    tags: ["云计算 · 重资产履约","AWS Cloud · Heavy Logistics"],
+    takeaway: ["高利润业务能扛压，但重资产物流拖累弹性","Retail brings the crowd; cloud and ads generate the fat profits."],
+    pitch: ["线上卖货建立高频入口，真正赚厚利润靠出租云服务器和卖广告。","It runs a huge online store for reach, then makes its thickest margins renting servers and selling ads."],
     // FY2025 product and service sales (USD millions), rounded after grouping: 269287, 172162, 128725, 68635+49619, 22561+5935.
     // https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm
     period: "FY2025",
@@ -222,9 +233,10 @@ const menu28 = {
   meta: {
     ticker: "META",
     name: ["Meta","Meta"],
-    nickname: ["社交流量 + AI 投放引擎杯","The Social Ad Algorithm Cup"],
-    tags: ["社交广告杯 · 效率敏感度高","Ad Powerhouse · Spend-Sensitive"],
-    pitch: ["你免费刷脸书和 Instagram，商家付钱请 Meta 把广告送到可能买单的人面前，广告预算一缩，它就少赚了。","Turns daily time spent on Instagram, Facebook, and WhatsApp into targeted ad revenue—high-margin ad cash flow, though sensitive to ad budgets and heavy AI spending."],
+    nickname: ["社交广告气泡杯","Social Ad Fizz"],
+    tags: ["流量变现 · AI 推荐","Attention Engine · AI Targeting"],
+    takeaway: ["刷屏习惯很牢，但市场预算一缩水立刻受影响","Sticky daily habits, yet directly exposed to ad-budget swings."],
+    pitch: ["让用户免费刷社交应用，靠算法把商家的广告精准推给可能买单的人。","People scroll social apps for free while advertisers pay Meta’s algorithms to reach likely buyers."],
     period: "FY2025",
     parts: [
       {"label":["应用广告","Family of Apps Ads"],"short":"App ads","weight":97.6,"copy":["整杯的浓茶底。商家买 Facebook 和 Instagram 的广告位，展示次数和平均单价决定收入。","The main brew. Ad impressions and average prices on Facebook and Instagram determine how much advertisers spend."]},
@@ -241,9 +253,10 @@ const menu28 = {
   tsm: {
     ticker: "TSM",
     name: ["台积电","TSMC"],
-    nickname: ["芯片代工总底座杯","The Foundry Master Brew"],
-    tags: ["晶圆代工杯 · 算力制造底座","Foundry Moat · Chip Cycle-Linked"],
-    pitch: ["芯片公司出图纸，台积电收钱帮它们把芯片造出来，订单有多有少，建厂买设备却得先花大钱。","Manufactures advanced chips for top tech and AI designers without competing against them—a huge manufacturing moat, while still tied to chip cycles and heavy fab spending."],
+    nickname: ["制程原浆罐","Leading-Edge Base Tank"],
+    tags: ["先进制程 · 重资产","Leading-Edge Nodes · CapEx-Heavy"],
+    takeaway: ["芯片下单旺时接单猛，但建厂买设备得先扛重金","Big upside on chip cycles, but factories demand cash upfront."],
+    pitch: ["芯片设计公司出图纸，台积电靠先进制程产能收钱帮它们把芯片造出来。","Chip designers hand over the blueprints, and TSMC gets paid to manufacture the silicon at massive scale."],
     parts: [
       {"label":["高性能计算与 AI","High-Performance Computing / AI"],"short":"HPC / AI","percent":"55%+","weight":55,"copy":["加浓的茶底。AI 和服务器芯片用到先进制程，订单越满，昂贵的生产线越能摊薄成本。","An extra-strong brew. AI and server orders keep advanced production lines busy and spread their fixed costs."]},
       {"label":["智能手机","Smartphones"],"short":"Phones","percent":"30%","weight":30,"copy":["经典底味。手机品牌在新机发布前备货，处理器订单跟着换机周期走。","The familiar base note. Phone brands stock up before launches, tying processor orders to upgrade cycles."]},
@@ -259,9 +272,10 @@ const menu28 = {
   pltr: {
     ticker: "PLTR",
     name: ["Palantir","Palantir"],
-    nickname: ["高热度数据 AI 浓缩杯","The High-Heat Data Shot"],
-    tags: ["数据分析杯 · 预期拉满型","Data analytics · High expectations"],
-    pitch: ["Palantir 靠向政府和企业卖数据分析和 AI 软件赚钱，股价里已经算进了很高的期待，增长慢一点都可能让市场失望。","Builds data and AI software platforms for governments and businesses—fast-moving AI momentum, paired with a rich valuation that leaves little margin for disappointment."],
+    nickname: ["数据浓缩罐","Gov-AI Concentrate Tank"],
+    tags: ["政府大单 · 高预期","Gov Contracts · Priced for Perfection"],
+    takeaway: ["大单绑定度高，但市场期待太满容错空间小","Hype and expectations are packed tight, leaving narrow room to miss."],
+    pitch: ["向政府和企业售卖数据分析与 AI 决策软件，靠大单绑定长期合作。","It sells data-analytics and AI decision software to governments and enterprises via sticky multi-year deals."],
     parts: [
       {"label":["美国商业客户","U.S. Commercial"],"short":"US commercial","percent":"40%+","weight":40,"copy":["增长快的浓缩液。企业把试点扩到更多部门，软件合同才会从小单变成大单。","A growing shot of espresso. A pilot becomes a larger contract when more departments adopt the software."]},
       {"label":["政府客户","Government"],"short":"Government","percent":"50%+","weight":50,"copy":["慢煮的厚茶底。政府项目合同期长，但审批和验收时间会让季度收入忽高忽低。","A slow-steeped base. Long public contracts can produce uneven quarterly sales as approvals and milestones shift."]},
@@ -278,9 +292,10 @@ const menu28 = {
   tsla: {
     ticker: "TSLA",
     name: ["特斯拉","Tesla"],
-    nickname: ["高能故事特调杯","The Story & EV Special"],
-    tags: ["故事特调杯 · 情绪起伏大","High Volatility · Story & EVs"],
-    pitch: ["特斯拉靠卖电动车和储能设备赚钱，股价却常常跟着大家对自动驾驶和机器人的期待一起涨跌。","Sells electric cars and energy storage while carrying big market bets on self-driving and robotics—swings often come more from future expectations than today's car sales."],
+    nickname: ["高能故事特调","High-Voltage Story Blend"],
+    tags: ["电动车 · 自动驾驶","EV & Storage · Autonomy Bet"],
+    takeaway: ["卖车储能有底子，但股价常提前透支远期故事","Hardware pays the bills today; valuation rides on distant bets."],
+    pitch: ["靠卖电动车与储能设备收钱，同时布局自动驾驶和机器人软件生态。","It makes money selling EVs and energy storage while pitching future autonomy and robotics software."],
     period: "FY2025",
     parts: [
       {"label":["汽车","Automotive"],"short":"Automotive","weight":73.3,"copy":["主打茶底。每交付一辆车都带来收入，降价能拉动订单，也可能压低单车利润。","The main pour. A price cut may attract orders but reduce profit on each delivery."]},
@@ -297,9 +312,10 @@ const menu28 = {
   byddy: {
     ticker: "BYDDY",
     name: ["比亚迪","BYD"],
-    nickname: ["全链自产新能源杯","The Vertical EV Milk Tea"],
-    tags: ["全链制造杯 · 销量大拼成本","Cost Scale · Fierce EV Price War"],
-    pitch: ["比亚迪连电池和不少芯片都自己做，车造得越多越容易省成本，但同行纷纷降价，它每辆车也可能少赚。","Makes its own batteries, chips, and core EV/plug-in hybrid parts across a huge lineup—massive scale and cost control, set against brutal EV price competition."],
+    nickname: ["全链新能源饮","Full-Stack EV Brew"],
+    tags: ["自产电池 · 出海扩张","In-House Batteries · Global Push"],
+    takeaway: ["自研控本有优势，但价格战会压薄单车利润","Vertical scale cuts costs, but price wars squeeze per-car profit."],
+    pitch: ["电池和不少核心零件自己造，靠规模放量降成本并向全球卖车。","It builds its own batteries and key parts to lower unit costs as it scales EV sales worldwide."],
     parts: [
       {"label":["汽车及相关产品","Autos & Related Products"],"short":"Auto & parts","percent":"78%","weight":78,"copy":["自产原料调出的茶底。电池等零件自己生产，订单多时更容易摊薄工厂成本。","A house-made base. Producing batteries and parts in-house can spread factory costs over more cars when orders rise."]},
       {"label":["手机零件与组装","Handset Components & Assembly"],"short":"Electronics","percent":"21%","weight":21,"copy":["另一层老配方。消费电子品牌按订单采购零件和组装服务，旺季随新机发布变化。","A familiar second layer. Device brands order parts and assembly services around new phone launches."]},
@@ -315,9 +331,10 @@ const menu28 = {
   li: {
     ticker: "LI",
     name: ["理想汽车","Li Auto"],
-    nickname: ["家用大车特调杯","The Family SUV Cream Cup"],
-    tags: ["家用车型杯 · 拼爆款与交付","Family Niche · EV Competition"],
-    pitch: ["理想汽车靠卖空间大的家庭 SUV 赚钱，同类车越来越多，降价能多卖车，却也可能让每辆车少赚。","Focuses on spacious family SUVs with range-extended and battery-electric options—clear family positioning, though fierce EV competition tests volume and margins."],
+    nickname: ["家用大车特调","Family-SUV House Blend"],
+    tags: ["家庭 SUV · 爆款依赖","Extended-Range · Hit-Reliant"],
+    takeaway: ["家用定位准，但同类新车一多单车利润承压","Sharp niche positioning; rising rivals pressure per-vehicle margins."],
+    pitch: ["专注卖大空间家庭 SUV 赚钱，靠产品定位切中家用需求拉动销量。","It focuses on spacious family SUVs, winning households with targeted cabin features and range options."],
     parts: [
       {"label":["整车销售","Vehicle Sales"],"short":"Vehicles","percent":"95%+","weight":95,"copy":["全杯的主茶底。新车型能否按时交给家庭用户，决定积累的订单何时变成收入。","The dominant brew. Deliveries to families determine when orders for a new model turn into sales."]},
       {"label":["其他销售与服务","Other Sales & Services"],"short":"Services & other","percent":"<5%","weight":5,"copy":["交车后的续杯。路上的车越多，充电、配件和售后服务的潜在客户就越多。","A refill after delivery. Each car on the road adds a potential customer for charging, accessories and maintenance."]}
@@ -332,9 +349,10 @@ const menu28 = {
   nio: {
     ticker: "NIO",
     name: ["蔚来","NIO"],
-    nickname: ["换电服务尝鲜杯","The Battery-Swap Experimental Cup"],
-    tags: ["换电特色杯 · 重投入拼翻身","Swap Ecosystem · Heavy Cash Burn"],
-    pitch: ["蔚来卖电动车，还让车主几分钟就能换块满电的电池，但建换电站很花钱，公司也还在亏损。","Pairs premium and mass-market EVs with a signature battery-swap network—distinctive service experience, but heavy spending and losses remain key watchpoints."],
+    nickname: ["换电补能特调","Battery-Swap Signature"],
+    tags: ["高端电车 · 换电网络","Premium EV · Swap Network"],
+    takeaway: ["差异化体验有辨识度，但重投入期还没跨过盈亏线","Unique refill experience, still deep in heavy-investment burn."],
+    pitch: ["卖高端电动车并提供几分钟换电服务，靠差异化补能体验留住车主。","It sells premium EVs backed by quick battery-swap stations, trading upfront network costs for loyalty."],
     parts: [
       {"label":["整车销售","Vehicle Sales"],"short":"Vehicles","percent":"85%+","weight":85,"copy":["主力茶底。交付量提高能摊薄制造成本，促销让利则可能抵消这部分好处。","The main brew. More deliveries spread manufacturing costs, but discounts can offset the gains."]},
       {"label":["其他销售与服务","Other Sales & Services"],"short":"Services & other","percent":"10–15%","weight":12.5,"copy":["可反复续杯的配料。换电、充电和售后服务能持续收费，站点要有足够多的车来用才能分摊成本。","A refillable layer. Swap stations and chargers earn fees but need enough visits to cover their costs."]}
@@ -349,9 +367,10 @@ const menu28 = {
   rivn: {
     ticker: "RIVN",
     name: ["Rivian","Rivian"],
-    nickname: ["户外电动皮卡杯","The Adventure Truck Fizz"],
-    tags: ["户外皮卡杯 · 扩量与控本考","Adventure EV · Scaling & Burn"],
-    pitch: ["Rivian 靠卖适合户外出行的电动皮卡和 SUV 收钱，得把产量提上去，才能让每辆车分摊的工厂开销降下来。","Builds rugged electric trucks and SUVs with a strong outdoor identity—cool product appeal, but scaling production profitably while cutting cash burn is still an uphill climb."],
+    nickname: ["越野电车特饮","Off-Road EV Special"],
+    tags: ["电动皮卡 · 现金消耗大","Electric Trucks · Cash Burn"],
+    takeaway: ["调性鲜明好记，但销量没爬起来前烧钱压力大","Strong brand identity; survival hinges on scaling factory output."],
+    pitch: ["靠卖户外定位的电动皮卡和 SUV 收钱，核心在于提量摊薄工厂开销。","It sells adventure-focused electric trucks and SUVs, racing to lift volume and spread fixed plant costs."],
     parts: [
       {"label":["整车与监管积分","Vehicle Sales & Regulatory Credits"],"short":"Vehicles & credits","percent":"90%+","weight":90,"copy":["两味混合的茶底。除了交付皮卡和货车，公司还能向需要达标的车企出售监管积分。","A blended base. Alongside trucks and vans, Rivian sells credits to automakers that need them for compliance."]},
       {"label":["软件、服务及其他","Software, Services & Other"],"short":"Software & more","percent":"<10%","weight":10,"copy":["试调的小料。车队维护和充电带来后续收入，软件合作能否扩大还看项目落地。","An experimental topping. Fleet service and charging bring repeat business, while software partnerships depend on project delivery."]}
@@ -366,9 +385,10 @@ const menu28 = {
   nflx: {
     ticker: "NFLX",
     name: ["奈飞","Netflix"],
-    nickname: ["追剧订阅气泡杯","The Binge Subscription Fizz"],
-    tags: ["追剧订阅杯 · 内容换利润","Streaming Leader · Margin Rebound"],
-    pitch: ["奈飞靠观众每月续费和商家投广告赚钱，但要让大家看完一部剧还愿意留下来，就得不停花钱拍新剧。","Turns global memberships and a growing ad tier into rising profits—scale and pricing power now lift margins, though content spending never stops."],
+    nickname: ["追剧气泡饮","Binge-Watch Subscription Fizz"],
+    tags: ["会员续费 · 广告变现","Member Retention · Ad Tier"],
+    takeaway: ["留存稳能撑底，但没新剧就容易流失","Low churn holds the floor, but content spend never stops."],
+    pitch: ["靠观众每月续费和商家投广告赚钱，不断投入新内容留住观看时间。","It collects monthly fees and ad dollars from viewers, constantly funding new shows to keep them watching."],
     parts: [
       {"label":["会员月费","Monthly Memberships"],"short":"Memberships","percent":"85%+","weight":85,"copy":["每月续杯的茶底。一部剧可以给全球会员看，热门剧完结后观众还愿意续订，制作费才更容易摊薄。","A monthly refill. A series reaches viewers worldwide. Keeping them after the finale spreads production costs over more months."]},
       {"label":["广告及其他","Advertising & Other"],"short":"Ads & other","percent":"10–15%","weight":12.5,"copy":["新加的气泡。选择含广告套餐的观众交月费，广告主也为接触这些观众付钱。","A new splash of fizz. Ad-tier viewers pay a monthly fee and advertisers pay to reach them."]}
@@ -383,9 +403,10 @@ const menu28 = {
   dis: {
     ticker: "DIS",
     name: ["迪士尼","Disney"],
-    nickname: ["IP 乐园混合杯","The Theme Park & IP Brew"],
-    tags: ["IP 乐园杯 · 乐园顶梁柱","IP & Parks · Mixed Media Shift"],
-    pitch: ["迪士尼把同一个故事拍成电影、搬进乐园、放上自家视频平台，游客买门票和周边贡献了不少利润。","Combines iconic characters and theme parks with streaming and TV sports—physical parks and experiences often carry the profit load while media transitions."],
+    nickname: ["IP 乐园全家福","IP & Park Sampler"],
+    tags: ["主题乐园 · 经典 IP","Theme Parks · Franchise IP"],
+    takeaway: ["线下乐园能扛利润，但影视内容砸钱周期长","Parks carry the profit load; studios demand heavy upfront spend."],
+    pitch: ["把同一个 IP 拆成电影、流媒体和乐园，靠门票与周边反复变现。","It turns one franchise into movies, streams, and park rides, monetizing fans via tickets and merch."],
     period: "FY2026",
     parts: [
       {"label":["娱乐","Entertainment"],"short":"Entertainment","weight":44.9,"copy":["一茶多泡的底味。一部作品可以先卖电影票，再带动流媒体订阅，还能授权电视台播放。","A base steeped several times. A film can sell tickets, attract streaming subscribers and earn TV licensing fees."]},
@@ -403,9 +424,10 @@ const menu28 = {
   spot: {
     ticker: "SPOT",
     name: ["Spotify","Spotify"],
-    nickname: ["听歌订阅气泡杯","The Playlist Audio Fizz"],
-    tags: ["听歌订阅杯 · 高流水薄净利","Audio Leader · Royalty Squeeze"],
-    pitch: ["Spotify 让你选听广告还是付会员费，两头都能赚钱，但收到的钱还得分不少给音乐版权方。","Leads global music and podcast streaming with huge user reach—strong subscriber growth, though music rights payouts keep margins tighter than software peers."],
+    nickname: ["听歌气泡饮","Audio Stream Fizz"],
+    tags: ["付费订阅 · 版权成本高","Paid Subs · Label Royalties"],
+    takeaway: ["双线收钱顺，但上游版权分成压着毛利","Dual revenue flows smoothly, yet music labels cap gross margins."],
+    pitch: ["让用户选听广告或付会员费两头收钱，再将大头收入分给音乐版权方。","It lets listeners pick free ads or paid plans, then passes a large share of revenue back to rights holders."],
     parts: [
       {"label":["付费订阅","Premium Subscriptions"],"short":"Premium Subscriptions","percent":"88%","weight":88,"copy":["月月续杯的主茶。用户为免广告和离线收听付费，平台还要把一部分钱分给版权方。","A monthly refill. Listeners pay for offline and ad-free audio. Rights holders take a share of the proceeds."]},
       {"label":["广告支持","Ad-Supported"],"short":"Ad-Supported","percent":"12%","weight":12,"copy":["免费的试饮杯。免费用户收听时带来广告收入，其中一部分人以后会升级为会员。","A free tasting cup. Free listeners generate ad sales and some later upgrade to paid plans."]}
@@ -420,9 +442,10 @@ const menu28 = {
   baba: {
     ticker: "BABA",
     name: ["阿里巴巴","Alibaba"],
-    nickname: ["电商与云转型杯","The Commerce & Cloud Blend"],
-    tags: ["电商云端杯 · 估值重塑期","E-Commerce & Cloud · Valuation Reset"],
-    pitch: ["阿里巴巴靠电商平台向商家收推广费和服务费，也给企业出租云服务器，国内外同行都在跟它抢生意。","Combines major Chinese e-commerce platforms with cloud computing and international commerce—huge scale, while fierce competition and macro sentiment keep valuation cautious."],
+    nickname: ["电商生态全家福","E-Com & Cloud Mix"],
+    tags: ["电商平台 · 云计算","Marketplace · Cloud Pivot"],
+    takeaway: ["国内基本盘稳，但国内外抢单竞争都很激烈","Broad domestic base facing fierce rivals at home and abroad."],
+    pitch: ["靠电商平台向商家收推广和服务费，并出租云服务器打造第二曲线。","It charges merchants promo and service fees on its marketplaces while renting cloud capacity to firms."],
     parts: [
       {"label":["淘宝天猫与核心电商","Taobao & Tmall / Core Commerce"],"short":"Core commerce","percent":"45%+","weight":45,"copy":["老牌浓茶底。商家为推广和交易服务付费，成交越活跃，投放意愿通常也越强。","The classic base. Merchants pay for promotions and transaction services. Strong sales can encourage more ad spending."]},
       {"label":["云智能","Cloud Intelligence"],"short":"Cloud","percent":"12–15%","weight":13.5,"copy":["加浓的第二层。企业租用算力训练模型、运行应用，真正用掉多少资源决定账单。","A strengthening layer. Customers rent computing power to train models and run apps, paying according to usage."]},
@@ -437,10 +460,11 @@ const menu28 = {
   },
   pdd: {
     ticker: "PDD",
-    name: ["拼多多","PDD"],
-    nickname: ["极致性价比气泡杯","The Value-Deal Bubble Cup"],
-    tags: ["高效率拼购杯 · 性价比拼杀","High Efficiency · Fierce Rivalries"],
-    pitch: ["拼多多靠低价拼团吸引买家，向商家收推广费和交易服务费，海外生意还得看各国贸易规则怎么变。","Built rapid scale on low-price group deals and cross-border shopping—high operating efficiency, facing intense competition and shifting global trade rules."],
+    name: ["拼多多","PDD Holdings"],
+    nickname: ["低价气泡饮","Ultra-Value Group Fizz"],
+    tags: ["商家推广 · 跨境生意","Merchant Ads · Cross-Border"],
+    takeaway: ["国内效率高，但出海受贸易规则变动影响大","Peak domestic efficiency; overseas growth tracks shifting trade rules."],
+    pitch: ["靠低价拼团吸引海量买家，再向商家收推广费和交易服务费。","It pulls bargain hunters with group-buy pricing and earns revenue from merchant ads and transaction fees."],
     parts: [
       {"label":["在线营销与交易服务","Online Marketing & Transaction Services"],"short":"Platform services","percent":"90%+","weight":90,"copy":["浓缩的平台茶底。商家为曝光和成交服务付费，平台记的是服务费，整笔货款归商家结算。","A concentrated base. Merchants pay to reach shoppers and process sales. Platform fees are only part of the order value."]},
       {"label":["商品销售","Merchandise Sales"],"short":"Direct sales","percent":"<10%","weight":10,"copy":["少量现调配料。自营商品按售价入账，公司也要负担进货和库存成本。","A small house-made topping. Direct sales include the full selling price and carry inventory costs."]}
@@ -455,9 +479,10 @@ const menu28 = {
   visa: {
     ticker: "V",
     name: ["Visa","Visa"],
-    nickname: ["刷卡过路费招牌杯","The Tollbooth Classic Brew"],
-    tags: ["过路费杯 · 轻资产高利润","Tollbooth Moat · Spending-Linked"],
-    pitch: ["你刷 Visa 信用卡时，银行负责垫钱，Visa 帮银行和商家传递付款信息，大家刷得越多，它收的服务费就越多。","Runs the global payment network rather than lending money or issuing cards—collects a small toll on card swipes, giving it high margins tied to consumer spending."],
+    nickname: ["刷卡过路费招牌","Toll-Road House Special"],
+    tags: ["支付网络 · 轻资产","Card Rails · Asset-Light"],
+    takeaway: ["不扛放贷坏账，但消费降温或费率监管会卡上限","Carries no loan default risk; faces spending and fee-cap limits."],
+    pitch: ["帮银行与商家传递刷卡信息并收服务费，大家刷得越多它抽得越多。","It routes card payment data between banks and merchants, taking a small fee every time someone swipes."],
     parts: [
       {"label":["数据处理与服务","Data Processing & Service"],"short":"Processing & service","percent":"70%+","weight":70,"copy":["每笔都添一点的茶底。银行等机构为接入支付网络和处理交易付费，交易笔数和金额都会影响收入。","A drop per payment. Banks pay to access the network and process transactions. Both payment volume and transaction count matter."]},
       {"label":["跨境交易","International Transactions"],"short":"Cross-border","percent":"25–30%","weight":27.5,"copy":["跨境消费的加料。用本国银行卡在海外购物，可能产生跨境处理和换汇服务费。","An overseas extra. Using a domestic card abroad can generate cross-border processing and currency conversion fees."]},
@@ -473,9 +498,10 @@ const menu28 = {
   pypl: {
     ticker: "PYPL",
     name: ["PayPal","PayPal"],
-    nickname: ["数字钱包搅动杯","The Digital Wallet Stir"],
-    tags: ["老牌钱包杯 · 份额与利润拉锯","Payments Legacy · Fierce Wallet Rivals"],
-    pitch: ["你在网上用 PayPal 结账，商家付它一笔手续费，但顾客要是改用苹果支付，它就可能少做一笔生意。","An early digital-payments pioneer with huge checkout reach—still processes massive payment volume, but faces stiff competition from Apple Pay, big tech, and payment processors."],
+    nickname: ["数字钱包搅动饮","Digital Wallet Shaker"],
+    tags: ["交易抽成 · 竞争激烈","Checkout Take Rate · Fierce Rivals"],
+    takeaway: ["结账盘子成熟，但正被新钱包分流抢份额","Mature checkout button under pressure from newer phone wallets."],
+    pitch: ["在网上替商家完成结账收款，并从每笔交易中抽取一笔手续费。","It processes online checkouts for merchants and takes a transaction fee on every payment it completes."],
     parts: [
       {"label":["交易收入","Transaction Revenues"],"short":"Transactions","percent":"90%+","weight":90,"copy":["结账时加的茶底。商家接受线上付款时支付手续费，不同结账方式的费率各不相同。","The checkout base. Merchants pay fees to accept online payments. Rates vary by checkout method."]},
       {"label":["增值及其他服务","Value Added & Other"],"short":"Other services","percent":"<10%","weight":10,"copy":["钱包里的小料。商家服务费、信贷和利息收入受借款需求与利率影响。","Wallet extras. Merchant services, credit and interest income respond to borrowing demand and rates."]}
@@ -490,9 +516,10 @@ const menu28 = {
   coin: {
     ticker: "COIN",
     name: ["Coinbase","Coinbase"],
-    nickname: ["加密牛熊气泡杯","The Crypto Cycle Fizz"],
-    tags: ["币圈周期杯 · 牛熊波动剧烈","Crypto Cycle · High Swing"],
-    pitch: ["Coinbase 帮人买卖和保管加密货币，交易火热时手续费收得多，市场一冷清，收入也跟着降。","Operates a major crypto trading and custody platform—earnings surge when crypto trading is hot and cool sharply when crypto markets quiet down."],
+    nickname: ["牛熊气泡水","Cycle-Sparkling Water"],
+    tags: ["手续费 · 强周期","Trading Fees · High Beta"],
+    takeaway: ["牛市赚得快，但行情一冷清收入掉得也快","Huge torque in bull runs; revenue shrinks fast when volume cools."],
+    pitch: ["帮用户买卖和保管加密资产，行情越火热收到的交易手续费越多。","It lets users buy, sell, and store crypto, earning hefty fees when trading heats up and less in lulls."],
     parts: [
       {"label":["交易收入","Transaction Revenue"],"short":"Trading","percent":"60%+","weight":60,"copy":["随行情冒泡的茶底。个人和机构买卖加密资产时交手续费，交易清淡时这笔收入也会降温。","A base that fizzes with trading. Retail and institutional users pay fees on trades, so quiet markets bring in less."]},
       {"label":["订阅与服务","Subscription & Services"],"short":"Subscriptions & services","percent":"30–40%","weight":35,"copy":["另一层缓冲奶盖。托管、质押和稳定币相关收入受资产规模和利率影响。","A cushioning cream cap. Custody, staking and stablecoin income vary with assets on the platform and interest rates."]}
@@ -507,9 +534,10 @@ const menu28 = {
   brkb: {
     ticker: "BRK.B",
     name: ["伯克希尔·哈撒韦","Berkshire Hathaway"],
-    nickname: ["保险浮存金 + 实业压舱杯","The Vault & Anchor Brew"],
-    tags: ["稳健压舱杯 · 现金储备极厚","Cash Fortress · Diversified Anchor"],
-    pitch: ["伯克希尔把收到后暂时不用赔付的保费拿去投资，还靠铁路运货、卖电和开工厂赚钱，收入来源比较分散。","Combines insurance float, railroads, energy, and manufacturing with a massive cash pile—built for steady resilience and downside protection rather than fast tech hype."],
+    nickname: ["保费底料桶","Premium Float Jug"],
+    tags: ["多元实业 · 长期投资","Diverse Ops · Long-Term Capital"],
+    takeaway: ["多业务分散抗跌，适合做稳健对照但难暴涨","Built to stay resilient across cycles—a classic defensive benchmark."],
+    pitch: ["把收来暂未赔付的保费拿去投资，同时靠铁路、能源与制造实业赚钱。","It invests collected insurance premiums before claims come due while running rail, energy, and factory arms."],
     period: "FY2025",
     parts: [
       {"label":["商品与服务","Goods & services"],"short":"Goods & services","weight":53.7,"copy":["多种原料拼成的大杯。工业零件、消费品和零售门店面向不同客户，需求周期也不完全同步。","A large mixed pour. Industrial parts, consumer products and stores serve different buyers whose spending cycles can diverge."]},
@@ -525,7 +553,75 @@ const menu28 = {
     valuationLabel: ["关注经营利润", "Operating earnings"],
     view: ["可结合自身历史市净率和经营利润衡量定价，单季净利润容易失真。","Trades around its historical book/operating-earnings range as a defensive anchor rather than a high-multiple growth stock."],
     watch: [[["保险与现金","承保是否盈利，现金储备怎样变化？"],["Insurance Underwriting & Cash Pile","Watch insurance combined ratio/underwriting profit and cash/T-bill levels; disciplined underwriting anchors resilience."]],[["实业经营","铁路、能源和制造业务的经营利润是否改善？"],["Rail, Energy & Operating Earnings","Watch operating earnings across rail, energy, and industrial units for real economic health."]]]
-  }
+  },
+  unh: {
+      "ticker": "UNH",
+      "nickname": [
+          "养生草本汤",
+          "Herbal Care Tonic"
+      ],
+      "tags": [
+          "医疗保险 · 赔付敏感",
+          "Health Insurance · MCR-Sensitive"
+      ],
+      "takeaway": [
+          "刚需客群极大，但看病赔付一高就直接咬利润",
+          "Massive essential demand; medical payout ratios bite straight into profit."
+      ],
+      "name": [
+          "联合健康",
+          "UnitedHealth"
+      ],
+      "pitch": [
+          "一边向参保人收保费，一边提供看病配药服务，靠控费能力赚差价。",
+          "It collects premiums while delivering care and pharmacy services, keeping whatever sits below medical costs."
+      ],
+      "legacy": {
+          "name": "联合健康|UnitedHealth",
+          "nickname": [
+              "养生草本汤",
+              "Herbal Care Tonic"
+          ],
+          "tags": [
+              "医疗保险 · 赔付敏感",
+              "Health Insurance · MCR-Sensitive"
+          ],
+          "takeaway": [
+              "刚需客群极大，但看病赔付一高就直接咬利润",
+              "Massive essential demand; medical payout ratios bite straight into profit."
+          ],
+          "title": "医疗巨无霸杯 · 赔付率定生死|Medical costs",
+          "intro": "一边向参保人收保费，一边提供看病配药服务，靠控费能力赚差价。|It collects premiums while delivering care and pharmacy services, keeping whatever sits below medical costs.",
+          "recipe": "保费、产品销售、医疗服务、投资及其他|Premiums、Products、Services、Investments & other",
+          "shares": [
+              79,
+              12,
+              8,
+              1
+          ],
+          "period": "FY2025",
+          "revenue": 447.567,
+          "receipt": [
+              81.5,
+              15.8,
+              2.7
+          ],
+          "labels": [
+              "医疗成本和产品成本|Medical and product costs",
+              "其余支出及调整|Other net costs"
+          ],
+          "source": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm",
+          "pearls": 3,
+          "note": "按 2025 年年报，每 100 美元收入中，约 81.5 美元是医疗和产品成本，约 15.8 美元是其余支出及调整（含运营费用、利息和税等），约 2.7 美元是归普通股股东的净利润。|Based on the 2025 annual report, out of every $100 of revenue, about $81.5 was medical and product costs, about $15.8 was other spending and adjustments (including operating costs, interest and taxes), and about $2.7 was net profit for common shareholders.",
+          "red": 2,
+          "risks": "医疗赔付率（MCR，如 2026 年 Q3 约 88.4%）一旦高于预期，利润会被迅速挤压/美国联邦医疗保险（Medicare）、州医疗补助（Medicaid）报销政策与监管变化会直接影响收入与利润/医疗服务成本通胀与部分亏损合同调整需要持续消化|Higher claims squeeze margins./Government rates can change./Optum may recover slowly.",
+          "price": "医疗保险 · 保费能覆盖医疗账单吗？|Medical costs · Can premiums cover claims?",
+          "view": "经历此前医疗成本与政策扰动带来的估值波动后，当前估值取决于“赔付率控制 + 盈利修复兑现”是否符合预期。|Small changes in claims can erase much of the margin. Compare premium increases with medical spending.",
+          "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各板块利润修复与全年盈利指引|Track medical costs and membership./Check Optum profits and guidance.",
+          "ticker": "UNH"
+      }
+  },
+
 };
 
 const brews = {
@@ -620,36 +716,10 @@ const brews = {
     "watch": "传统卷烟销量降幅与提价幅度/无烟产品营收增速与整体利润率能否守住|Compare prices with shipment declines./Watch smoke-free sales and margins.",
     "ticker": "MO"
   },
-  "unh": {
-    "name": "联合健康|UnitedHealth",
-    "title": "医疗巨无霸杯 · 赔付率定生死|Medical costs",
-    "intro": "联合健康一边收保费，一边提供看病和配药服务，参保人看病花得越多，它要赔的钱也越多。|UnitedHealth collects insurance premiums and provides medical and pharmacy services, but when patients need more care, it has to pay more in claims.",
-    "recipe": "保费、产品销售、医疗服务、投资及其他|Premiums、Products、Services、Investments & other",
-    "shares": [79, 12, 8, 1],
-    "period": "FY2025",
-    "revenue": 447.567,
-    "receipt": [
-      81.5,
-      15.8,
-      2.7
-    ],
-    "labels": [
-      "医疗成本和产品成本|Medical and product costs",
-      "其余支出及调整|Other net costs"
-    ],
-    "source": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm",
-    "pearls": 3,
-    "note": "按 2025 年年报，每 100 美元收入中，约 81.5 美元是医疗和产品成本，约 15.8 美元是其余支出及调整（含运营费用、利息和税等），约 2.7 美元是归普通股股东的净利润。|Based on the 2025 annual report, out of every $100 of revenue, about $81.5 was medical and product costs, about $15.8 was other spending and adjustments (including operating costs, interest and taxes), and about $2.7 was net profit for common shareholders.",
-    "red": 2,
-    "risks": "医疗赔付率（MCR，如 2026 年 Q3 约 88.4%）一旦高于预期，利润会被迅速挤压/美国联邦医疗保险（Medicare）、州医疗补助（Medicaid）报销政策与监管变化会直接影响收入与利润/医疗服务成本通胀与部分亏损合同调整需要持续消化|Higher claims squeeze margins./Government rates can change./Optum may recover slowly.",
-    "price": "医疗保险 · 保费能覆盖医疗账单吗？|Medical costs · Can premiums cover claims?",
-    "view": "经历此前医疗成本与政策扰动带来的估值波动后，当前估值取决于“赔付率控制 + 盈利修复兑现”是否符合预期。|Small changes in claims can erase much of the margin. Compare premium increases with medical spending.",
-    "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各板块利润修复与全年盈利指引|Track medical costs and membership./Check Optum profits and guidance.",
-    "ticker": "UNH"
-  },
+
 };
-for(const [key,entry] of Object.entries(menu28)){
-  brews[key]={
+for(const [key,entry] of Object.entries(menu29)){
+  brews[key]=entry.legacy ? {...entry.legacy} : {
     ticker:entry.ticker, name:entry.name.join('|'),
     shares:entry.parts.map(part=>part.weight),
     pearls:({msft:4,googl:4,amzn:4,meta:4,brkb:2,mcd:2,nke:1,dis:3})[key]
@@ -667,7 +737,7 @@ function brewBands(id){
 // The menu, recipe dialog and comparison all use these rows in bottom-to-top order.
 // A range describes the label. Its representative weight is only for drawing.
 function brewFinancials(id,en){
-  const card=brews[id], entry=menu28[id];
+  const card=brews[id], entry=menu29[id]?.legacy ? null : menu29[id];
   const lang=Number(en), translate=s=>s.split('|')[lang];
   const period=entry?.period||card.period;
   const labels=entry?entry.parts.map(p=>p.label[lang]):translate(card.recipe).split('、');

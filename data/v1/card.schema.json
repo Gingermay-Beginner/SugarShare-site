@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "dataVersion",
+    "companies"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "dataVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "companies": {
+      "type": "object",
+      "minProperties": 29,
+      "maxProperties": 29,
+      "patternProperties": {
+        "^[A-Z]+(?:\\.[A-Z]+)?$": {
+          "type": "object",
+          "required": [
+            "id",
+            "ticker",
+            "status",
+            "vessel_type",
+            "zh",
+            "en",
+            "recipe"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ticker": {
+              "type": "string",
+              "pattern": "^[A-Z]+(?:\\.[A-Z]+)?$"
+            },
+            "status": {
+              "enum": [
+                "approved"
+              ]
+            },
+            "vessel_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "zh": {
+              "type": "object",
+              "required": [
+                "company_name",
+                "drink_nickname",
+                "tags",
+                "micro_conclusion",
+                "business_logic"
+              ],
+              "properties": {
+                "company_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "drink_nickname": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "micro_conclusion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "business_logic": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tags": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "en": {
+              "type": "object",
+              "required": [
+                "company_name",
+                "drink_nickname",
+                "tags",
+                "micro_conclusion",
+                "business_logic"
+              ],
+              "properties": {
+                "company_name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "drink_nickname": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "micro_conclusion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "business_logic": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tags": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "recipe": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

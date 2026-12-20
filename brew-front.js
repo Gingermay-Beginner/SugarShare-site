@@ -15,7 +15,7 @@ function detailPearls(){
 const glassStroke=1.85;
 const rimBand=4;
 document.querySelector('.mix').innerHTML=`
-<svg viewBox="-2 13 150 180" role="img" aria-label="${document.querySelector('#taste h2').textContent}${english?' revenue mix':'分层奶茶杯'}">
+<svg viewBox="-2 13 150 180" role="img" aria-label="${document.querySelector('.company-title span').textContent}${english?' revenue mix':'分层奶茶杯'}">
 <defs>
 <path id="glass" d="M17 44 Q60 28 103 44 L92 157 C91 168 29 168 28 157Z"/>
 <clipPath id="cup"><use href="#glass"/></clipPath>

@@ -10,7 +10,7 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
   const compare = html.match(/function compareCard\(id\)\{[\s\S]*?\n}/)[0];
   const menu = home.match(/const drinkGroups=\[[\s\S]*?\n\];/)[0];
   const lib = new Function(data+'\n'+constants+'\n'+compare+'\n'+menu+
-    '\nreturn {brews,menu28,brewFinancials,brewBands,receiptCounts,compareCard,drinkGroups}')();
+    '\nreturn {brews,menu29,brewFinancials,brewBands,receiptCounts,compareCard,drinkGroups}')();
   const ids = Object.keys(lib.brews);
   const listed=lib.drinkGroups.flatMap(group=>group[2]);
   assert.equal(listed.length,new Set(listed).size);
@@ -23,7 +23,7 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
     assert.deepEqual(card.pie.map(p=>p[1]),bands,id);
     assert.ok(Math.abs(bands.reduce((a,b)=>a+b)-100)<1e-6,id);
     assert.ok(card.pie.length<=5&&card.pie.every(([label,weight,text])=>label&&weight>0&&text.includes('%')),id);
-    for(const p of lib.menu28[id]?.parts??[])assert.ok(p.short&&p.copy[lang],id);
+    for(const p of lib.menu29[id]?.parts??[])assert.ok(p.short&&p.copy[lang],id);
     assert.deepEqual(card.per100,detail.per100,id);
     assert.deepEqual(card.per100Labels,detail.per100Labels,id);
     assert.ok(Math.abs(card.per100.reduce((a,b)=>a+b)-100)<0.001,id);

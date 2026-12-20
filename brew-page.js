@@ -8,11 +8,14 @@ const nvdaPage=!!document.querySelector('#nvdaMargins');
 const id=nvdaPage?'nvda':Object.hasOwn(brews,requestedId)?requestedId:'aapl';
 document.documentElement.dataset.brew=id;
 const card=brews[id];
-const entry=menu28[id];
+const entry=menu29[id]?.legacy ? null : menu29[id];
+const frontCopy=menu29[id] ?? card;
+const drinkName=frontCopy.nickname ? local(frontCopy.nickname) : tr(card.title);
+const takeaway=frontCopy.takeaway ? local(frontCopy.takeaway) : '';
 const name=tr(card.name);
 const homePath=en?'./en/index.html':'./index.html';
 document.documentElement.lang=en?'en':'zh-CN';
-document.title=name+' · '+(entry?local(entry.nickname):tr(card.title));
+document.title=name+' · '+drinkName;
 const financials=brewFinancials(id,en);
 function percent(i){
   const value=financials.pie[i][2];
@@ -70,11 +73,12 @@ const flipIcon=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
   <path d="M8 16H3v5" />
 </svg>`;
 document.querySelector('main').innerHTML=`
-<header><a id="home" href="${homePath}#learn" aria-label="${tr('返回首页|Back to home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><span>${card.ticker}</span></header>
+<header><a id="home" href="${homePath}#learn" aria-label="${tr('返回首页|Back to home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1 class="company-title${name.length>14?' long-name':''}"><span>${name}</span><small>${card.ticker}</small></h1></header>
 <section id="taste">
-  <article><div class="detail-card-title"><h2>${name}</h2><div class="card-corner-actions"><a id="flipFront" class="card-flip" href="#check" aria-label="${tr('翻到背面|Flip to back')}" title="${tr('翻到背面|Flip to back')}">${flipIcon}</a></div></div>${entry?`<p class="drink-name">${local(entry.nickname)}</p>`:''}<p class="flavors">${detailTags(id)}</p>
+  <article><div class="detail-card-title"><h2 class="drink-name">${drinkName}</h2><div class="card-corner-actions"><a id="flipFront" class="card-flip" href="#check" aria-label="${tr('翻到背面|Flip to back')}" title="${tr('翻到背面|Flip to back')}">${flipIcon}</a></div></div><p class="flavors">${detailTags(id)}</p>
+  ${takeaway?`<p class="front-takeaway">${takeaway}</p>`:''}
   <div class="mix"></div>
-  <aside style="font-weight:400">${entry?local(entry.pitch):tr(card.intro)}</aside>${earningsPrep?`<div class="earnings-entry-links"><a class="prep-front-link" href="${rehearsalHref}">${tr("本次财报演练|Earnings rehearsal")} ↗</a><a class="prep-front-link" data-earnings-link href="#earnings-watch">${earningsPrep.front} ↗</a></div>`:''}</article>
+  <aside style="font-weight:400">${frontCopy.pitch?local(frontCopy.pitch):tr(card.intro)}</aside>${earningsPrep?`<div class="earnings-entry-links"><a class="prep-front-link" href="${rehearsalHref}">${tr("本次财报演练|Earnings rehearsal")} ↗</a><a class="prep-front-link" data-earnings-link href="#earnings-watch">${earningsPrep.front} ↗</a></div>`:''}</article>
   <a class="next" href="#check">${tr('翻面看风险、利润和估值|Flip for risks, profit & valuation')}${flipIcon}</a>
 </section>
 <section id="check" hidden>
