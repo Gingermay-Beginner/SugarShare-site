@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "as_of_date": "2026-12-18",
+  "basis": "Annual sample screen only",
+  "benchmarks": {
+    "PE": {"value":20.23,"basis":"S&P 500 trailing P/E","source":"https://streetstats.finance/valuation/market"},
+    "PS": {"value":0.38,"basis":"GM P/S proxy","source":"https://stockanalysis.com/stocks/gm/financials/ratios/"}
+  },
+  "companies": {
+    "AAPL": {
+      "rule_type":"annual",
+      "metric_type":"PE","now":37.61,"sample_size":5,
+      "anchor_self_hist":"High","anchor_benchmark":"High",
+      "sweetness_status":"Needs Audit","sweetness_tier":"Pending","sweetness_candidate_tiers":["Full"],
+      "sweetness_audit_reason":"两项都偏高，仍需连续历史分位确认。|Both readings are high. A continuous valuation history is still needed."
+    },
+    "NVDA": {
+      "rule_type":"cyclical",
+      "metric_type":"PE","now":15.17,"sample_size":5,
+      "anchor_self_hist":"Low","anchor_benchmark":"Low",
+      "sweetness_status":"Needs Audit","sweetness_tier":"Pending","sweetness_candidate_tiers":["Mild"],
+      "sweetness_audit_reason":"利润快速增长可能暂时压低市盈率。|Rapid profit growth may temporarily depress P/E."
+    },
+    "COST": {
+      "rule_type":"premium",
+      "metric_type":"PE","now":47.49,"sample_size":5,
+      "anchor_self_hist":"Mid","anchor_benchmark":"High",
+      "sweetness_status":"Needs Audit","sweetness_tier":"Pending","sweetness_candidate_tiers":["Balanced","Full"],
+      "sweetness_audit_reason":"自身居中，但高于大盘，需核对长期溢价。|Near its historical middle, but above the market. Check its usual premium."
+    },
+    "TSM": {
+      "rule_type":"cyclical",
+      "metric_type":"PE","now":24.13,"sample_size":5,
+      "anchor_self_hist":"High","anchor_benchmark":"Mid",
+      "sweetness_status":"Needs Audit","sweetness_tier":"Pending","sweetness_candidate_tiers":["Balanced","Full"],
+      "sweetness_audit_reason":"自身偏高，对大盘的溢价接近分档边界。|High against its history, but near the market premium cutoff."
+    },
+    "RIVN": {
+      "rule_type":"proxy",
+      "metric_type":"PS","now":2.83,"sample_size":4,"excluded_fy":[2021],
+      "anchor_self_hist":"Low","anchor_benchmark":"NA",
+      "sweetness_status":"Needs Audit","sweetness_tier":"Pending","sweetness_candidate_tiers":[],
+      "sweetness_audit_reason":"公司仍亏损，通用汽车与它处于不同发展阶段。|Rivian is loss-making and at a different stage from GM."
+    }
+  }
+}

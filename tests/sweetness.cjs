@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const data=JSON.parse(fs.readFileSync('data/v1/sweetness.v2.json','utf8'));
+const render=new Function('snapshot',fs.readFileSync('valuation.js','utf8')+
+  '\nsweetnessSnapshot=snapshot;return historicalValuation;')(data);
+for(const lang of [0,1]){
+  const tr=text=>text.split('|')[lang];
+  for(const [ticker,id,count] of [['AAPL','aapl',1],['NVDA','nvda',1],['COST','cost',2],['TSM','tsm',2],['RIVN','rivn',0],['AMZN','amzn',0]]){
+    const html=render(id,ticker,tr);
+    assert.doesNotMatch(html,/待复核|[Pp]ending|receipt-tag locked|undefined|NaN/);
+    assert.equal((html.match(/receipt-tag candidate/g)||[]).length,count);
+    assert.equal((html.match(/class="sugar-rule /g)||[]).length,3);
+    assert.match(html,/sugar-rule current-tube/);
+    if(data.companies[ticker])assert.match(html,/Needs Audit/);
+    if(!count)assert.doesNotMatch(html,/class="tag receipt-tag/);
+  }
+}
+const apple=data.companies.AAPL;
+const card=()=>render('aapl','AAPL',s=>s.split('|')[0]);
+Object.assign(apple,{sweetness_status:'Locked',sweetness_tier:'Full'});
+assert.doesNotMatch(card(),/receipt-tag locked/);
+data.basis='Continuous history';
+Object.assign(apple,{rule_type:'continuous',history_percentile:0.83,history_sufficient:true,basis_matched:true,exceptions_cleared:true});
+assert.match(card(),/receipt-tag locked/);
+apple.history_percentile=0.1;
+assert.doesNotMatch(card(),/receipt-tag locked/);
+console.log('Sweetness tiers, audit states and comparisons passed');

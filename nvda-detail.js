@@ -6,10 +6,6 @@ if(english){
 }
 const yearEnds=valuations.nvda.past.slice().reverse();
 const position=years=>years/120*100+'%';
-document.querySelector('#nvda-plot').innerHTML=historyPlot(
-  yearEnds.slice().sort((a,b)=>a-b),14,x=>Math.round(x)+tr(' 年| yrs'),tr,'','PE',
-  {current:tr('英伟达现在|NVIDIA today'),title:tr('美股大盘 · 标普 500|S&P 500'),value:23}
-);
 document.querySelector('#history-bars').innerHTML=yearEnds.map((years,index)=>
   `<div class="history-row"><span>${2022+index}</span><div class="history-pearls" aria-hidden="true" style="width:${position(years)}"></div><b>${years.toFixed(1)} ${english?'yrs':'年'}</b></div>`
 ).join('');

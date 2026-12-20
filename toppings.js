@@ -10,8 +10,10 @@ const bobaPassIcon=`<svg width="56" height="46" viewBox="0 0 56 46" fill="none" 
     <path d="M38 23c-2.1-2.7-3.1-4-5-4a4 4 0 0 0 0 8c3.6 0 6.4-8 10-8a4 4 0 0 1 0 8c-1.9 0-2.9-1.3-5-4Z"/>
   </g>
 </svg>`;
+// Keep the existing preview templates dormant until the MVP design is ready.
+const toppingPreviewsEnabled=false;
 // UI rehearsal only. Never treat a browser flag as a subscription entitlement.
-const localDevBar=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const localDevBar=toppingPreviewsEnabled && ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 const passPreviewKey='sugarshare-devbar-pass';
 function previewingPass(){
   if(!localDevBar)return false;

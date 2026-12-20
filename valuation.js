@@ -34,100 +34,161 @@ const valuations = {
   wmt: {"metric": "PE", "now": 46.4, "past": [43.37, 40.57, 28.68, 33.22, 28.36], "fy": 2026},
 };
 
-// Each note explains what can move the denominator, independently of share price.
-const valuationNotes={
-  aapl:'看服务收入能否抵消换机放缓对利润的影响。|Can services earnings offset slower phone upgrades?',
-  amzn:'留意云业务赚的钱能否覆盖新机房的折旧。|Can cloud profits keep up with depreciation on new data centers?',
-  baba:'看电商补贴退坡后，订单和利润能否一起稳住。|Watch orders and profits as shopping subsidies wind down.',
-  brkb:'投资涨跌会影响账面利润。比较每元净资产的标价时，也要看保险业务是否赚钱。|Investment swings affect earnings. Check underwriting profits alongside the price paid per dollar of book value.',
-  byddy:'看海外销售扣除运费和关税后，每辆车能留下多少钱。|Check profit per car after overseas shipping and tariffs.',
-  coin:'交易收入随行情波动，收入中有多少能靠订阅和服务持续赚到？|Trading is cyclical. How much revenue can subscriptions and services sustain?',
-  cola:'如果提价让顾客少买，利润还能增长吗？|Can earnings keep growing if higher prices hurt volume?',
-  cost:'续费率如果下滑，会员费还能支撑多少利润？|How much profit can membership fees sustain if renewals dip?',
-  dis:'乐园和流媒体能否补上传统电视减少的利润？|Can parks and streaming offset lost TV earnings?',
-  googl:'AI 搜索增加的广告收入，能否覆盖生成答案的成本？|Can new search ads pay for AI answers?',
-  li:'汽车降价能带动销量，也可能让每辆车赚得更少。|Discounts may lift deliveries while cutting profit per car.',
-  mcd:'看低价套餐带来的新客能否补回少赚的差价。|Can new visits make up for discounts on value meals?',
-  meta:'看广告利润增长能否跟上新设备的折旧。|Can ad profits keep pace with equipment depreciation?',
-  mo:'如果卷烟销量继续下滑，提价能补回多少利润？|How much of the profit lost to falling volume can pricing recover?',
-  msft:'企业愿意为多少个 AI 账号续费，会影响前期投入多久能赚回来。|AI subscription renewals affect how quickly upfront spending pays off.',
-  nflx:'广告收入能否补回用户改订低价套餐后少付的订阅费？|Can ads offset the fees lost when viewers switch to cheaper plans?',
-  nio:'多卖一辆车能分摊多少换电站成本，决定收入增长能否带来减亏。|Can more deliveries spread swap station costs enough to narrow losses?',
-  nke:'折扣清货会暂时压低利润。接下来要看正价销售能否恢复。|Clearance sales can depress earnings. Watch full-price sales.',
-  nvda:'利润快速增长会压低市盈率。接下来要看大客户的采购能否持续。|Fast earnings growth can lower P/E. Watch whether large customers keep ordering.',
-  pdd:'看补贴增加后，商家推广收入能否覆盖多花的钱。|Can merchant ad revenue cover higher subsidies?',
-  pltr:'看试点项目能否转成长期合同，带来持续收入。|Watch whether pilots become long-term contracts with recurring sales.',
-  pypl:'交易额增加时，也要看每笔支付留下的手续费。|Check fees retained per payment as volume grows.',
-  rivn:'早期收入很少，会把市销率拉得很高。看量产后每辆车还亏多少。|Tiny early sales inflated P/S. Check losses per vehicle as production grows.',
-  sbux:'如果门店利润暂时偏低，市盈率就会显得高。留意老店客流。|Weak store profits can lift P/E. Watch traffic at existing stores.',
-  spot:'订阅收入里有多少要付给版权方，决定涨价能留下多少利润。|Royalty costs determine how much of each price increase Spotify keeps.',
-  tsla:'车价下调会压低每股收益，即使股价没涨，市盈率也可能上升。|Price cuts can lower earnings per share and lift P/E even at a flat share price.',
-  tsm:'新厂刚投产时折旧高，留意订单能否填满产能。|New plants add depreciation. Watch how quickly orders fill capacity.',
-  unh:'每收一笔保费，赔付越多，能留下的利润就越少。|Higher medical costs leave less profit per premium dollar.',
-  visa:'跨境支付的增速会影响每笔交易能赚多少。|Cross-border volume affects the fees earned per transaction.',
-  wmt:'如果顾客买更多低利润食品，销售额上涨也可能只多赚一点。|A shift toward low-margin groceries could limit profit growth.'
-};
-
 function historyMedian(values){
   const middle=values.length/2;
   return (values[Math.floor(middle)]+values[Math.ceil(middle)-1])/2;
 }
 
-function historyPlot(valid,now,format,tr,period,metric,benchmark){
-  const years=metric==='PE', low=valid[0], high=valid[valid.length-1];
-  const middle=benchmark?.value??historyMedian(valid);
-  const reference=Math.max(now,middle);
-  // Trim only years shared by every row. Keep one scale across all three tubes.
-  const origin=years&&reference>52?Math.floor(Math.min(now,middle,low)/10)*10:0;
-  const span=reference-origin;
-  const yearStep=[1,2,5,10,20,50,100].find(step=>span<=52*step)??Math.ceil(span/52);
-  const slots=years?Math.min(52,Math.max(29,Math.ceil(span/yearStep),Math.ceil((low-origin)/yearStep)+9,Math.min(42,Math.ceil((high-origin)/yearStep)))):29;
-  const target=Math.min(Math.max(reference,high),reference*1.75)/slots;
-  const base=10**Math.floor(Math.log10(target));
-  const unit=years?yearStep:[1,1.25,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*base).find(v=>v>=target);
-  const limit=origin+slots*unit;
-  const row=(title,value,kind,caption=format(value))=>{
-    const range=kind==='range-tube', clipped=value>limit;
-    const count=clipped?slots+1:Math.max(1,Math.round((value-origin)/unit));
-    const dots=Array.from({length:count},(_,i)=>range&&origin+(i+1)*unit<low?'<i class="before-low"></i>':'<i></i>').join('');
-    return `<div><div class="line"><span>${title}</span><strong>${caption}</strong></div>
-      <div class="${clipped?'past':''}${origin?' trimmed-start':''}" aria-hidden="true"><div class="track ${kind}" style="--years:${count}">${dots}</div></div></div>`;
-  };
-  const step=Number(unit.toPrecision(4));
-  const key=years?tr('1 颗珍珠 = '+step+' 年|1 pearl = '+step+(step===1?' year':' years')):tr('一颗珍珠约代表 |1 pearl ≈ ')+(metric==='price'?'$'+step:step+'×');
-  return `<div class="plot" style="--slots:${slots}">${row(benchmark?.current??'2026-12-15',now,'current-ratio')}${row(benchmark?.title??period+tr('中位数| · median'),middle,'')}${row(benchmark?tr('近五个财年末区间|5 fiscal year-ends'):tr('自身历史区间|Historical range'),high,'range-tube',format(low)+' – '+format(high))}</div>
-  <figcaption>${origin?tr('从第 '+origin+' 年起 · |Starts at '+origin+' years · '):''}${key}${low>origin+unit?tr(' · 末行实心段为历史区间| · Range in solid dots'):''}${Math.max(high,reference)>limit?tr('，渐隐表示超出上限| · Fade = beyond scale'):''}</figcaption>`;
+// Annual points can screen the two anchors, but never establish a locked tier.
+let sweetnessSnapshot;
+async function loadSweetness(){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),3500);
+  try{
+    const response=await fetch('./data/v1/sweetness.v2.json',{cache:'no-cache',signal:controller.signal});
+    if(!response.ok)throw Error(response.status);
+    const data=await response.json();
+    if(data.version===2 && /^\d{4}-\d{2}-\d{2}$/.test(data.as_of_date))sweetnessSnapshot=data;
+  }catch(error){console.warn('Sweetness snapshot unavailable',error)}
+  finally{clearTimeout(timeout)}
+}
+const sugarLevels=['Mild','Balanced','Full'];
+function screenSugar(id,ticker,tr){
+  const base=valuations[id],metric=base.metric;
+  const sample=sweetnessSnapshot?.companies?.[ticker];
+  const ref=sweetnessSnapshot?.benchmarks?.[metric];
+  const auditing=sample?.sweetness_status==='Needs Audit' && sample.sweetness_tier==='Pending';
+  const approved=sample?.sweetness_status==='Locked' && sugarLevels.includes(sample.sweetness_tier);
+  const confirmed=sample?.metric_type===metric && Number.isFinite(sample.now) && sample.now>0 &&
+    Number.isFinite(ref?.value) && ref.value>0 && (auditing || approved);
+  const current=confirmed?sample:null;
+  const date=current?sweetnessSnapshot.as_of_date:'2026-12-15';
+  const now=current?.now??base.now;
+  const past=base.past.map((v,i)=>current?.excluded_fy?.includes(base.fy-i)?null:v);
+  const valid=past.filter(Number.isFinite).sort((a,b)=>a-b);
+  const rank=valid.filter(x=>x<now).length/valid.length;
+  const own=metric==='price'||!valid.length?'NA':rank<=0.25?'Low':rank>=0.75?'High':'Mid';
+  const benchmark=metric==='PE'?{value:current?ref.value:23,title:tr('标普 500|S&P 500'),date:current?date:'2026-12-11'}:
+    current&&metric==='PS'&&id==='rivn'?{value:ref.value,title:'GM',peer:true,date}:null;
+  const ratio=benchmark?now/benchmark.value:null;
+  const external=!benchmark||benchmark.peer?'NA':ratio<=0.8?'Low':ratio>=1.25?'High':'Mid';
+  const aligned=current && current.sample_size===valid.length && own===current.anchor_self_hist && external===current.anchor_benchmark;
+  const matching=['Low','Mid','High'].flatMap((v,i)=>[own,external].includes(v)?[sugarLevels[i]]:[]);
+  const rule=current?.rule_type??'annual';
+  // Annual observations can never grant a lock, even with matching anchors.
+  const locked=!!(approved && aligned && rule==='continuous' && metric==='PE' &&
+    sweetnessSnapshot.basis==='Continuous history' && current.history_sufficient===true &&
+    current.basis_matched===true && current.exceptions_cleared===true &&
+    Number.isFinite(current.history_percentile) && current.history_percentile>=0 && current.history_percentile<=1 &&
+    (current.history_percentile<=0.25?'Low':current.history_percentile>=0.75?'High':'Mid')===own &&
+    own===external && matching[0]===current.sweetness_tier);
+  const proposed=current?.sweetness_candidate_tiers;
+  const screened=auditing && aligned && external!=='NA' && rule!=='proxy' &&
+    Array.isArray(proposed) && matching.length===proposed.length && matching.every(t=>proposed.includes(t));
+  const candidates=locked||screened?matching:[];
+  const reason=locked?tr('连续历史与同期大盘的判断一致。|Continuous history and the same-date benchmark agree.'):
+    aligned && typeof current.sweetness_audit_reason==='string'?tr(current.sweetness_audit_reason):
+    tr('仅有年度样本，无法确认连续历史分位。|Annual samples alone cannot establish a continuous historical percentile.');
+  return {now,valid,date,own,external,benchmark,candidates,reason,excluded:current?.excluded_fy,
+    rule,locked,audit:!!current && !locked};
 }
 
-function historicalValuation(id, ticker, tr){
-  const {metric,now,past,fy,start,end}=valuations[id];
+// Show the current value once and mark it separately inside each comparison.
+function sugarRulers(screen,metric,tr,format){
+  const {valid,now,benchmark}=screen;
+  const low=valid[0],high=valid[valid.length-1];
+  const isPE=metric==='PE';
+  const ref=benchmark?.value;
+  const focus=Math.max(now,ref??0);
+  const origin=isPE&&focus>52?Math.floor(Math.min(low,now,ref??Infinity)/10)*10:0;
+  const ceiling=Math.max(focus,Math.min(high,Math.max(low*1.25,focus*1.8)));
+  const span=ceiling-origin;
+  const base=10**Math.floor(Math.log10(span/40));
+  const unit=isPE?([1,2,5,10,20,50,100].find(x=>span<=48*x)??Math.ceil(span/48)):
+    [1,1.25,1.5,2,2.5,3,4,5,6,8,10].map(x=>x*base).find(x=>x*40>=span);
+  const slots=Math.max(24,Math.ceil(span/unit),Math.ceil((now-origin)/unit)+2);
+  const end=origin+unit*slots;
+  const ruler=(from,to,kind)=>{
+    const dots=Array.from({length:slots},(_,i)=>{
+      const start=origin+i*unit;
+      return start+unit>from&&start<to?'<i></i>':'<i class="before-low"></i>';
+    }).join('');
+    return `<div class="sugar-rule ${kind}${to>end?' over':''}" aria-hidden="true"><div class="track">${dots}</div></div>`;
+  };
+  const step=Number(unit.toPrecision(4));
+  const delta=ref?Math.round((now/ref-1)*100):0;
+  const position=tr({Low:'偏低|low',Mid:'居中|mid-range',High:'偏高|high'}[screen.own]);
+  const relative=delta===0?tr('与大盘接近|near the market'):
+    tr(delta>0?'比大盘高约 |about ':'比大盘低约 |about ')+Math.abs(delta)+'%'+tr(delta>0?'| above market':'| below market');
+  const measure=tr({PE:'当前值|Current',PS:'当前市销率|Current P/S',PB:'当前市净率|Current P/B'}[metric]);
+  const summary=benchmark?.peer?tr('公司尚未盈利，与通用汽车所处阶段不同，市销率仅供参考。|Rivian is unprofitable and at a different stage from GM. P/S is a proxy only.'):
+    tr('当前估值在自身历史中|The multiple is ')+position+tr('| relative to its history')+
+    (benchmark?tr('，| and ')+relative:'')+tr('。|.');
+  return `<figure class="timeline" style="--slots:${slots};--years:${slots};--position:${(now-origin)/(end-origin)}">
+    <div class="line sugar-heading"><h3>${measure}</h3><strong>${isPE?tr('约 |About '):''}${format(now)}</strong></div>
+    <div class="sugar-rulers">
+    ${ruler(origin,now,'current-tube')}
+    <div class="line sugar-heading"><h3>${tr('自身历史区间|Historical range')}</h3><strong>${format(low)} – ${format(high)}</strong></div>
+    ${ruler(low,high,'range-tube')}
+    ${benchmark?`<div class="line sugar-heading"><h3>${benchmark.title}${benchmark.peer?tr(' · 同业代理| · Peer proxy'):''}</h3><strong>≈ ${format(ref)}</strong></div>
+    ${ruler(origin,ref,'external')}`:''}
+    </div>
+    ${benchmark?'':`<div class="line sugar-heading"><h3>${tr('外部参照|Benchmark')}</h3><strong>${tr('暂无可比数据|No comparable data')}</strong></div>`}
+    <figcaption>${tr('1 颗珍珠 ≈ |1 pearl ≈ ')}${isPE?step+tr(' 年|'+(step===1?' year':' years')):step+'×'}${origin?' · '+tr('起点 |From ')+format(origin):''}${high>end?tr(' · 渐隐为超出范围| · Fade = beyond scale'):''}</figcaption>
+    <div class="sugar-summary">${summary}</div>
+  </figure>`;
+}
+
+function historicalValuation(id,ticker,tr,customHistory){
+  const {metric,past,fy,start,end}=valuations[id];
+  const screen=screenSugar(id,ticker,tr);
+  const {now,valid,date,benchmark,candidates,reason,excluded}=screen;
   const prices=metric==='price';
-  const valid=past.filter(Number.isFinite).sort((a,b)=>a-b);
-  const n=valid.length;
-  const median=historyMedian(valid);
-  const plotFormat=x=>metric==='PE'?Number(x.toFixed(2))+tr(' 年| yrs'):format(x);
   const format=x=>prices?'$'+x.toFixed(2):x.toFixed(2)+'×';
   const metricName=tr({PE:'滚动市盈率|Trailing P/E',PS:'市销率|Price to sales',PB:'市净率|Price to book',price:'收盘价（美元）|Closing price (USD)'}[metric]);
-  const period=prices?tr('前 15 个交易日|Previous 15 sessions'):tr('近五个财年末|Last 5 fiscal year-ends');
   const url='https://stockanalysis.com/'+(id==='byddy'?'quote/otc/BYDDY':'stocks/'+ticker.toLowerCase())+(prices?'/history/':'/financials/ratios/');
-  const delta=(now/median-1)*100;
-  const diff=Math.abs(delta).toFixed(1)+'%';
-  const label=prices?tr('估值历史不足|Limited history'):delta>0?tr('高于中位数|Above median'):delta<0?tr('低于中位数|Below median'):tr('持平|At median');
-  const intro=prices?tr('缺少可比的财年末估值。这里只比较近期股价，不能据此判断贵不贵。|Comparable year-end valuations are unavailable. Recent share prices alone cannot tell you if the stock is expensive.'):
-    tr('与自身过去的'+n+'个可比财年末相比，'+metricName+'比中位数'+(delta>0?'高约 ':delta<0?'低约 ':'持平')+(delta===0?'':diff)+'。|The current multiple is '+(delta===0?'equal to':diff+(delta>0?' above':' below'))+' the median of '+n+' comparable fiscal year-ends.');
-  const note=prices?'':tr(valuationNotes[id]);
+
   const basis=tr({PE:'股价除以过去十二个月每股收益，按利润不变折算成年数，珍珠取整。实际回本时间会有差异。|Price divided by trailing twelve-month earnings per share, expressed as years at flat earnings. Pearls are rounded. Actual payback may differ.',PS:'盈利波动或可比年份较少，用市值除以过去十二个月的收入。收入不等于利润。|With uneven earnings history, compare market cap to trailing sales. Sales are not profit.',PB:'市值除以股东权益。|Market cap divided by shareholders’ equity.',price:'仅比较美元收盘价。|USD closing prices only.'}[metric]);
   const dates=prices?start+' – '+end:'FY'+(fy-4)+' – FY'+fy;
   const missing=prices?'':past.map((v,i)=>v===null?'FY'+(fy-i):'').filter(Boolean).join(', ');
   const growth=tr({PE:'每股收益|earnings per share',PS:'每股营收|sales per share',PB:'每股净资产|book value per share',price:'股价|share price'}[metric]);
-  return `<article class="own-history"><div class="line"><h2>${tr('这杯贵不贵？|Is It Pricey?')}</h2><span class="tag">${label}</span></div>
-  <p>${intro}</p><figure class="timeline">
-  <h3>${metric==='PE'?tr('回本年限对比|Payback timeline'):metricName}<button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></h3>
-  <div popover id="method"><small>${dates} · ${basis} ${prices?'':tr('每个财年末取一次，区间不含年内波动。|One observation per fiscal year-end. Intrayear extremes are excluded.')} ${missing?missing+tr(' 缺少有效倍数，已剔除。| excluded because the multiple was unavailable.'):''}
-  <a href="${url}" target="_blank" rel="noopener">Stock Analysis · ${ticker}</a></small></div>
-  ${historyPlot(valid,now,plotFormat,tr,period,metric)}</figure>
-  ${note?'<p>'+note+'</p>':''}
-  ${prices?'':`<details><summary>${tr('历史估值与增长情景|Valuation history &amp; growth')}</summary>
+  const levels=['微糖|Mild','标准糖|Balanced','全糖|Full'];
+
+  const candidateLabel=candidates.map(t=>tr(levels[sugarLevels.indexOf(t)])).join(tr('至| to '));
+  const ruleName=tr({premium:'结构性溢价|Structural premium',cyclical:'周期性盈利|Cyclical earnings',proxy:'代理估值|Proxy valuation',continuous:'连续历史分位|Continuous history'}[screen.rule]??'年度初筛|Annual screen');
+  const status=prices?tr('历史估值数据不足|Insufficient valuation history'):
+    screen.locked?tr('双锚一致|Both measures agree'):
+    tr({premium:'常驻溢价|Persistent premium',cyclical:'盈利周期波动|Cyclical earnings',proxy:'代理参照|Peer proxy'}[screen.rule]??
+      (benchmark?'初筛参考|Preliminary': '仅供历史对照|History only'));
+  const statusTag=status===tr('初筛参考|Preliminary')?`
+    <button type="button" class="sugar-status" popovertarget="sugar-help">${status}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4M8 11.4v.1"/></svg></button>
+    <div popover id="sugar-help" aria-labelledby="sugar-help-title">
+      <button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="sugar-help" popovertargetaction="hide"></button>
+      <strong id="sugar-help-title">${tr('什么是初筛参考？|What does preliminary mean?')}</strong>
+      <p>${tr('我们把当前估值和过去几个财年末的估值、标普 500 做了对比。年末数据看不到年内的起伏，所以甜度只能作参考，还没正式定档。|We compare today’s valuation with past fiscal year-ends and the S&P 500. Year-end snapshots miss swings during the year, so the sweetness rating isn’t final.')}</p>
+    </div>`:`<span class="sugar-status">${status}</span>`;
+  const badges=candidates.length?levels.map((level,i)=>
+    `<span class="tag receipt-tag${candidates.includes(sugarLevels[i])?screen.locked?' locked':' candidate':''}">${tr(level)}</span>`).join(''):'';
+  const auditLabel=screen.locked?'Locked':screen.audit?'Needs Audit':tr('无评级记录|Unrated');
+  const display=x=>metric==='PE'?Number(x.toFixed(2))+tr(' 年| yrs'):format(x);
+  return `<article class="own-history sweetness">
+  <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></div>
+  <div popover id="method"><small>
+  <b>${auditLabel} · ${prices?status:ruleName}${candidateLabel?' · '+candidateLabel:''}</b><br>${prices?basis:reason.replaceAll('&','&amp;').replaceAll('<','&lt;')}
+  <br><br>${date} · ${metricName} ${format(now)}<br>${dates} · ${valid.length}${tr(' 个样本| samples')} · ${tr('中位数 |Median ')}${display(historyMedian(valid))}<br>${prices?'':basis}
+  <br><br>${tr('自身历史|Own history')} · ${tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'无可比数据|No comparable data'}[screen.own])}
+  ${benchmark?'<br>'+benchmark.title+' · '+benchmark.date+' · '+tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'代理参照|Proxy'}[screen.external]):''}<br>
+  ${prices?'':tr('年度初筛按当前倍数高于多少个财年末样本计算。占比不超过 25% 为偏低，至少 75% 为偏高。与大盘相比，倍数比值不超过 0.8 为偏低，至少 1.25 为偏高。其余居中。正式定档还需连续历史分位、两项同向且口径一致，并排除异常。|Annual screen: a multiple above 25% or fewer of the samples is low, and above at least 75% is high. Relative to the market, ratios ≤0.8 are low and ≥1.25 are high. Other readings are mid-range. Confirmation requires continuous history, aligned comparable readings and no exceptions.')}
+  ${missing?missing+tr(' 缺少有效倍数，已剔除。| excluded because the multiple was unavailable.'):''}
+  ${excluded?.length?tr('已剔除上市初期极端值。|IPO-period outlier excluded.')+' FY'+excluded.join(', '):''}
+  ${benchmark?.peer?tr('亏损期改用市销率。|Using P/S during losses.'):benchmark&&date!==benchmark.date?tr('标普 500 与公司快照相差 4 天。|The S&P 500 snapshot is four days earlier.'):''}
+  ${benchmark&&date===benchmark.date?`<a href="${benchmark.peer?'https://stockanalysis.com/stocks/gm/financials/ratios/':'https://streetstats.finance/valuation/market'}" target="_blank" rel="noopener">${benchmark.title}</a>`:''}
+  <br><a href="${url}" target="_blank" rel="noopener">Stock Analysis · ${ticker}</a></small></div>
+  <div class="receipt-badges sugar-levels${candidates.length===1?' single-tier':''}">${badges}${statusTag}</div>
+  ${prices?`<p>${tr('缺少可比的财年末估值，近期股价不能代替估值。|Recent prices alone cannot establish a historical valuation range.')}</p>`:
+    sugarRulers(screen,metric,tr,display)}
+  <small class="sugar-disclaimer">${tr('估值预期水位参考，非买卖建议。|Valuation context only. Not a recommendation to buy or sell.')}</small>
+  ${prices?'':customHistory || `<details><summary>${tr('历史估值与增长情景|Valuation history &amp; growth')}</summary>
   <h3>${tr('过去五年，估值怎么变？|How has the multiple changed?')}</h3>
   ${past.map((v,i)=>`<div class="line ratio-year"><span>FY${fy-i}</span><b>${v===null?'—':format(v)}</b></div>`).join('')}
   <h3>${tr('如果增长放慢呢？|What if growth slows?')}</h3>

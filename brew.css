@@ -64,8 +64,8 @@ aside{background:var(--bg);padding:12px 14px;border-radius:14px;margin-top:12px}
 .risk p{margin-top:5px}
 .timeline{margin:20px 0 16px;font-size:clamp(11px,3.3vw,14px);font-variant-numeric:tabular-nums}
 button.info{background:none;border:none;padding:0;width:36px;height:36px;font:18px sans-serif;color:var(--ink-2);vertical-align:middle}
-#method{width:min(320px,85vw);padding:18px 52px 18px 18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
-#method::backdrop{background:#0002}
+#method,#sugar-help{width:min(320px,85vw);padding:18px 52px 18px 18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
+#method::backdrop,#sugar-help::backdrop{background:#0002}
 .timeline h3{text-align:left;font-size:15px;margin-bottom:14px}
 .plot{display:grid;gap:16px;margin:0 2px 12px}
 .plot .line{font-size:14px;line-height:1.3;margin-bottom:7px}
@@ -173,9 +173,53 @@ main.nv #taste .front-takeaway{margin:12px 0 0;font-size:clamp(14px,4vw,16px);fo
 .own-history .line{flex-wrap:wrap}
 .own-history .plot{padding-right:6px}
 .own-history .track.current-ratio i,.own-history .range-tube i{background:var(--boba,#897ca6)}
-.own-history .range-tube:after{background:var(--paper,#eeeaf5)}
+.own-history .track.range-tube:after{background:var(--paper,#eeeaf5)}
 .own-history .range-tube i.before-low{background:transparent;box-shadow:inset 0 0 0 1px var(--boba,#897ca6)}
 .own-history .trimmed-start{mask-image:linear-gradient(to right,transparent,#000 12%)}
 .own-history .trimmed-start.past{mask-image:linear-gradient(to right,transparent,#000 12%,#000 86%,#0001)}
 .own-history .past{margin-right:-6px;mask-image:linear-gradient(to right,#000 86%,#0001)}
 .own-history .ratio-year{font-size:14px;padding:3px 0;font-variant-numeric:tabular-nums}
+
+/* Sweetness is an annual sample estimate, not an interactive selector. */
+main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
+.sugar-caption,.sweetness figcaption{font-size:13px;line-height:1.55;color:var(--ink-2)}
+
+.sweetness .timeline{margin:0 0 4px}
+.sweetness .sugar-heading{justify-content:flex-start;align-items:baseline;margin:16px 0 7px;font-size:14px;gap:2px 10px}
+.sugar-rule{position:relative;padding-right:6px;margin:0 0 9px}
+.sugar-rule .track i{border-radius:50%;background:var(--ink)}
+.sugar-rule.range-tube .track:after{background:var(--paper)}
+.sugar-rule.range-tube .track i:not(.before-low){background:var(--boba)}
+.sugar-rule.current-tube .track i:not(.before-low){background:var(--boba)}
+.sugar-rule:is(.external,.current-tube) .track .before-low{background:transparent;box-shadow:inset 0 0 0 1px #c3c5c3}
+.sugar-rule.over .track{mask-image:linear-gradient(to right,#000 80%,transparent)}
+.sugar-rulers{position:relative;isolation:isolate;--marker-x:calc(6px + (100% - 12px)*var(--position))}
+.sugar-rulers::after,.sugar-rule.current-tube::after{
+  content:"";position:absolute;left:var(--marker-x);transform:translateX(-50%);pointer-events:none;z-index:1;
+}
+.sugar-rule.current-tube::after{inset-block:-2px;width:2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1px white}
+.sugar-rulers::after{top:27px;bottom:-2px;width:1.5px;background:repeating-linear-gradient(var(--ink) 0 4px,transparent 4px 8px)}
+.sugar-rulers .sugar-heading{position:relative;z-index:2;width:fit-content;max-width:100%;background:var(--surface);box-shadow:0 0 0 3px var(--surface)}
+.sweetness .sugar-disclaimer{display:block;margin-top:6px;color:var(--ink-2);font-size:12px;line-height:1.5}
+.sweetness figcaption{margin-top:10px;font-size:12px}
+.sweetness .sugar-levels{align-items:center;margin:7px 0 18px}
+.sugar-status{margin-left:auto;padding:3px 7px;border:1px solid #a4aaa5;border-radius:2px;color:var(--ink-2);font-size:12px;line-height:1.4;white-space:nowrap}
+.sugar-summary{font-size:14px;line-height:1.6;margin-top:14px;text-wrap:pretty}
+main.nv .sweetness .sugar-heading h3{font-size:14px;font-weight:500}
+.sweetness .sugar-heading strong{white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.sweetness > .line:first-child h2{flex:none}
+.sweetness > .line:first-child{justify-content:flex-start;gap:0}
+.sweetness > .line:first-child > .info{margin:0;flex:0 0 36px}
+.sweetness #method{max-height:80dvh;overflow:auto}
+main.nv .sweetness > p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
+.sweetness .sugar-levels .tag{color:#626662;border-color:transparent;background:#eff1ef}
+.sweetness .sugar-levels .candidate{background:var(--paper);color:var(--ink);border:1px solid var(--boba);font-weight:600}
+.sweetness .sugar-levels.single-tier :is(.locked,.candidate){color:#fff;background:var(--ink);border-color:var(--ink)}
+@media (max-width:360px){
+  .sweetness .sugar-levels{gap:4px}
+  .sweetness .sugar-levels .receipt-tag,.sweetness .sugar-status{padding-inline:4px;font-size:11px}
+}
+button.sugar-status{display:inline-flex;align-items:center;gap:4px;flex:none;font-weight:400;background:transparent;position:relative}
+button.sugar-status::before{content:"";position:absolute;inset:-8px 0}
+#sugar-help{font-size:15px;line-height:1.6;color:var(--ink);background:var(--surface)}
+#sugar-help p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}

@@ -56,7 +56,6 @@ if(query.get('from')==='following')rehearsalUrl.searchParams.set('from','followi
 if(/^[0-5]$/.test(query.get('pearls')||''))rehearsalUrl.searchParams.set('pearls',query.get('pearls'));
 const rehearsalHref=rehearsalUrl.pathname+rehearsalUrl.search;
 if(id==='aapl' && location.hash==='#earnings-review')location.replace(rehearsalHref);
-const valuationLabel=nvdaPage?local(entry.valuationLabel):'';
 const extra=key=>document.getElementById(key)?.innerHTML||'';
 const [riskQuestion,riskFocus,riskNote,alertTitle,alertCase,alertNote]=local(brewPreviews[id]);
 const riskPreview=extra('nvdaRivals') || `<details><summary>${riskQuestion}</summary>
@@ -86,37 +85,43 @@ document.querySelector('main').innerHTML=`
     ${riskPreview}
   </article>
   <div id="price">
-  <article><h2>${en?`${money(profit)} ${metric.toLowerCase()} on $100 in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':'净赚'} ${money(profit)}`}</h2>
+  <article class="profit-receipt"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on $100 in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':'净赚'} ${money(profit)}`}</h2>
   ${!entry||loss?`<small>${[!entry&&card.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
   <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
   ${receiptLines}</div></div>
-  <p>${financials.per100Note}</p>
+  <p class="receipt-note"></p>
   ${!entry?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
   ${extra('nvdaMargins') || `<details><summary>${tr('小票里的利润怎么变？|What moves profit?')}</summary>
     <h3>${tr('如果每卖 100 元，成本多 1 元呢？|What if costs rise by $1 per $100 in sales?')}</h3>
     <p>${en?`Suppose sales, taxes and other expenses stay the same. For ${name}, a $1 increase in costs would bring the result to ${profit<1?'a net loss of':'net earnings of'} ${money(Number((profit-1).toFixed(2)))} per $100 in sales.`:`假设营收、税费和其他开支不变，${name}每卖 100 元，成本多出 1 元，最后就会${profit<1?'净亏':'净赚'} ${money(Number((profit-1).toFixed(2)))}。对照下季小票，看看是哪笔支出变了。`}</p></details>`}
   </article>
-  ${nvdaPage?`<article><div class="line"><h2>${tr('这杯贵不贵？|Is It Pricey?')}</h2><span class="tag">${valuationLabel}</span></div>
-  ${extra('nvdaTimeline')}${extra('nvdaHistory')}</article>`:historicalValuation(id,card.ticker,tr)}
+  ${historicalValuation(id,card.ticker,tr,extra('nvdaHistory'))}
   <article id="earnings-watch" tabindex="-1"><h2>${tr('下次财报，盯这两件事|Two checks for next quarter')}</h2>${earningsPrep?SugarEarningsPrep.render(id,en):watch}${watchAlert}</article>
   <a class="next" href="#taste">${tr('翻回正面|Flip back')}${flipIcon}</a>
   </div>
 </section>
 <footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
-const receiptTag=menu29[id]?.receiptBackdrop?.short_tag?.[en?'en':'zh'] ?? (entry ?? card).receiptTag?.[Number(en)];
+const receiptArticle=document.querySelector('#price .profit-receipt');
+receiptArticle.querySelector('.receipt-note').textContent=financials.per100Note;
+const receiptTag=menu29[id]?.receiptBackdrop?.short_tag?.[en?'en':'zh'];
 if(typeof receiptTag==='string' && receiptTag.trim()){
   const label=document.createElement('span');
   label.className='tag receipt-tag';
   label.textContent=receiptTag.trim();
-  document.querySelector('#price .ss-receipt').after(label);
+  receiptArticle.querySelector('h2').after(label);
 }
 
 document.querySelector('#method')?.insertAdjacentHTML('afterbegin',
   `<button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="method" popovertargetaction="hide"></button>`);
 
 document.querySelectorAll('#check article > details').forEach(preview=>{
+  if(!toppingPreviewsEnabled){
+    // NVIDIA's chart setup still needs the nodes, even while the section is hidden.
+    preview.hidden=true;
+    return;
+  }
   const tail=preview.querySelector(':scope > p:last-of-type');
   if(tail && !tail.querySelector('a,button')) tail.classList.add('preview-fade');
   addToppingPrompt(preview);

@@ -89,7 +89,7 @@ html:lang(en) #v-compare .scale .bar{background:linear-gradient(90deg,#ff92a7,#f
 #v-compare{--map-red:#ff92a7;--map-green:#65d2af;--map-neutral:#f1ecf8;--map-pink:#ffe8ed;--map-mint:#e3faf0}
 
 #compareResults .compare-revenue .mb{background:transparent;padding:0;justify-content:flex-end}
-.coins-row,.bill{--c2:var(--boba-color-gold);--c4:#b6ddec;--receipt-loss:var(--boba-color-pink)}
+.coins-row,.bill{--c2:var(--boba-color-gold);--c4:var(--boba-color-purple);--receipt-loss:var(--boba-color-pink)}
 .coins-row .ck.loss i{background:var(--receipt-loss)}
 .coins-row .spending-note{font-size:12px;color:var(--ink-2)}
 .coins-row :is(.coins i.co,.ck.co i){background:#e1ddd6}
