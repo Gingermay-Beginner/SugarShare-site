@@ -32,7 +32,8 @@
             "vessel_type",
             "zh",
             "en",
-            "recipe"
+            "recipe",
+            "receipt_backdrop"
           ],
           "properties": {
             "id": {
@@ -130,6 +131,71 @@
             },
             "recipe": {
               "type": "object"
+            },
+            "receipt_backdrop": {
+              "type": "object",
+              "required": [
+                "bucket",
+                "short_tag",
+                "note"
+              ],
+              "properties": {
+                "bucket": {
+                  "type": "object",
+                  "required": [
+                    "zh",
+                    "en"
+                  ],
+                  "properties": {
+                    "zh": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "short_tag": {
+                  "type": "object",
+                  "required": [
+                    "zh",
+                    "en"
+                  ],
+                  "properties": {
+                    "zh": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "note": {
+                  "type": "object",
+                  "required": [
+                    "zh",
+                    "en"
+                  ],
+                  "properties": {
+                    "zh": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
             }
           },
           "additionalProperties": false

@@ -35,10 +35,21 @@ rows=vessels['mappings']
 if len(rows)!=29 or len({row['ticker'] for row in rows})!=29: raise ValueError('vessel mapping must have 29 unique tickers')
 vessel_by_ticker={row['ticker']:row['vessel_type'] for row in rows}
 if set(vessel_by_ticker)!=set(zh) or any(code not in codes for code in vessel_by_ticker.values()): raise ValueError('vessel mapping does not match the 29 cards or allowed codes')
+BACKDROP_FIELDS=['ticker','company_name_zh','bucket_zh','bucket_en','short_tag_zh','short_tag_en','micro_conclusion_zh','receipt_line_zh','receipt_line_en']
+with (ROOT/'data/v1/receipt_backdrops.csv').open(encoding='utf-8-sig',newline='') as f:
+    reader=csv.DictReader(f)
+    if reader.fieldnames!=BACKDROP_FIELDS: raise ValueError('Invalid receipt backdrop columns')
+    backdrop_rows=list(reader)
+if len(backdrop_rows)!=29 or any(any(not row[k].strip() for k in BACKDROP_FIELDS) for row in backdrop_rows):
+    raise ValueError('Expected 29 complete receipt backdrops')
+backdrops={row['ticker']:row for row in backdrop_rows}
+if len(backdrops)!=29 or set(backdrops)!=set(zh): raise ValueError('Receipt backdrops must cover each ticker exactly once')
+for ticker,row in backdrops.items():
+    if row['company_name_zh']!=zh[ticker]['company_name']: raise ValueError(f'{ticker}: backdrop company name differs')
 companies={}
 for ticker in zh:
     id=recipes[ticker]['id']
-    recipe=recipes[ticker]['recipe']
+    recipe={k:v for k,v in recipes[ticker]['recipe'].items() if k!='receiptTag'}
     if ticker=='UNH':
         # Preserve the original v1 legacy recipe fields for existing clients.
         pair=lambda key:[row[key] for row in (zh[ticker],en[ticker])]
@@ -47,8 +58,8 @@ for ticker in zh:
     tags=[x.strip() for x in re.split(r'\s*·\s*',zh[ticker]['tags'])]
     tags_en=[x.strip() for x in re.split(r'\s*·\s*',en[ticker]['tags'])]
     if len(tags)!=2 or len(tags_en)!=2: raise ValueError(f'{ticker}: expected exactly two tags per language')
-    companies[ticker]={'id':id,'ticker':ticker,'status':'approved','vessel_type':vessel_by_ticker[ticker],**{lang:{'company_name':row['company_name'],'drink_nickname':row['drink_nickname'],'tags':re.split(r'\s*·\s*',row['tags']),'micro_conclusion':row['micro_conclusion'],'business_logic':row['business_logic']} for lang,row in [('zh',zh[ticker]),('en',en[ticker])]},'recipe':recipe}
-out={'schemaVersion':1,'dataVersion':'2026-12-20.3','source':'recipes.json and bilingual card CSVs','companies':companies}
+    companies[ticker]={'id':id,'ticker':ticker,'status':'approved','vessel_type':vessel_by_ticker[ticker],'receipt_backdrop':{'bucket':{'zh':backdrops[ticker]['bucket_zh'],'en':backdrops[ticker]['bucket_en']},'short_tag':{'zh':backdrops[ticker]['short_tag_zh'],'en':backdrops[ticker]['short_tag_en']},'note':{'zh':backdrops[ticker]['receipt_line_zh'],'en':backdrops[ticker]['receipt_line_en']}},**{lang:{'company_name':row['company_name'],'drink_nickname':row['drink_nickname'],'tags':re.split(r'\s*·\s*',row['tags']),'micro_conclusion':row['micro_conclusion'],'business_logic':row['business_logic']} for lang,row in [('zh',zh[ticker]),('en',en[ticker])]},'recipe':recipe}
+out={'schemaVersion':1,'dataVersion':'2026-12-20.7','source':'recipes.json and bilingual card CSVs','companies':companies}
 path=ROOT/'data/v1/companies.public.json'
 rendered=json.dumps(out,ensure_ascii=False,indent=2)+'\n'
 if '--check' in sys.argv:

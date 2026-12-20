@@ -99,9 +99,11 @@ function installCards(snapshot){
   if(snapshot?.schemaVersion!==1 || !snapshot.dataVersion || companies.length!==29)
     throw Error('Unsupported or incomplete company data');
   const menu=Object.create(null), cards=Object.create(null);
-  for(const [ticker,{id,ticker:code,zh,en,recipe}] of companies){
+  for(const [ticker,{id,ticker:code,zh,en,recipe,receipt_backdrop:receiptBackdrop}] of companies){
     const validCopy=c=>c && ['company_name','drink_nickname','business_logic','micro_conclusion'].every(k=>typeof c[k]==='string'&&c[k].trim())
       && Array.isArray(c.tags)&&c.tags.length===2&&c.tags.every(tag=>typeof tag==='string'&&tag.trim());
+    if(!receiptBackdrop || ['zh','en'].some(lang=>!receiptBackdrop.bucket?.[lang]||!receiptBackdrop.short_tag?.[lang]||!receiptBackdrop.note?.[lang]))
+      throw Error('Invalid receipt backdrop '+ticker);
     const legacy=id==='unh';
     const shares=legacy?recipe.shares:recipe.parts?.map(p=>p.weight);
     if(ticker!==code || !/^[a-z0-9]+$/.test(id) || menu[id] || !validCopy(zh)||!validCopy(en)
@@ -110,8 +112,8 @@ function installCards(snapshot){
     const pair=k=>[zh[k],en[k]];
     const copy={ticker,name:pair('company_name'),nickname:pair('drink_nickname'),
       tags:pair('tags').map(tags=>tags.join(' · ')),takeaway:pair('micro_conclusion'),pitch:pair('business_logic')};
-    menu[id]=legacy?{...copy,legacy:recipe}:{...recipe,...copy};
-    cards[id]={...(legacy?recipe:{}),ticker,name:copy.name.join('|'),shares,
+    menu[id]=legacy?{...copy,legacy:recipe,receiptBackdrop}:{...recipe,...copy,receiptBackdrop};
+    cards[id]={...(legacy?recipe:{}),receiptBackdrop,ticker,name:copy.name.join('|'),shares,
       pearls:recipe.pearls??({msft:4,googl:4,amzn:4,meta:4,brkb:2,mcd:2,nke:1,dis:3})[id]};
   }
   Object.assign(menu29,menu);
@@ -144,7 +146,7 @@ function brewFinancials(id,en){
   return {
     pie,period,per100Labels,per100:entry?.receipt??card.receipt,
     pieTitle:period?period+translate(' · 营收占比（约数）| · Revenue mix (rounded)'):translate('营收占比估算，层厚为示意|Estimated revenue mix. Layer sizes are approximate.'),
-    per100Note:entry?entry.note[lang]:translate(card.note)
+    per100Note:(menu29[id]?.receiptBackdrop ?? card.receiptBackdrop)?.note?.[en?'en':'zh'] ?? (entry?entry.note[lang]:translate(card.note))
   };
 }
 

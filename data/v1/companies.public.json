@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026-12-20.3",
+  "dataVersion": "2026-12-20.7",
   "source": "recipes.json and bilingual card CSVs",
   "companies": {
     "AAPL": {
@@ -8,6 +8,20 @@
       "ticker": "AAPL",
       "status": "approved",
       "vessel_type": "cheese_foam",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "印钞机桶",
+          "en": "Cash Machine"
+        },
+        "short_tag": {
+          "zh": "高留存印钞机",
+          "en": "High-Retention Cash Machine"
+        },
+        "note": {
+          "zh": "高利润的服务层能垫住硬件成本起伏，100 块里最后留下的余粮不至于太难看",
+          "en": "High-margin services cushion hardware swings, keeping leftover cash out of $100 from looking too rough."
+        }
+      },
       "zh": {
         "company_name": "苹果",
         "drink_nickname": "生态霸主奶盖",
@@ -25,7 +39,7 @@
           "Sub & Cut",
           "Cash Cow"
         ],
-        "micro_conclusion": "Steady hardware base; services pick up the slack when upgrades slow.",
+        "micro_conclusion": "Loyal regulars hold up, though sheer size makes fast surges hard.",
         "business_logic": "It hooks buyers with iPhones and Macs, then collects recurring App Store cuts and cloud fees."
       },
       "recipe": {
@@ -179,6 +193,20 @@
       "ticker": "SBUX",
       "status": "approved",
       "vessel_type": "latte_brew",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "固定成本承压型",
+          "en": "Fixed-Cost Squeeze"
+        },
+        "note": {
+          "zh": "100 块先扣掉店租和排班工资，客流一滑坡，剩下的余粮很快就会见底",
+          "en": "Store leases and shift wages take the first cut out of $100, leaving little cushion when traffic slides."
+        }
+      },
       "zh": {
         "company_name": "星巴克",
         "drink_nickname": "门店现调拿铁",
@@ -196,7 +224,7 @@
           "Store-Operated",
           "Loyalty App"
         ],
-        "micro_conclusion": "Foot traffic drives margins; fixed rent and labor weigh heavy.",
+        "micro_conclusion": "Profit jumps when traffic rises, but rent and wages weigh heavy.",
         "business_logic": "It sells daily coffee and tea in company stores, where cup volume dictates what’s left after rent and wages."
       },
       "recipe": {
@@ -327,6 +355,20 @@
       "ticker": "KO",
       "status": "approved",
       "vessel_type": "sweet_tea",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "印钞机桶",
+          "en": "Cash Machine"
+        },
+        "short_tag": {
+          "zh": "稳健授权印钞机",
+          "en": "Steady Licensing Cash Machine"
+        },
+        "note": {
+          "zh": "配方和牌子抽成厚，不用自己扛送货卡车，100 块分完还能留下一大截",
+          "en": "Concentrate and brand cuts run wide without delivery trucks, leaving a solid share of $100."
+        }
+      },
       "zh": {
         "company_name": "可口可乐",
         "drink_nickname": "百年经典甜茶",
@@ -344,7 +386,7 @@
           "Concentrate Licensing",
           "Global Bottling"
         ],
-        "micro_conclusion": "Defensive staple built to weather swings, though growth runs slow.",
+        "micro_conclusion": "Strong downside cushion and steady cash, though giant scale slows growth.",
         "business_logic": "It sells syrup concentrate to local bottlers who distribute drinks everywhere, trading speed for steady scale."
       },
       "recipe": {
@@ -462,6 +504,20 @@
       "ticker": "MCD",
       "status": "approved",
       "vessel_type": "combo",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "稳健桶",
+          "en": "Steady-Core"
+        },
+        "short_tag": {
+          "zh": "轻资产收租型",
+          "en": "Asset-Light Rent Model"
+        },
+        "note": {
+          "zh": "少铺大店面，靠加盟店交租和分成，100 块过完账面还能稳稳留住一块",
+          "en": "Fewer big store buildouts, letting franchise rent and cuts keep a steadier share of $100."
+        }
+      },
       "zh": {
         "company_name": "麦当劳",
         "drink_nickname": "加盟收租套餐",
@@ -479,7 +535,7 @@
           "Franchise Rent",
           "Global Footprint"
         ],
-        "micro_conclusion": "Asset-light cash collection, still tied to daily store traffic.",
+        "micro_conclusion": "Light-touch rent and fees stay easy, yet store foot traffic still rules.",
         "business_logic": "Franchisees run the grills and take the order, while McDonald’s collects rent and a cut of sales."
       },
       "recipe": {
@@ -610,6 +666,20 @@
       "ticker": "COST",
       "status": "approved",
       "vessel_type": "jug",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "走量桶",
+          "en": "Volume"
+        },
+        "short_tag": {
+          "zh": "会员续卡走量型",
+          "en": "Renewal-Backed Volume"
+        },
+        "note": {
+          "zh": "卖货几乎不加价，100 块里的余粮主要靠年费续卡来凑齐",
+          "en": "Items barely carry a markup, so annual membership fees fill out what stays from $100."
+        }
+      },
       "zh": {
         "company_name": "开市客",
         "drink_nickname": "会员精算囤货桶",
@@ -627,7 +697,7 @@
           "Membership Fee",
           "Razor-Thin Margin"
         ],
-        "micro_conclusion": "Modest top-line pace; near-total renewals anchor wide error margin.",
+        "micro_conclusion": "Steady renewals give wide breathing room, but single items barely profit.",
         "business_logic": "It sells staples near cost to pull shoppers back, earning real profit from annual membership renewals."
       },
       "recipe": {
@@ -746,6 +816,20 @@
       "ticker": "NKE",
       "status": "approved",
       "vessel_type": "special",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "爆款依赖承压型",
+          "en": "Hit-Driven Squeeze"
+        },
+        "note": {
+          "zh": "全价鞋服撑起大头，一旦打折清仓变多，100 块里能留下的钱会明显变薄",
+          "en": "Full-price gear drives the pool, so heavier clearance cuts shrink what stays from $100."
+        }
+      },
       "zh": {
         "company_name": "耐克",
         "drink_nickname": "运动潮牌特饮",
@@ -763,7 +847,7 @@
           "Brand Power",
           "Hit-Driven"
         ],
-        "micro_conclusion": "When classics cool, fresh launches must defend full-price margins.",
+        "micro_conclusion": "Strong brand roots, but full prices slip when hit drops dry up.",
         "business_logic": "It sells athletic shoes and apparel, relying on brand hype and new drops to keep buyers paying full price."
       },
       "recipe": {
@@ -893,6 +977,20 @@
       "ticker": "WMT",
       "status": "approved",
       "vessel_type": "jug",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "走量桶",
+          "en": "Volume"
+        },
+        "short_tag": {
+          "zh": "超薄利走量型",
+          "en": "Ultra-Thin Volume"
+        },
+        "note": {
+          "zh": "每单留下的钱极薄，得靠超大客流和压进货价把 100 块的底子凑厚",
+          "en": "Each basket leaves very little, needing huge traffic and supplier leverage to build $100 up."
+        }
+      },
       "zh": {
         "company_name": "沃尔玛",
         "drink_nickname": "低价量贩大桶茶",
@@ -910,7 +1008,7 @@
           "Supply Chain",
           "High Volume"
         ],
-        "micro_conclusion": "Tiny margin per basket; sheer scale and repeat trips build the moat.",
+        "micro_conclusion": "Scale and repeat trips hold the line, though each basket is razor-thin.",
         "business_logic": "Massive buying power keeps wholesale costs low, drawing repeat grocery shoppers to win on volume."
       },
       "recipe": {
@@ -1042,6 +1140,20 @@
       "ticker": "NVDA",
       "status": "approved",
       "vessel_type": "matcha_shot",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "高利润桶",
+          "en": "High-Margin"
+        },
+        "short_tag": {
+          "zh": "高利润周期型",
+          "en": "High-Margin Cyclical"
+        },
+        "note": {
+          "zh": "货品本身赚得狠，可一旦订单放缓，100 块里能留下的余粮会掉得极快",
+          "en": "Unit pricing runs steep, yet slower orders drop the leftover share of $100 fast."
+        }
+      },
       "zh": {
         "company_name": "英伟达",
         "drink_nickname": "算力军火抹茶",
@@ -1059,7 +1171,7 @@
           "AI Chips",
           "High Volatility"
         ],
-        "micro_conclusion": "Rips higher when spending booms, swings hard when expectations blink.",
+        "micro_conclusion": "Explosive upside in hot cycles, yet sharp swings when outlooks cool.",
         "business_logic": "It sells core AI chips and compute gear to cloud giants building data centers during hardware build-outs."
       },
       "recipe": {
@@ -1189,6 +1301,20 @@
       "ticker": "MSFT",
       "status": "approved",
       "vessel_type": "cheese_foam",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "重投入桶",
+          "en": "Heavy-Spend"
+        },
+        "short_tag": {
+          "zh": "高留存重投入型",
+          "en": "High-Retention Heavy Spend"
+        },
+        "note": {
+          "zh": "企业和云订阅底子厚，但盖机房和算力花钱太猛，会先吃掉一部分余粮",
+          "en": "Software and cloud hold strong bases, though data-center spend trims near-term cash from $100."
+        }
+      },
       "zh": {
         "company_name": "微软",
         "drink_nickname": "企业全能奶盖",
@@ -1206,7 +1332,7 @@
           "Cloud & SaaS",
           "Cash Cow"
         ],
-        "micro_conclusion": "High switching costs lock buyers in; heavy AI spend tugs on cash.",
+        "micro_conclusion": "Hard for buyers to switch away, though heavy spending tugs on profits.",
         "business_logic": "It rents office software and cloud servers to businesses on long subscriptions that are painful to replace."
       },
       "recipe": {
@@ -1336,6 +1462,20 @@
       "ticker": "GOOGL",
       "status": "approved",
       "vessel_type": "duo",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "高利润桶",
+          "en": "High-Margin"
+        },
+        "short_tag": {
+          "zh": "高利润广告型",
+          "en": "High-Margin Ad Model"
+        },
+        "note": {
+          "zh": "搜索和视频广告留钱能力强，但买流量和算力的账单在把底线往上顶",
+          "en": "Search and video ads hold up well, while traffic and compute bills lift the floor on $100."
+        }
+      },
       "zh": {
         "company_name": "谷歌",
         "drink_nickname": "搜索广告双拼杯",
@@ -1353,7 +1493,7 @@
           "Search Ads",
           "Cloud Infra"
         ],
-        "micro_conclusion": "Massive ad cash base; AI is now redrawing how people search.",
+        "micro_conclusion": "Legacy ads still hit hard, but AI is stealing search spotlight.",
         "business_logic": "It pulls daily traffic through Search and YouTube, charging marketers for ads while renting cloud power."
       },
       "recipe": {
@@ -1507,6 +1647,20 @@
       "ticker": "AMZN",
       "status": "approved",
       "vessel_type": "duo",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "履约重压承压型",
+          "en": "Logistics-Squeeze Model"
+        },
+        "note": {
+          "zh": "送货和仓库先吃掉大半，主要靠云服务和广告把 100 块的余粮拉回来",
+          "en": "Shipping eats most of the front end, with cloud and ads pulling $100's leftover cash back up."
+        }
+      },
       "zh": {
         "company_name": "亚马逊",
         "drink_nickname": "算力广告双拼杯",
@@ -1524,7 +1678,7 @@
           "AWS Cloud",
           "Heavy Logistics"
         ],
-        "micro_conclusion": "Retail brings the crowd; cloud and ads generate the fat profits.",
+        "micro_conclusion": "High-margin lines carry weight, while heavy shipping slows speed.",
         "business_logic": "It runs a huge online store for reach, then makes its thickest margins renting servers and selling ads."
       },
       "recipe": {
@@ -1679,6 +1833,20 @@
       "ticker": "META",
       "status": "approved",
       "vessel_type": "fizz",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "高利润桶",
+          "en": "High-Margin"
+        },
+        "short_tag": {
+          "zh": "高利润流量型",
+          "en": "High-Margin Attention Model"
+        },
+        "note": {
+          "zh": "刷屏广告铺得开时留钱很顺，但内容和算力开支一涨，余粮就会变紧",
+          "en": "Ad reach leaves plenty when flowing, though content and compute spend tighten $100."
+        }
+      },
       "zh": {
         "company_name": "Meta",
         "drink_nickname": "社交广告气泡杯",
@@ -1696,7 +1864,7 @@
           "Attention Engine",
           "AI Targeting"
         ],
-        "micro_conclusion": "Sticky daily habits, yet directly exposed to ad-budget swings.",
+        "micro_conclusion": "Daily scrolling habits run deep, but ad-budget cuts hit fast.",
         "business_logic": "People scroll social apps for free while advertisers pay Meta’s algorithms to reach likely buyers."
       },
       "recipe": {
@@ -1826,6 +1994,20 @@
       "ticker": "TSM",
       "status": "approved",
       "vessel_type": "concentrate_tank",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "重投入桶",
+          "en": "Heavy-Spend"
+        },
+        "short_tag": {
+          "zh": "先砸钱重投入型",
+          "en": "CapEx-First Heavy Spend"
+        },
+        "note": {
+          "zh": "先砸巨资建厂买机器，订单铺不满时，100 块很难留住多少余粮",
+          "en": "Big upfront plants and gear mean thin orders leave little cash inside $100."
+        }
+      },
       "zh": {
         "company_name": "台积电",
         "drink_nickname": "制程原浆罐",
@@ -1843,7 +2025,7 @@
           "Leading-Edge Nodes",
           "CapEx-Heavy"
         ],
-        "micro_conclusion": "Big upside on chip cycles, but factories demand cash upfront.",
+        "micro_conclusion": "Big orders when chip demand heats up, but plants need heavy cash first.",
         "business_logic": "Chip designers hand over the blueprints, and TSMC gets paid to manufacture the silicon at massive scale."
       },
       "recipe": {
@@ -1975,6 +2157,20 @@
       "ticker": "PLTR",
       "status": "approved",
       "vessel_type": "concentrate_tank",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "高利润桶",
+          "en": "High-Margin"
+        },
+        "short_tag": {
+          "zh": "高利润高预期型",
+          "en": "High-Margin Priced-Up"
+        },
+        "note": {
+          "zh": "软件交付留钱不算差，但研发和销售固定花销重，余粮得靠盘子做大",
+          "en": "Software delivery holds decent room, though fixed R&D and sales bills shape $100."
+        }
+      },
       "zh": {
         "company_name": "Palantir",
         "drink_nickname": "数据浓缩罐",
@@ -1992,7 +2188,7 @@
           "Gov Contracts",
           "Priced for Perfection"
         ],
-        "micro_conclusion": "Hype and expectations are packed tight, leaving narrow room to miss.",
+        "micro_conclusion": "Sticky big contracts, yet sky-high hopes leave little room to slip.",
         "business_logic": "It sells data-analytics and AI decision software to governments and enterprises via sticky multi-year deals."
       },
       "recipe": {
@@ -2124,6 +2320,20 @@
       "ticker": "TSLA",
       "status": "approved",
       "vessel_type": "blend",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "定价波动承压型",
+          "en": "Price-Swing Squeeze"
+        },
+        "note": {
+          "zh": "车价一降一升直接改写赚头，光靠卖车以外的业务很难把 100 块补齐",
+          "en": "Price moves swing the take fast, and side lines only partly fill out $100."
+        }
+      },
       "zh": {
         "company_name": "特斯拉",
         "drink_nickname": "高能故事特调",
@@ -2141,7 +2351,7 @@
           "EV & Storage",
           "Autonomy Bet"
         ],
-        "micro_conclusion": "Hardware pays the bills today; valuation rides on distant bets.",
+        "micro_conclusion": "Cars and storage have roots, but stock prices often run ahead of bets.",
         "business_logic": "It makes money selling EVs and energy storage while pitching future autonomy and robotics software."
       },
       "recipe": {
@@ -2271,6 +2481,20 @@
       "ticker": "BYDDY",
       "status": "approved",
       "vessel_type": "latte_brew",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "价格战承压型",
+          "en": "Price-War Squeeze"
+        },
+        "note": {
+          "zh": "自己做电池压住了部分造车成本，但价格战一打，100 块里的余粮还是会变薄",
+          "en": "In-house batteries trim part of the build cost, though price wars still thin $100."
+        }
+      },
       "zh": {
         "company_name": "比亚迪",
         "drink_nickname": "全链新能源饮",
@@ -2288,7 +2512,7 @@
           "In-House Batteries",
           "Global Push"
         ],
-        "micro_conclusion": "Vertical scale cuts costs, but price wars squeeze per-car profit.",
+        "micro_conclusion": "In-house parts help cut costs, but price wars squeeze car profits.",
         "business_logic": "It builds its own batteries and key parts to lower unit costs as it scales EV sales worldwide."
       },
       "recipe": {
@@ -2420,6 +2644,20 @@
       "ticker": "LI",
       "status": "approved",
       "vessel_type": "blend",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "单车利润承压型",
+          "en": "Unit-Margin Squeeze"
+        },
+        "note": {
+          "zh": "家用车定位清楚，但竞品一多、降价一开，每台车能留下的余粮就会收窄",
+          "en": "Family SUVs fit well, yet rival launches and price cuts narrow what stays from $100."
+        }
+      },
       "zh": {
         "company_name": "理想汽车",
         "drink_nickname": "家用大车特调",
@@ -2437,7 +2675,7 @@
           "Extended-Range",
           "Hit-Reliant"
         ],
-        "micro_conclusion": "Sharp niche positioning; rising rivals pressure per-vehicle margins.",
+        "micro_conclusion": "Sharp family-SUV fit, yet rival launches press per-car earnings.",
         "business_logic": "It focuses on spacious family SUVs, winning households with targeted cabin features and range options."
       },
       "recipe": {
@@ -2556,6 +2794,20 @@
       "ticker": "NIO",
       "status": "approved",
       "vessel_type": "blend",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "重投入桶",
+          "en": "Heavy-Spend"
+        },
+        "short_tag": {
+          "zh": "未扭亏重投入型",
+          "en": "Unprofitable Heavy Spend"
+        },
+        "note": {
+          "zh": "换电和研发先花掉大笔钱，销量没跑起来前，100 块很难留住余粮",
+          "en": "Swap networks and R&D spend early, leaving tight cash in $100 before scale arrives."
+        }
+      },
       "zh": {
         "company_name": "蔚来",
         "drink_nickname": "换电补能特调",
@@ -2573,7 +2825,7 @@
           "Premium EV",
           "Swap Network"
         ],
-        "micro_conclusion": "Unique refill experience, still deep in heavy-investment burn.",
+        "micro_conclusion": "Distinct swap experience, yet heavy spending still keeps it unprofitable.",
         "business_logic": "It sells premium EVs backed by quick battery-swap stations, trading upfront network costs for loyalty."
       },
       "recipe": {
@@ -2692,6 +2944,20 @@
       "ticker": "RIVN",
       "status": "approved",
       "vessel_type": "special",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "重投入桶",
+          "en": "Heavy-Spend"
+        },
+        "short_tag": {
+          "zh": "爬坡期重投入型",
+          "en": "Ramp-Up Heavy Spend"
+        },
+        "note": {
+          "zh": "工厂和供应链固定开销还没摊开，现在 100 块基本是倒贴着走",
+          "en": "Factory and supply fixed bills stay unspread, leaving $100 in a net-drain spot for now."
+        }
+      },
       "zh": {
         "company_name": "Rivian",
         "drink_nickname": "越野电车特饮",
@@ -2709,7 +2975,7 @@
           "Electric Trucks",
           "Cash Burn"
         ],
-        "micro_conclusion": "Strong brand identity; survival hinges on scaling factory output.",
+        "micro_conclusion": "Memorable outdoor look, yet cash burn stays tough before volume scales.",
         "business_logic": "It sells adventure-focused electric trucks and SUVs, racing to lift volume and spread fixed plant costs."
       },
       "recipe": {
@@ -2828,6 +3094,20 @@
       "ticker": "NFLX",
       "status": "approved",
       "vessel_type": "fizz",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "稳健桶",
+          "en": "Steady-Core"
+        },
+        "short_tag": {
+          "zh": "内容续费稳健型",
+          "en": "Retention-Anchored Model"
+        },
+        "note": {
+          "zh": "会员续费能撑住基本盘，但拍剧花钱一直算着账，余粮全看内容摊得顺不顺",
+          "en": "Renewals anchor the base, while show budgets decide how much stays out of $100."
+        }
+      },
       "zh": {
         "company_name": "奈飞",
         "drink_nickname": "追剧气泡饮",
@@ -2845,7 +3125,7 @@
           "Member Retention",
           "Ad Tier"
         ],
-        "micro_conclusion": "Low churn holds the floor, but content spend never stops.",
+        "micro_conclusion": "Steady retention helps anchor it, but dry spells invite churn.",
         "business_logic": "It collects monthly fees and ad dollars from viewers, constantly funding new shows to keep them watching."
       },
       "recipe": {
@@ -2964,6 +3244,20 @@
       "ticker": "DIS",
       "status": "approved",
       "vessel_type": "family_combo",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "重投入桶",
+          "en": "Heavy-Spend"
+        },
+        "short_tag": {
+          "zh": "双线拉扯重投入型",
+          "en": "Split-Line Heavy Spend"
+        },
+        "note": {
+          "zh": "乐园能稳住一部分进账，但拍片和流媒体花钱太猛，合并后余粮容易被拉低",
+          "en": "Parks steady part of the tally, though film and streaming pull combined cash from $100 down."
+        }
+      },
       "zh": {
         "company_name": "迪士尼",
         "drink_nickname": "IP 乐园全家福",
@@ -2981,7 +3275,7 @@
           "Theme Parks",
           "Franchise IP"
         ],
-        "micro_conclusion": "Parks carry the profit load; studios demand heavy upfront spend.",
+        "micro_conclusion": "Theme parks carry earnings, while films take long, costly bets.",
         "business_logic": "It turns one franchise into movies, streams, and park rides, monetizing fans via tickets and merch."
       },
       "recipe": {
@@ -3112,6 +3406,20 @@
       "ticker": "SPOT",
       "status": "approved",
       "vessel_type": "fizz",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "分成压制承压型",
+          "en": "Royalty-Squeeze Model"
+        },
+        "note": {
+          "zh": "收进来的 100 块先分给版权方一大截，自己能留下的余粮天生有限",
+          "en": "Rights payouts claim a big slice of $100 up front, leaving tight room in-house."
+        }
+      },
       "zh": {
         "company_name": "Spotify",
         "drink_nickname": "听歌气泡饮",
@@ -3129,7 +3437,7 @@
           "Paid Subs",
           "Label Royalties"
         ],
-        "micro_conclusion": "Dual revenue flows smoothly, yet music labels cap gross margins.",
+        "micro_conclusion": "Two-way collection flows smoothly, yet label cuts squeeze margins.",
         "business_logic": "It lets listeners pick free ads or paid plans, then passes a large share of revenue back to rights holders."
       },
       "recipe": {
@@ -3248,6 +3556,20 @@
       "ticker": "BABA",
       "status": "approved",
       "vessel_type": "family_combo",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "多线抢单承压型",
+          "en": "Multi-Front Squeeze"
+        },
+        "note": {
+          "zh": "老本行还能赚钱，但补贴和几条线一起花钱，100 块里的余粮会被阶段性分走",
+          "en": "Core commerce still helps, though subsidies and multi-line spend trim $100."
+        }
+      },
       "zh": {
         "company_name": "阿里巴巴",
         "drink_nickname": "电商生态全家福",
@@ -3265,7 +3587,7 @@
           "Marketplace",
           "Cloud Pivot"
         ],
-        "micro_conclusion": "Broad domestic base facing fierce rivals at home and abroad.",
+        "micro_conclusion": "Solid home base, yet fierce competition runs both locally and abroad.",
         "business_logic": "It charges merchants promo and service fees on its marketplaces while renting cloud capacity to firms."
       },
       "recipe": {
@@ -3397,6 +3719,20 @@
       "ticker": "PDD",
       "status": "approved",
       "vessel_type": "fizz",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "走量桶",
+          "en": "Volume"
+        },
+        "short_tag": {
+          "zh": "高效率走量型",
+          "en": "High-Efficiency Volume"
+        },
+        "note": {
+          "zh": "发货和周转抓得紧，但补贴和合规一上头，100 块里的余粮也会跟着晃",
+          "en": "Fast turns back the ledger, though subsidies and compliance swings move $100."
+        }
+      },
       "zh": {
         "company_name": "拼多多",
         "drink_nickname": "低价气泡饮",
@@ -3414,7 +3750,7 @@
           "Merchant Ads",
           "Cross-Border"
         ],
-        "micro_conclusion": "Peak domestic efficiency; overseas growth tracks shifting trade rules.",
+        "micro_conclusion": "High domestic efficiency, yet overseas rules swing hard on trade shifts.",
         "business_logic": "It pulls bargain hunters with group-buy pricing and earns revenue from merchant ads and transaction fees."
       },
       "recipe": {
@@ -3533,6 +3869,20 @@
       "ticker": "V",
       "status": "approved",
       "vessel_type": "special",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "印钞机桶",
+          "en": "Cash Machine"
+        },
+        "short_tag": {
+          "zh": "轻资产印钞机",
+          "en": "Asset-Light Cash Machine"
+        },
+        "note": {
+          "zh": "不用压货也不用扛大机器，刷卡通道稳就能顺手留住很厚的余粮",
+          "en": "No stock or heavy gear to carry, letting card rails keep a thick slice of $100."
+        }
+      },
       "zh": {
         "company_name": "Visa",
         "drink_nickname": "刷卡过路费招牌",
@@ -3550,7 +3900,7 @@
           "Card Rails",
           "Asset-Light"
         ],
-        "micro_conclusion": "Carries no loan default risk; faces spending and fee-cap limits.",
+        "micro_conclusion": "No loan defaults to carry, though spending dips and fee caps bite.",
         "business_logic": "It routes card payment data between banks and merchants, taking a small fee every time someone swipes."
       },
       "recipe": {
@@ -3682,6 +4032,20 @@
       "ticker": "PYPL",
       "status": "approved",
       "vessel_type": "blend",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "分流抽成承压型",
+          "en": "Take-Rate Squeeze"
+        },
+        "note": {
+          "zh": "老结账抽成曾很香，但新钱包分流和让费，让 100 块里的余粮越来越难守",
+          "en": "Old checkout cuts were generous, but wallet shifts and fee trims squeeze $100."
+        }
+      },
       "zh": {
         "company_name": "PayPal",
         "drink_nickname": "数字钱包搅动饮",
@@ -3699,7 +4063,7 @@
           "Checkout Take Rate",
           "Fierce Rivals"
         ],
-        "micro_conclusion": "Mature checkout button under pressure from newer phone wallets.",
+        "micro_conclusion": "Mature checkout footprint, yet newer phone wallets chip away share.",
         "business_logic": "It processes online checkouts for merchants and takes a transaction fee on every payment it completes."
       },
       "recipe": {
@@ -3818,6 +4182,20 @@
       "ticker": "COIN",
       "status": "approved",
       "vessel_type": "fizz",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "周期冷清承压型",
+          "en": "Cycle-Lull Squeeze"
+        },
+        "note": {
+          "zh": "不靠卖自家货，也没有厂房机器能兜底，没人下单时 100 块几乎剩不下什么",
+          "en": "No house-made goods or factory gear to fall back on, so quiet orders leave almost nothing out of $100."
+        }
+      },
       "zh": {
         "company_name": "Coinbase",
         "drink_nickname": "牛熊气泡水",
@@ -3835,7 +4213,7 @@
           "Trading Fees",
           "High Beta"
         ],
-        "micro_conclusion": "Huge torque in bull runs; revenue shrinks fast when volume cools.",
+        "micro_conclusion": "Fast gains in bull runs, yet revenue drops hard in quiet markets.",
         "business_logic": "It lets users buy, sell, and store crypto, earning hefty fees when trading heats up and less in lulls."
       },
       "recipe": {
@@ -3954,6 +4332,20 @@
       "ticker": "UNH",
       "status": "approved",
       "vessel_type": "tonic",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "承压桶",
+          "en": "Margin-Squeeze"
+        },
+        "short_tag": {
+          "zh": "赔付跳升承压型",
+          "en": "Claims-Jump Squeeze"
+        },
+        "note": {
+          "zh": "100 块先扣掉看病报销账单，剩下能走完管理开销的余粮很窄",
+          "en": "Medical bills take the first cut out of $100, leaving tight room after overhead."
+        }
+      },
       "zh": {
         "company_name": "联合健康",
         "drink_nickname": "养生草本汤",
@@ -3971,7 +4363,7 @@
           "Health Insurance",
           "MCR-Sensitive"
         ],
-        "micro_conclusion": "Massive essential demand; medical payout ratios bite straight into profit.",
+        "micro_conclusion": "Huge essential customer base, yet high care payouts eat straight into profit.",
         "business_logic": "It collects premiums while delivering care and pharmacy services, keeping whatever sits below medical costs."
       },
       "recipe": {
@@ -4014,7 +4406,7 @@
         ],
         "takeaway": [
           "刚需客群极大，但看病赔付一高就直接咬利润",
-          "Massive essential demand; medical payout ratios bite straight into profit."
+          "Huge essential customer base, yet high care payouts eat straight into profit."
         ],
         "intro": "一边向参保人收保费，一边提供看病配药服务，靠控费能力赚差价。|It collects premiums while delivering care and pharmacy services, keeping whatever sits below medical costs."
       }
@@ -4024,6 +4416,20 @@
       "ticker": "BRK.B",
       "status": "approved",
       "vessel_type": "jug",
+      "receipt_backdrop": {
+        "bucket": {
+          "zh": "稳健桶",
+          "en": "Steady-Core"
+        },
+        "short_tag": {
+          "zh": "分散抗跌稳健型",
+          "en": "Diversified Steady Model"
+        },
+        "note": {
+          "zh": "保险浮存金加上多个板块互相补位，100 块分完不容易出现大起大落",
+          "en": "Insurance float and mixed lines cushion each other, keeping $100 steadier across swings."
+        }
+      },
       "zh": {
         "company_name": "伯克希尔·哈撒韦",
         "drink_nickname": "保费底料桶",
@@ -4041,7 +4447,7 @@
           "Diverse Ops",
           "Long-Term Capital"
         ],
-        "micro_conclusion": "Built to stay resilient across cycles—a classic defensive benchmark.",
+        "micro_conclusion": "Broad mix cushions downturns, great for defense but slow to rocket.",
         "business_logic": "It invests collected insurance premiums before claims come due while running rail, energy, and factory arms."
       },
       "recipe": {

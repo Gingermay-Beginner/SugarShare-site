@@ -4069,7 +4069,8 @@ function renderCardDetail(id){
 
     <div class="sec"><h3><svg class="h-ic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sugar"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><path d="m3.3 7 8.7 5 8.7-5" stroke="var(--surface)" stroke-width="1.8"/><path d="M12 22V12" stroke="var(--surface)" stroke-width="1.8"/></svg>How much is left from every ${unit}100 of revenue?</h3>
       ${profitGrid(k)}
-      <p class="note">${esc(k.per100Note)}</p>
+      ${menu29[id]?.receiptBackdrop?.short_tag?.en?`<span class="tag receipt-tag">${esc(menu29[id].receiptBackdrop.short_tag.en)}</span>`:""}
+      <p class="note">${esc(menu29[id]?.receiptBackdrop?.note?.en??k.per100Note)}</p>
       ${bandCheck(id,2,SUGAR_BANDS.map(([name,range])=>[name,range.replace(/¤/g,unit)]),sg.b,"The more profit left over, the sweeter the cup.",`Every ${unit}100 of revenue ${sg.p<0?"comes with a net loss of about "+unit+Math.abs(sg.p):"leaves about "+unit+sg.p+" of net profit"}. Tap one: how sweet is this cup?`)}</div>
 
     <div class="sec"><h3><svg class="h-ic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Cup size"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><path d="M5 8h14" stroke="var(--accent)" stroke-width="2"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" stroke="var(--surface)" stroke-width="1.8"/><path d="m12 8 1-6h2" stroke="var(--accent)" stroke-width="2"/></svg>Is it getting bigger?</h3>

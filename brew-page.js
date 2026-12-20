@@ -105,6 +105,14 @@ document.querySelector('main').innerHTML=`
 </section>
 <footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
+const receiptTag=menu29[id]?.receiptBackdrop?.short_tag?.[en?'en':'zh'] ?? (entry ?? card).receiptTag?.[Number(en)];
+if(typeof receiptTag==='string' && receiptTag.trim()){
+  const label=document.createElement('span');
+  label.className='tag receipt-tag';
+  label.textContent=receiptTag.trim();
+  document.querySelector('#price .ss-receipt').after(label);
+}
+
 document.querySelector('#method')?.insertAdjacentHTML('afterbegin',
   `<button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="method" popovertargetaction="hide"></button>`);
 

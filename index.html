@@ -2194,7 +2194,8 @@ function renderCardDetail(id){
 
     <div class="sec"><h3><svg class="h-ic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="糖分"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><path d="m3.3 7 8.7 5 8.7-5" stroke="var(--surface)" stroke-width="1.8"/><path d="M12 22V12" stroke="var(--surface)" stroke-width="1.8"/></svg>每 100 ${unit}收入，能留下多少？</h3>
       ${profitGrid(k)}
-      <p class="note">${esc(k.per100Note)}</p>
+      ${menu29[id]?.receiptBackdrop?.short_tag?.zh?`<span class="tag receipt-tag">${esc(menu29[id].receiptBackdrop.short_tag.zh)}</span>`:""}
+      <p class="note">${esc(menu29[id]?.receiptBackdrop?.note?.zh??k.per100Note)}</p>
       ${bandCheck(id,2,k.currency?SUGAR_BANDS.map(([name,range])=>[name,range.replace("元",k.currency)]):SUGAR_BANDS,sg.b,"留下的利润越多，这杯就越甜。",`每 100 ${unit}收入${sg.p<0?"对应净亏损约 "+Math.abs(sg.p):"留下净利润约 "+sg.p} ${unit}，点一下：这杯是几分糖？`)}</div>
 
     <div class="sec"><h3><svg class="h-ic" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="杯型"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><path d="M5 8h14" stroke="var(--accent)" stroke-width="2"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0" stroke="var(--surface)" stroke-width="1.8"/><path d="m12 8 1-6h2" stroke="var(--accent)" stroke-width="2"/></svg>它在变大吗？</h3>

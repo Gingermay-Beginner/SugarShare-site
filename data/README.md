@@ -17,6 +17,8 @@ Set `siteRoot` to the site base URL including the trailing slash. The website re
 
 The App can use https://raw.githubusercontent.com/Gingermay-Beginner/SugarShare-site/main/data/v1/companies.public.json and bundle a last-known-good snapshot. Index by ticker, keep the stable `id` for navigation, read two tags per language, and use the original percentages for labels. Recipe weights are for drawing only. UNH uses the v1 legacy recipe with `shares` and `recipe` instead of `parts`.
 
+The optional `recipe.receiptTag` is a short label above the receipt note, in the same language order as `recipe.note`. For example, `["高留存印钞机", ""]` displays only in Chinese. Omit the field or leave a language blank to hide the label. This is independent of the two front-card tags.
+
 ## Update
 
 Edit the two card CSVs for copy or `v1/recipes.json` for recipe facts. Update the vessel mapping mirror for name changes. Increment `dataVersion` in the builder on release. Run the following from the repository root and commit the resulting public JSON with its sources.
@@ -34,3 +36,5 @@ The GitHub workflow runs the importer in check mode and validates the public car
 `status` is `approved` for the 29 supplied cards. `vessel_type` is assigned from `v1/vessel_types.json`, the sole enum and ticker mapping source. The companion schema and BOM CSV support validation and manual review. The importer rejects missing, duplicate or unknown vessel assignments; it never derives a type from a nickname.
 
 Chinese `micro_conclusion` copy is audited by `scripts/audit-micro-conclusions.py` before export and in PR validation. Its blacklist and overlap checks catch likely jargon; editors still review clarity and whether each sentence describes the business outcome rather than repeating the revenue mechanism.
+
+`v1/receipt_backdrops.csv` owns the six receipt backdrop categories, the short receipt tags and the bilingual receipt lines. The generated `receipt_backdrop` object is available to web and App clients. The receipt UI displays `short_tag` and `note`; `bucket` is taxonomy data. Keep the numeric receipt and its original recipe note in `recipes.json`. The CSV micro conclusion column is reference context and does not overwrite the front card copy.

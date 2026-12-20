@@ -16,6 +16,7 @@ assert all(re.fullmatch(r'[A-Z]+(?:\.[A-Z]+)?',ticker) and code in codes for tic
 for ticker,card in public['companies'].items():
     assert card['ticker']==ticker and card['status']=='approved' and card['vessel_type']==mapping[ticker]
     for lang in ('zh','en'):
+        assert all(isinstance(card['receipt_backdrop'][key][lang],str) and card['receipt_backdrop'][key][lang].strip() for key in ('bucket','short_tag','note'))
         copy=card[lang]
         assert len(copy['tags'])==2 and all(copy['tags'])
         assert all(isinstance(copy[key],str) and copy[key].strip() for key in ('company_name','drink_nickname','micro_conclusion','business_logic'))
@@ -29,3 +30,14 @@ for row in rows:
         assert row['company_name_'+lang]==card[lang]['company_name']
         assert row['drink_nickname_'+lang]==card[lang]['drink_nickname']
 print('validated schema fields, 29 public cards, vessel mappings and CSV mirror')
+
+with (root/'receipt_backdrops.csv').open(encoding='utf-8-sig',newline='') as f:
+    backdrop_rows=list(csv.DictReader(f))
+assert len(backdrop_rows)==29 and {row['ticker'] for row in backdrop_rows}==set(public['companies'])
+for row in backdrop_rows:
+    entry=public['companies'][row['ticker']]['receipt_backdrop']
+    for lang in ('zh','en'):
+        assert entry['bucket'][lang]==row['bucket_'+lang]
+        assert entry['short_tag'][lang]==row['short_tag_'+lang]
+        assert entry['note'][lang]==row['receipt_line_'+lang]
+print('validated 29 receipt backdrops')
