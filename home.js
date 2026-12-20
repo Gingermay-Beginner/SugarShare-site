@@ -319,29 +319,60 @@ function setupPreferences(){
   }
   const en=document.documentElement.lang==='en';
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  // The preference survives reloads. Live orientation belongs to this foreground session.
+  let live=false,waiting=false,requesting=false,timer;
+  const supported=()=>window.isSecureContext && window.DeviceOrientationEvent && window.IntersectionObserver;
   function refresh(){
-    const unavailable=!window.isSecureContext || !window.DeviceOrientationEvent;
-    toggle.disabled=unavailable || reduced.matches;
-    toggle.setAttribute('aria-checked',String(!toggle.disabled && motionEnabled()));
+    const unavailable=!supported();
+    toggle.disabled=!!(unavailable || reduced.matches || requesting);
+    toggle.setAttribute('aria-checked',String(!toggle.disabled && live && motionEnabled()));
     syncBrand();
     hint.textContent=unavailable ? (en?'Motion is unavailable on this device.':'当前设备或浏览器不支持动效。') :
-      reduced.matches ? (en?'Reduce Motion is on in system settings.':'系统已开启「减少动态效果」。') : intro;
+      reduced.matches ? (en?'Reduce Motion is on in system settings.':'系统已开启「减少动态效果」。') :
+      waiting ? (en?'Checking motion…':'正在检测手机动效…') :
+      !live && motionEnabled() ? (en?'Tap to enable motion.':'需要点按启用') : intro;
+  }
+  function received(e){
+    if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma)||document.hidden||!motionEnabled())return;
+    live=true;
+    waiting=false;
+    clearTimeout(timer);
+    window.removeEventListener('deviceorientation',received);
+    refresh();
+  }
+  function probe(){
+    clearTimeout(timer);
+    window.removeEventListener('deviceorientation',received);
+    live=waiting=false;
+    if(!document.hidden && supported() && !reduced.matches && motionEnabled()){
+      waiting=true;
+      window.addEventListener('deviceorientation',received);
+      // Keep listening after timeout so a late first sample restores motion automatically.
+      timer=setTimeout(()=>{waiting=false;refresh()},1800);
+    }
+    refresh();
   }
   toggle.onclick=async()=>{
-    const enable=!motionEnabled();
+    if(requesting)return;
+    const enable=!live;
+    requesting=true;
     toggle.disabled=true;
     saveMotionFlag('sugarshare-motion-intro-v1',true);
     if(enable && window.DeviceOrientationEvent.requestPermission && !await requestCupMotion()){
-      refresh();
+      requesting=false;
+      window.dispatchEvent(new Event('cup-motion-change'));
       hint.textContent=en?'Allow motion access in your device settings and try again.':'请在设备设置中允许动作与方向访问后重试。';
       return;
     }
+    requesting=false;
     saveMotionFlag(motionOffKey,!enable);
-    refresh();
     window.dispatchEvent(new Event('cup-motion-change'));
   };
-  reduced.addEventListener('change',refresh);
-  window.addEventListener('pageshow',refresh);
+  reduced.addEventListener('change',probe);
+  document.addEventListener('visibilitychange',probe);
+  window.addEventListener('pageshow',probe);
+  window.addEventListener('cup-motion-change',probe);
+  probe();
   return refresh;
 }
 function enableMenuTilt(grid,signal,en){
@@ -356,8 +387,8 @@ function enableMenuTilt(grid,signal,en){
       const allowed=await requestCupMotion();
       if(signal.aborted)return;
       if(!allowed)return toast(en?'Allow motion access in browser settings.':'请在浏览器设置中允许动作感应。');
-      sync();
-      toast(en?'Motion enabled. Tilt your phone.':'动效已开启，试试倾斜手机。');
+      window.dispatchEvent(new Event('cup-motion-change'));
+      toast(en?'Tilt your phone to try it.':'试试倾斜手机。');
     });
   }
   // Both moving groups stay clipped inside the fixed outline and rim.
@@ -403,10 +434,22 @@ function enableMenuTilt(grid,signal,en){
     goalX=nextX;goalZ=nextZ;
     if(!frame)frame=requestAnimationFrame(tick);
   }
+  function shake(e){
+    const a=e.acceleration;
+    if(!a)return;
+    const angle=(screen.orientation?.angle??window.orientation??0)*Math.PI/180;
+    const lateral=(a.x??0)*Math.cos(angle)+(a.y??0)*Math.sin(angle);
+    if(!Number.isFinite(lateral)||Math.abs(lateral)<.9)return;
+    velocity=-14*limit(lateral/6);
+    rollOffset=limit(rollOffset-.25*limit(lateral/6));
+    if(!frame)frame=requestAnimationFrame(tick);
+  }
   function sync(){
+    window.removeEventListener('devicemotion',shake);
     window.removeEventListener('deviceorientation',orient);
     if(!signal.aborted && motionEnabled() && !document.hidden && !reduced.matches && visible.size){
       window.addEventListener('deviceorientation',orient);
+      window.addEventListener('devicemotion',shake);
     }else{
       cancelAnimationFrame(frame);
       frame=x=z=liquid=velocity=lastTick=rollOffset=goalX=goalZ=0;
