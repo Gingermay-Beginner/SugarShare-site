@@ -1,8 +1,8 @@
 // Local preview phases must never overwrite editorial data or published-review flags.
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const source=fs.readFileSync('devbox.js','utf8')+fs.readFileSync('earnings-prep.js','utf8');
-function boot(saved,blocked=false){
- const window={};
+function boot(saved,blocked=false,location={protocol:'http:',hostname:'localhost'}){
+ const window={location};
  new Function('window',fs.readFileSync('earnings-follow-data.js','utf8'))(window);
  window.SugarEarnings.todayISO=()=>'2027-01-12';
  const editorial=window.SugarEarnings.companies.aapl;
@@ -26,4 +26,9 @@ for(const mode of ['launch','free','pass','invalid']){
   const preview=enabled=>boot(JSON.stringify({enabled,compareMode:mode})).window.SugarDevbox.comparison();
   assert.equal(preview(false),'launch');
   assert.equal(preview(true),mode==='invalid'?'launch':mode);
+}
+for(const location of [{protocol:'capacitor:',hostname:'localhost'},{protocol:'https:',hostname:'localhost'},{protocol:'https:',hostname:'example.com'}]){
+ const app=boot(JSON.stringify({enabled:true,aaplPhase:'preheat',compareMode:'free'}),false,location).window;
+ assert.equal(app.SugarDevbox.phaseFor('aapl'),undefined);
+ assert.equal(app.SugarDevbox.comparison(),'launch');
 }

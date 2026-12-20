@@ -1,5 +1,11 @@
 // Local developer previews never alter the editorial schedule or publish financial results.
 (() => {
+ // Capacitor serves bundled pages from localhost too; require a regular HTTP dev server.
+ const localPreview=window.location?.protocol==='http:' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname);
+ if(!localPreview){
+  window.SugarDevbox={read:()=>({enabled:false,persistent:false}),phaseFor:()=>undefined,comparison:()=> 'launch'};
+  return;
+ }
  const modes=['launch','free','pass'];
  const KEY='sugarshare-devbox-v1',phases=['regular','preheat','released'];
  let state={enabled:false,compareMode:'launch',aaplPhase:'released'},persistent=true;
