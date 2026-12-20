@@ -13,7 +13,10 @@
 :is([data-brew=wmt],[data-brew=msft],[data-brew=nio],[data-brew=pypl]){
   --paper:#e6f2ff;--tea:#a4cdf8;--foam:#ffe09d;--top:#f7abbf;--extra:#94ddc5;--finish:#bb9cf1;--boba:#709bd2
 }
-:is([data-brew=cola],[data-brew=meta],[data-brew=rivn],[data-brew=nflx],[data-brew=pdd]){
+[data-brew=cola]{
+  --paper:#faede3;--tea:#bb7961;--foam:#f3c489;--top:#94ddc5;--extra:#bb9cf1;--finish:#99c8f6;--boba:#794335
+}
+:is([data-brew=meta],[data-brew=rivn],[data-brew=nflx],[data-brew=pdd]){
   --paper:#ffe9ef;--tea:#f7abbf;--foam:#ffe1a5;--top:#94ddc5;--extra:#bb9cf1;--finish:#99c8f6;--boba:#cd7894
 }
 :is([data-brew=cost],[data-brew=googl],[data-brew=mcd],[data-brew=tsm],[data-brew=visa]){
