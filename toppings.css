@@ -70,17 +70,28 @@ html[data-pass-preview]:lang(en) #check details>summary::after{content:'Unlocked
 .compare-note p{margin:5px 0 14px;color:var(--ink-2)}
 .compare-note p:last-child{margin-bottom:0}
 .compare-note small{display:inline-block;border:1px solid #949894;padding:1px 4px;border-radius:3px;margin:4px 0}
-#map .tile[aria-pressed=true]::before{width:13px;right:4px;top:4px}
+#map{--map-check-size:24px}
+#map .tile[aria-pressed=true]::before{width:var(--map-check-size);right:8px;top:8px}
+#map .map-blocks .tile{container-type:size}
+#map .map-blocks .tile[aria-pressed=true]::before{right:clamp(8px,8cqmin,14px);top:clamp(8px,8cqmin,14px)}
 #map .tile[aria-pressed=true] .p{display:none}
 #map .tile[aria-pressed=true] .n{transform:translateY(3px)}
 .compare-missing{grid-column:1/-1;font-size:13px;color:var(--ink-2)}
 #map .map-pills{display:flex;flex-wrap:wrap;gap:6px;padding:3px 0}
 #map .map-pill{position:relative;flex-direction:row;gap:6px;min-height:44px;padding:8px 14px;border-radius:99px;font:13px/1.3 var(--f-body,system-ui)}
-#map .map-pill .p{font-size:11px}
+#map .map-pill .p{font-size:11px;min-width:var(--map-check-size)}
 #map .map-pill[aria-pressed=true] .n{transform:none}
 #map .map-pill[aria-pressed=true]::before{top:50%;right:10px;transform:translateY(-50%)}
 #map .map-pill[aria-pressed=true] .p{display:block;visibility:hidden}
-#map .map-pill[aria-pressed=true]:not(:has(.p)){padding-right:30px}
+#map .map-pill[aria-pressed=true]:not(:has(.p)){padding-right:calc(var(--map-check-size) + 18px)}
 #map .map-blocks{position:relative}
 #map .map-sector+.map-sector{margin-top:12px}
 #map .map-sector h2{margin:0 0 4px;padding:2px 4px;font:700 11px/1.4 var(--f-body,system-ui);letter-spacing:.5px;color:var(--ink-2)}
+
+@container (width < 100px) or (height < 110px){
+  #map .map-blocks .tile[aria-pressed=true]::before{width:clamp(13px,15cqmin,var(--map-check-size))}
+}
+@container (min-width:100px) and (min-height:110px){
+  #map .map-blocks .tile[aria-pressed=true] .p{display:block}
+  #map .map-blocks .tile[aria-pressed=true] .n{transform:none}
+}
