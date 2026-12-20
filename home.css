@@ -155,10 +155,12 @@ html:lang(en) #cards .drink-rail span{
 #v-learn #cards .cupsvg{max-width:100%}
 #cards .flavor-tags{min-width:0}
 #cards .flavor-tag{max-width:100%}
+html:lang(en) #cards .lc-cola .flavor-tag{white-space:nowrap;overflow-wrap:normal;font-size:9px}
 @media(max-width:380px){
   #v-learn #cards .list-grid{gap:7px}
   #v-learn #cards .lc-top b{font-size:15px}
   #cards .flavor-tag{font-size:10px}
+  html:lang(en) #cards .lc-cola .flavor-tag{font-size:8.5px}
 }
 
 body:not(.in-card):has(#v-learn:not([hidden])) .disc-foot{padding-left:var(--menu-inset)}

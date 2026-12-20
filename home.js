@@ -143,7 +143,7 @@ function brewOnlyCard(id,cupSVG){
   const card=brews[id];
   const name=card.name.split('|')[Number(en)];
   const label=en?'Revenue growth unavailable':'营收增速数据不足';
-  return `<a class="lc" href="${brewLink(id)}"><div class="lc-top"><div><b>${name}</b><br><span class="tag">${en?'US':'美股'} · ${card.ticker}</span></div></div>
+  return `<a class="lc lc-${id}" href="${brewLink(id)}"><div class="lc-top"><div><b>${name}</b><br><span class="tag">${en?'US':'美股'} · ${card.ticker}</span></div></div>
     ${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true,recipeOnly:{name,growth:{count:0,label}}})}${homeTags(id)}</a>`;
 }
 
