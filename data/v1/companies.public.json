@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026-12-20.7",
+  "dataVersion": "2026-12-20.8",
   "source": "recipes.json and bilingual card CSVs",
   "companies": {
     "AAPL": {
@@ -9,6 +9,16 @@
       "status": "approved",
       "vessel_type": "cheese_foam",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "服务托底",
+            "印钞机"
+          ],
+          "en": [
+            "Services Cushion",
+            "Cash Machine"
+          ]
+        },
         "bucket": {
           "zh": "印钞机桶",
           "en": "Cash Machine"
@@ -194,6 +204,16 @@
       "status": "approved",
       "vessel_type": "latte_brew",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "店租排班",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Rent & Shifts",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -356,6 +376,16 @@
       "status": "approved",
       "vessel_type": "sweet_tea",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "授权抽成",
+            "印钞机"
+          ],
+          "en": [
+            "Brand Licensing",
+            "Cash Machine"
+          ]
+        },
         "bucket": {
           "zh": "印钞机桶",
           "en": "Cash Machine"
@@ -505,6 +535,16 @@
       "status": "approved",
       "vessel_type": "combo",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "加盟收租",
+            "钱包稳健"
+          ],
+          "en": [
+            "Franchise Rent",
+            "Steady Cash"
+          ]
+        },
         "bucket": {
           "zh": "稳健桶",
           "en": "Steady-Core"
@@ -667,6 +707,16 @@
       "status": "approved",
       "vessel_type": "jug",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "会员续卡",
+            "薄利走量"
+          ],
+          "en": [
+            "Membership Base",
+            "Thin-Margin Volume"
+          ]
+        },
         "bucket": {
           "zh": "走量桶",
           "en": "Volume"
@@ -817,6 +867,16 @@
       "status": "approved",
       "vessel_type": "special",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "折扣清仓",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Markdowns",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -978,6 +1038,16 @@
       "status": "approved",
       "vessel_type": "jug",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "单笔微利",
+            "薄利走量"
+          ],
+          "en": [
+            "Tiny Ticket",
+            "Thin-Margin Volume"
+          ]
+        },
         "bucket": {
           "zh": "走量桶",
           "en": "Volume"
@@ -1141,6 +1211,16 @@
       "status": "approved",
       "vessel_type": "matcha_shot",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "算力周期",
+            "钱包波动"
+          ],
+          "en": [
+            "Order Cycle",
+            "Choppy Wallet"
+          ]
+        },
         "bucket": {
           "zh": "高利润桶",
           "en": "High-Margin"
@@ -1302,6 +1382,16 @@
       "status": "approved",
       "vessel_type": "cheese_foam",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "机房投入",
+            "投入摊薄"
+          ],
+          "en": [
+            "Infra Spend",
+            "Spend Drag"
+          ]
+        },
         "bucket": {
           "zh": "重投入桶",
           "en": "Heavy-Spend"
@@ -1463,6 +1553,16 @@
       "status": "approved",
       "vessel_type": "duo",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "广告流量",
+            "钱包波动"
+          ],
+          "en": [
+            "Ad Reach",
+            "Choppy Wallet"
+          ]
+        },
         "bucket": {
           "zh": "高利润桶",
           "en": "High-Margin"
@@ -1648,6 +1748,16 @@
       "status": "approved",
       "vessel_type": "duo",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "履约开支",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Fulfillment",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -1834,6 +1944,16 @@
       "status": "approved",
       "vessel_type": "fizz",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "广告变现",
+            "钱包波动"
+          ],
+          "en": [
+            "Ad Slots",
+            "Choppy Wallet"
+          ]
+        },
         "bucket": {
           "zh": "高利润桶",
           "en": "High-Margin"
@@ -1995,6 +2115,16 @@
       "status": "approved",
       "vessel_type": "concentrate_tank",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "建厂开支",
+            "投入摊薄"
+          ],
+          "en": [
+            "Chip Plants",
+            "Spend Drag"
+          ]
+        },
         "bucket": {
           "zh": "重投入桶",
           "en": "Heavy-Spend"
@@ -2158,6 +2288,16 @@
       "status": "approved",
       "vessel_type": "concentrate_tank",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "高预期定价",
+            "钱包波动"
+          ],
+          "en": [
+            "Rich Multiple",
+            "Choppy Wallet"
+          ]
+        },
         "bucket": {
           "zh": "高利润桶",
           "en": "High-Margin"
@@ -2321,6 +2461,16 @@
       "status": "approved",
       "vessel_type": "blend",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "车价波动",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Price Swings",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -2482,6 +2632,16 @@
       "status": "approved",
       "vessel_type": "latte_brew",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "价格战",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Price War",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -2645,6 +2805,16 @@
       "status": "approved",
       "vessel_type": "blend",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "降价分流",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Rival Cuts",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -2795,6 +2965,16 @@
       "status": "approved",
       "vessel_type": "blend",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "换电研发",
+            "投入摊薄"
+          ],
+          "en": [
+            "Swap & R&D",
+            "Spend Drag"
+          ]
+        },
         "bucket": {
           "zh": "重投入桶",
           "en": "Heavy-Spend"
@@ -2945,6 +3125,16 @@
       "status": "approved",
       "vessel_type": "special",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "产能爬坡",
+            "倒贴阶段"
+          ],
+          "en": [
+            "Ramp-Up",
+            "Cash Drain"
+          ]
+        },
         "bucket": {
           "zh": "重投入桶",
           "en": "Heavy-Spend"
@@ -3095,6 +3285,16 @@
       "status": "approved",
       "vessel_type": "fizz",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "内容投入",
+            "钱包稳健"
+          ],
+          "en": [
+            "Content Slate",
+            "Steady Cash"
+          ]
+        },
         "bucket": {
           "zh": "稳健桶",
           "en": "Steady-Core"
@@ -3245,6 +3445,16 @@
       "status": "approved",
       "vessel_type": "family_combo",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "双线拉扯",
+            "投入摊薄"
+          ],
+          "en": [
+            "Split Lines",
+            "Spend Drag"
+          ]
+        },
         "bucket": {
           "zh": "重投入桶",
           "en": "Heavy-Spend"
@@ -3407,6 +3617,16 @@
       "status": "approved",
       "vessel_type": "fizz",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "版权分成",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Royalty Split",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -3557,6 +3777,16 @@
       "status": "approved",
       "vessel_type": "family_combo",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "补贴多线",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Subsidies",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -3720,6 +3950,16 @@
       "status": "approved",
       "vessel_type": "fizz",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "高周转",
+            "薄利走量"
+          ],
+          "en": [
+            "Fast Turns",
+            "Thin-Margin Volume"
+          ]
+        },
         "bucket": {
           "zh": "走量桶",
           "en": "Volume"
@@ -3870,6 +4110,16 @@
       "status": "approved",
       "vessel_type": "special",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "刷卡通道",
+            "印钞机"
+          ],
+          "en": [
+            "Card Rails",
+            "Cash Machine"
+          ]
+        },
         "bucket": {
           "zh": "印钞机桶",
           "en": "Cash Machine"
@@ -4033,6 +4283,16 @@
       "status": "approved",
       "vessel_type": "blend",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "抽成让步",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Fee Cuts",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -4183,6 +4443,16 @@
       "status": "approved",
       "vessel_type": "fizz",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "成交冷清",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Low Volume",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -4333,6 +4603,16 @@
       "status": "approved",
       "vessel_type": "tonic",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "理赔跳升",
+            "钱包吃紧"
+          ],
+          "en": [
+            "Claims Jump",
+            "Squeezed Wallet"
+          ]
+        },
         "bucket": {
           "zh": "承压桶",
           "en": "Margin-Squeeze"
@@ -4417,6 +4697,16 @@
       "status": "approved",
       "vessel_type": "jug",
       "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "多线对冲",
+            "钱包稳健"
+          ],
+          "en": [
+            "Multi-Line",
+            "Steady Cash"
+          ]
+        },
         "bucket": {
           "zh": "稳健桶",
           "en": "Steady-Core"

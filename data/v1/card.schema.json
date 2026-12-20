@@ -137,7 +137,8 @@
               "required": [
                 "bucket",
                 "short_tag",
-                "note"
+                "note",
+                "badges"
               ],
               "properties": {
                 "bucket": {
@@ -190,6 +191,34 @@
                     "en": {
                       "type": "string",
                       "minLength": 1
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "badges": {
+                  "type": "object",
+                  "required": [
+                    "zh",
+                    "en"
+                  ],
+                  "properties": {
+                    "zh": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "en": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
                     }
                   },
                   "additionalProperties": false

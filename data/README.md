@@ -38,3 +38,5 @@ The GitHub workflow runs the importer in check mode and validates the public car
 Chinese `micro_conclusion` copy is audited by `scripts/audit-micro-conclusions.py` before export and in PR validation. Its blacklist and overlap checks catch likely jargon; editors still review clarity and whether each sentence describes the business outcome rather than repeating the revenue mechanism.
 
 `v1/receipt_backdrops.csv` owns the six receipt backdrop categories, the short receipt tags and the bilingual receipt lines. The generated `receipt_backdrop` object is available to web and App clients. The receipt UI displays `short_tag` and `note`; `bucket` is taxonomy data. Keep the numeric receipt and its original recipe note in `recipes.json`. The CSV micro conclusion column is reference context and does not overwrite the front card copy.
+
+`v1/receipt_badges.csv` is the editable source for exactly two receipt badges per language. The generated `receipt_backdrop.badges.zh/en` arrays preserve their order. Receipt notes remain sourced from `receipt_backdrops.csv`; changing badges does not alter the sentence or numeric receipt.

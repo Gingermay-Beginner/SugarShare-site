@@ -17,6 +17,7 @@ for ticker,card in public['companies'].items():
     assert card['ticker']==ticker and card['status']=='approved' and card['vessel_type']==mapping[ticker]
     for lang in ('zh','en'):
         assert all(isinstance(card['receipt_backdrop'][key][lang],str) and card['receipt_backdrop'][key][lang].strip() for key in ('bucket','short_tag','note'))
+        assert len(card['receipt_backdrop']['badges'][lang])==2 and all(card['receipt_backdrop']['badges'][lang])
         copy=card[lang]
         assert len(copy['tags'])==2 and all(copy['tags'])
         assert all(isinstance(copy[key],str) and copy[key].strip() for key in ('company_name','drink_nickname','micro_conclusion','business_logic'))
@@ -41,3 +42,12 @@ for row in backdrop_rows:
         assert entry['short_tag'][lang]==row['short_tag_'+lang]
         assert entry['note'][lang]==row['receipt_line_'+lang]
 print('validated 29 receipt backdrops')
+
+with (root/'receipt_badges.csv').open(encoding='utf-8-sig',newline='') as f:
+    badge_rows=list(csv.DictReader(f))
+assert len(badge_rows)==29 and {row['ticker'] for row in badge_rows}==set(public['companies'])
+for row in badge_rows:
+    entry=public['companies'][row['ticker']]['receipt_backdrop']['badges']
+    for lang in ('zh','en'):
+        assert entry[lang]==[row['badge1_'+lang],row['badge2_'+lang]]
+print('validated 29 bilingual dual-badge receipts')
