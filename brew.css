@@ -213,8 +213,7 @@ main.nv .sweetness .sugar-heading h3{font-size:14px;font-weight:500}
 .sweetness #method{max-height:80dvh;overflow:auto}
 main.nv .sweetness > p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 .sweetness .sugar-levels .tag{color:#626662;border-color:transparent;background:#eff1ef}
-.sweetness .sugar-levels .candidate{background:var(--paper);color:var(--ink);border:1px solid var(--boba);font-weight:600}
-.sweetness .sugar-levels.single-tier :is(.locked,.candidate){color:#fff;background:var(--ink);border-color:var(--ink)}
+.sweetness .sugar-levels :is(.locked,.candidate){color:#fff;background:var(--ink);border-color:var(--ink)}
 @media (max-width:360px){
   .sweetness .sugar-levels{gap:4px}
   .sweetness .sugar-levels .receipt-tag,.sweetness .sugar-status{padding-inline:4px;font-size:11px}

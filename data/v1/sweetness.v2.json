@@ -6,6 +6,15 @@
     "PE": {"value":20.23,"basis":"S&P 500 trailing P/E","source":"https://streetstats.finance/valuation/market"},
     "PS": {"value":0.38,"basis":"GM P/S proxy","source":"https://stockanalysis.com/stocks/gm/financials/ratios/"}
   },
+  "expectations": {
+    "AAPL": {"date": "2026-12-18", "own": "High", "external": "High", "candidates": ["Full"], "line": "市场对苹果的期待已经很高，如果服务留不住老用户，业绩就容易让人失望。|Expectations for Apple are high, so earnings could disappoint if its services struggle to keep existing users."},
+    "COST": {"date": "2026-12-18", "own": "Mid", "external": "High", "candidates": ["Balanced", "Full"], "line": "市场一直愿意为开市客多付钱，会员续费率一旦下滑，业绩就容易低于预期。|Investors have long paid a premium for Costco, leaving little room for a drop in membership renewals."},
+    "NVDA": {"date": "2026-12-18", "own": "Low", "external": "Low", "candidates": ["Mild"], "line": "英伟达利润涨得快，市盈率看起来就低，关键看后续订单能不能跟上。|Rapid profit growth can make NVIDIA’s P/E look low, so the question is whether new orders can keep pace."},
+    "TSM": {"date": "2026-12-18", "own": "High", "external": "Mid", "candidates": ["Balanced", "Full"], "line": "市场对台积电的期待不低，关键看新制程能否尽快量产，赚回扩厂投入。|Expectations for TSMC are high, so new chip processes need to reach volume production quickly enough to pay for expansion."},
+    "TSLA": {"date": "2026-12-15", "own": "High", "external": "High", "candidates": [], "line": "市场对特斯拉未来的增长寄予厚望，交付量或利润率稍有下滑，都可能放大股价波动。|Tesla’s price reflects high expectations for growth, so even a small dip in deliveries or margins could amplify price swings."},
+    "BABA": {"date": "2026-12-15", "own": "Low", "external": "Low", "candidates": [], "line": "市场对阿里的期待不高，给业绩留了些余地，但能否夺回市场份额还要看。|Modest expectations give Alibaba some room for setbacks, but it still has to show it can regain market share."},
+    "PYPL": {"date": "2026-12-15", "own": "Low", "external": "Low", "candidates": [], "line": "市场对 PayPal 的期待不高，但还得看结账时选择它的用户占比能否止跌。|Expectations for PayPal are modest, but the key question is whether its share of online checkouts can stabilize."}
+  },
   "companies": {
     "AAPL": {
       "rule_type":"annual",

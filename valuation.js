@@ -85,12 +85,46 @@ function screenSugar(id,ticker,tr){
   const proposed=current?.sweetness_candidate_tiers;
   const screened=auditing && aligned && external!=='NA' && rule!=='proxy' &&
     Array.isArray(proposed) && matching.length===proposed.length && matching.every(t=>proposed.includes(t));
-  const candidates=locked||screened?matching:[];
+  // Keep derived UI estimates separate from the candidate list used to validate editorial copy.
+  const recorded=locked||screened?matching:[];
+  const missingCandidates=!sample || (auditing && aligned && (proposed==null || (Array.isArray(proposed)&&!proposed.length)));
+  const derived=missingCandidates && rule!=='proxy' && own!=='NA' && external!=='NA';
+  const candidates=derived?matching:recorded;
   const reason=locked?tr('连续历史与同期大盘的判断一致。|Continuous history and the same-date benchmark agree.'):
     aligned && typeof current.sweetness_audit_reason==='string'?tr(current.sweetness_audit_reason):
     tr('仅有年度样本，无法确认连续历史分位。|Annual samples alone cannot establish a continuous historical percentile.');
-  return {now,valid,date,own,external,benchmark,candidates,reason,excluded:current?.excluded_fy,
-    rule,locked,audit:!!current && !locked};
+  // Editorial copy applies only to the snapshot and readings it was checked against.
+  const copy=sweetnessSnapshot?.expectations?.[ticker];
+  const expectation=copy?.date===date && copy.own===own && copy.external===external &&
+    Array.isArray(copy.candidates) && copy.candidates.join()===recorded.join() &&
+    typeof copy.line==='string' ? tr(copy.line) : null;
+  return {now,valid,date,own,external,benchmark,candidates,reason,expectation,excluded:current?.excluded_fy,
+    rule,locked,derived,audit:!!current && !locked};
+}
+
+function sugarExplanation({benchmark,own,external},tr){
+  if(benchmark?.peer)return tr('公司尚未盈利，和通用汽车所处的阶段不同，不能只看市销率判断贵不贵。|Rivian is unprofitable and at a different stage from GM, so P/S alone can’t tell us whether it’s expensive.');
+  if(!benchmark)return tr({
+    Low:'现在的估值比过去多数年份低，但缺少可比的同行数据，还不能说便宜。|The multiple is below most past year-ends, but without comparable peers that alone doesn’t mean it’s cheap.',
+    Mid:'估值在过去几年的中间位置，缺少同行数据，暂时只能和自己比。|The multiple sits near the middle of its historical range, with no comparable peer data.',
+    High:'现在的估值比过去多数年份高，缺少同行数据，还看不出是不是整个行业都涨了。|The multiple is above most past year-ends, but there’s no peer data to tell if this is industry-wide.'
+  }[own]);
+  const history=tr({Low:'同样一元利润，市场愿意付的钱比过去少|Investors pay less per dollar of earnings than usual',Mid:'市场为每元利润付的钱和往年差不多|Investors pay about as much per dollar of earnings as usual',High:'同样一元利润，市场愿意付的钱比过去多|Investors pay more per dollar of earnings than usual'}[own]);
+  if(own===external)return tr({
+    Low:'同样一元利润，现在的价格比往年和大盘都低，还得看利润能不能稳住。|Each dollar of earnings costs less than usual and less than the market average, provided profits hold up.',
+    Mid:'同样一元利润，现在的价格和往年、大盘都差不多。|The price per dollar of earnings is close to both past levels and the market average.',
+    High:'同样一元利润，市场愿意付的钱比往年和大盘都多，业绩稍差就容易让人失望。|Investors pay more per dollar of earnings than usual and more than the market average, leaving little room for disappointment.'
+  }[own]);
+  return history+tr({Low:'，也低于大盘。| and less than the market average.',Mid:'，但和大盘差不多。| but close to the market average.',High:'，也高于大盘。| and more than the market average.'}[external]);
+}
+
+function sugarComparison({now,benchmark,own},tr){
+  const ref=benchmark.value;
+  const delta=ref?Math.round((now/ref-1)*100):0;
+  const position=tr({Low:'偏低|low',Mid:'居中|mid-range',High:'偏高|high'}[own]);
+  const relative=delta===0?tr('与大盘接近|near the market'):
+    tr(delta>0?'比大盘高约 |about ':'比大盘低约 |about ')+Math.abs(delta)+'%'+tr(delta>0?'| above market':'| below market');
+  return tr('当前估值在自身历史中|The multiple is ')+position+tr('| relative to its history')+tr('，| and ')+relative+tr('。|.');
 }
 
 // Show the current value once and mark it separately inside each comparison.
@@ -116,14 +150,8 @@ function sugarRulers(screen,metric,tr,format){
     return `<div class="sugar-rule ${kind}${to>end?' over':''}" aria-hidden="true"><div class="track">${dots}</div></div>`;
   };
   const step=Number(unit.toPrecision(4));
-  const delta=ref?Math.round((now/ref-1)*100):0;
-  const position=tr({Low:'偏低|low',Mid:'居中|mid-range',High:'偏高|high'}[screen.own]);
-  const relative=delta===0?tr('与大盘接近|near the market'):
-    tr(delta>0?'比大盘高约 |about ':'比大盘低约 |about ')+Math.abs(delta)+'%'+tr(delta>0?'| above market':'| below market');
   const measure=tr({PE:'当前值|Current',PS:'当前市销率|Current P/S',PB:'当前市净率|Current P/B'}[metric]);
-  const summary=benchmark?.peer?tr('公司尚未盈利，与通用汽车所处阶段不同，市销率仅供参考。|Rivian is unprofitable and at a different stage from GM. P/S is a proxy only.'):
-    tr('当前估值在自身历史中|The multiple is ')+position+tr('| relative to its history')+
-    (benchmark?tr('，| and ')+relative:'')+tr('。|.');
+  const summary=screen.expectation || sugarExplanation(screen,tr);
   return `<figure class="timeline" style="--slots:${slots};--years:${slots};--position:${(now-origin)/(end-origin)}">
     <div class="line sugar-heading"><h3>${measure}</h3><strong>${isPE?tr('约 |About '):''}${format(now)}</strong></div>
     <div class="sugar-rulers">
@@ -135,7 +163,7 @@ function sugarRulers(screen,metric,tr,format){
     </div>
     ${benchmark?'':`<div class="line sugar-heading"><h3>${tr('外部参照|Benchmark')}</h3><strong>${tr('暂无可比数据|No comparable data')}</strong></div>`}
     <figcaption>${tr('1 颗珍珠 ≈ |1 pearl ≈ ')}${isPE?step+tr(' 年|'+(step===1?' year':' years')):step+'×'}${origin?' · '+tr('起点 |From ')+format(origin):''}${high>end?tr(' · 渐隐为超出范围| · Fade = beyond scale'):''}</figcaption>
-    <div class="sugar-summary">${summary}</div>
+    <div class="sugar-summary">${summary.replaceAll('&','&amp;').replaceAll('<','&lt;')}</div>
   </figure>`;
 }
 
@@ -169,7 +197,7 @@ function historicalValuation(id,ticker,tr,customHistory){
     </div>`:`<span class="sugar-status">${status}</span>`;
   const badges=candidates.length?levels.map((level,i)=>
     `<span class="tag receipt-tag${candidates.includes(sugarLevels[i])?screen.locked?' locked':' candidate':''}">${tr(level)}</span>`).join(''):'';
-  const auditLabel=screen.locked?'Locked':screen.audit?'Needs Audit':tr('无评级记录|Unrated');
+  const auditLabel=screen.locked?'Locked':screen.audit?'Needs Audit':screen.derived?tr('双标尺初筛|Preliminary comparison'):tr('无评级记录|Unrated');
   const display=x=>metric==='PE'?Number(x.toFixed(2))+tr(' 年| yrs'):format(x);
   return `<article class="own-history sweetness">
   <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></div>
@@ -178,13 +206,14 @@ function historicalValuation(id,ticker,tr,customHistory){
   <br><br>${date} · ${metricName} ${format(now)}<br>${dates} · ${valid.length}${tr(' 个样本| samples')} · ${tr('中位数 |Median ')}${display(historyMedian(valid))}<br>${prices?'':basis}
   <br><br>${tr('自身历史|Own history')} · ${tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'无可比数据|No comparable data'}[screen.own])}
   ${benchmark?'<br>'+benchmark.title+' · '+benchmark.date+' · '+tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'代理参照|Proxy'}[screen.external]):''}<br>
+  ${benchmark&&!benchmark.peer?sugarComparison(screen,tr)+'<br>':''}
   ${prices?'':tr('年度初筛按当前倍数高于多少个财年末样本计算。占比不超过 25% 为偏低，至少 75% 为偏高。与大盘相比，倍数比值不超过 0.8 为偏低，至少 1.25 为偏高。其余居中。正式定档还需连续历史分位、两项同向且口径一致，并排除异常。|Annual screen: a multiple above 25% or fewer of the samples is low, and above at least 75% is high. Relative to the market, ratios ≤0.8 are low and ≥1.25 are high. Other readings are mid-range. Confirmation requires continuous history, aligned comparable readings and no exceptions.')}
   ${missing?missing+tr(' 缺少有效倍数，已剔除。| excluded because the multiple was unavailable.'):''}
   ${excluded?.length?tr('已剔除上市初期极端值。|IPO-period outlier excluded.')+' FY'+excluded.join(', '):''}
   ${benchmark?.peer?tr('亏损期改用市销率。|Using P/S during losses.'):benchmark&&date!==benchmark.date?tr('标普 500 与公司快照相差 4 天。|The S&P 500 snapshot is four days earlier.'):''}
   ${benchmark&&date===benchmark.date?`<a href="${benchmark.peer?'https://stockanalysis.com/stocks/gm/financials/ratios/':'https://streetstats.finance/valuation/market'}" target="_blank" rel="noopener">${benchmark.title}</a>`:''}
   <br><a href="${url}" target="_blank" rel="noopener">Stock Analysis · ${ticker}</a></small></div>
-  <div class="receipt-badges sugar-levels${candidates.length===1?' single-tier':''}">${badges}${statusTag}</div>
+  <div class="receipt-badges sugar-levels">${badges}${statusTag}</div>
   ${prices?`<p>${tr('缺少可比的财年末估值，近期股价不能代替估值。|Recent prices alone cannot establish a historical valuation range.')}</p>`:
     sugarRulers(screen,metric,tr,display)}
   <small class="sugar-disclaimer">${tr('估值预期水位参考，非买卖建议。|Valuation context only. Not a recommendation to buy or sell.')}</small>
