@@ -1,27 +1,74 @@
+:root {
+  /* Shared cup palette: base, pearl and pale background tones. */
+  --boba-color-purple: #c4aff7;
+  --boba-color-purple-pearl: #9477cc;
+  --boba-color-purple-paper: #f1ebff;
+  --boba-color-mint: #94ddc5;
+  --boba-color-mint-pearl: #54af97;
+  --boba-color-mint-paper: #e4f8f0;
+  --boba-color-peach: #ffc28f;
+  --boba-color-peach-pearl: #d98d65;
+  --boba-color-peach-paper: #fff0e2;
+  --boba-color-blue: #a4cdf8;
+  --boba-color-blue-pearl: #709bd2;
+  --boba-color-blue-paper: #e6f2ff;
+  --boba-color-pink: #f7abbf;
+  --boba-color-pink-pearl: #cd7894;
+  --boba-color-pink-paper: #ffe9ef;
+  --boba-color-gold: #f8d675;
+  --boba-color-gold-pearl: #c49a41;
+  --boba-color-gold-paper: #fff7d9;
+  /* Layer accents. */
+  --boba-color-cream: #ffe39a;
+  --boba-color-vanilla: #ffe1a5;
+  --boba-color-custard: #ffe09d;
+  --boba-color-aqua: #a6dfda;
+  --boba-color-seafoam: #a3e3ce;
+  --boba-color-sky: #99c8f6;
+  --boba-color-coral: #ffadab;
+  --boba-color-blush: #ffb9c7;
+  --boba-color-rose: #f7a6c0;
+  --boba-color-lilac: #bb9cf1;
+  /* Shared specialty tones for individual recipe overrides. */
+  --boba-color-caramel: #bb7961;
+  --boba-color-caramel-pearl: #794335;
+  --boba-color-caramel-paper: #faede3;
+  --boba-color-soft-red: #ff8582;
+  --boba-color-soft-red-pearl: #bc4847;
+  --boba-color-lime: #b8da80;
+  --boba-color-lime-pearl: #7eaa45;
+  --boba-color-silver: #d8dce2;
+  --boba-color-slate: #737683;
+}
+
 /* Five distinct hues per recipe, shared by menu, following, detail and comparison.
    Use the same defaults for comparison-only companies without a palette. */
-[data-brew]{--cup-ink:#262726;--glass:#fff;--boba:#9477cc;--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--extra:#99c8f6;--finish:#ffadab}
+[data-brew]{--cup-ink:#262726;--glass:#fff;--boba:var(--boba-color-purple-pearl);--tea:var(--boba-color-purple);--foam:var(--boba-color-vanilla);--top:var(--boba-color-aqua);--extra:var(--boba-color-sky);--finish:var(--boba-color-coral)}
 :is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin],[data-brew=ant],[data-brew=spcx],[data-brew=mo]){
-  --paper:#f1ebff;--tea:#c4aff7;--foam:#ffe1a5;--top:#a6dfda;--extra:#99c8f6;--finish:#ffadab;--boba:#9477cc
+  --paper:var(--boba-color-purple-paper);--tea:var(--boba-color-purple);--foam:var(--boba-color-vanilla);--top:var(--boba-color-aqua);--extra:var(--boba-color-sky);--finish:var(--boba-color-coral);--boba:var(--boba-color-purple-pearl)
 }
 :is([data-brew=sbux],[data-brew=nvda],[data-brew=byddy],[data-brew=spot],[data-brew=unh]){
-  --paper:#e4f8f0;--tea:#94ddc5;--foam:#ffe39a;--top:#ffb9c7;--extra:#bb9cf1;--finish:#99c8f6;--boba:#54af97
+  --paper:var(--boba-color-mint-paper);--tea:var(--boba-color-mint);--foam:var(--boba-color-cream);--top:var(--boba-color-blush);--extra:var(--boba-color-lilac);--finish:var(--boba-color-sky);--boba:var(--boba-color-mint-pearl)
 }
 :is([data-brew=nke],[data-brew=amzn],[data-brew=li],[data-brew=baba],[data-brew=brkb]){
-  --paper:#fff0e2;--tea:#ffc28f;--foam:#a3e3ce;--top:#f7a6c0;--extra:#bb9cf1;--finish:#99c8f6;--boba:#d98d65
+  --paper:var(--boba-color-peach-paper);--tea:var(--boba-color-peach);--foam:var(--boba-color-seafoam);--top:var(--boba-color-rose);--extra:var(--boba-color-lilac);--finish:var(--boba-color-sky);--boba:var(--boba-color-peach-pearl)
 }
 :is([data-brew=wmt],[data-brew=msft],[data-brew=nio],[data-brew=pypl]){
-  --paper:#e6f2ff;--tea:#a4cdf8;--foam:#ffe09d;--top:#f7abbf;--extra:#94ddc5;--finish:#bb9cf1;--boba:#709bd2
-}
-[data-brew=cola]{
-  --paper:#faede3;--tea:#bb7961;--foam:#f3c489;--top:#94ddc5;--extra:#bb9cf1;--finish:#99c8f6;--boba:#794335
+  --paper:var(--boba-color-blue-paper);--tea:var(--boba-color-blue);--foam:var(--boba-color-custard);--top:var(--boba-color-pink);--extra:var(--boba-color-mint);--finish:var(--boba-color-lilac);--boba:var(--boba-color-blue-pearl)
 }
 :is([data-brew=meta],[data-brew=rivn],[data-brew=nflx],[data-brew=pdd]){
-  --paper:#ffe9ef;--tea:#f7abbf;--foam:#ffe1a5;--top:#94ddc5;--extra:#bb9cf1;--finish:#99c8f6;--boba:#cd7894
+  --paper:var(--boba-color-pink-paper);--tea:var(--boba-color-pink);--foam:var(--boba-color-vanilla);--top:var(--boba-color-mint);--extra:var(--boba-color-lilac);--finish:var(--boba-color-sky);--boba:var(--boba-color-pink-pearl)
 }
 :is([data-brew=cost],[data-brew=googl],[data-brew=mcd],[data-brew=tsm],[data-brew=visa]){
-  --paper:#fff7d9;--tea:#f8d675;--foam:#f7abbf;--top:#99c8f6;--extra:#bb9cf1;--finish:#94ddc5;--boba:#c49a41
+  --paper:var(--boba-color-gold-paper);--tea:var(--boba-color-gold);--foam:var(--boba-color-pink);--top:var(--boba-color-sky);--extra:var(--boba-color-lilac);--finish:var(--boba-color-mint);--boba:var(--boba-color-gold-pearl)
 }
+/* Company accents override only the layers that differ. */
+[data-brew=mcd]{--tea:var(--boba-color-soft-red);--foam:var(--boba-color-gold);--boba:var(--boba-color-soft-red-pearl)}
+[data-brew=sbux]{--foam:var(--boba-color-caramel);--top:var(--boba-color-cream)}
+[data-brew=cola]{
+  --paper:var(--boba-color-caramel-paper);--tea:var(--boba-color-caramel);--foam:var(--boba-color-soft-red);--top:var(--boba-color-mint);--extra:var(--boba-color-lilac);--finish:var(--boba-color-sky);--boba:var(--boba-color-caramel-pearl)
+}
+
 #v-learn #cards .drink-name{color:#cbd2c8}
 .cupsvg .menu-pearls,#boba{fill:var(--boba)}
 .compare-cell[data-brew] .layers{border-color:var(--cup-ink);background:var(--glass)}
@@ -30,19 +77,19 @@ html[data-brew]{--c5:var(--tea);--c2:var(--foam);--c4:var(--top)}
 .past .range-tube:after{background:var(--paper)}
 .own-history .current-ratio{background-image:radial-gradient(circle at center,var(--boba) 5.5px,transparent 6px)}
 
-nav.bottom .tabs{--c1:#c4aff7;--c3:#94ddc5;--c2:#f8d675}
-nav.bottom .tabs a[data-v="compare"][aria-current="page"] svg rect:last-child{fill:#f7abbf}
-#v-know .lucide-tag{--topic-color:#c4aff7!important}
-#v-know .lucide-calculator{--topic-color:#ffc28f!important}
-#v-know .lucide-clock{--topic-color:#a4cdf8!important}
-#v-know .lucide-calendar-check{--topic-color:#94ddc5!important}
+nav.bottom .tabs{--c1:var(--boba-color-purple);--c3:var(--boba-color-mint);--c2:var(--boba-color-gold)}
+nav.bottom .tabs a[data-v="compare"][aria-current="page"] svg rect:last-child{fill:var(--boba-color-pink)}
+#v-know .lucide-tag{--topic-color:var(--boba-color-purple)!important}
+#v-know .lucide-calculator{--topic-color:var(--boba-color-peach)!important}
+#v-know .lucide-clock{--topic-color:var(--boba-color-blue)!important}
+#v-know .lucide-calendar-check{--topic-color:var(--boba-color-mint)!important}
 
 #v-compare .scale .bar{background:linear-gradient(90deg,#65d2af,#b8efdc,#f1ecf8,#ffd2df,#ff92a7)}
 html:lang(en) #v-compare .scale .bar{background:linear-gradient(90deg,#ff92a7,#ffd2df,#f1ecf8,#b8efdc,#65d2af)}
 #v-compare{--map-red:#ff92a7;--map-green:#65d2af;--map-neutral:#f1ecf8;--map-pink:#ffe8ed;--map-mint:#e3faf0}
 
 #compareResults .compare-revenue .mb{background:transparent;padding:0;justify-content:flex-end}
-.coins-row,.bill{--c2:#f8d675;--c4:#b6ddec;--receipt-loss:#f7abbf}
+.coins-row,.bill{--c2:var(--boba-color-gold);--c4:#b6ddec;--receipt-loss:var(--boba-color-pink)}
 .coins-row .ck.loss i{background:var(--receipt-loss)}
 .coins-row .spending-note{font-size:12px;color:var(--ink-2)}
 .coins-row :is(.coins i.co,.ck.co i){background:#e1ddd6}
