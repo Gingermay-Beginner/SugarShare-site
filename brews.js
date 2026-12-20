@@ -102,7 +102,7 @@ function installCards(snapshot){
   for(const [ticker,{id,ticker:code,zh,en,recipe,receipt_backdrop:receiptBackdrop}] of companies){
     const validCopy=c=>c && ['company_name','drink_nickname','business_logic','micro_conclusion'].every(k=>typeof c[k]==='string'&&c[k].trim())
       && Array.isArray(c.tags)&&c.tags.length===2&&c.tags.every(tag=>typeof tag==='string'&&tag.trim());
-    if(!receiptBackdrop || ['zh','en'].some(lang=>!receiptBackdrop.bucket?.[lang]||!receiptBackdrop.short_tag?.[lang]||!receiptBackdrop.note?.[lang]))
+    if(!receiptBackdrop || ['zh','en'].some(lang=>!receiptBackdrop.bucket?.[lang]||!receiptBackdrop.short_tag?.[lang]||!receiptBackdrop.note?.[lang]||receiptBackdrop.badges?.[lang]?.length!==2||receiptBackdrop.badges[lang].some(b=>typeof b!=='string'||!b.trim())))
       throw Error('Invalid receipt backdrop '+ticker);
     const legacy=id==='unh';
     const shares=legacy?recipe.shares:recipe.parts?.map(p=>p.weight);

@@ -2,8 +2,8 @@
 .bill.ss-receipt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 16px;padding:0 6px 16px}
 main.nv .profit-receipt h2{margin-bottom:7px;text-wrap:balance}
 .receipt-badges{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 8px}
-.profit-receipt .receipt-tag,.receipt-badges .receipt-tag{display:block;width:fit-content;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-weight:500;line-height:1.4;padding:3px 7px}
-.profit-receipt .receipt-tag + small,.profit-receipt .receipt-badges + small{display:block;margin-top:8px}
+.receipt-badges .receipt-tag{display:block;width:fit-content;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-weight:500;line-height:1.4;padding:3px 7px}
+.profit-receipt .receipt-badges + small{display:block;margin-top:8px}
 .profit-receipt .bill.ss-receipt{gap:clamp(9px,calc(10vw - 23px),18px);margin:18px 0 12px;padding-bottom:0}
 main.nv .profit-receipt > .receipt-note{margin:0;color:var(--ink-2,#505350);font-size:14px;line-height:1.6}
 .profit-receipt .receipt-note + a{display:inline-block;margin-top:8px}

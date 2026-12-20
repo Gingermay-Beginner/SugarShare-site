@@ -105,12 +105,17 @@ document.querySelector('main').innerHTML=`
 
 const receiptArticle=document.querySelector('#price .profit-receipt');
 receiptArticle.querySelector('.receipt-note').textContent=financials.per100Note;
-const receiptTag=menu29[id]?.receiptBackdrop?.short_tag?.[en?'en':'zh'];
-if(typeof receiptTag==='string' && receiptTag.trim()){
-  const label=document.createElement('span');
-  label.className='tag receipt-tag';
-  label.textContent=receiptTag.trim();
-  receiptArticle.querySelector('h2').after(label);
+const receiptBadges=menu29[id]?.receiptBackdrop?.badges?.[en?'en':'zh'] ?? [];
+if(receiptBadges.length){
+  const row=document.createElement('div');
+  row.className='receipt-badges';
+  for(const badge of receiptBadges){
+    const label=document.createElement('span');
+    label.className='tag receipt-tag';
+    label.textContent=badge;
+    row.append(label);
+  }
+  receiptArticle.querySelector('h2').after(row);
 }
 
 document.querySelector('#method')?.insertAdjacentHTML('afterbegin',
