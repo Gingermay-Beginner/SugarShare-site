@@ -222,3 +222,20 @@ button.sugar-status{display:inline-flex;align-items:center;gap:4px;flex:none;fon
 button.sugar-status::before{content:"";position:absolute;inset:-8px 0}
 #sugar-help{font-size:15px;line-height:1.6;color:var(--ink);background:var(--surface)}
 #sugar-help p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+
+main.nv .profit-receipt .detail-card-title{align-items:center;margin-bottom:7px}
+main.nv .profit-receipt .detail-card-title h2{margin:0}
+main.nv .reading-row{margin-top:16px}
+main.nv .reading-row p{margin:4px 0 0;line-height:1.55;text-wrap:pretty}
+
+.flavor-changes .growth{--indicator:url("./icons/lucide/trending-up.svg?v=solid208");--tone:var(--boba-color-mint-pearl)}
+.flavor-changes .balance{--indicator:url("./icons/lucide/shield.svg?v=solid208");--tone:var(--boba-color-blue-pearl)}
+.sip-notes .risk{--indicator:url("./icons/lucide/triangle-alert.svg");--tone:var(--up)}
+.sip-notes .risk.amber{--indicator:url("./icons/lucide/eye.svg");--tone:#d0a34c}
+:is(.sip-notes,.flavor-changes) .reading-row b{display:flex;align-items:center;gap:6px}
+:is(.sip-notes,.flavor-changes) .reading-row b::before{
+  clip-path:none;transform:none;
+  content:"";flex:0 0 18px;height:18px;margin-left:-2px;background:var(--tone);
+  -webkit-mask:var(--indicator) center/contain no-repeat;
+  mask:var(--indicator) center/contain no-repeat;
+}

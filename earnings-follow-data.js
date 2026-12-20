@@ -1,7 +1,6 @@
 // Editorial schedule, Beijing time. Estimates are windows, not announced release dates.
 // Source: content/2027-01-earnings/data.json; reviewed 2026-12-16.
-// phase: preheat expands the preview; released/regular keep the original two checks.
-// Set phases editorially; do not infer publication from estimated dates.
+// All public cards use the same 14-day window. Dates alone never imply publication.
 // Add review only after an actual article is published: {published:true,url:"./..."}.
 window.SugarEarnings = {
   "checked": "2026-12-16",
@@ -47,7 +46,6 @@ window.SugarEarnings = {
       "review": null
     },
     "aapl": {
-      "phase": "preheat",
       "start": "2027-01-26",
       "end": "2027-01-30",
       "confirmed": false,
@@ -112,4 +110,16 @@ window.SugarEarnings = {
       "review": null
     }
   }
+};
+
+
+// Use Beijing calendar days for both the list and the detail page.
+window.SugarEarnings.todayISO = function todayISO(){const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');};
+window.SugarEarnings.isPreheat = (id,today=window.SugarEarnings.todayISO())=>{
+  const event=window.SugarEarnings.companies[id];
+  if(!event?.start||!event.end||event.review?.published)return false;
+  const preview=window.SugarDevbox?.phaseFor(id);
+  if(preview!==undefined)return preview==='preheat';
+  const daysUntilStart=(Date.parse(event.start)-Date.parse(today))/86400000;
+  return daysUntilStart<=14 && today<=event.end;
 };

@@ -4,7 +4,7 @@ function setupFollowing(){
   const KEY='sugarshare-following-v1';
   const catalog=Object.keys(brews);
   const clean=value=>Array.isArray(value)?[...new Set(value.filter(id=>typeof id==='string'&&catalog.includes(id)))]:[];
-  let ids=[], persistent=true;
+  let ids=[], persistent=true, saveFailed=false;
   function read(){
     try{const raw=localStorage.getItem(KEY);if(raw!==null)ids=clean(JSON.parse(raw));else ids=[];}
     catch{persistent=false;}
@@ -16,11 +16,12 @@ function setupFollowing(){
     if(persistent)read();
     ids=ids.includes(id)?ids.filter(item=>item!==id):[...ids,id];
     try{localStorage.setItem(KEY,JSON.stringify(ids));persistent=true;}catch{persistent=false;}
+    saveFailed=!persistent;
     window.dispatchEvent(new CustomEvent('sugarshare-following-change'));
     return ids.includes(id);
   }
   // ISO dates use one time zone everywhere; no guessed release times.
-  function todayISO(){const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');}
+  const todayISO=window.SugarEarnings.todayISO;
   function schedule(id,today=todayISO()){
     const event=window.SugarEarnings?.companies[id];
     if(!event?.start||!event.end)return {kind:'unknown',sort:'9999',event};
@@ -59,10 +60,14 @@ function setupFollowing(){
     const t=(zh,english)=>en?english:zh;
     const companyName=id=>brews[id].name.split('|')[Number(en)];
     let filter='all',query='',editingHeart=false;
-    root.innerHTML=`<header class="following-head"><div><h1>${t('我关注的','Following')}</h1><p>${t('关注几家公司，每季回来看看新变化。','Follow a few companies. Come back each quarter to see what changed.')}</p></div><button type="button" class="follow-add">＋ ${t('关注公司','Follow')}</button></header>
-      <p class="follow-local"></p><div class="follow-filters" role="group" aria-label="${t('筛选关注公司','Filter followed companies')}"><button type="button" data-follow-filter="all" aria-pressed="true">${t('全部','All')}</button><button type="button" data-follow-filter="upcoming" aria-pressed="false">${t('待发财报','Upcoming')}</button><button type="button" data-follow-filter="updated" aria-pressed="false">${t('已有更新','Updated')}</button></div>
+    root.innerHTML=`<header class="following-head"><h1>${t('我关注的','Following')}</h1><button type="button" class="follow-add">＋ ${t('关注公司','Follow')}</button></header>
+      <p class="follow-local" role="status"></p><div class="follow-filters" role="group" aria-label="${t('筛选关注公司','Filter followed companies')}"><button type="button" data-follow-filter="all" aria-pressed="true">${t('全部','All')}</button><button type="button" data-follow-filter="upcoming" aria-pressed="false">${t('待发财报','Upcoming')}</button><button type="button" data-follow-filter="updated" aria-pressed="false">${t('已有更新','Updated')}</button></div>
       <p class="follow-count" aria-live="polite"></p><div class="follow-list"></div>
-      <dialog class="follow-picker" aria-labelledby="follow-picker-title"><header><h2 id="follow-picker-title">${t('想关注哪家公司？','Which companies would you like to follow?')}</h2><button type="button" class="follow-close" aria-label="${t('关闭','Close')}">×</button></header><p>${t('不用登录，先从熟悉的公司开始。','No sign-in needed. Start with a company you know.')}</p><input type="search" aria-label="${t('搜索公司名称或代码','Search company name or ticker')}" placeholder="${t('搜索公司名称或代码','Company name or ticker')}" autocomplete="off"><div class="follow-choices" aria-live="polite"></div><button type="button" class="follow-done">${t('完成','Done')}</button></dialog><p class="follow-message" role="status"></p>`;
+      <dialog class="follow-picker" aria-labelledby="follow-picker-title"><header><h2 id="follow-picker-title">${t('想关注哪家公司？','Which companies would you like to follow?')}</h2><button type="button" class="follow-close" aria-label="${t('关闭','Close')}">×</button></header><p>${t('不用登录，先从熟悉的公司开始。','No sign-in needed. Start with a company you know.')}</p><input type="search" aria-label="${t('搜索公司名称或代码','Search company name or ticker')}" placeholder="${t('搜索公司名称或代码','Company name or ticker')}" autocomplete="off"><div class="follow-choices" aria-live="polite"></div><button type="button" class="follow-done">${t('完成','Done')}</button></dialog><p class="follow-message" role="status"></p>
+      <dialog class="follow-picker follow-date-dialog" aria-labelledby="follow-date-title">
+        <header><h2 id="follow-date-title"></h2><form method="dialog"><button class="follow-close" aria-label="${t('关闭','Close')}">×</button></form></header>
+        <div class="follow-date-details"></div>
+      </dialog>`;
     const find=s=>root.querySelector(s),picker=find('dialog');
     function choices(){
       const focused=document.activeElement?.dataset.followToggle;
@@ -78,30 +83,57 @@ function setupFollowing(){
       const fmt=value=>{const [,m,d]=value.split('-');return en?`${Number(m)}/${Number(d)}`:`${Number(m)}月${Number(d)}日`;};
       const sameMonth=e.start.slice(0,7)===e.end.slice(0,7);
       const range=e.start===e.end?fmt(e.start):!en&&sameMonth?`${Number(e.start.slice(5,7))}月${Number(e.start.slice(8))}–${Number(e.end.slice(8))}日`:`${fmt(e.start)}–${fmt(e.end)}`;
-      return [range,status.kind==='confirmed'?t('已官宣','Confirmed'):t('预计窗口','Estimated window')];
+      return [range,status.kind==='confirmed'?t('已官宣','Confirmed'):t('预计财报期','Est. earnings window')];
     }
     function hasUpdate(id){const u=window.SugarEarnings?.companies[id]?.review;return !!(u&&u.published&&u.url&&/^\.\//.test(u.url));}
+    function upcoming(status){
+      return status.kind==='confirmed'||status.kind==='estimated';
+    }
     function updateCount(count){
       find('.follow-count').textContent=t(`${count} 家公司 · 按财报日期排列 · 北京时间`,`${count} ${count===1?'company':'companies'} · Ordered by earnings date · Beijing time`);
     }
+    function showSaveError(){
+      find('.follow-local').textContent=saveFailed?t('无法保存，此次关注变更仅在本次访问中有效。','Could not save changes. They’ll last only for this visit.'):'';
+    }
     function render(){
       find('.follow-message').textContent='';
-      find('.follow-local').textContent=persistent?t('不用登录 · 仅保存在此浏览器，清除网站数据后会丢失。','No sign-in · Saved in this browser only. Clearing site data removes your list.'):t('当前无法保存到此浏览器，关注仅在本次页面内有效。','Storage is unavailable. Your follows last only for this page visit.');
-      const list=sorted(ids).filter(id=>filter==='all'||(filter==='upcoming'?['confirmed','estimated'].includes(schedule(id).kind):hasUpdate(id)));
+      showSaveError();
+      const list=sorted(ids).filter(id=>filter==='all'||(filter==='upcoming'?upcoming(schedule(id))&&!hasUpdate(id):hasUpdate(id)));
       updateCount(list.length);
       find('.follow-list').innerHTML=list.map(id=>{
         const status=schedule(id),[date,kind]=dateParts(status),event=status.event;
-        const prep=window.SugarEarningsPrep?.get(id,en);
-        const watch=prep?prep.signals.map(([metric,question])=>[metric,question]):menu29[id]?.watch?.slice(0,2).map(pair=>pair[Number(en)]).map(([title,copy])=>[title,copy])||brews[id].watch?.split('|')[Number(en)].split('/').slice(0,2).map(copy=>['',copy])||[];
+        const updated=hasUpdate(id),review=updated?event.review:null;
+        const preview=!updated&&window.SugarEarnings.isPreheat(id);
+        const label=updated?t('本季有什么变化','What changed this quarter'):
+          preview?t('财报前先看什么','What to watch before earnings'):t('风味因子','Flavor Factor');
+        const items=brews[id].watchItems;
+        const watch=updated?[]:preview?
+          (window.SugarEarningsPrep?.get(id,en)?.signals.slice(0,2)??items.slice(0,2).map(pair=>pair[Number(en)])):
+          flavorFactors(id,en);
+        const summary=review?.summary?.[en?'en':'zh'];
         const destination=new URL(link(id),location.href);destination.searchParams.set('from','following');
-        const updated=hasUpdate(id),url=destination.pathname+destination.search+destination.hash,review=updated?event.review:null;
-        const source=event?.source||'';
-        return `<article class="follow-card" data-company="${id}"><div class="follow-cup"><a href="${escape(url)}" aria-label="${escape(t('了解','Read about ')+companyName(id))}">${renderCup(id)}</a><time${status.sort!=='9999'?` datetime="${escape(event.start)}"`:''}>${date}</time><small>${kind}</small></div><div class="follow-content"><div class="follow-identity"><a href="${escape(url)}"><h2>${escape(companyName(id))}</h2><span>${escape(brews[id].ticker)}</span></a><button type="button" class="follow-heart" aria-pressed="true" data-follow-remove="${id}" aria-label="${escape(t('取消关注','Unfollow ')+companyName(id))}" title="${escape(t('取消关注','Unfollow'))}">${heart}</button></div><span class="follow-state" role="status">${updated?t('解读已更新','Analysis updated'):status.kind==='elapsed'?t('下一次时间待确认','Next date pending'):t('财报前先看什么','What to watch')}</span><div class="follow-watch">${watch.map(([title,copy])=>`<p>${title?`<b>${escape(title)}</b>`:''}${escape(copy)}</p>`).join('')}</div><div class="follow-actions"><a href="${escape(updated?review.url:url.replace('#taste',prep?'#earnings-watch':'#check'))}">${updated?t('看本季变化','Read the update'):prep?prep.cta:t('看公司与观察指标','Explore the company')} <span aria-hidden="true">↗</span></a>${source?`<a class="follow-source" href="${escape(source)}" target="_blank" rel="noopener noreferrer">${t('日期来源','Date source')}</a>`:''}</div>${event?.checked?`<p class="follow-asof">${t('日期核对：','Date last checked:')} ${escape(event.checked)}${status.kind==='estimated'?t(' · 以公司官宣为准',' · Subject to company confirmation'):''}</p>`:''}</div></article>`;
+        const url=destination.pathname+destination.search+destination.hash;
+        const dateInfo=status.sort!=='9999'&&(event.source||event.checked)
+          ?`<button type="button" class="follow-date-info" data-date-info="${id}" aria-haspopup="dialog" aria-label="${escape(companyName(id)+' · '+t('财报日期说明','Earnings date details'))}"><span aria-hidden="true">i</span></button>`:'';
+        const updateLink=updated?`<div class="follow-actions"><a href="${escape(review.url)}">${t('查看本季变化','Read the update')} <span aria-hidden="true">→</span></a></div>`:'';
+        return `<article class="follow-card" data-company="${id}"><div class="follow-cup"><a href="${escape(url)}" aria-label="${escape(t('了解','Read about ')+companyName(id))}">${renderCup(id)}</a>${!updated&&upcoming(status)?`<time datetime="${escape(event.start)}">${date}</time><small>${kind}${dateInfo}</small>`:''}</div><div class="follow-content"><div class="follow-identity"><a href="${escape(url)}"><h2>${escape(companyName(id))}</h2><span>${escape(brews[id].ticker)}</span></a><button type="button" class="follow-heart" aria-pressed="true" data-follow-remove="${id}" aria-label="${escape(t('取消关注','Unfollow ')+companyName(id))}" title="${escape(t('取消关注','Unfollow'))}">${heart}</button></div><span class="follow-state${preview?' follow-watch-label':''}" role="status">${label}</span><div class="follow-watch">${summary?`<p>${escape(summary)}</p>`:''}${watch.map(([title,copy])=>`<p>${title?`<b>${escape(title)}</b>`:''}${escape(copy)}</p>`).join('')}</div>${updateLink}</div></article>`;
       }).join('')||`<div class="follow-empty">${heart}<h2>${!ids.length?t('先关注一家熟悉的公司','Start with a company you know'):filter==='updated'?t('还没有已发布的财报解读','No published earnings updates yet'):t('暂时没有已确认或预计的排期','No upcoming dates available yet')}</h2><p>${!ids.length?t('把想了解的公司放在这里，下次不用重新找。','Keep companies here so you can find them again next quarter.'):t('关注列表会保留，日期和解读确认后再更新。','Your follows stay here. Dates and analysis appear once confirmed.')}</p><button type="button" class="follow-add">${!ids.length?t('＋ 关注公司','＋ Follow a company'):t('管理关注公司','Manage following')}</button></div>`;
       if(picker.open)choices();
     }
     function showPicker(){query='';find('input').value='';choices();picker.showModal();find('input').focus();}
     root.addEventListener('click',e=>{
+      const info=e.target.closest('[data-date-info]');
+      if(info){
+        const id=info.dataset.dateInfo,status=schedule(id),event=status.event;
+        const [date,kind]=dateParts(status);
+        find('#follow-date-title').textContent=companyName(id)+' · '+t('财报日期','Earnings date');
+        find('.follow-date-details').innerHTML=`<p>${date} · ${kind}</p>
+          ${status.kind==='estimated'?`<p>${t('预计日期，以公司官宣为准。','Estimated dates are subject to company confirmation.')}</p>`:''}
+          ${event.checked?`<p>${t('核对日期：','Last checked: ')}${escape(event.checked)}</p>`:''}
+          ${event.source?`<a href="${escape(event.source)}" target="_blank" rel="noopener noreferrer">${t('日期来源','Date source')} ↗</a>`:''}`;
+        find('.follow-date-dialog').showModal();
+        return;
+      }
       const add=e.target.closest('.follow-add');if(add){showPicker();return;}
       if(e.target.closest('.follow-close,.follow-done')){picker.close();return;}
       const f=e.target.closest('[data-follow-filter]');if(f){filter=f.dataset.followFilter;root.querySelectorAll('[data-follow-filter]').forEach(b=>b.setAttribute('aria-pressed',b===f));render();return;}
@@ -113,6 +145,7 @@ function setupFollowing(){
       let on;
       editingHeart=true;
       try{on=toggle(id)}finally{editingHeart=false}
+      showSaveError();
       const state=b.closest('.follow-card').querySelector('.follow-state');
       state.dataset.original??=state.textContent;
       state.textContent=on?state.dataset.original:t('已取消关注，点空心爱心可恢复','Unfollowed. Tap the heart to follow again.');
@@ -123,7 +156,7 @@ function setupFollowing(){
       updateCount(root.querySelectorAll('.follow-heart[aria-pressed="true"]').length);
     });
     find('input').addEventListener('input',e=>{query=e.target.value;choices();});
-    picker.addEventListener('click',e=>{if(e.target!==picker)return;const r=picker.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)picker.close();});
+    for(const dialog of [picker,find('.follow-date-dialog')])dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
     window.addEventListener('sugarshare-following-change',()=>{if(!editingHeart)render()});
     render();return render;
   }
@@ -136,9 +169,9 @@ function setupFollowing(){
     const en=document.documentElement.lang==='en';
     const button=document.createElement('button');button.type='button';button.className='detail-follow';
     document.querySelector('main.nv > header').append(button);
-    const update=()=>{const on=ids.includes(id);button.innerHTML=heart+`<span>${on?(en?'Following':'已关注'):(en?'Follow':'关注')}</span>`;button.setAttribute('aria-pressed',on);button.setAttribute('aria-label',(on?(en?'Unfollow ':'取消关注'):(en?'Follow ':'关注'))+brews[id].name.split('|')[Number(en)]);button.title=persistent?(en?'Saved on this browser':'仅保存在此浏览器'):(en?'Storage unavailable; this visit only':'无法保存，仅本次页面有效');};
+    const update=()=>{const on=ids.includes(id);button.innerHTML=heart+`<span>${on?(en?'Following':'已关注'):(en?'Follow':'关注')}</span>`;button.setAttribute('aria-pressed',on);button.setAttribute('aria-label',(on?(en?'Unfollow ':'取消关注'):(en?'Follow ':'关注'))+brews[id].name.split('|')[Number(en)]);button.title=button.getAttribute('aria-label');};
     const note=document.createElement('p');note.className='detail-follow-message';note.setAttribute('role','status');document.querySelector('main.nv > header').after(note);note.classList.add('detail-follow-status');
-    button.onclick=()=>{const on=toggle(id);note.textContent=persistent?(on?(en?'Following. Saved in this browser; notifications are not enabled.':'已关注，仅保存在此浏览器；不会开启提醒。'):(en?'Unfollowed.':'已取消关注。')):(en?'Storage unavailable. This follow lasts for this page visit only.':'当前无法保存，关注仅在本次页面内有效。');};
+    button.onclick=()=>{const on=toggle(id);note.textContent=persistent?(on?(en?'Following.':'已关注。'):(en?'Unfollowed.':'已取消关注。')):(en?'Storage unavailable. This follow lasts for this page visit only.':'当前无法保存，关注仅在本次页面内有效。');};
     window.addEventListener('sugarshare-following-change',update);update();
   });
 }

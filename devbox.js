@@ -1,12 +1,14 @@
 // Local developer previews never alter the editorial schedule or publish financial results.
 (() => {
+ const modes=['launch','free','pass'];
  const KEY='sugarshare-devbox-v1',phases=['regular','preheat','released'];
- let state={enabled:false,aaplPhase:'released'},persistent=true;
- try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){state.enabled=saved.enabled===true;if(phases.includes(saved.aaplPhase))state.aaplPhase=saved.aaplPhase;}}catch{persistent=false}
+ let state={enabled:false,compareMode:'launch',aaplPhase:'released'},persistent=true;
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){state.enabled=saved.enabled===true;if(modes.includes(saved.compareMode))state.compareMode=saved.compareMode;if(phases.includes(saved.aaplPhase))state.aaplPhase=saved.aaplPhase;}}catch{persistent=false}
  const read=()=>({...state,persistent});
  const phaseFor=id=>state.enabled&&id==='aapl'?state.aaplPhase:undefined;
  function save(patch){state={...state,...patch};try{localStorage.setItem(KEY,JSON.stringify(state));persistent=true}catch{persistent=false}return read()}
- window.SugarDevbox={read,phaseFor};
+ const comparison=()=>state.enabled?state.compareMode:'launch';
+ window.SugarDevbox={read,phaseFor,comparison};
  document.addEventListener(document.documentElement?.hasAttribute('data-company-detail')?'company-rendered':'DOMContentLoaded',()=>{
   const en=document.documentElement.lang==='en',t=(zh,english)=>en?english:zh;
   const companyURL=hash=>(en?'../':'./')+'brew.html?id=aapl&pearls=4'+(en?'&lang=en':'')+hash;
@@ -16,11 +18,23 @@
    row.innerHTML='<svg class="lucide devbox-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">'+"<path d=\"m7 11 2-2-2-2\" /><path d=\"M11 13h4\" /><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />"+'</svg>'+`<div><b id="devbox-label">Devbox</b><span id="devbox-hint" class="devbox-hint">${t('开发预览，仅本机有效','Local development previews')}</span></div><button class="devbox-switch" type="button" role="switch" id="devbox-setting" aria-checked="false" aria-labelledby="devbox-label" aria-describedby="devbox-hint"></button>`;
    preferences.append(row);
    const panel=document.createElement('section');panel.className='devbox-panel';panel.id='devbox-panel';
-   panel.innerHTML=`<h3>Devbox</h3><label for="devbox-phase">${t('苹果财报阶段','Apple earnings phase')}</label><select id="devbox-phase"><option value="regular">${t('常规 · 原版观察信号','Regular · original watch signals')}</option><option value="preheat">${t('预热 · 展开问题与小知识','Pre-earnings · questions and lessons')}</option><option value="released">${t('财报后 · 原版观察信号','After earnings · original watch signals')}</option></select><p class="devbox-caption">${t('只预览页面状态，金额仍沿用现有内容。关闭 Devbox 即恢复正式配置。','Preview states only; amounts remain unchanged. Turn Devbox off to restore editorial settings.')}</p><div class="devbox-links"><a href="${companyURL('#taste')}">${t('看苹果正面','Preview Apple front')}</a><a href="${companyURL('#earnings-watch')}">${t('看苹果财报区','Preview Apple earnings section')}</a><a href="${en?'../':'./'}apple-earnings-rehearsal.html${en?'?lang=en':''}">${t('打开财报演练','Open earnings rehearsal')}</a></div><p class="devbox-status" role="status"></p>`;
+   panel.innerHTML=`<h3>Devbox</h3>
+    <label for="devbox-compare">${t('公司对比','Company comparison')}</label>
+    <select id="devbox-compare">
+      <option value="launch">${t('1.0 · 全部免费（默认）','1.0 · All free (default)')}</option>
+      <option value="free">${t('1.1 · 免费版（前三项）','1.1 · Free (first three)')}</option>
+      <option value="pass">${t('1.1 · 畅饮卡（全部）','1.1 · Boba Pass (all)')}</option>
+    </select>
+    <div class="devbox-links"><a href="#compare-results/aapl,nvda">${t('预览苹果和英伟达对比','Preview Apple vs. NVIDIA')} →</a></div><label for="devbox-phase">${t('苹果财报阶段','Apple earnings phase')}</label><select id="devbox-phase"><option value="regular">${t('常规 · 原版观察信号','Regular · original watch signals')}</option><option value="preheat">${t('预热 · 展开问题与小知识','Pre-earnings · questions and lessons')}</option><option value="released">${t('财报后 · 原版观察信号','After earnings · original watch signals')}</option></select><p class="devbox-caption">${t('只预览页面状态，金额仍沿用现有内容。关闭 Devbox 即恢复正式配置。','Preview states only; amounts remain unchanged. Turn Devbox off to restore editorial settings.')}</p><div class="devbox-links"><a href="${companyURL('#taste')}">${t('看苹果正面','Preview Apple front')}</a><a href="${companyURL('#earnings-watch')}">${t('看苹果财报区','Preview Apple earnings section')}</a><a href="${en?'../':'./'}apple-earnings-rehearsal.html${en?'?lang=en':''}">${t('打开财报演练','Open earnings rehearsal')}</a></div><p class="devbox-status" role="status"></p>`;
    preferences.after(panel);
-   const toggle=row.querySelector('button'),select=panel.querySelector('select'),status=panel.querySelector('[role="status"]');
-   const update=()=>{toggle.setAttribute('aria-checked',String(state.enabled));panel.hidden=!state.enabled;select.value=state.aaplPhase;status.textContent=persistent?'':t('当前无法保存，设置仅在本页有效。','Storage unavailable; settings apply to this page only.');};
-   toggle.addEventListener('click',()=>{save({enabled:!state.enabled});update()});
+   const toggle=row.querySelector('button'),select=panel.querySelector('#devbox-phase'),compare=panel.querySelector('#devbox-compare'),status=panel.querySelector('[role="status"]');
+   const update=()=>{toggle.setAttribute('aria-checked',String(state.enabled));panel.hidden=!state.enabled;select.value=state.aaplPhase;compare.value=state.compareMode;status.textContent=persistent?'':t('当前无法保存，设置仅在本页有效。','Storage unavailable; settings apply to this page only.');};
+   const changePreview=patch=>{
+     save(patch);update();
+     document.dispatchEvent(new Event('pass-preview-change'));
+   };
+   toggle.addEventListener('click',()=>changePreview({enabled:!state.enabled}));
+   compare.addEventListener('change',()=>{if(modes.includes(compare.value))changePreview({compareMode:compare.value})});
    select.addEventListener('change',()=>{if(phases.includes(select.value)){save({aaplPhase:select.value});update()}});
    update();
   }

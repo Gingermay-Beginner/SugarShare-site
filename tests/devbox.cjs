@@ -2,7 +2,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const source=fs.readFileSync('devbox.js','utf8')+fs.readFileSync('earnings-prep.js','utf8');
 function boot(saved,blocked=false){
- const editorial={phase:'preheat',review:null},window={SugarEarnings:{companies:{aapl:editorial}}};
+ const window={};
+ new Function('window',fs.readFileSync('earnings-follow-data.js','utf8'))(window);
+ window.SugarEarnings.todayISO=()=>'2027-01-12';
+ const editorial=window.SugarEarnings.companies.aapl;
  new Function('window','document','localStorage',source)(window,{addEventListener(){}},{getItem(){if(blocked)throw Error('blocked');return saved},setItem(){}});
  return {window,editorial};
 }
@@ -11,7 +14,7 @@ for(const phase of ['regular','preheat','released']){
  assert.equal(window.SugarDevbox.phaseFor('aapl'),phase);
  assert.equal(window.SugarDevbox.phaseFor('msft'),undefined);
  for(const en of [false,true])assert.equal(Boolean(window.SugarEarningsPrep.get('aapl',en)),phase==='preheat');
- assert.deepEqual(editorial,{phase:'preheat',review:null});
+ assert.equal(editorial.phase,undefined);assert.equal(editorial.review,null);
 }
 const off=boot(JSON.stringify({enabled:false,aaplPhase:'released'})).window;
 assert.equal(off.SugarDevbox.phaseFor('aapl'),undefined);
@@ -19,3 +22,8 @@ assert.ok(off.SugarEarningsPrep.get('aapl'));
 for(const saved of [null,'{broken','false','{"enabled":true,"aaplPhase":"invalid"}'])assert.doesNotThrow(()=>boot(saved));
 assert.equal(boot(null,true).window.SugarDevbox.read().persistent,false);
 console.log('Devbox: local phase overrides, disabled fallback, bilingual prep and editorial boundaries passed.');
+for(const mode of ['launch','free','pass','invalid']){
+  const preview=enabled=>boot(JSON.stringify({enabled,compareMode:mode})).window.SugarDevbox.comparison();
+  assert.equal(preview(false),'launch');
+  assert.equal(preview(true),mode==='invalid'?'launch':mode);
+}

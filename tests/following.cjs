@@ -78,3 +78,75 @@ for(const en of [false,true]){
   api.toggle('aapl');assert.equal(attrs['aria-pressed'],'false');assert.match(attrs['aria-label'],en?/Follow Apple/:/关注苹果/);
 }
 console.log('Home follow actions: separate card link and synchronized bilingual toggle state passed.');
+
+// All catalog entries, including search-only cards, need two titled questions.
+for(const en of [false,true]){
+  const ids=vm.runInContext('Object.keys(brews)',s.ctx);
+  const {api,ctx}=session({initial:JSON.stringify(ids)});
+  ctx.location={href:'https://example.org/'};
+  const nodes={};
+  const root={querySelector(k){return nodes[k]??={addEventListener(){}}},addEventListener(){}};
+  const render=api.init({root,en,renderCup:()=>'',link:()=>'/brew.html#taste'});
+  for(const preheat of [false,true]){
+    ctx.window.SugarEarnings.todayISO=()=>preheat?'2098-12-18':'2098-12-17';
+    for(const id of ids)ctx.window.SugarEarnings.companies[id]={start:'2099-01-01',end:'2099-01-01'};
+    if(preheat)vm.runInContext(read('earnings-prep.js'),ctx);
+    render();
+    const markup=nodes['.follow-list'].innerHTML;
+    assert.equal((markup.match(/follow-watch-label/g)||[]).length,preheat?ids.length:0);
+    assert.equal((markup.match(/>风味因子<|>Flavor Factor</g)||[]).length,preheat?0:ids.length);
+    const cards=[...nodes['.follow-list'].innerHTML.matchAll(/data-company="([^"]+)".*?class="follow-watch">(.*?)<\/div>/gs)];
+    assert.equal(cards.length,ids.length);
+    for(const [,id,body] of cards){
+      const rows=[...body.matchAll(/<p><b>([^<]+)<\/b>([^<]+)<\/p>/g)];
+      assert.equal(rows.length,2,id);
+      for(const [,title,question] of rows){
+        assert.ok(title.trim(),id);
+        assert.ok(question.trim(),id);
+        if(preheat)assert.match(question,en?/^[^?]+\?$/:/^[^？]+？$/,id);
+      }
+    }
+  }
+}
+console.log('Following: two titled questions per company, both languages and preheat passed.');
+
+for(const en of [false,true]){
+  const {api,ctx}=session({initial:'["aapl","ant"]'});
+  ctx.location={href:'https://example.org/'};
+  const nodes={},root={querySelector(k){return nodes[k]??={addEventListener(){},showModal(){this.open=true}}},addEventListener(k,fn){this[k]=fn}};
+  const event=ctx.window.SugarEarnings.companies.aapl;
+  event.start=event.end='2099-01-01';
+  ctx.window.SugarEarnings.todayISO=()=>'2098-12-18';
+  const render=api.init({root,en,renderCup:()=>'',link:()=>'/brew.html#taste'});
+  const html=nodes['.follow-list'].innerHTML;
+  assert.match(html,/data-date-info="aapl"/);
+  assert.doesNotMatch(html,/data-date-info="ant"|follow-actions|follow-asof|follow-source|Explore the company|看公司与观察指标/);
+  root.click({target:{closest:selector=>selector==='[data-date-info]'?{dataset:{dateInfo:'aapl'}}:null}});
+  assert.ok(nodes['.follow-date-dialog'].open);
+  const details=nodes['.follow-date-details'].innerHTML;
+  assert.ok(details.includes(event.checked)&&details.includes(event.source));
+  assert.match(details,en?/company confirmation/:/以公司官宣为准/);
+  assert.match(html,en?/What to watch before earnings/:/财报前先看什么/);
+  assert.match(html,en?/Flavor Factor/:/风味因子/);
+  event.start=event.end='2001-01-01';
+  render();
+  assert.doesNotMatch(nodes['.follow-list'].innerHTML,/follow-watch-label|<time/);
+  event.review={published:true,url:'./review.html',summary:{zh:'本季摘要',en:'Quarterly summary'}};
+  render();
+  assert.match(nodes['.follow-list'].innerHTML,en?/Quarterly summary/:/本季摘要/);
+  assert.match(nodes['.follow-list'].innerHTML,en?/Read the update/:/查看本季变化/);
+}
+
+for(const en of [false,true]){
+  const {api,ctx}=session({blocked:true});
+  ctx.location={href:'https://example.org/'};
+  const nodes={},root={querySelector(k){return nodes[k]??={addEventListener(){}}},addEventListener(){}};
+  api.init({root,en,renderCup:()=>'',link:()=>'/brew.html#taste'});
+  assert.doesNotMatch(root.innerHTML,/关注几家公司|Follow a few companies/);
+  assert.equal(nodes['.follow-local'].textContent,'');
+  api.toggle('aapl');
+  assert.match(nodes['.follow-local'].textContent,en?/Could not save/:/无法保存/);
+  ctx.localStorage.setItem=()=>{};
+  api.toggle('aapl');
+  assert.equal(nodes['.follow-local'].textContent,'');
+}

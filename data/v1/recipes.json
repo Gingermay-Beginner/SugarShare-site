@@ -130,8 +130,8 @@
             "订阅和应用商店收入能否稳步增长？"
           ],
           [
-            "Services Growth",
-            "Watch if subscription and App Store growth stays resilient; steady expansion supports margins, while a sharp slowdown pressures valuation."
+            "Services",
+            "Are subscription and App Store revenues growing steadily?"
           ]
         ],
         [
@@ -140,8 +140,8 @@
             "大中华区销量和新机订单有没有回暖？"
           ],
           [
-            "iPhone & Greater China Demand",
-            "Watch upgrade momentum and China sales; stronger traction lifts top-line growth, while weakness drags overall pace."
+            "Phone upgrades",
+            "Are sales in Greater China and orders for new iPhones picking up?"
           ]
         ]
       ]
@@ -255,8 +255,8 @@
             "增长来自更多订单还是提价？"
           ],
           [
-            "Same-Store Sales & Traffic",
-            "Watch if customer visits and comparable sales improve; rising traffic helps operating leverage, while weak traffic hurts store margins."
+            "Same-store sales",
+            "Are sales rising because of more orders or higher prices?"
           ]
         ],
         [
@@ -265,8 +265,8 @@
             "出杯提速有没有降低每单成本？"
           ],
           [
-            "Store Margin & Execution",
-            "Watch whether store efficiency and menu initiatives lift operating profit; steady execution rebuilds confidence, while cost creep weighs on earnings."
+            "Store profits",
+            "Is faster service cutting costs per order?"
           ]
         ]
       ]
@@ -367,8 +367,8 @@
             "提价后实际卖出的箱数有没有减少？"
           ],
           [
-            "Unit Case Volume vs. Pricing",
-            "Watch how volume growth and price/mix balance out; healthy volume plus disciplined pricing supports steady earnings, while volume drops signal demand fatigue."
+            "Prices and volume",
+            "Did case sales fall after prices rose?"
           ]
         ],
         [
@@ -377,8 +377,8 @@
             "剔除汇率后营业利润率是否稳定？"
           ],
           [
-            "Currency & Operating Margin",
-            "Watch foreign-exchange headwinds and operating margin stability; steady margins protect cash flow, while FX/cost spikes trim near-term gains."
+            "Currency effects",
+            "Is operating margin stable after adjusting for exchange rates?"
           ]
         ]
       ]
@@ -492,8 +492,8 @@
             "美国与全球老店的订单是否回升？"
           ],
           [
-            "Global & U.S. Comparable Sales",
-            "Watch same-store sales and guest counts; improving traffic signals value deals are working, while sluggish traffic keeps pressure on growth."
+            "Same-store sales",
+            "Are orders picking up at existing restaurants in the US and worldwide?"
           ]
         ],
         [
@@ -502,8 +502,8 @@
             "总部营业利润率和店主盈利是否同步改善？"
           ],
           [
-            "Operating Margin & Franchise Health",
-            "Watch whether operating margins hold up alongside franchisee profitability; balanced margins support durable cash flow."
+            "Franchise profits",
+            "Are franchisee profits and corporate operating margins improving together?"
           ]
         ]
       ]
@@ -605,8 +605,8 @@
             "续费率和新增付费会员能否同时提高？"
           ],
           [
-            "Membership Renewal & Sign-Ups",
-            "Watch renewal rates and new member growth; high renewals keep the profit engine humming, while slippage flags churn risk."
+            "Membership",
+            "Are renewal rates and new sign-ups both rising?"
           ]
         ],
         [
@@ -615,8 +615,8 @@
             "剔除涨价后，销售和会费还能增长多少？"
           ],
           [
-            "Comparable Sales & Fee Growth",
-            "Watch monthly/quarterly comp sales and membership fee trends; steady gains validate the premium multiple."
+            "Sales and fees",
+            "How fast are sales and membership fees growing after adjusting for price increases?"
           ]
         ]
       ]
@@ -729,8 +729,8 @@
             "批发订单和直营收入是否止跌？"
           ],
           [
-            "Revenue Trend & Direct/Wholesale Mix",
-            "Watch if top-line declines stabilize and new footwear launches gain traction; returning growth signals the reset is taking hold."
+            "Sales channels",
+            "Have wholesale orders and direct sales stopped falling?"
           ]
         ],
         [
@@ -739,8 +739,8 @@
             "减少折扣后，毛利率和营业利润率是否改善？"
           ],
           [
-            "Gross & Operating Margin",
-            "Watch whether margins expand sustainably past promotional noise; margin recovery is key to earnings rebound."
+            "Margins",
+            "Are fewer discounts helping gross and operating margins recover?"
           ]
         ]
       ]
@@ -855,8 +855,8 @@
             "杂货和线上订单是否带来更多回头客？"
           ],
           [
-            "Comparable Sales & Grocery/E-Commerce Traffic",
-            "Watch U.S. comp sales and online/advertising momentum; steady traffic confirms everyday-value appeal."
+            "Repeat visits",
+            "Are groceries and online orders bringing customers back?"
           ]
         ],
         [
@@ -865,8 +865,8 @@
             "利润能否比销售增长得更快？"
           ],
           [
-            "Operating Income Growth",
-            "Watch whether operating profit grows alongside or faster than sales despite thin retail margins."
+            "Operating profit",
+            "Is profit growing faster than sales?"
           ]
         ]
       ]
@@ -979,8 +979,8 @@
             "云厂商的资本开支和订单指引还在增加吗？"
           ],
           [
-            "Big Tech AI CapEx & Orders",
-            "Watch cloud giants' capital spending plans and order commentary; continued expansion supports demand, while cuts cool sentiment."
+            "Customer budgets",
+            "Are cloud providers raising spending plans and order forecasts?"
           ]
         ],
         [
@@ -989,8 +989,8 @@
             "新架构放量时毛利率能否守住？"
           ],
           [
-            "Gross Margin & New Architecture Ramp",
-            "Watch gross margin and next-gen chip rollout; holding high margins signals strong pricing power."
+            "New chips",
+            "Can gross margin hold as shipments of new chips grow?"
           ]
         ]
       ]
@@ -1103,8 +1103,8 @@
             "Azure 的新增收入有多少来自 AI？"
           ],
           [
-            "Azure & Cloud Growth",
-            "Watch cloud growth and AI contribution; strong acceleration backs the AI thesis, while deceleration draws scrutiny."
+            "Cloud growth",
+            "How much of Azure’s revenue growth comes from AI?"
           ]
         ],
         [
@@ -1113,8 +1113,8 @@
             "企业新签合同能否跟上机房支出？"
           ],
           [
-            "CapEx vs. Enterprise Bookings",
-            "Watch capital spending alongside commercial bookings/RPO; healthy backlog supports long-term visibility."
+            "Orders and spending",
+            "Are new enterprise contracts keeping pace with data center spending?"
           ]
         ]
       ]
@@ -1251,8 +1251,8 @@
             "搜索和 YouTube 收入能否同步提升？"
           ],
           [
-            "Search & YouTube Growth",
-            "Watch ad and subscription growth momentum; steady expansion shows search and video remain resilient."
+            "Ad sales",
+            "Are Search and YouTube ad revenues both growing?"
           ]
         ],
         [
@@ -1261,8 +1261,8 @@
             "云收入增长能否覆盖新增机房支出？"
           ],
           [
-            "Cloud Growth & CapEx Pace",
-            "Watch Google Cloud growth/margins and CapEx guidance; durable cloud gains help offset search transition risk."
+            "Cloud spending",
+            "Can growth in cloud revenue cover extra data center spending?"
           ]
         ]
       ]
@@ -1400,8 +1400,8 @@
             "AWS 销售额和营业利润能否一起增长？"
           ],
           [
-            "AWS Growth & Operating Profit",
-            "Watch cloud growth and operating income; strong AWS momentum anchors the valuation case."
+            "AWS",
+            "Are AWS sales and operating profit both growing?"
           ]
         ],
         [
@@ -1410,8 +1410,8 @@
             "扣掉设备与仓库投入后还剩多少钱？"
           ],
           [
-            "CapEx & Free Cash Flow",
-            "Watch capital spending plans and cash flow trajectory; investors watch closely to see spending pay off."
+            "Cash flow",
+            "How much cash remains after spending on equipment and warehouses?"
           ]
         ]
       ]
@@ -1524,8 +1524,8 @@
             "展示量、平均单价和用户参与度是否同步提高？"
           ],
           [
-            "Ad Impressions, Ad Price & Engagement",
-            "Watch user engagement and ad pricing/volume; healthy ad demand drives top-line growth."
+            "Ad performance",
+            "Are ad views, average prices and user engagement all rising?"
           ]
         ],
         [
@@ -1534,8 +1534,8 @@
             "新一轮设备和运营预算增长多快？"
           ],
           [
-            "CapEx & Expense Guidance",
-            "Watch full-year CapEx and operating expense targets; discipline around spending shapes free cash flow."
+            "Spending plans",
+            "How fast are equipment and operating budgets growing?"
           ]
         ]
       ]
@@ -1650,8 +1650,8 @@
             "先进工艺收入占比上升时毛利率如何？"
           ],
           [
-            "Gross Margin & Advanced-Node Share",
-            "Watch gross margin and 3nm/advanced-node mix; strong utilization keeps margins elevated."
+            "Advanced chips",
+            "How is gross margin changing as advanced chips account for more sales?"
           ]
         ],
         [
@@ -1660,8 +1660,8 @@
             "AI 和手机订单能否消化新增产能？"
           ],
           [
-            "CapEx & AI/Smartphone Demand",
-            "Watch annual CapEx plans and customer demand signals across AI and smartphones."
+            "New capacity",
+            "Can AI and smartphone orders fill the new factories?"
           ]
         ]
       ]
@@ -1776,8 +1776,8 @@
             "客户数量和收入是否同时加速？"
           ],
           [
-            "U.S. Commercial Growth & Customer Count",
-            "Watch commercial revenue growth and deal expansion; continued acceleration supports the growth story."
+            "US businesses",
+            "Are customer numbers and revenue both growing faster?"
           ]
         ],
         [
@@ -1786,8 +1786,8 @@
             "老客户花的钱和利润率能否一起提高？"
           ],
           [
-            "Net Dollar Retention & Margins",
-            "Watch customer expansion and operating/GAAP margin progress relative to expectations."
+            "Existing customers",
+            "Are customers spending more as margins rise?"
           ]
         ]
       ]
@@ -1900,8 +1900,8 @@
             "剔除监管积分后，汽车毛利率守得住吗？"
           ],
           [
-            "Deliveries & Auto Gross Margin ex-Credits",
-            "Watch vehicle deliveries and core auto margins; stabilizing margins ease price-war fears."
+            "Auto margins",
+            "Can automotive gross margin hold without regulatory credits?"
           ]
         ],
         [
@@ -1910,8 +1910,8 @@
             "储能交付和自动驾驶商业化到哪一步了？"
           ],
           [
-            "Energy Storage & Autonomy Milestones",
-            "Watch storage growth and autonomy/robotaxi progress; execution shapes long-term sentiment."
+            "New businesses",
+            "How far have storage deliveries and paid self-driving services progressed?"
           ]
         ]
       ]
@@ -2026,8 +2026,8 @@
             "每月新能源车销量和出口占比是否提高？"
           ],
           [
-            "Monthly NEV Sales & Export Share",
-            "Watch total EV/hybrid sales and overseas exports; growing exports help diversify beyond price wars."
+            "Vehicle sales",
+            "Are monthly vehicle sales and the export share both rising?"
           ]
         ],
         [
@@ -2036,8 +2036,8 @@
             "毛利率与每辆车赚的钱有没有同步改善？"
           ],
           [
-            "Gross Margin & Per-Car Profit",
-            "Watch gross margin trends; holding margins amid price cuts shows cost-control strength."
+            "Profit per vehicle",
+            "Are gross margin and profit per vehicle both improving?"
           ]
         ]
       ]
@@ -2139,8 +2139,8 @@
             "月度交付能否跟上新增订单？"
           ],
           [
-            "Weekly/Monthly Deliveries & Order Momentum",
-            "Watch delivery pace and new-model demand; steady volume recovery supports scale."
+            "Orders and deliveries",
+            "Are monthly deliveries keeping up with new orders?"
           ]
         ],
         [
@@ -2149,8 +2149,8 @@
             "促销和研发投入后还剩多少利润？"
           ],
           [
-            "Vehicle Gross Margin & R&D Spend",
-            "Watch vehicle margins and operating expenses; margin stability is key to earnings recovery."
+            "Vehicle profits",
+            "How much profit remains after promotions and research costs?"
           ]
         ]
       ]
@@ -2252,8 +2252,8 @@
             "交付量和车辆毛利率能否同时上升？"
           ],
           [
-            "Total Deliveries & Vehicle Margin",
-            "Watch monthly deliveries and gross margin; higher volume and better margins are needed to narrow losses."
+            "Vehicle sales",
+            "Are deliveries and vehicle margins both rising?"
           ]
         ],
         [
@@ -2262,8 +2262,8 @@
             "运营开支降了多少，现金还能支撑多久？"
           ],
           [
-            "Operating Expenses & Cash Position",
-            "Watch R&D/SG&A discipline and cash runway; cost control is vital for sentiment."
+            "Cash reserves",
+            "How long can cash reserves last at current spending levels?"
           ]
         ]
       ]
@@ -2365,8 +2365,8 @@
             "本季交车数能否支持全年生产计划？"
           ],
           [
-            "Quarterly Deliveries & Production Guidance",
-            "Watch unit deliveries and output targets; steady scaling helps spread fixed costs."
+            "Deliveries",
+            "Do quarterly deliveries support the annual production plan?"
           ]
         ],
         [
@@ -2375,8 +2375,8 @@
             "单车成本和现金消耗是否同步下降？"
           ],
           [
-            "Gross Profit Path & Cash Burn",
-            "Watch gross margin progress and free cash flow burn; reducing cash drain is key."
+            "Costs and cash",
+            "Are costs per vehicle and cash burn both falling?"
           ]
         ]
       ]
@@ -2478,8 +2478,8 @@
             "会员增长和广告收入是否彼此带动？"
           ],
           [
-            "Membership Growth & Ad Revenue",
-            "Watch paid member additions and ad-tier traction; steady growth supports top-line expansion."
+            "Members and ads",
+            "Are subscriber growth and ad revenue reinforcing each other?"
           ]
         ],
         [
@@ -2488,8 +2488,8 @@
             "内容预算增加后营业利润率能否维持？"
           ],
           [
-            "Operating Margin & Content Spend",
-            "Watch operating margin guidance and content cash flow; margin durability underpins the model."
+            "Content spending",
+            "Can operating margin hold as content budgets rise?"
           ]
         ]
       ]
@@ -2603,8 +2603,8 @@
             "收入和营业利润是否同步增长？"
           ],
           [
-            "Experiences Revenue & Operating Income",
-            "Watch theme-park/cruise demand and profits; parks remain a key cash and profit anchor."
+            "Parks",
+            "Are revenue and operating profit both growing?"
           ]
         ],
         [
@@ -2613,8 +2613,8 @@
             "扭亏后是否带来更多自由现金流？"
           ],
           [
-            "Streaming Profitability & Free Cash Flow",
-            "Watch direct-to-consumer profit trends and free cash flow generation."
+            "Streaming",
+            "Is streaming profitability translating into more free cash flow?"
           ]
         ]
       ]
@@ -2716,8 +2716,8 @@
             "月活跃用户和付费会员各增长多少？"
           ],
           [
-            "Monthly Active Users & Paid Subscribers",
-            "Watch user and subscriber additions; steady net adds confirm global streaming demand."
+            "Listeners",
+            "How fast are active users and paid subscribers growing?"
           ]
         ],
         [
@@ -2726,8 +2726,8 @@
             "毛利率改善有没有转化为营业利润？"
           ],
           [
-            "Gross Margin & Operating Profit",
-            "Watch gross margin expansion and operating income; margin gains show pricing power sticking."
+            "Profits",
+            "Is a higher gross margin lifting operating profit?"
           ]
         ]
       ]
@@ -2842,8 +2842,8 @@
             "核心交易收入和 AI 云需求是否增长？"
           ],
           [
-            "Core Commerce Growth & Cloud AI Demand",
-            "Watch customer management/commerce momentum and cloud growth; stabilizing core share is key."
+            "Commerce and cloud",
+            "Are core commerce revenue and demand for AI cloud services growing?"
           ]
         ],
         [
@@ -2852,8 +2852,8 @@
             "营业利润率和回购规模怎样变化？"
           ],
           [
-            "Operating Margin & Buybacks/Cash Return",
-            "Watch profit margins and shareholder returns; disciplined spending supports sentiment."
+            "Shareholder returns",
+            "How are operating margin and share buybacks changing?"
           ]
         ]
       ]
@@ -2955,8 +2955,8 @@
             "商家投入和海外订单能否带动收入？"
           ],
           [
-            "Revenue Growth & Merchant/Global Momentum",
-            "Watch top-line growth and international/domestic resilience; slowing growth quickly shifts sentiment."
+            "Sales growth",
+            "Are merchant spending and overseas orders lifting revenue?"
           ]
         ],
         [
@@ -2965,8 +2965,8 @@
             "增加补贴后，营业利润率和现金储备怎样变化？"
           ],
           [
-            "Operating Margin & Cash Reserves",
-            "Watch operating margins and cash deployment; margin swings show competitive intensity."
+            "Profits and cash",
+            "How are higher subsidies affecting operating margin and cash reserves?"
           ]
         ]
       ]
@@ -3081,8 +3081,8 @@
             "支付总额与跨境交易额谁增长更快？"
           ],
           [
-            "Payments Volume & Cross-Border Volume",
-            "Watch total swipe volume and cross-border growth; cross-border strength supports higher-margin fees."
+            "Payments",
+            "Which is growing faster, total payments or cross-border spending?"
           ]
         ],
         [
@@ -3091,8 +3091,8 @@
             "新规落地后营业利润率是否稳定？"
           ],
           [
-            "Operating Margin & Regulatory Updates",
-            "Watch margin stability and payment fee/regulatory headlines."
+            "Fees",
+            "Is operating margin stable under the new rules?"
           ]
         ]
       ]
@@ -3194,8 +3194,8 @@
             "总支付额和自有品牌结账量是否同步增长？"
           ],
           [
-            "Total Payment Volume & Branded Checkout",
-            "Watch payment volume and branded checkout growth; healthier branded share supports margins."
+            "Payment volume",
+            "Are total payments and branded checkout volume both growing?"
           ]
         ],
         [
@@ -3204,8 +3204,8 @@
             "交易利润和自由现金流有没有改善？"
           ],
           [
-            "Transaction Margin & Free Cash Flow",
-            "Watch transaction margin dollars and free cash flow generation."
+            "Profit and cash",
+            "Are transaction profit and free cash flow improving?"
           ]
         ]
       ]
@@ -3307,8 +3307,8 @@
             "交易量走弱时，订阅和服务能否弥补缺口？"
           ],
           [
-            "Trading Volume & Subscription/Services Revenue",
-            "Watch transaction volume alongside recurring subscription/service income; service growth helps cushion cycle dips."
+            "Revenue mix",
+            "Can subscriptions and services offset slower trading?"
           ]
         ],
         [
@@ -3317,8 +3317,8 @@
             "监管变化后，客户资金和交易热度如何变化？"
           ],
           [
-            "Regulatory & Market Sentiment",
-            "Watch crypto policy developments and overall market activity."
+            "Regulation",
+            "How have customer balances and trading activity changed since the new rules?"
           ]
         ]
       ]
@@ -3353,7 +3353,29 @@
       "risks": "医疗赔付率（MCR，如 2026 年 Q3 约 88.4%）一旦高于预期，利润会被迅速挤压/美国联邦医疗保险（Medicare）、州医疗补助（Medicaid）报销政策与监管变化会直接影响收入与利润/医疗服务成本通胀与部分亏损合同调整需要持续消化|Higher claims squeeze margins./Government rates can change./Optum may recover slowly.",
       "price": "医疗保险 · 保费能覆盖医疗账单吗？|Medical costs · Can premiums cover claims?",
       "view": "经历此前医疗成本与政策扰动带来的估值波动后，当前估值取决于“赔付率控制 + 盈利修复兑现”是否符合预期。|Small changes in claims can erase much of the margin. Compare premium increases with medical spending.",
-      "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各板块利润修复与全年盈利指引|Track medical costs and membership./Check Optum profits and guidance."
+      "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各板块利润修复与全年盈利指引|Track medical costs and membership./Check Optum profits and guidance.",
+      "watch_items": [
+        [
+          [
+            "医疗赔付",
+            "参保人数增加时，医疗赔付占保费的比例有没有上升？"
+          ],
+          [
+            "Medical costs",
+            "Are medical costs taking a larger share of premiums as enrollment grows?"
+          ]
+        ],
+        [
+          [
+            "Optum 利润",
+            "Optum 的利润能否恢复到公司全年预期的水平？"
+          ],
+          [
+            "Optum profits",
+            "Are Optum profits recovering fast enough to support the company’s full-year outlook?"
+          ]
+        ]
+      ]
     }
   },
   "BRK.B": {
@@ -3488,8 +3510,8 @@
             "承保是否盈利，现金储备怎样变化？"
           ],
           [
-            "Insurance Underwriting & Cash Pile",
-            "Watch insurance combined ratio/underwriting profit and cash/T-bill levels; disciplined underwriting anchors resilience."
+            "Insurance and cash",
+            "Is underwriting profitable, and how are cash reserves changing?"
           ]
         ],
         [
@@ -3498,8 +3520,8 @@
             "铁路、能源和制造业务的经营利润是否改善？"
           ],
           [
-            "Rail, Energy & Operating Earnings",
-            "Watch operating earnings across rail, energy, and industrial units for real economic health."
+            "Operating businesses",
+            "Are operating profits improving in rail, energy and manufacturing?"
           ]
         ]
       ]

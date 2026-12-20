@@ -1,0 +1,165 @@
+// The preview is presentation-only. No subscription or payment state is changed.
+window.SugarComparison=(()=>{
+  const en=document.documentElement.lang==='en';
+  const t=(zh,english)=>en?english:zh;
+  const tr=text=>text.split('|')[Number(en)];
+  const feed=new URL('data/v1/sweetness.v2.json',document.currentScript.src);
+  let loading;
+  const unavailable=t('暂无可比数据','No comparable data');
+  function preview(){
+    return `<section class="compare-lock">
+      <h2>${t('营收与同比增速','Revenue and year-over-year growth')}</h2>
+      <div class="compare-teaser">${t('逐年比较两家公司的营收和净利润','Compare annual revenue and net income side by side.')}</div>
+      <button class="topping-toggle" type="button" aria-haspopup="dialog">${bobaPassIcon}<strong>${t('畅饮卡 · 解锁完整对比','Boba Pass · Unlock full comparison')} →</strong></button>
+      <p>${t('还可对比甜度、饮用须知、风味因子和历史趋势','Also compare sweetness, risks, flavor factors and historical trends.')}</p>
+    </section>`;
+  }
+  function attach(root){
+    root.querySelector('.compare-lock button').onclick=showToppingRequired;
+  }
+  function details(ids,cell,esc){
+    const rows=(heading,render)=>'<h2>'+heading+'</h2>'+ids.map((id,i)=>cell(i,render(id)||unavailable,' compare-note')).join('');
+    const note=(title,copy)=>'<b>'+esc(title)+'</b><p>'+esc(copy)+'</p>';
+    return rows(t('甜度','Sweetness'),id=>valuations[id]&&brews[id]?'<div data-compare-sugar>'+t('加载中…','Loading…')+'</div>':'')+
+      rows(t('饮用须知','Before You Sip'),id=>{
+        const notes=menu29[id]?.readingNotes?.[en?'en':'zh'];
+        if(notes)return note(t('最怕哪件事翻车','What could go wrong?'),notes.risk)+note(t('账面容易出现什么假象','What could skew the numbers?'),notes.distortion);
+        return brews[id]?.risks?tr(brews[id].risks).split('/').map(r=>'<p>'+esc(r)+'</p>').join(''):'';
+      })+
+      rows(t('风味因子','Flavor Factor'),id=>brews[id]?flavorFactors(id,en).map(([title,text])=>note(title,text)).join(''):'');
+  }
+  function loadValues(root,esc){
+    const targets=root.querySelectorAll('[data-compare-sugar]');
+    if(!targets.length)return;
+    loading??=loadSweetness(feed);
+    loading.then(()=>{
+      for(const target of targets){
+        if(!target.isConnected)continue;
+        const id=target.closest('[data-brew]').dataset.brew;
+        const base=valuations[id];
+        const {now,date,valid,candidates,locked}=screenSugar(id,brews[id].ticker,tr);
+        const format=value=>base.metric==='price'?'$'+value.toFixed(2):value.toFixed(2)+'×';
+        const tier=candidates.map(level=>t(['微糖','标准糖','全糖'][sugarLevels.indexOf(level)],level)).join(' – ');
+        const metric={PE:'P/E',PS:'P/S',PB:'P/B',price:t('股价','Price')}[base.metric];
+        target.innerHTML='<b>'+esc(tier||t('暂不定档','Not rated'))+'</b>'+
+          (tier&&!locked?'<small>'+t('初筛参考','Preliminary')+'</small>':'')+
+          '<p>'+metric+' '+format(now)+'<br>'+esc(date)+'</p>'+
+          (valid.length?'<p>'+t('历史区间','Historical range')+'<br>'+format(valid[0])+' – '+format(valid.at(-1))+'</p>':'');
+      }
+    });
+  }
+  const capsURL=new URL('market-caps.json',feed);
+  let caps={};
+  async function refreshCaps(){
+    try{
+      const response=await fetch(capsURL,{cache:'no-cache'});
+      if(!response.ok)throw Error(response.status);
+      const {companies}=await response.json();
+      caps=Object.fromEntries(Object.entries(companies).filter(([,q])=>Number.isFinite(q.marketCapUSD)&&q.marketCapUSD>0&&Number.isFinite(q.changePct)));
+    }catch(error){console.warn('Using map examples where available',error)}
+  }
+  function company(id,all){
+    const q=caps[id];
+    if(!q)return all[id];
+    return {...all[id],id,name:brews[id]?.name.split('|')[Number(en)]??all[id]?.name,
+      ticker:q.ticker,marketCapUSDDate:q.date,cap:q.marketCapUSD/1e8,region:'gl',chg:q.changePct,quoteDate:q.date};
+  }
+  // A single scale for all blocks. Companies below the readable area
+  // threshold are rendered as text-sized pills outside the area encoding.
+  function layout(rows,width,scale){
+    const items=rows.map(c=>({c,area:scale*c.cap})).sort((a,b)=>b.area-a.area);
+    // Pick row breaks that keep labels readable and avoid long thin strips.
+    const n=items.length, best=Array(n+1).fill(Infinity),next=[];
+    best[n]=0;
+    for(let i=n-1;i>=0;i--){
+      let sum=0;
+      for(let j=i;j<n;j++){
+        sum+=items[j].area;
+        const h=sum/width;
+        if(items[j].area/h<64&&j>i)break;
+        const cost=best[j+1]+(h<48?1e4:0)+items.slice(i,j+1).reduce((a,item)=>a+Math.log(item.area/(h*h))**2,0);
+        if(cost<best[i]){best[i]=cost;next[i]=j+1}
+      }
+    }
+    const tiles=[];
+    let height=0;
+    for(let i=0;i<n;i=next[i]){
+      const row=items.slice(i,next[i]);
+      const sum=row.reduce((a,item)=>a+item.area,0);
+      const h=Math.max(48,sum/width);
+      let x=0;
+      for(const {c,area} of row){
+        const w=width*area/sum;
+        tiles.push({c,x,y:height,w,h});
+        x+=w;
+      }
+      height+=h;
+    }
+    return {tiles,height};
+  }
+  function draw(el,groups,all,tickers,selection,color,pct,esc){
+    const width=el.clientWidth;
+    if(!width)return;
+    const [lead,...rest]=Object.values(groups);
+    const first=lead.map(row=>row[0]);
+    const others=[...new Set([...rest.flat().map(row=>row[0]),...drinkGroups.flatMap(g=>g[2])])].filter(id=>!first.includes(id));
+    const canvas=document.createElement('canvas').getContext('2d');
+    const font=getComputedStyle(el).fontFamily;
+    const lookup=id=>company(id,all)??{id,name:brews[id].name.split('|')[Number(en)]};
+    const largest=Math.max(1,...first.concat(others).map(id=>lookup(id).cap||0));
+    const scale=width*145/largest;
+    const sectors=[
+      [Object.keys(groups)[0],first],
+      [t('AI 与芯片','AI & chips'),['ant','tsm','pltr']],
+      [t('航天与卫星','Space & satellites'),['spcx']],
+      [t('零售与电商','Retail & e-commerce'),['wmt','cost','baba','pdd']],
+      [t('金融与支付','Finance & payments'),['brkb','visa','pypl','coin']],
+      [t('食品、饮料与烟草','Food, beverages & tobacco'),['cola','mcd','sbux','mo']],
+      [t('影视、音乐与游戏','Entertainment & gaming'),['nflx','dis','spot','ntdo']],
+      [t('美妆与时尚','Beauty & fashion'),['hermes','loreal','nke']],
+      [t('医疗健康','Health care'),['unh']],
+      [t('新能源汽车','Electric vehicles'),['byddy','li','nio','rivn']]
+    ];
+    const remaining=new Set([...first,...others]);
+    const describe=c=>[c.name,c.ticker||tickers[c.id],c.marketCapUSDDate?'$'+(c.cap/10).toFixed(1)+'B':'',Number.isFinite(c.chg)?pct(c.chg):'',c.quoteDate].filter(Boolean).join(' · ');
+    let html='';
+    function section(label,ids){
+      const sorted=ids.filter(id=>remaining.delete(id)).map(lookup).sort((a,b)=>(b.cap||0)-(a.cap||0));
+      const rows=sorted.filter(c=>c.cap*scale>=2700);
+      if(rows.reduce((sum,c)=>sum+c.cap*scale,0)<width*48)rows.length=0;
+      const small=sorted.slice(rows.length);
+      if(!sorted.length)return;
+      html+=`<section class="map-sector"><h2>${esc(label)}</h2>`;
+      const {tiles,height}=layout(rows,width,scale);
+      if(tiles.length)html+=`<div class="map-blocks" style="height:${height}px">`;
+      for(const {c,x,y:top,w,h} of tiles){
+        const symbol=c.ticker||brews[c.id]?.ticker||tickers[c.id];
+        const size=Math.max(12,Math.min(20,Math.floor(Math.sqrt(w*h)/5)));
+        const measure=(text,px)=>{canvas.font='700 '+px+'px '+font;return canvas.measureText(text).width};
+        const name=c.name||symbol;
+        const text=measure(name,12)<=w-16?name:symbol;
+        let px=size;
+        while(px>10&&measure(text,px)>w-14)px--;
+        const change=Number.isFinite(c.chg)?pct(c.chg):'';
+        const show=change&&h>=60&&measure(change,11)<=w-14;
+        const title=describe(c);
+        html+=`<button type="button" class="tile" data-id="${c.id}" aria-pressed="${selection.has(c.id)}" title="${esc(title)}" aria-label="${esc(title)}" style="left:${x+1}px;top:${top+1}px;width:${w-2}px;height:${h-2}px;background:${color(c.chg)}"><span class="n" style="font-size:${px}px">${esc(text)}</span>${show?`<span class="p" style="font-size:${Math.max(11,px*.7)}px">${change}</span>`:''}</button>`;
+      }
+      if(tiles.length)html+='</div>';
+      if(small.length){
+        const buttons=small.map(c=>{
+          const title=esc(describe(c));
+          return `<button type="button" class="tile map-pill" data-id="${c.id}" aria-pressed="${selection.has(c.id)}" title="${title}" aria-label="${title}" style="background:${color(c.chg)}"><span class="n">${esc(c.name)}</span>${Number.isFinite(c.chg)?`<span class="p">${pct(c.chg)}</span>`:''}</button>`;
+        });
+        html+=`<div class="map-pills">${buttons.join('')}</div>`;
+      }
+      html+='</section>';
+    }
+    for(const [label,ids] of sectors)section(label,ids);
+    if(remaining.size)section(t('其他','Other'),[...remaining]);
+    el.innerHTML=html;
+    const dates=[...new Set(Object.values(caps).map(q=>q.date))].sort();
+    document.getElementById('dayChip').textContent=dates.length?(dates.length===1?dates[0]:dates[0]+' – '+dates.at(-1)):t('示例市值','Sample market caps');
+  }
+  return {preview,attach,details,loadValues,refreshCaps,company,draw,layout};
+})();

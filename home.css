@@ -161,12 +161,7 @@ html:lang(en) #cards .drink-rail span{
   #cards .flavor-tag{font-size:10px}
 }
 
-body:not(.in-card):has(#v-learn:not([hidden])) .disc-foot{display:none}
-body:not(.in-card):has(#v-learn:not([hidden])) .bottom .disc{
-  left:calc(50% + var(--rail-width) / 2);
-  max-width:calc(min(100%,480px) - var(--rail-width) - 24px);
-  white-space:normal;box-sizing:border-box
-}
+body:not(.in-card):has(#v-learn:not([hidden])) .disc-foot{padding-left:var(--menu-inset)}
 #cards .drink-section h2{margin:0;padding:24px 0 12px;font:600 16px/1.4 var(--f-body)}
 #cards .drink-section:last-child{min-height:calc(100dvh - 185px)}
 
@@ -182,7 +177,7 @@ html:lang(en) #cards .drink-name{
   writing-mode:vertical-rl;font-size:15px;letter-spacing:-.025em;line-height:1.12
 }
 #v-learn #cards .lc .cupsvg{
-  align-self:center;justify-self:center;margin:0 0 10px;transform:scale(1.52);
+  align-self:center;justify-self:center;margin:0;transform:scale(1.52);
   width:min(108px,76cqw)
 }
 #cards .flavor-tags{grid-area:3/1;margin-top:3px}
@@ -220,7 +215,7 @@ html:lang(en) #cards .drink-name{
 #tilt-setting:disabled{opacity:.6;cursor:default}
 @media(prefers-reduced-motion:no-preference){#tilt-setting:after{transition:transform .18s}}
 
-body:not(.disc-off):has(#v-know:not([hidden])) .disc-foot{display:none}
+
 
 #v-know .lucide-receipt-text>path:first-child{fill:var(--topic-color)}
 

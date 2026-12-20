@@ -38,17 +38,22 @@ const dots=receiptCounts(rows).map((count,i)=>
 const receiptLines=rows.map((amount,i)=>
   `<div class="line"><b><i style="background:${colors[i]}"></i>${labels[i]}</b><strong>${i===2&&!loss?'':'−'}${money(amount)}</strong></div>`
 ).join('');
-const risks=entry?entry.risks.map(({red,text})=>{
+const notes=frontCopy.readingNotes?.[en?'en':'zh'];
+const readingRow=(key,label,style='')=>{
+  const text=notes[key].replaceAll('&','&amp;').replaceAll('<','&lt;');
+  return `<div class="reading-row ${style}"><b>${label}</b><p>${text}</p></div>`;
+};
+const risks=notes?.risk&&notes.distortion?
+  readingRow('risk',tr('最怕哪件事翻车|What could go wrong?'),'risk')+
+  readingRow('distortion',tr('账面容易出现什么假象|What could skew the numbers?'),'risk amber'):
+  entry?entry.risks.map(({red,text})=>{
   const [title,copy]=local(text);
   return `<div class="risk${red?'':' amber'}"><b>${title}</b><p>${copy}</p></div>`;
 }).join(''):tr(card.risks).split('/').map((risk,i)=>{
   const red=i<(card.red??1);
   return `<div class="risk${red?'':' amber'}"><b>${red?tr('重点风险|Key risk'):tr('留意|Watch')}</b><p>${risk}</p></div>`;
 }).join('');
-const watch=entry?entry.watch.map(pair=>{
-  const [title,copy]=local(pair);
-  return `<h3>${title}</h3><p>${copy}</p>`;
-}).join(''):tr(card.watch).split('/').map(item=>`<h3>${item}</h3>`).join('');
+const watch=flavorFactors(id,en).map(([label,,key])=>readingRow(key,label,key)).join('');
 const earningsPrep=window.SugarEarningsPrep?.get(id,en);
 const rehearsalUrl=new URL('./apple-earnings-rehearsal.html',location.href);
 if(en)rehearsalUrl.searchParams.set('lang','en');
@@ -78,14 +83,11 @@ document.querySelector('main').innerHTML=`
   ${takeaway?`<p class="front-takeaway">${takeaway}</p>`:''}
   <div class="mix"></div>
   <aside style="font-weight:400">${frontCopy.pitch?local(frontCopy.pitch):tr(card.intro)}</aside></article>
-  ${earningsPrep?`<div class="card-primary-actions"><a class="next earnings-preview-action" data-earnings-link href="#earnings-watch"><img class="seasonal-fruit" src="./icons/seasonal-strawberry.svg?v=original163" alt="" aria-hidden="true"><span class="primary-action-copy"><strong>${tr('财报看点|Earnings preview')}</strong><small>${tr('应季上新|Seasonal special')}</small></span></a><a class="next" href="#check"><span class="primary-action-copy"><strong>${tr('公司详情|Company details')}</strong><small>${tr('风险 · 利润 · 估值|Risks · profit · value')}</small></span></a></div>`:`<a class="next" href="#check">${tr('风险 · 利润 · 估值|Risks · profit · value')}</a>`}
+  ${earningsPrep?`<div class="card-primary-actions"><a class="next earnings-preview-action" data-earnings-link href="#earnings-watch"><img class="seasonal-fruit" src="./icons/seasonal-strawberry.svg?v=original163" alt="" aria-hidden="true"><span class="primary-action-copy"><strong>${tr('财报看点|Earnings preview')}</strong><small>${tr('应季上新|Seasonal special')}</small></span></a><a class="next" href="#check"><span class="primary-action-copy"><strong>${tr('公司详情|Company details')}</strong><small>${tr('利润 · 估值 · 风险|Profit · value · risks')}</small></span></a></div>`:`<a class="next" href="#check">${tr('利润 · 估值 · 风险|Profit · value · risks')}</a>`}
 </section>
 <section id="check" hidden>
-  <article><div class="detail-card-title"><h2>${tr('饮用须知|Before You Sip')}</h2><a id="flipBack" class="card-flip" href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">${flipIcon}</a></div>${risks}
-    ${riskPreview}
-  </article>
   <div id="price">
-  <article class="profit-receipt"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2>
+  <article class="profit-receipt"><div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2><a id="flipBack" class="card-flip" href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">${flipIcon}</a></div>
   ${!entry||loss?`<small>${[!entry&&card.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
   <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
@@ -97,7 +99,9 @@ document.querySelector('main').innerHTML=`
     <p>${en?`Suppose sales, taxes and other expenses stay the same. For ${name}, a $1 increase in costs would bring the result to ${profit<1?'a net loss of':'net earnings of'} ${money(Number((profit-1).toFixed(2)))} per $100 in sales.`:`假设营收、税费和其他开支不变，${name}每卖 100 元，成本多出 1 元，最后就会${profit<1?'净亏':'净赚'} ${money(Number((profit-1).toFixed(2)))}。对照下季小票，看看是哪笔支出变了。`}</p></details>`}
   </article>
   ${valuations[id]?historicalValuation(id,card.ticker,tr,extra('nvdaHistory')):`<article><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
-  <article id="earnings-watch" tabindex="-1"><h2>${tr('下次财报，盯这两件事|Two checks for next quarter')}</h2>${earningsPrep?SugarEarningsPrep.render(id,en):watch}${watchAlert}</article>
+  <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}${riskPreview}</article>
+  <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}${earningsPrep?'':watchAlert}</article>
+  ${earningsPrep?`<article id="earnings-watch" tabindex="-1"><h2>${tr('财报看点|Earnings preview')}</h2>${SugarEarningsPrep.render(id,en)}${watchAlert}</article>`:''}
   <a class="next" href="#taste">${tr('翻回正面|Flip back')}${flipIcon}</a>
   </div>
 </section>
@@ -115,7 +119,7 @@ if(receiptBadges.length){
     label.textContent=badge;
     row.append(label);
   }
-  receiptArticle.querySelector('h2').after(row);
+  receiptArticle.querySelector('.detail-card-title').after(row);
 }
 
 document.querySelector('#method')?.insertAdjacentHTML('afterbegin',

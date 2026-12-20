@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026-12-20.8",
+  "dataVersion": "2026-12-20.9",
   "source": "recipes.json and bilingual card CSVs",
   "companies": {
     "AAPL": {
@@ -181,8 +181,8 @@
               "订阅和应用商店收入能否稳步增长？"
             ],
             [
-              "Services Growth",
-              "Watch if subscription and App Store growth stays resilient; steady expansion supports margins, while a sharp slowdown pressures valuation."
+              "Services",
+              "Are subscription and App Store revenues growing steadily?"
             ]
           ],
           [
@@ -191,11 +191,25 @@
               "大中华区销量和新机订单有没有回暖？"
             ],
             [
-              "iPhone & Greater China Demand",
-              "Watch upgrade momentum and China sales; stronger traction lifts top-line growth, while weakness drags overall pace."
+              "Phone upgrades",
+              "Are sales in Greater China and orders for new iPhones picking up?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "换手机的人变少，或者应用商店抽成被限制",
+          "distortion": "估值对比还在核对、汇率波动",
+          "growth": "会员费和抽成收入有没有在涨、续订的人多不多",
+          "balance": "卖手机等设备毛利率高不高、中国大陆和周边市场卖得顺不顺"
+        },
+        "en": {
+          "risk": "Fewer people upgrading iPhones, or App Store cuts getting capped",
+          "distortion": "Valuation checks still underway; FX swings",
+          "growth": "Membership fees and cuts growing; renewals holding up",
+          "balance": "Phone and hardware margins; mainland China and nearby markets moving smoothly"
+        }
       }
     },
     "SBUX": {
@@ -353,8 +367,8 @@
               "增长来自更多订单还是提价？"
             ],
             [
-              "Same-Store Sales & Traffic",
-              "Watch if customer visits and comparable sales improve; rising traffic helps operating leverage, while weak traffic hurts store margins."
+              "Same-store sales",
+              "Are sales rising because of more orders or higher prices?"
             ]
           ],
           [
@@ -363,11 +377,25 @@
               "出杯提速有没有降低每单成本？"
             ],
             [
-              "Store Margin & Execution",
-              "Watch whether store efficiency and menu initiatives lift operating profit; steady execution rebuilds confidence, while cost creep weighs on earnings."
+              "Store profits",
+              "Is faster service cutting costs per order?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "进店喝咖啡的人少了，门店撑不住",
+          "distortion": "房租和人工固定开支重、打折促销干扰",
+          "growth": "进店的人多不多、门店恢复稳不稳",
+          "balance": "门店赚得稳不稳、手里现金够不够"
+        },
+        "en": {
+          "risk": "Fewer people walking in for coffee; stores strained",
+          "distortion": "Heavy fixed rent and labor; promos muddying timing",
+          "growth": "Foot traffic and store recovery holding",
+          "balance": "Store profits steady; enough cash on hand"
+        }
       }
     },
     "KO": {
@@ -512,8 +540,8 @@
               "提价后实际卖出的箱数有没有减少？"
             ],
             [
-              "Unit Case Volume vs. Pricing",
-              "Watch how volume growth and price/mix balance out; healthy volume plus disciplined pricing supports steady earnings, while volume drops signal demand fatigue."
+              "Prices and volume",
+              "Did case sales fall after prices rose?"
             ]
           ],
           [
@@ -522,11 +550,25 @@
               "剔除汇率后营业利润率是否稳定？"
             ],
             [
-              "Currency & Operating Margin",
-              "Watch foreign-exchange headwinds and operating margin stability; steady margins protect cash flow, while FX/cost spikes trim near-term gains."
+              "Currency effects",
+              "Is operating margin stable after adjusting for exchange rates?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "大家少喝含糖饮料，经典款销量下滑",
+          "distortion": "汇率、瓶子和包装涨价、老市场涨不动",
+          "growth": "全球卖了多少箱、价格组合稳不稳",
+          "balance": "原料和汇率把利润刮走了多少"
+        },
+        "en": {
+          "risk": "Less sugary drink demand; classic lines slipping",
+          "distortion": "FX, bottle/packaging costs, mature-market price limits",
+          "growth": "Global cases sold; pricing mix holding",
+          "balance": "Raw materials and FX eating into profit"
+        }
       }
     },
     "MCD": {
@@ -684,8 +726,8 @@
               "美国与全球老店的订单是否回升？"
             ],
             [
-              "Global & U.S. Comparable Sales",
-              "Watch same-store sales and guest counts; improving traffic signals value deals are working, while sluggish traffic keeps pressure on growth."
+              "Same-store sales",
+              "Are orders picking up at existing restaurants in the US and worldwide?"
             ]
           ],
           [
@@ -694,11 +736,25 @@
               "总部营业利润率和店主盈利是否同步改善？"
             ],
             [
-              "Operating Margin & Franchise Health",
-              "Watch whether operating margins hold up alongside franchisee profitability; balanced margins support durable cash flow."
+              "Franchise profits",
+              "Are franchisee profits and corporate operating margins improving together?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "顾客嫌贵不来了，点单变少",
+          "distortion": "加盟店结算周期错位、海外汇率波动",
+          "growth": "老店销售额和客流稳不稳",
+          "balance": "加盟店活得好不好、整体利润稳不稳"
+        },
+        "en": {
+          "risk": "Diners push back on prices; fewer orders",
+          "distortion": "Franchise settlement timing; overseas FX swings",
+          "growth": "Same-store sales and traffic",
+          "balance": "Franchise health; overall profit steady"
+        }
       }
     },
     "COST": {
@@ -844,8 +900,8 @@
               "续费率和新增付费会员能否同时提高？"
             ],
             [
-              "Membership Renewal & Sign-Ups",
-              "Watch renewal rates and new member growth; high renewals keep the profit engine humming, while slippage flags churn risk."
+              "Membership",
+              "Are renewal rates and new sign-ups both rising?"
             ]
           ],
           [
@@ -854,11 +910,25 @@
               "剔除涨价后，销售和会费还能增长多少？"
             ],
             [
-              "Comparable Sales & Fee Growth",
-              "Watch monthly/quarterly comp sales and membership fee trends; steady gains validate the premium multiple."
+              "Sales and fees",
+              "How fast are sales and membership fees growing after adjusting for price increases?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "预期太高，一旦增速放缓就容易挨骂",
+          "distortion": "续费节奏和估值对比还在核对",
+          "growth": "续卡率高不高、新办卡多不多",
+          "balance": "卖货利润稳不稳、仓库货压得久不久"
+        },
+        "en": {
+          "risk": "Expectations too high; any slowdown draws heat",
+          "distortion": "Renewal timing and valuation checks still pending",
+          "growth": "Renewal rates and new sign-ups",
+          "balance": "Merchandise profit; inventory sitting too long"
+        }
       }
     },
     "NKE": {
@@ -1015,8 +1085,8 @@
               "批发订单和直营收入是否止跌？"
             ],
             [
-              "Revenue Trend & Direct/Wholesale Mix",
-              "Watch if top-line declines stabilize and new footwear launches gain traction; returning growth signals the reset is taking hold."
+              "Sales channels",
+              "Have wholesale orders and direct sales stopped falling?"
             ]
           ],
           [
@@ -1025,11 +1095,25 @@
               "减少折扣后，毛利率和营业利润率是否改善？"
             ],
             [
-              "Gross & Operating Margin",
-              "Watch whether margins expand sustainably past promotional noise; margin recovery is key to earnings rebound."
+              "Margins",
+              "Are fewer discounts helping gross and operating margins recover?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "缺爆款，老牌子卖不动原价",
+          "distortion": "清库存打折、渠道发货节奏乱",
+          "growth": "新鞋能不能按原价卖、中国区缓没缓",
+          "balance": "库存积压多不多、利润有没有回升"
+        },
+        "en": {
+          "risk": "No hit launches; older lines fail at full price",
+          "distortion": "Clearance markdowns; uneven shipment timing",
+          "growth": "New shoes selling at full price; China easing",
+          "balance": "Inventory build-up; profit rebounding"
+        }
       }
     },
     "WMT": {
@@ -1188,8 +1272,8 @@
               "杂货和线上订单是否带来更多回头客？"
             ],
             [
-              "Comparable Sales & Grocery/E-Commerce Traffic",
-              "Watch U.S. comp sales and online/advertising momentum; steady traffic confirms everyday-value appeal."
+              "Repeat visits",
+              "Are groceries and online orders bringing customers back?"
             ]
           ],
           [
@@ -1198,11 +1282,25 @@
               "利润能否比销售增长得更快？"
             ],
             [
-              "Operating Income Growth",
-              "Watch whether operating profit grows alongside or faster than sales despite thin retail margins."
+              "Operating profit",
+              "Is profit growing faster than sales?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "靠便宜走量，利润本来就很薄",
+          "distortion": "基数太大、生鲜涨价、业态混算",
+          "growth": "网上买得多不多、老客回不回头",
+          "balance": "整体利润稳不稳、送货物流花多少"
+        },
+        "en": {
+          "risk": "Thin margins from chasing low prices",
+          "distortion": "High base, grocery inflation, mixed formats",
+          "growth": "Online buying and repeat shoppers",
+          "balance": "Overall profit steady; delivery costs"
+        }
       }
     },
     "NVDA": {
@@ -1359,8 +1457,8 @@
               "云厂商的资本开支和订单指引还在增加吗？"
             ],
             [
-              "Big Tech AI CapEx & Orders",
-              "Watch cloud giants' capital spending plans and order commentary; continued expansion supports demand, while cuts cool sentiment."
+              "Customer budgets",
+              "Are cloud providers raising spending plans and order forecasts?"
             ]
           ],
           [
@@ -1369,11 +1467,25 @@
               "新架构放量时毛利率能否守住？"
             ],
             [
-              "Gross Margin & New Architecture Ramp",
-              "Watch gross margin and next-gen chip rollout; holding high margins signals strong pricing power."
+              "New chips",
+              "Can gross margin hold as shipments of new chips grow?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "大客户推迟扩建，订单落差会很大",
+          "distortion": "之前赚太猛、基数变大、客户自研分流",
+          "growth": "数据中心卖得快不快、下季怎么说",
+          "balance": "赚钱效率掉没掉、扩建投入传得顺不顺"
+        },
+        "en": {
+          "risk": "Big buyers delay build-outs; sharp order drop",
+          "distortion": "Huge prior gains, bigger base, in-house chips",
+          "growth": "Data center demand; next-quarter outlook",
+          "balance": "Earning efficiency; build-out spend passing through"
+        }
       }
     },
     "MSFT": {
@@ -1530,8 +1642,8 @@
               "Azure 的新增收入有多少来自 AI？"
             ],
             [
-              "Azure & Cloud Growth",
-              "Watch cloud growth and AI contribution; strong acceleration backs the AI thesis, while deceleration draws scrutiny."
+              "Cloud growth",
+              "How much of Azure’s revenue growth comes from AI?"
             ]
           ],
           [
@@ -1540,11 +1652,25 @@
               "企业新签合同能否跟上机房支出？"
             ],
             [
-              "CapEx vs. Enterprise Bookings",
-              "Watch capital spending alongside commercial bookings/RPO; healthy backlog supports long-term visibility."
+              "Orders and spending",
+              "Are new enterprise contracts keeping pace with data center spending?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "云和 AI 赚钱的速度跟不上预期",
+          "distortion": "机房折旧拉长、不同账本对不上",
+          "growth": "云和 AI 业务涨得快不快",
+          "balance": "机房花钱多不多、手里剩多少现金"
+        },
+        "en": {
+          "risk": "Cloud and AI revenue lags expectations",
+          "distortion": "Longer server depreciation; books not matching",
+          "growth": "Cloud and AI growth pace",
+          "balance": "Data center spend; cash left over"
+        }
       }
     },
     "GOOGL": {
@@ -1725,8 +1851,8 @@
               "搜索和 YouTube 收入能否同步提升？"
             ],
             [
-              "Search & YouTube Growth",
-              "Watch ad and subscription growth momentum; steady expansion shows search and video remain resilient."
+              "Ad sales",
+              "Are Search and YouTube ad revenues both growing?"
             ]
           ],
           [
@@ -1735,11 +1861,25 @@
               "云收入增长能否覆盖新增机房支出？"
             ],
             [
-              "Cloud Growth & CapEx Pace",
-              "Watch Google Cloud growth/margins and CapEx guidance; durable cloud gains help offset search transition risk."
+              "Cloud spending",
+              "Can growth in cloud revenue cover extra data center spending?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "大家直接看 AI 回答，少点搜索广告了",
+          "distortion": "旺季淡季错位、机房折旧算法",
+          "growth": "搜索和视频广告还在不在涨",
+          "balance": "整体利润稳不稳、机房花钱有没有收住"
+        },
+        "en": {
+          "risk": "Users read AI answers; fewer ad clicks",
+          "distortion": "Seasonal shifts; server depreciation rules",
+          "growth": "Search and video ad growth",
+          "balance": "Overall profit; data center spend contained"
+        }
       }
     },
     "AMZN": {
@@ -1921,8 +2061,8 @@
               "AWS 销售额和营业利润能否一起增长？"
             ],
             [
-              "AWS Growth & Operating Profit",
-              "Watch cloud growth and operating income; strong AWS momentum anchors the valuation case."
+              "AWS",
+              "Are AWS sales and operating profit both growing?"
             ]
           ],
           [
@@ -1931,11 +2071,25 @@
               "扣掉设备与仓库投入后还剩多少钱？"
             ],
             [
-              "CapEx & Free Cash Flow",
-              "Watch capital spending plans and cash flow trajectory; investors watch closely to see spending pay off."
+              "Cash flow",
+              "How much cash remains after spending on equipment and warehouses?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "砸钱太猛，利润迟迟吐不出来",
+          "distortion": "送货网络摊薄、云账本分拆",
+          "growth": "云业务和广告能不能继续涨",
+          "balance": "送货成本占多少、手里现金够不够"
+        },
+        "en": {
+          "risk": "Heavy spending; profits take too long to show",
+          "distortion": "Delivery network spread; cloud accounting splits",
+          "growth": "Cloud and ads still climbing",
+          "balance": "Delivery cost share; enough cash"
+        }
       }
     },
     "META": {
@@ -2092,8 +2246,8 @@
               "展示量、平均单价和用户参与度是否同步提高？"
             ],
             [
-              "Ad Impressions, Ad Price & Engagement",
-              "Watch user engagement and ad pricing/volume; healthy ad demand drives top-line growth."
+              "Ad performance",
+              "Are ad views, average prices and user engagement all rising?"
             ]
           ],
           [
@@ -2102,11 +2256,25 @@
               "新一轮设备和运营预算增长多快？"
             ],
             [
-              "CapEx & Expense Guidance",
-              "Watch full-year CapEx and operating expense targets; discipline around spending shapes free cash flow."
+              "Spending plans",
+              "How fast are equipment and operating budgets growing?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "广告主缩水，或者监管收紧",
+          "distortion": "省钱红利变少、买算力花钱",
+          "growth": "广告发得多不多、大家刷得久不久",
+          "balance": "利润率守不守得住、花钱节奏稳不稳"
+        },
+        "en": {
+          "risk": "Ad budgets shrink, or rules tighten",
+          "distortion": "Less cost-saving slack; compute spend",
+          "growth": "Ad volume and time spent",
+          "balance": "Margin holding; spend pace steady"
+        }
       }
     },
     "TSM": {
@@ -2265,8 +2433,8 @@
               "先进工艺收入占比上升时毛利率如何？"
             ],
             [
-              "Gross Margin & Advanced-Node Share",
-              "Watch gross margin and 3nm/advanced-node mix; strong utilization keeps margins elevated."
+              "Advanced chips",
+              "How is gross margin changing as advanced chips account for more sales?"
             ]
           ],
           [
@@ -2275,11 +2443,25 @@
               "AI 和手机订单能否消化新增产能？"
             ],
             [
-              "CapEx & AI/Smartphone Demand",
-              "Watch annual CapEx plans and customer demand signals across AI and smartphones."
+              "New capacity",
+              "Can AI and smartphone orders fill the new factories?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "建厂投入太重，碰上地缘或断供卡壳",
+          "distortion": "新厂折旧爬坡、汇率、代工报价",
+          "growth": "最先进工艺占多少、订单排到哪",
+          "balance": "赚钱效率稳不稳、每年建厂花多少"
+        },
+        "en": {
+          "risk": "Heavy fab spend; geopolitics or supply snags",
+          "distortion": "New-fab depreciation, FX, foundry pricing",
+          "growth": "Leading-node share; order backlog",
+          "balance": "Earning efficiency; annual fab spend"
+        }
       }
     },
     "PLTR": {
@@ -2438,8 +2620,8 @@
               "客户数量和收入是否同时加速？"
             ],
             [
-              "U.S. Commercial Growth & Customer Count",
-              "Watch commercial revenue growth and deal expansion; continued acceleration supports the growth story."
+              "US businesses",
+              "Are customer numbers and revenue both growing faster?"
             ]
           ],
           [
@@ -2448,11 +2630,25 @@
               "老客户花的钱和利润率能否一起提高？"
             ],
             [
-              "Net Dollar Retention & Margins",
-              "Watch customer expansion and operating/GAAP margin progress relative to expectations."
+              "Existing customers",
+              "Are customers spending more as margins rise?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "预期拉得太满，签单稍慢就容易跌",
+          "distortion": "合同入账时间、政府和企业账本",
+          "growth": "企业客户多不多、新签单快不快",
+          "balance": "扣完开销剩多少、现金流顺不顺"
+        },
+        "en": {
+          "risk": "Story priced too full; slower deals hurt",
+          "distortion": "Contract booking timing; govt vs. enterprise books",
+          "growth": "Enterprise buyers; deal pace",
+          "balance": "Leftover after costs; cash flow"
+        }
       }
     },
     "TSLA": {
@@ -2609,8 +2805,8 @@
               "剔除监管积分后，汽车毛利率守得住吗？"
             ],
             [
-              "Deliveries & Auto Gross Margin ex-Credits",
-              "Watch vehicle deliveries and core auto margins; stabilizing margins ease price-war fears."
+              "Auto margins",
+              "Can automotive gross margin hold without regulatory credits?"
             ]
           ],
           [
@@ -2619,11 +2815,25 @@
               "储能交付和自动驾驶商业化到哪一步了？"
             ],
             [
-              "Energy Storage & Autonomy Milestones",
-              "Watch storage growth and autonomy/robotaxi progress; execution shapes long-term sentiment."
+              "New businesses",
+              "How far have storage deliveries and paid self-driving services progressed?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "远期预期太高，交车一抖就慌",
+          "distortion": "降价抢单、自动驾驶说法变、补贴变化",
+          "growth": "交了多少车、储能涨得快不快",
+          "balance": "不靠卖碳积分，造车本身赚不赚"
+        },
+        "en": {
+          "risk": "Far-out story priced in; delivery wobbles spook buyers",
+          "distortion": "Price cuts, autonomy claims, subsidy shifts",
+          "growth": "Deliveries; storage growth",
+          "balance": "Auto profit without credits"
+        }
       }
     },
     "BYDDY": {
@@ -2782,8 +2992,8 @@
               "每月新能源车销量和出口占比是否提高？"
             ],
             [
-              "Monthly NEV Sales & Export Share",
-              "Watch total EV/hybrid sales and overseas exports; growing exports help diversify beyond price wars."
+              "Vehicle sales",
+              "Are monthly vehicle sales and the export share both rising?"
             ]
           ],
           [
@@ -2792,11 +3002,25 @@
               "毛利率与每辆车赚的钱有没有同步改善？"
             ],
             [
-              "Gross Margin & Per-Car Profit",
-              "Watch gross margin trends; holding margins amid price cuts shows cost-control strength."
+              "Profit per vehicle",
+              "Are gross margin and profit per vehicle both improving?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "价格战打到最后，每台车没赚头",
+          "distortion": "出海关税、汇率、多品牌混算",
+          "growth": "海外卖得怎么样、贵一点的车占多少",
+          "balance": "每台车净赚多少、日常收支顺不顺"
+        },
+        "en": {
+          "risk": "Price wars squeeze profit per car",
+          "distortion": "Export tariffs, FX, multi-brand mix",
+          "growth": "Overseas sales; higher-tier mix",
+          "balance": "Net profit per car; day-to-day cash"
+        }
       }
     },
     "LI": {
@@ -2942,8 +3166,8 @@
               "月度交付能否跟上新增订单？"
             ],
             [
-              "Weekly/Monthly Deliveries & Order Momentum",
-              "Watch delivery pace and new-model demand; steady volume recovery supports scale."
+              "Orders and deliveries",
+              "Are monthly deliveries keeping up with new orders?"
             ]
           ],
           [
@@ -2952,11 +3176,25 @@
               "促销和研发投入后还剩多少利润？"
             ],
             [
-              "Vehicle Gross Margin & R&D Spend",
-              "Watch vehicle margins and operating expenses; margin stability is key to earnings recovery."
+              "Vehicle profits",
+              "How much profit remains after promotions and research costs?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "换代衔接不上，销量断一截",
+          "distortion": "交车节奏、充电桩投入、统计口径",
+          "growth": "每月交多少车、新车爬坡顺不顺",
+          "balance": "造车利润稳不稳、研发花钱有没有失控"
+        },
+        "en": {
+          "risk": "Model handoffs leave sales gaps",
+          "distortion": "Delivery pace, charging spend, reporting shifts",
+          "growth": "Monthly deliveries; new-model ramp",
+          "balance": "Vehicle profit; R&D spend contained"
+        }
       }
     },
     "NIO": {
@@ -3102,8 +3340,8 @@
               "交付量和车辆毛利率能否同时上升？"
             ],
             [
-              "Total Deliveries & Vehicle Margin",
-              "Watch monthly deliveries and gross margin; higher volume and better margins are needed to narrow losses."
+              "Vehicle sales",
+              "Are deliveries and vehicle margins both rising?"
             ]
           ],
           [
@@ -3112,11 +3350,25 @@
               "运营开支降了多少，现金还能支撑多久？"
             ],
             [
-              "Operating Expenses & Cash Position",
-              "Watch R&D/SG&A discipline and cash runway; cost control is vital for sentiment."
+              "Cash reserves",
+              "How long can cash reserves last at current spending levels?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "一直亏钱，现金消耗扛不住",
+          "distortion": "换电和代工算法、融资摊薄",
+          "growth": "每月交多少车、换电站用得勤不勤",
+          "balance": "亏钱有没有收窄、账上现金够不够"
+        },
+        "en": {
+          "risk": "Ongoing losses; cash burn gets hard to carry",
+          "distortion": "Swap/agency accounting; dilution risk",
+          "growth": "Monthly deliveries; swap usage",
+          "balance": "Narrowing losses; cash runway"
+        }
       }
     },
     "RIVN": {
@@ -3262,8 +3514,8 @@
               "本季交车数能否支持全年生产计划？"
             ],
             [
-              "Quarterly Deliveries & Production Guidance",
-              "Watch unit deliveries and output targets; steady scaling helps spread fixed costs."
+              "Deliveries",
+              "Do quarterly deliveries support the annual production plan?"
             ]
           ],
           [
@@ -3272,11 +3524,25 @@
               "单车成本和现金消耗是否同步下降？"
             ],
             [
-              "Gross Profit Path & Cash Burn",
-              "Watch gross margin progress and free cash flow burn; reducing cash drain is key."
+              "Costs and cash",
+              "Are costs per vehicle and cash burn both falling?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "量产降本没跑通，现金一直漏水",
+          "distortion": "还在亏钱没法用常规估值、供应链卡",
+          "growth": "交车数和新平台推进快不快",
+          "balance": "做一台车花多少钱、现金还能撑多久"
+        },
+        "en": {
+          "risk": "Mass-production cost cuts stall; cash leaks",
+          "distortion": "Losses break standard ratios; supply snags",
+          "growth": "Deliveries; new-platform progress",
+          "balance": "Cost per vehicle; cash runway"
+        }
       }
     },
     "NFLX": {
@@ -3422,8 +3688,8 @@
               "会员增长和广告收入是否彼此带动？"
             ],
             [
-              "Membership Growth & Ad Revenue",
-              "Watch paid member additions and ad-tier traction; steady growth supports top-line expansion."
+              "Members and ads",
+              "Are subscriber growth and ad revenue reinforcing each other?"
             ]
           ],
           [
@@ -3432,11 +3698,25 @@
               "内容预算增加后营业利润率能否维持？"
             ],
             [
-              "Operating Margin & Content Spend",
-              "Watch operating margin guidance and content cash flow; margin durability underpins the model."
+              "Content spending",
+              "Can operating margin hold as content budgets rise?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "短视频抢时间，再涨价就退订",
+          "distortion": "拍片摊薄节奏、广告版怎么算",
+          "growth": "订阅人数涨不涨、广告能不能收钱",
+          "balance": "利润稳不稳、拍片花钱有没有超支"
+        },
+        "en": {
+          "risk": "Short video steals time; more hikes trigger churn",
+          "distortion": "Content amortization; ad-tier accounting",
+          "growth": "Net adds; ad monetization",
+          "balance": "Profit steady; content spend in check"
+        }
       }
     },
     "DIS": {
@@ -3594,8 +3874,8 @@
               "收入和营业利润是否同步增长？"
             ],
             [
-              "Experiences Revenue & Operating Income",
-              "Watch theme-park/cruise demand and profits; parks remain a key cash and profit anchor."
+              "Parks",
+              "Are revenue and operating profit both growing?"
             ]
           ],
           [
@@ -3604,11 +3884,25 @@
               "扭亏后是否带来更多自由现金流？"
             ],
             [
-              "Streaming Profitability & Free Cash Flow",
-              "Watch direct-to-consumer profit trends and free cash flow generation."
+              "Streaming",
+              "Is streaming profitability translating into more free cash flow?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "传统电视掉得比新业务补得还快",
+          "distortion": "乐园旺季淡季、并表和减值调整",
+          "growth": "流媒体赚不赚钱、乐园排不排队",
+          "balance": "现金流好不好、各块业务赚得稳不稳"
+        },
+        "en": {
+          "risk": "Legacy TV drops faster than new lines fill in",
+          "distortion": "Park seasonality; consolidation and write-downs",
+          "growth": "Streaming profit; park lines",
+          "balance": "Cash flow; segment profits steady"
+        }
       }
     },
     "SPOT": {
@@ -3754,8 +4048,8 @@
               "月活跃用户和付费会员各增长多少？"
             ],
             [
-              "Monthly Active Users & Paid Subscribers",
-              "Watch user and subscriber additions; steady net adds confirm global streaming demand."
+              "Listeners",
+              "How fast are active users and paid subscribers growing?"
             ]
           ],
           [
@@ -3764,11 +4058,25 @@
               "毛利率改善有没有转化为营业利润？"
             ],
             [
-              "Gross Margin & Operating Profit",
-              "Watch gross margin expansion and operating income; margin gains show pricing power sticking."
+              "Profits",
+              "Is a higher gross margin lifting operating profit?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "版权分成拿走大头，利润很难变厚",
+          "distortion": "汇率、调价、播客和有声书算法",
+          "growth": "听歌的人和付费会员多不多",
+          "balance": "留下的利润够不够、整体赚得稳不稳"
+        },
+        "en": {
+          "risk": "Rights payouts take the lion's share; margins stay thin",
+          "distortion": "FX, price changes, podcast/audiobook rules",
+          "growth": "Listeners and paid subs",
+          "balance": "Leftover profit; overall steadiness"
+        }
       }
     },
     "BABA": {
@@ -3927,8 +4235,8 @@
               "核心交易收入和 AI 云需求是否增长？"
             ],
             [
-              "Core Commerce Growth & Cloud AI Demand",
-              "Watch customer management/commerce momentum and cloud growth; stabilizing core share is key."
+              "Commerce and cloud",
+              "Are core commerce revenue and demand for AI cloud services growing?"
             ]
           ],
           [
@@ -3937,11 +4245,25 @@
               "营业利润率和回购规模怎样变化？"
             ],
             [
-              "Operating Margin & Buybacks/Cash Return",
-              "Watch profit margins and shareholder returns; disciplined spending supports sentiment."
+              "Shareholder returns",
+              "How are operating margin and share buybacks changing?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "电商份额承压，修复比想得慢",
+          "distortion": "业务分拆重组、消费环境偏弱",
+          "growth": "核心电商涨不涨、云业务稳不稳",
+          "balance": "电商和云的利润有没有止跌"
+        },
+        "en": {
+          "risk": "Market share stays tight; recovery slower than hoped",
+          "distortion": "Spin-offs/restructuring; soft spending",
+          "growth": "Core commerce and cloud holding",
+          "balance": "Commerce and cloud profits stopping slide"
+        }
       }
     },
     "PDD": {
@@ -4087,8 +4409,8 @@
               "商家投入和海外订单能否带动收入？"
             ],
             [
-              "Revenue Growth & Merchant/Global Momentum",
-              "Watch top-line growth and international/domestic resilience; slowing growth quickly shifts sentiment."
+              "Sales growth",
+              "Are merchant spending and overseas orders lifting revenue?"
             ]
           ],
           [
@@ -4097,11 +4419,25 @@
               "增加补贴后，营业利润率和现金储备怎样变化？"
             ],
             [
-              "Operating Margin & Cash Reserves",
-              "Watch operating margins and cash deployment; margin swings show competitive intensity."
+              "Profits and cash",
+              "How are higher subsidies affecting operating margin and cash reserves?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "补贴和竞争一上来，利润立刻重算",
+          "distortion": "披露节奏差异、跨境规则变化",
+          "growth": "整体卖得快不快、出海顺不顺",
+          "balance": "利润稳不稳、账上现金垫得厚不厚"
+        },
+        "en": {
+          "risk": "Subsidies and rivals force profit resets",
+          "distortion": "Reporting cadence; cross-border rules",
+          "growth": "Overall sales pace; overseas traction",
+          "balance": "Profit steady; cash cushion"
+        }
       }
     },
     "V": {
@@ -4260,8 +4596,8 @@
               "支付总额与跨境交易额谁增长更快？"
             ],
             [
-              "Payments Volume & Cross-Border Volume",
-              "Watch total swipe volume and cross-border growth; cross-border strength supports higher-margin fees."
+              "Payments",
+              "Which is growing faster, total payments or cross-border spending?"
             ]
           ],
           [
@@ -4270,11 +4606,25 @@
               "新规落地后营业利润率是否稳定？"
             ],
             [
-              "Operating Margin & Regulatory Updates",
-              "Watch margin stability and payment fee/regulatory headlines."
+              "Fees",
+              "Is operating margin stable under the new rules?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "出国刷卡变少，或者刷卡费被压",
+          "distortion": "清算账本和汇率折算",
+          "growth": "跨境刷卡多不多、刷卡笔数稳不稳",
+          "balance": "净赚多少、给银行和渠道的返点高不高"
+        },
+        "en": {
+          "risk": "Less cross-border card spend, or fee caps",
+          "distortion": "Clearing ledgers; FX conversion",
+          "growth": "Cross-border volume and swipes",
+          "balance": "Net profit; bank/partner rebates"
+        }
       }
     },
     "PYPL": {
@@ -4420,8 +4770,8 @@
               "总支付额和自有品牌结账量是否同步增长？"
             ],
             [
-              "Total Payment Volume & Branded Checkout",
-              "Watch payment volume and branded checkout growth; healthier branded share supports margins."
+              "Payment volume",
+              "Are total payments and branded checkout volume both growing?"
             ]
           ],
           [
@@ -4430,11 +4780,25 @@
               "交易利润和自由现金流有没有改善？"
             ],
             [
-              "Transaction Margin & Free Cash Flow",
-              "Watch transaction margin dollars and free cash flow generation."
+              "Profit and cash",
+              "Are transaction profit and free cash flow improving?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "结账按钮被抢走，止跌太慢",
+          "distortion": "业务调整、单笔交易赚头算法",
+          "growth": "品牌结账涨不涨、活跃账号多不多",
+          "balance": "单笔交易利润稳不稳、现金流够不够"
+        },
+        "en": {
+          "risk": "Checkout buttons lose share; slow to stabilize",
+          "distortion": "Mix shifts; per-transaction profit rules",
+          "growth": "Branded checkout; active accounts",
+          "balance": "Per-deal profit; cash flow"
+        }
       }
     },
     "COIN": {
@@ -4580,8 +4944,8 @@
               "交易量走弱时，订阅和服务能否弥补缺口？"
             ],
             [
-              "Trading Volume & Subscription/Services Revenue",
-              "Watch transaction volume alongside recurring subscription/service income; service growth helps cushion cycle dips."
+              "Revenue mix",
+              "Can subscriptions and services offset slower trading?"
             ]
           ],
           [
@@ -4590,11 +4954,25 @@
               "监管变化后，客户资金和交易热度如何变化？"
             ],
             [
-              "Regulatory & Market Sentiment",
-              "Watch crypto policy developments and overall market activity."
+              "Regulation",
+              "How have customer balances and trading activity changed since the new rules?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "币圈一冷清，业绩立刻坐过山车",
+          "distortion": "手续费规则、托管记账方式",
+          "growth": "交易量够不够、利息和订阅稳不稳",
+          "balance": "扣完开销剩多少、花钱有没有收住"
+        },
+        "en": {
+          "risk": "Crypto downturn turns results into a coaster",
+          "distortion": "Fee rules; custody accounting",
+          "growth": "Trading volume; interest and subs",
+          "balance": "Leftover after costs; spend contained"
+        }
       }
     },
     "UNH": {
@@ -4674,6 +5052,28 @@
         "price": "医疗保险 · 保费能覆盖医疗账单吗？|Medical costs · Can premiums cover claims?",
         "view": "经历此前医疗成本与政策扰动带来的估值波动后，当前估值取决于“赔付率控制 + 盈利修复兑现”是否符合预期。|Small changes in claims can erase much of the margin. Compare premium increases with medical spending.",
         "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各板块利润修复与全年盈利指引|Track medical costs and membership./Check Optum profits and guidance.",
+        "watch_items": [
+          [
+            [
+              "医疗赔付",
+              "参保人数增加时，医疗赔付占保费的比例有没有上升？"
+            ],
+            [
+              "Medical costs",
+              "Are medical costs taking a larger share of premiums as enrollment grows?"
+            ]
+          ],
+          [
+            [
+              "Optum 利润",
+              "Optum 的利润能否恢复到公司全年预期的水平？"
+            ],
+            [
+              "Optum profits",
+              "Are Optum profits recovering fast enough to support the company’s full-year outlook?"
+            ]
+          ]
+        ],
         "name": "联合健康|UnitedHealth",
         "ticker": "UNH",
         "nickname": [
@@ -4689,6 +5089,20 @@
           "Huge essential customer base, yet high care payouts eat straight into profit."
         ],
         "intro": "一边向参保人收保费，一边提供看病配药服务，靠控费能力赚差价。|It collects premiums while delivering care and pharmacy services, keeping whatever sits below medical costs."
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "医保报销政策一改，底盘就吃疼",
+          "distortion": "赔付率算到哪一季、亏本合同",
+          "growth": "参保人数多不多、医疗服务涨不涨",
+          "balance": "赔付账单有没有超标、现金流稳不稳"
+        },
+        "en": {
+          "risk": "Health-plan rules shift; base takes a hit",
+          "distortion": "Claim-ratio timing; loss-making contracts",
+          "growth": "Members enrolled; care services",
+          "balance": "Claim bills in bounds; cash flow"
+        }
       }
     },
     "BRK.B": {
@@ -4870,8 +5284,8 @@
               "承保是否盈利，现金储备怎样变化？"
             ],
             [
-              "Insurance Underwriting & Cash Pile",
-              "Watch insurance combined ratio/underwriting profit and cash/T-bill levels; disciplined underwriting anchors resilience."
+              "Insurance and cash",
+              "Is underwriting profitable, and how are cash reserves changing?"
             ]
           ],
           [
@@ -4880,11 +5294,25 @@
               "铁路、能源和制造业务的经营利润是否改善？"
             ],
             [
-              "Rail, Energy & Operating Earnings",
-              "Watch operating earnings across rail, energy, and industrial units for real economic health."
+              "Operating businesses",
+              "Are operating profits improving in rail, energy and manufacturing?"
             ]
           ]
         ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "保险承保转弱，交棒后怎么磨合",
+          "distortion": "炒股浮盈把净利搅乱，得看主业",
+          "growth": "保险承保赚不赚、浮存金多不多",
+          "balance": "赔付加费用合不合算、现金存了多少"
+        },
+        "en": {
+          "risk": "Insurance underwriting softens; leadership handoff",
+          "distortion": "Stock swings blur net income; watch core ops",
+          "growth": "Underwriting profit; float",
+          "balance": "Combined cost; cash reserves"
+        }
       }
     }
   }

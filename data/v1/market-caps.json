@@ -1,0 +1,215 @@
+{
+  "companies": {
+    "aapl": {
+      "changePct": 2.75,
+      "date": "2026-12-18",
+      "marketCapUSD": 4908389792000,
+      "ticker": "AAPL"
+    },
+    "amzn": {
+      "changePct": 1.91,
+      "date": "2026-12-18",
+      "marketCapUSD": 2858777505000,
+      "ticker": "AMZN"
+    },
+    "ant": {
+      "changePct": 12.78,
+      "date": "2026-12-18",
+      "marketCapUSD": 2072765217000,
+      "ticker": "ANT"
+    },
+    "baba": {
+      "changePct": 0.07,
+      "date": "2026-12-18",
+      "marketCapUSD": 208223464000,
+      "ticker": "BABA"
+    },
+    "brkb": {
+      "changePct": 1.69,
+      "date": "2026-12-18",
+      "marketCapUSD": 1224084246000,
+      "ticker": "BRK.B"
+    },
+    "byddy": {
+      "changePct": -0.71,
+      "date": "2026-12-18",
+      "marketCapUSD": 63820383000,
+      "ticker": "BYDDY"
+    },
+    "coin": {
+      "changePct": 0.86,
+      "date": "2026-12-18",
+      "marketCapUSD": 24800389000,
+      "ticker": "COIN"
+    },
+    "cola": {
+      "changePct": 0.64,
+      "date": "2026-12-18",
+      "marketCapUSD": 401711640000,
+      "ticker": "KO"
+    },
+    "cost": {
+      "changePct": 2.09,
+      "date": "2026-12-18",
+      "marketCapUSD": 461976814000,
+      "ticker": "COST"
+    },
+    "dis": {
+      "changePct": 2.18,
+      "date": "2026-12-18",
+      "marketCapUSD": 220540791000,
+      "ticker": "DIS"
+    },
+    "googl": {
+      "changePct": 0.92,
+      "date": "2026-12-18",
+      "marketCapUSD": 3472932060000,
+      "ticker": "GOOGL"
+    },
+    "hermes": {
+      "changePct": 0.32,
+      "date": "2026-12-18",
+      "marketCapUSD": 129922092000,
+      "ticker": "HESAY"
+    },
+    "li": {
+      "changePct": 2.64,
+      "date": "2026-12-18",
+      "marketCapUSD": 11414566000,
+      "ticker": "LI"
+    },
+    "loreal": {
+      "changePct": 0.04,
+      "date": "2026-12-18",
+      "marketCapUSD": 255537866000,
+      "ticker": "LRLCY"
+    },
+    "mcd": {
+      "changePct": 1.04,
+      "date": "2026-12-18",
+      "marketCapUSD": 199454769000,
+      "ticker": "MCD"
+    },
+    "meta": {
+      "changePct": 1.23,
+      "date": "2026-12-18",
+      "marketCapUSD": 1821219643000,
+      "ticker": "META"
+    },
+    "mo": {
+      "changePct": 0.83,
+      "date": "2026-12-18",
+      "marketCapUSD": 127069946000,
+      "ticker": "MO"
+    },
+    "msft": {
+      "changePct": 2.95,
+      "date": "2026-12-18",
+      "marketCapUSD": 3357753867000,
+      "ticker": "MSFT"
+    },
+    "nflx": {
+      "changePct": 1.74,
+      "date": "2026-12-18",
+      "marketCapUSD": 252662233000,
+      "ticker": "NFLX"
+    },
+    "nio": {
+      "changePct": 5.53,
+      "date": "2026-12-18",
+      "marketCapUSD": 6690131000,
+      "ticker": "NIO"
+    },
+    "nke": {
+      "changePct": -6.65,
+      "date": "2026-12-18",
+      "marketCapUSD": 47158555000,
+      "ticker": "NKE"
+    },
+    "ntdo": {
+      "changePct": 5.1,
+      "date": "2026-12-18",
+      "marketCapUSD": 63733360000,
+      "ticker": "NTDOY"
+    },
+    "nvda": {
+      "changePct": 2.5,
+      "date": "2026-12-18",
+      "marketCapUSD": 3389280000000,
+      "ticker": "NVDA"
+    },
+    "pdd": {
+      "changePct": 1.41,
+      "date": "2026-12-18",
+      "marketCapUSD": 124561424000,
+      "ticker": "PDD"
+    },
+    "pltr": {
+      "changePct": 4.86,
+      "date": "2026-12-18",
+      "marketCapUSD": 492163954000,
+      "ticker": "PLTR"
+    },
+    "pypl": {
+      "changePct": 2.08,
+      "date": "2026-12-18",
+      "marketCapUSD": 45993550000,
+      "ticker": "PYPL"
+    },
+    "rivn": {
+      "changePct": 6.35,
+      "date": "2026-12-18",
+      "marketCapUSD": 18602241000,
+      "ticker": "RIVN"
+    },
+    "sbux": {
+      "changePct": 2.04,
+      "date": "2026-12-18",
+      "marketCapUSD": 119573688000,
+      "ticker": "SBUX"
+    },
+    "spcx": {
+      "changePct": 1.04,
+      "date": "2026-12-18",
+      "marketCapUSD": 2091483811000,
+      "ticker": "SPCX"
+    },
+    "spot": {
+      "changePct": 2.86,
+      "date": "2026-12-18",
+      "marketCapUSD": 123066587000,
+      "ticker": "SPOT"
+    },
+    "tsla": {
+      "changePct": 4.6,
+      "date": "2026-12-18",
+      "marketCapUSD": 1554738283000,
+      "ticker": "TSLA"
+    },
+    "tsm": {
+      "changePct": -0.56,
+      "date": "2026-12-18",
+      "marketCapUSD": 1841509101000,
+      "ticker": "TSM"
+    },
+    "unh": {
+      "changePct": -0.54,
+      "date": "2026-12-18",
+      "marketCapUSD": 311170732000,
+      "ticker": "UNH"
+    },
+    "visa": {
+      "changePct": 1.08,
+      "date": "2026-12-18",
+      "marketCapUSD": 798311557000,
+      "ticker": "V"
+    },
+    "wmt": {
+      "changePct": 1.38,
+      "date": "2026-12-18",
+      "marketCapUSD": 964311264000,
+      "ticker": "WMT"
+    }
+  },
+  "source": "https://qt.gtimg.cn/q="
+}

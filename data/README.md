@@ -40,3 +40,27 @@ Chinese `micro_conclusion` copy is audited by `scripts/audit-micro-conclusions.p
 `v1/receipt_backdrops.csv` owns the six receipt backdrop categories, the short receipt tags and the bilingual receipt lines. The generated `receipt_backdrop` object is available to web and App clients. The receipt UI displays `short_tag` and `note`; `bucket` is taxonomy data. Keep the numeric receipt and its original recipe note in `recipes.json`. The CSV micro conclusion column is reference context and does not overwrite the front card copy.
 
 `v1/receipt_badges.csv` is the editable source for exactly two receipt badges per language. The generated `receipt_backdrop.badges.zh/en` arrays preserve their order. Receipt notes remain sourced from `receipt_backdrops.csv`; changing badges does not alter the sentence or numeric receipt.
+
+`v1/reading_notes.csv` supplies four bilingual fields per ticker in `reading_notes.zh` and `reading_notes.en`. Show `risk` and `distortion` under 饮用须知 (Before You Sip), then `growth` and `balance` under 风味因子 (Flavor Factor). These follow the receipt and sweetness sections. Keep dedicated earnings previews separate.
+
+## Following · 财报前先看什么
+
+Regular cards reuse the detail page’s two Flavor Factor rows. Hide missing
+or expired dates. Preheat starts 14 calendar days before the first date of the confirmed or
+estimated window and runs through its last day, in Beijing time. Only the
+local Devbox can override this for previews. During
+preheat the bell and two earnings questions replace the regular rows.
+A published review with a local article URL takes priority. Supply optional
+bilingual highlights in `review.summary.zh` and `review.summary.en`.
+Never infer publication from the scheduled date.
+
+Each preheat card shows two editorial questions in both languages. Each item is
+`[[zhTitle, zhQuestion], [enTitle, enQuestion]]`. Use a short metric title
+and one plain question. Do not infer a title by splitting prose.
+Maintain the first two items in `v1/recipes.json` under `recipe.watch`.
+UNH keeps its legacy string for v1 readers and uses `recipe.watch_items`
+for structured copy. Additional companies outside the snapshot use
+`watchItems` in `brews.js`. The site normalizes these to `brews[id].watchItems`.
+During preheat, the first two signals in `earnings-prep.js` take priority.
+Calendar dates and their sources come separately from `earnings-follow-data.js`.
+Run `node tests/following.cjs` after rebuilding the public snapshot.

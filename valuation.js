@@ -48,11 +48,11 @@ function historyMedian(values){
 
 // Annual points can screen the two anchors, but never establish a locked tier.
 let sweetnessSnapshot;
-async function loadSweetness(){
+async function loadSweetness(url='./data/v1/sweetness.v2.json'){
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),3500);
   try{
-    const response=await fetch('./data/v1/sweetness.v2.json',{cache:'no-cache',signal:controller.signal});
+    const response=await fetch(url,{cache:'no-cache',signal:controller.signal});
     if(!response.ok)throw Error(response.status);
     const data=await response.json();
     if(data.version===2 && /^\d{4}-\d{2}-\d{2}$/.test(data.as_of_date))sweetnessSnapshot=data;

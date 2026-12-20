@@ -58,6 +58,16 @@ if len(badges)!=29 or set(badges)!=set(zh): raise ValueError('Receipt badges mus
 for ticker,row in badges.items():
     if row['company_name_zh']!=zh[ticker]['company_name'] or row['company_name_en']!=en[ticker]['company_name'] and (ticker,row['company_name_en'])!=('GOOGL','Alphabet / Google'):
         raise ValueError(f'{ticker}: badge company name differs')
+note_keys=('risk','distortion','growth','balance')
+with (ROOT/'data/v1/reading_notes.csv').open(encoding='utf-8-sig',newline='') as f:
+    notes=list(csv.DictReader(f))
+if len(notes)!=len(zh) or {row['ticker'] for row in notes}!=set(zh):
+    raise ValueError('Reading notes must cover each ticker once')
+reading_notes={}
+for row in notes:
+    if None in row or any(not (value or '').strip() for value in row.values()):
+        raise ValueError('Incomplete reading notes: '+row['ticker'])
+    reading_notes[row['ticker']]={lang:{key:row[key+'_'+lang].strip() for key in note_keys} for lang in ('zh','en')}
 companies={}
 for ticker in zh:
     id=recipes[ticker]['id']
@@ -71,7 +81,8 @@ for ticker in zh:
     tags_en=[x.strip() for x in re.split(r'\s*·\s*',en[ticker]['tags'])]
     if len(tags)!=2 or len(tags_en)!=2: raise ValueError(f'{ticker}: expected exactly two tags per language')
     companies[ticker]={'id':id,'ticker':ticker,'status':'approved','vessel_type':vessel_by_ticker[ticker],'receipt_backdrop':{'badges':{lang:[badges[ticker]['badge1_'+lang],badges[ticker]['badge2_'+lang]] for lang in ('zh','en')},'bucket':{'zh':backdrops[ticker]['bucket_zh'],'en':backdrops[ticker]['bucket_en']},'short_tag':{'zh':backdrops[ticker]['short_tag_zh'],'en':backdrops[ticker]['short_tag_en']},'note':{'zh':backdrops[ticker]['receipt_line_zh'],'en':backdrops[ticker]['receipt_line_en']}},**{lang:{'company_name':row['company_name'],'drink_nickname':row['drink_nickname'],'tags':re.split(r'\s*·\s*',row['tags']),'micro_conclusion':row['micro_conclusion'],'business_logic':row['business_logic']} for lang,row in [('zh',zh[ticker]),('en',en[ticker])]},'recipe':recipe}
-out={'schemaVersion':1,'dataVersion':'2026-12-20.8','source':'recipes.json and bilingual card CSVs','companies':companies}
+    companies[ticker]['reading_notes']=reading_notes[ticker]
+out={'schemaVersion':1,'dataVersion':'2026-12-20.9','source':'recipes.json and bilingual card CSVs','companies':companies}
 path=ROOT/'data/v1/companies.public.json'
 rendered=json.dumps(out,ensure_ascii=False,indent=2)+'\n'
 if '--check' in sys.argv:

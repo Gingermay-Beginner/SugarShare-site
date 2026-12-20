@@ -12,7 +12,11 @@ const brews = {
     note:'按 2024 年经调整利润粗算，每收 100 元，扣掉服务器、带宽、版权等成本和各项开支后，约留下 34 元。|On an adjusted basis in 2024, Tencent kept about ¥34 of every ¥100 after server, bandwidth, licensing and other costs.',
     receiptBackdrop:{badges:{zh:['游戏与会员','经调整利润'],en:['Games & memberships','Adjusted earnings']}},
     risks:'新游戏审批节奏变化，可能推迟新作上线。/防沉迷规则会影响玩家的游戏时间。|Changes in game approvals can delay releases./Playtime limits can affect engagement.',
-    watch:'游戏和会员收入能否继续增长？/广告收入能否跟上商家需求？|Can games and membership revenue keep growing?/Is ad revenue keeping pace with merchant demand?'
+    readingNotes:{
+      zh:{growth:'游戏、会员和广告收入有没有继续增长',balance:'服务器、带宽和版权成本涨得比收入快不快'},
+      en:{growth:'Are games, memberships and ad sales growing?',balance:'Are server, bandwidth and licensing costs rising faster than revenue?'}
+    },
+    watchItems: [[["游戏和会员", "游戏和会员收入还能继续增长吗？"], ["Games and memberships", "Can gaming and membership revenue keep growing?"]], [["广告收入", "广告收入能跟上商家的投放需求吗？"], ["Ad revenue", "Is ad revenue keeping pace with advertiser demand?"]]],
   },
   "ant": {
     "name": "Anthropic|Anthropic",
@@ -41,7 +45,11 @@ const brews = {
     "risks": "尚未实现稳定盈利，且背负长期巨额算力承诺，商业化变现速度必须跟上支出/大模型技术迭代极快、竞争惨烈，护城河仍在动态验证中/刚上市不久，高成长预期下的股价波动会非常剧烈|Long compute contracts consume cash./New models can displace Claude./Growth expectations amplify price swings.",
     "price": "前沿 AI · 收入能追上算力支出吗？|Frontier AI · Can sales catch up with compute bills?",
     "view": "市场对增长的预期很高，不能用传统成熟公司“多少年回本”去硬套，更多是市场在给未来几年营收爆发与 AI 格局定调。|With negative earnings, compare recurring sales with compute commitments and the cost of each model request.",
-    "watch": "季度营收增速与年化经常性、运行收入节奏/算力成本控制、毛利率变化与企业客户留存|Track revenue and repeat contracts./Check compute costs and client retention.",
+    readingNotes:{
+      zh:{growth:'付费客户和收入有没有一起增长',balance:'每收一元，花在算力上的钱有没有变少'},
+      en:{growth:'Are paying customer numbers and revenue growing together?',balance:'Is compute spending falling per dollar of revenue?'}
+    },
+    watchItems: [[["营收增长", "付费客户和收入还能继续快速增长吗？"], ["Revenue growth", "Can paying customers and revenue keep growing quickly?"]], [["算力成本", "每收入一元，花在算力上的钱有没有变少？"], ["Compute costs", "Is Anthropic spending less on computing per dollar of revenue?"]]],
     "ticker": "ANT"
   },
   "spcx": {
@@ -72,7 +80,11 @@ const brews = {
     "risks": "资本开支极其庞大，重资产扩张节奏一旦放缓或遇阻，现金流与预期都会受影响/发射任务进度、技术路线与卫星、太空监管存在工程与政策不确定性/市场给予的远期成长预期较高，波动幅度大|Satellite deployment requires cash./Launch delays disrupt service./High expectations leave little room for setbacks.",
     "price": "航天与 AI · 星链能养活新业务吗？|Space & AI · Can Starlink fund expansion?",
     "view": "属于高预期赛道，对比自身上市后交易区间与大盘均值，判断估值时重点看星链现金流造血与新业务商业化进度。|Compare cash from Starlink subscriptions with launches, new satellites and AI infrastructure.",
-    "watch": "星链用户规模与利润贡献、发射与算力业务增速/季度资本开支与自由现金流状况|Check subscribers and segment profit./Compare capital spending with cash flow.",
+    readingNotes:{
+      zh:{growth:'星链用户和订阅收入有没有一起增长',balance:'经营赚到的现金够不够买设备、建基础设施'},
+      en:{growth:'Are Starlink subscribers and subscription revenue growing together?',balance:'Does operating cash flow cover equipment and infrastructure spending?'}
+    },
+    watchItems: [[["星链用户", "星链用户增加时，利润也在增长吗？"], ["Starlink subscribers", "Are Starlink profits growing along with subscriber numbers?"]], [["现金流", "扣除设备和建设投入后，还剩多少现金？"], ["Cash flow", "How much cash remains after spending on equipment and construction?"]]],
     "ticker": "SPCX"
   },
   "mo": {
@@ -102,18 +114,31 @@ const brews = {
     "risks": "传统卷烟销量持续下滑，仅靠涨价能撑多久存在天花板/无烟业务面临激烈竞争与监管变数，此前也曾撤回过 2028 年无烟营收目标/烟草行业政策与健康控烟趋势是长期结构性逆风|Cigarette sales keep falling./New products face regulation./Smoking restrictions curb demand.",
     "price": "高分红 · 提价能补回销量吗？|Dividends · Can pricing offset falling volumes?",
     "view": "小白看它往往更看重“股息吸引力”与历史估值/股息率分位，属于典型的低增长、高派息型标的。|A high dividend yield depends on cash from a shrinking cigarette business. Can higher prices offset fewer packs sold?",
-    "watch": "传统卷烟销量降幅与提价幅度/无烟产品营收增速与整体利润率能否守住|Compare prices with shipment declines./Watch smoke-free sales and margins.",
+    readingNotes:{
+      zh:{growth:'无烟产品收入的增长能不能补上卷烟收入的缺口',balance:'卖烟赚到的现金够不够支付股息'},
+      en:{growth:'Can smoke-free sales growth offset lost cigarette revenue?',balance:'Does cash from operations cover dividend payments?'}
+    },
+    watchItems: [[["卷烟销量", "提价能弥补卷烟销量下滑带来的收入损失吗？"], ["Cigarette sales", "Can higher prices offset revenue lost to lower cigarette sales?"]], [["无烟产品", "无烟产品收入增长时，整体利润率能守住吗？"], ["Smoke-free products", "Can overall margins hold as smoke-free sales grow?"]]],
     "ticker": "MO"
   },
 
 };
+function flavorFactors(id,en){
+  const notes=(menu29[id]??brews[id]).readingNotes?.[en?'en':'zh'];
+  if(!notes?.growth||!notes.balance)return [];
+  return [
+    [en?'Can growth continue?':'能不能继续增长',notes.growth,'growth'],
+    [en?'Is spending outpacing revenue?':'收入和支出有没有失衡',notes.balance,'balance']
+  ];
+}
+
 // Adapt the public v1 contract to the existing bilingual rendering helpers.
 function installCards(snapshot){
   const companies=Object.entries(snapshot?.companies??{});
   if(snapshot?.schemaVersion!==1 || !snapshot.dataVersion || companies.length!==29)
     throw Error('Unsupported or incomplete company data');
   const menu=Object.create(null), cards=Object.create(null);
-  for(const [ticker,{id,ticker:code,zh,en,recipe,receipt_backdrop:receiptBackdrop}] of companies){
+  for(const [ticker,{id,ticker:code,zh,en,recipe,reading_notes:readingNotes,receipt_backdrop:receiptBackdrop}] of companies){
     const validCopy=c=>c && ['company_name','drink_nickname','business_logic','micro_conclusion'].every(k=>typeof c[k]==='string'&&c[k].trim())
       && Array.isArray(c.tags)&&c.tags.length===2&&c.tags.every(tag=>typeof tag==='string'&&tag.trim());
     if(!receiptBackdrop || ['zh','en'].some(lang=>!receiptBackdrop.bucket?.[lang]||!receiptBackdrop.short_tag?.[lang]||!receiptBackdrop.note?.[lang]||receiptBackdrop.badges?.[lang]?.length!==2||receiptBackdrop.badges[lang].some(b=>typeof b!=='string'||!b.trim())))
@@ -124,10 +149,10 @@ function installCards(snapshot){
       || !shares?.length || !shares.every(n=>Number.isFinite(n)&&n>0) || recipe.receipt?.length!==3)
       throw Error('Invalid company record '+ticker);
     const pair=k=>[zh[k],en[k]];
-    const copy={ticker,name:pair('company_name'),nickname:pair('drink_nickname'),
+    const copy={ticker,readingNotes,name:pair('company_name'),nickname:pair('drink_nickname'),
       tags:pair('tags').map(tags=>tags.join(' · ')),takeaway:pair('micro_conclusion'),pitch:pair('business_logic')};
     menu[id]=legacy?{...copy,legacy:recipe,receiptBackdrop}:{...recipe,...copy,receiptBackdrop};
-    cards[id]={...(legacy?recipe:{}),receiptBackdrop,ticker,name:copy.name.join('|'),shares,
+    cards[id]={...(legacy?recipe:{}),watchItems:recipe.watch_items??recipe.watch,receiptBackdrop,ticker,name:copy.name.join('|'),shares,
       pearls:recipe.pearls??({msft:4,googl:4,amzn:4,meta:4,brkb:2,mcd:2,nke:1,dis:3})[id]};
   }
   Object.assign(menu29,menu);

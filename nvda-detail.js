@@ -2,7 +2,7 @@ if(english){
   document.documentElement.lang='en';
   document.querySelectorAll('[data-en]').forEach(node=>node.firstChild.textContent=node.dataset.en);
   document.querySelector('.info').setAttribute('aria-label','Calculation details');
-  document.querySelector('#price svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
+  document.querySelector('#price .profit-receipt details svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
 }
 const yearEnds=valuations.nvda.past.slice().reverse();
 const position=years=>years/120*100+'%';

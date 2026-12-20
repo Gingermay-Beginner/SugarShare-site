@@ -18,6 +18,8 @@ for ticker,card in public['companies'].items():
     for lang in ('zh','en'):
         assert all(isinstance(card['receipt_backdrop'][key][lang],str) and card['receipt_backdrop'][key][lang].strip() for key in ('bucket','short_tag','note'))
         assert len(card['receipt_backdrop']['badges'][lang])==2 and all(card['receipt_backdrop']['badges'][lang])
+        notes=card['reading_notes'][lang]
+        assert all(isinstance(notes[key],str) and notes[key].strip() for key in ('risk','distortion','growth','balance'))
         copy=card[lang]
         assert len(copy['tags'])==2 and all(copy['tags'])
         assert all(isinstance(copy[key],str) and copy[key].strip() for key in ('company_name','drink_nickname','micro_conclusion','business_logic'))
