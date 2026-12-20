@@ -1,4 +1,6 @@
 html:has(:is(#v-know,#v-compare,#v-compare-results):not([hidden])){background:#f5f6f5}
+.disc-foot{position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:7;transform:translateX(-50%);box-sizing:border-box;width:min(100%,480px);max-width:none;margin:0;padding:5px 12px!important;background:var(--bg);line-height:1.4;pointer-events:none}
+body.in-card .disc-foot,body:has(#v-compare-results:not([hidden])) .disc-foot{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 body:has(:is(#v-learn,#v-know,#v-compare,#v-compare-results):not([hidden])):not(.in-card){
   --tile-ink:#191a19;--surface2:#eff1ef;--btn:#191a19;
   --bg:#f5f6f5;--surface:#fff;--surface-2:#eff1ef;--ink:#191a19;--ink-2:#505350;
@@ -119,7 +121,7 @@ body:not(.in-card) #v-learn.wrap{padding-left:var(--menu-inset)}
 #cards .drink-sidebar{
   position:fixed;z-index:6;left:max(0px,calc(50% - 240px));
   top:calc(7px + env(safe-area-inset-top,0px));
-  bottom:var(--nav-height,calc(65px + env(safe-area-inset-bottom,0px)));padding-bottom:6px;box-sizing:border-box;
+  bottom:calc(var(--nav-height,calc(65px + env(safe-area-inset-bottom,0px))) + 30px);padding-bottom:6px;box-sizing:border-box;
   width:var(--rail-width);container:sidebar / size;display:flex;flex-direction:column;gap:3px
 }
 body.in-card #cards .drink-sidebar{display:none}
@@ -163,7 +165,7 @@ html:lang(en) #cards .lc-cola .flavor-tag{white-space:nowrap;overflow-wrap:norma
   html:lang(en) #cards .lc-cola .flavor-tag{font-size:8.5px}
 }
 
-body:not(.in-card):has(#v-learn:not([hidden])) .disc-foot{padding-left:var(--menu-inset)}
+body:has(#v-compare-results:not([hidden])) .app{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
 #cards .drink-section h2{margin:0;padding:24px 0 12px;font:600 16px/1.4 var(--f-body)}
 #cards .drink-section:last-child{min-height:calc(100dvh - 185px)}
 

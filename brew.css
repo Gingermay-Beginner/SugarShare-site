@@ -90,7 +90,8 @@ output{display:block;padding:12px 0;font-size:19px;font-weight:700}
 svg{width:100%;display:block}
 table{width:100%;font-size:14px;border-collapse:collapse}
 td,th{padding:8px 3px;border-bottom:1px solid var(--line);text-align:left}
-footer{text-align:center}
+main.nv{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+main.nv>footer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:7;width:min(100%,520px);box-sizing:border-box;padding:5px 12px;background:var(--bg);text-align:center;font-size:11px;line-height:1.4;pointer-events:none}
 @media(max-width:375px){main{padding-inline:10px}article{--card-pad:13px}.key{font-size:13px}}
 html:lang(zh) .tag[lang="en"]{display:none}
 html:lang(en) summary::after{content:"Topping Preview"}
