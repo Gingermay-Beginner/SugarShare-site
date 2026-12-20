@@ -221,3 +221,7 @@ html:lang(en) #cards .drink-name{
 @media(prefers-reduced-motion:no-preference){#tilt-setting:after{transition:transform .18s}}
 
 body:not(.disc-off):has(#v-know:not([hidden])) .disc-foot{display:none}
+
+#v-know .lucide-receipt-text>path:first-child{fill:var(--topic-color)}
+
+#v-know .kc .lucide,#v-know .pref-row>svg{stroke-width:1.5}

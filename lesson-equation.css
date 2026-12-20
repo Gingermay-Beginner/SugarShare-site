@@ -1,0 +1,6 @@
+/* Equation layout shared with the P/E teaching illustrations. */
+.lesson-equation{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
+.lesson-equation .op{display:flex;align-items:center;justify-content:center;height:76px;font-family:Manrope,var(--lesson-font,system-ui);font-size:32px;font-weight:800;font-style:normal;color:var(--ink2)}
+.lesson-equation>span>span{font-size:13.5px;color:var(--ink2)}
+.lesson-equation svg{width:76px;height:76px;display:block;margin:0 auto 6px}
+@media(max-width:560px){.lesson-equation{gap:4px}.lesson-equation svg{width:48px;height:48px}.lesson-equation .op{height:48px;font-size:20px}.lesson-equation>span>span{font-size:13.5px;line-height:1.35;display:block}}

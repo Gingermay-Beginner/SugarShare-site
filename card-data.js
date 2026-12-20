@@ -1,0 +1,58 @@
+// Resolve relative to this script so /en/ and GitHub Pages project paths share one feed.
+const companyDataURL=new URL('data/v1/companies.public.json',document.currentScript.src);
+const companyDataReady=(async()=>{
+  const key='boba-cards:'+companyDataURL.pathname;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),8000);
+  try{
+    const response=await fetch(companyDataURL,{cache:'no-cache',signal:controller.signal});
+    if(!response.ok)throw Error('Company data HTTP '+response.status);
+    const data=await response.json();
+    installCards(data);
+    try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+    return data.dataVersion;
+  }catch(error){
+    let saved;
+    try{saved=JSON.parse(localStorage.getItem(key))}catch{}
+    if(!saved)throw error;
+    installCards(saved);
+    console.warn('Using saved company data',saved.dataVersion,error);
+    return saved.dataVersion;
+  }finally{clearTimeout(timeout)}
+})();
+function showCardError(error){
+  console.error(error);
+  if(!document.body){
+    document.addEventListener('DOMContentLoaded',()=>showCardError(error),{once:true});
+    return;
+  }
+  if(document.getElementById('company-load-error'))return;
+  const en=document.documentElement.lang==='en'||new URLSearchParams(location.search).get('lang')==='en';
+  const box=document.createElement('div');
+  box.id='company-load-error';
+  box.setAttribute('role','alert');
+  box.style.cssText='position:fixed;inset:0;z-index:99999;background:white;display:grid;place-content:center;justify-items:center;gap:16px';
+  box.textContent=en?'Could not load company cards.':'公司卡片加载失败，请检查网络。';
+  const retry=document.createElement('button');
+  retry.textContent=en?'Retry':'重新加载';
+  retry.style.cssText='background:#191a19;color:white;border-radius:24px;padding:10px 24px';
+  retry.onclick=()=>location.reload();
+  box.append(retry);
+  document.body.append(box);
+}
+async function loadCardDetail(files){
+  try{
+    await companyDataReady;
+    // Classic scripts share bindings and must execute in their original order.
+    await Promise.all(files.map(src=>new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.async=false;
+      script.src=src;
+      script.onload=resolve;
+      script.onerror=()=>reject(Error('Could not load '+src));
+      document.head.append(script);
+    })));
+    if(!document.querySelector('#taste .mix svg'))throw Error('Incomplete company card');
+    document.dispatchEvent(new Event('company-rendered'));
+  }catch(error){showCardError(error)}
+}

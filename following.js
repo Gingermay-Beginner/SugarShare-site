@@ -1,5 +1,5 @@
 /* Local-only following. Shared by the two menus and company detail pages. */
-(() => {
+function setupFollowing(){
   'use strict';
   const KEY='sugarshare-following-v1';
   const catalog=Object.keys(brews);
@@ -130,19 +130,17 @@
   window.SugarFollow={init,homeCard,toggle,read,sorted,schedule,isFollowing:id=>ids.includes(id),isPersistent:()=>persistent};
   window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){read();window.dispatchEvent(new CustomEvent('sugarshare-following-change'));}});
   // Detail pages already declare their company on <html>.
-  document.addEventListener('DOMContentLoaded',()=>{
+  document.addEventListener(document.documentElement?.hasAttribute('data-company-detail')?'company-rendered':'DOMContentLoaded',()=>{
     const id=document.documentElement.dataset.brew;
     if(!id||!catalog.includes(id)||!document.querySelector('main.nv > header'))return;
     const en=document.documentElement.lang==='en';
-    const front=document.querySelector('#taste'),frontCard=front?.querySelector('article'),heading=frontCard?.querySelector('h2');
-    if(!heading)return;
-    const titleRow=heading.closest('.detail-card-title');
-    if(!titleRow)return;
     const button=document.createElement('button');button.type='button';button.className='detail-follow';
     document.querySelector('main.nv > header').append(button);
-    const update=()=>{const on=ids.includes(id);button.hidden=front.hidden;button.innerHTML=heart+`<span>${on?(en?'Following':'已关注'):(en?'Follow':'关注')}</span>`;button.setAttribute('aria-pressed',on);button.setAttribute('aria-label',(on?(en?'Unfollow ':'取消关注'):(en?'Follow ':'关注'))+brews[id].name.split('|')[Number(en)]);button.title=persistent?(en?'Saved on this browser':'仅保存在此浏览器'):(en?'Storage unavailable; this visit only':'无法保存，仅本次页面有效');};
-    const note=document.createElement('p');note.className='detail-follow-message';note.setAttribute('role','status');titleRow.after(note);
-    button.onclick=()=>{if(front.hidden)return;const on=toggle(id);note.textContent=persistent?(on?(en?'Following. Saved in this browser; notifications are not enabled.':'已关注，仅保存在此浏览器；不会开启提醒。'):(en?'Unfollowed.':'已取消关注。')):(en?'Storage unavailable. This follow lasts for this page visit only.':'当前无法保存，关注仅在本次页面内有效。');};
-    window.addEventListener('sugarshare-following-change',update);front.addEventListener('visibilitychange',update);update();
+    const update=()=>{const on=ids.includes(id);button.innerHTML=heart+`<span>${on?(en?'Following':'已关注'):(en?'Follow':'关注')}</span>`;button.setAttribute('aria-pressed',on);button.setAttribute('aria-label',(on?(en?'Unfollow ':'取消关注'):(en?'Follow ':'关注'))+brews[id].name.split('|')[Number(en)]);button.title=persistent?(en?'Saved on this browser':'仅保存在此浏览器'):(en?'Storage unavailable; this visit only':'无法保存，仅本次页面有效');};
+    const note=document.createElement('p');note.className='detail-follow-message';note.setAttribute('role','status');document.querySelector('main.nv > header').after(note);note.classList.add('detail-follow-status');
+    button.onclick=()=>{const on=toggle(id);note.textContent=persistent?(on?(en?'Following. Saved in this browser; notifications are not enabled.':'已关注，仅保存在此浏览器；不会开启提醒。'):(en?'Unfollowed.':'已取消关注。')):(en?'Storage unavailable. This follow lasts for this page visit only.':'当前无法保存，关注仅在本次页面内有效。');};
+    window.addEventListener('sugarshare-following-change',update);update();
   });
-})();
+}
+if(typeof companyDataReady==='undefined')setupFollowing();
+else companyDataReady.then(setupFollowing).catch(showCardError);

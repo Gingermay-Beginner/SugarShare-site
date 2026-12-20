@@ -1,0 +1,38 @@
+name: Validate public cards
+on:
+  pull_request:
+    paths:
+      - 'brews.js'
+      - 'card-data.js'
+      - 'tests/brew-consistency.cjs'
+      - 'data/v1/**'
+      - 'scripts/build-public-data.py'
+      - 'scripts/validate-public-data.py'
+      - 'scripts/audit-micro-conclusions.py'
+      - '.github/workflows/validate-cards.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'brews.js'
+      - 'card-data.js'
+      - 'tests/brew-consistency.cjs'
+      - 'data/v1/**'
+      - 'scripts/build-public-data.py'
+      - 'scripts/validate-public-data.py'
+      - 'scripts/audit-micro-conclusions.py'
+      - '.github/workflows/validate-cards.yml'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/audit-micro-conclusions.py
+      - run: python3 scripts/build-public-data.py --check
+      - run: python3 scripts/validate-public-data.py
+      - run: node tests/brew-consistency.cjs

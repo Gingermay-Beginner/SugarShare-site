@@ -55,3 +55,9 @@ html:has(#topping-required[open]){overflow:hidden}
     100%{transform:rotate(var(--rest))}
   }
 }
+
+html[data-pass-preview] #check .topping-toggle{display:none}
+html[data-pass-preview] #check .preview-fade{mask-image:none;max-height:none;overflow:visible}
+html[data-pass-preview] #check article:has(> details[open]){background:var(--surface)}
+html[data-pass-preview] #check details>summary::after{content:'已加料';background:#e4f8f0}
+html[data-pass-preview]:lang(en) #check details>summary::after{content:'Unlocked'}

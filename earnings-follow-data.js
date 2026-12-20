@@ -1,5 +1,7 @@
 // Editorial schedule, Beijing time. Estimates are windows, not announced release dates.
 // Source: content/2027-01-earnings/data.json; reviewed 2026-12-16.
+// phase: preheat expands the preview; released/regular keep the original two checks.
+// Set phases editorially; do not infer publication from estimated dates.
 // Add review only after an actual article is published: {published:true,url:"./..."}.
 window.SugarEarnings = {
   "checked": "2026-12-16",
@@ -45,6 +47,7 @@ window.SugarEarnings = {
       "review": null
     },
     "aapl": {
+      "phase": "preheat",
       "start": "2027-01-26",
       "end": "2027-01-30",
       "confirmed": false,

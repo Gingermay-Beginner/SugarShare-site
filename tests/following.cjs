@@ -8,7 +8,7 @@ function session({initial,blocked=false}={}){
   const data=new Map(initial===undefined?[]:[[KEY,initial]]),listeners={};
   const ctx={URL,Intl,Date,CustomEvent:class{constructor(type){this.type=type}},document:{addEventListener(){},querySelectorAll(){return []}},window:{addEventListener(type,fn){(listeners[type]??=[]).push(fn)},dispatchEvent(e){for(const fn of listeners[e.type]??[])fn(e)}}};
   ctx.localStorage={getItem(k){if(blocked)throw Error('blocked');return data.get(k)??null},setItem(k,v){if(blocked)throw Error('blocked');data.set(k,v)}};
-  vm.createContext(ctx);vm.runInContext(read('brews.js')+read('earnings-follow-data.js')+read('following.js'),ctx);
+  vm.createContext(ctx);vm.runInContext((read('brews.js')+'\ninstallCards('+read('data/v1/companies.public.json')+');\n')+read('earnings-follow-data.js')+read('following.js'),ctx);
   return {api:ctx.window.SugarFollow,data,listeners,ctx};
 }
 let s=session();

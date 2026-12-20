@@ -1,0 +1,19 @@
+/* Shared receipt layout for company cards and interactive knowledge lessons. */
+.bill.ss-receipt{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 16px;padding:0 6px 16px}
+.ss-receipt .dots{display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);width:33%;min-width:0;aspect-ratio:1;gap:2px}
+.ss-receipt .dots i{display:block;width:75%;height:auto;aspect-ratio:1;margin:0;border-radius:50%;place-self:center}
+.ss-receipt .key{flex:1;min-width:0;padding:0 7px 18px;background:var(--surface,#fff);font-size:clamp(12px,3.45vw,15px);font-variant-numeric:tabular-nums;position:relative}
+.ss-receipt .key:after{content:"";position:absolute;inset:auto 0 -5px;height:6px;background:linear-gradient(135deg,var(--surface,#fff) 50%,transparent 51%) 0 0/10px 100%,linear-gradient(225deg,var(--surface,#fff) 50%,transparent 51%) 0 0/10px 100%}
+.ss-receipt .key .line{display:flex;align-items:center;justify-content:space-between;padding:5px 0;white-space:nowrap;gap:2px;font-variant-numeric:tabular-nums}
+.ss-receipt .key .line:first-child{padding-top:0;border-bottom:1px dashed #999;margin-bottom:5px}
+.ss-receipt .key .line:last-child{border-top:1px dashed #999;margin-top:5px;padding-top:8px;color:var(--accent,var(--ink))}
+.ss-receipt .key .line b{font-weight:500}
+.ss-receipt .key .line:last-child b{font-weight:750}
+.ss-receipt .key i{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%}
+.ss-receipt .key strong{font-family:var(--f-num,var(--lesson-font,system-ui));white-space:nowrap}
+html:lang(zh) .ss-receipt .key{min-width:max-content}
+html:lang(zh) .ss-receipt .key .line{gap:6px}
+html:lang(en) .ss-receipt .key{font-size:12px}
+html:lang(en) .ss-receipt .key .line{white-space:normal}
+html:lang(en) .ss-receipt .key .line b{overflow-wrap:anywhere}
+@media(max-width:360px){.bill.ss-receipt{gap:5px}.ss-receipt .key{padding-inline:4px}html:lang(zh) .bill.ss-receipt{padding-inline:0}html:lang(zh) .ss-receipt .key{font-size:12px}}

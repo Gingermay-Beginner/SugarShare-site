@@ -25,7 +25,7 @@ main.nv .detail-card-title h2{margin-bottom:0}
 .earnings-prep .prep-signal h3{margin-bottom:6px!important}
 .earnings-prep .prep-step{font-size:var(--earnings-subtitle);line-height:1.6;margin-bottom:9px}
 .earnings-prep .prep-compare{padding:13px;gap:6px}
-.earnings-prep .prep-return{padding:11px 13px}
+.earnings-prep .prep-return{padding:0}
 .earnings-review .er-chart{margin-top:14px;padding:16px 14px}
 .earnings-review .er-insight{margin-top:12px!important}
 .earnings-review .er-more{margin-top:14px!important}
@@ -44,9 +44,15 @@ main.nv .detail-card-title h2{margin-bottom:0}
 .earnings-prep .prep-knowledge{display:grid;gap:10px;margin:18px 0}
 .earnings-prep .prep-knowledge-label{font-size:var(--earnings-meta);color:var(--ink-2);margin:0}
 .earnings-prep .kc{display:grid;grid-template-columns:48px minmax(0,1fr) 16px;align-items:center;gap:0 10px;padding:17px 12px;background:#fff;border:1px solid var(--line,#e1e7d9);border-radius:12px;text-decoration:none;color:inherit}
-.earnings-prep .kc svg{grid-row:1/3;width:48px;height:48px;color:#a297ba;background:#f1edfa;border-radius:50%}
-.earnings-prep .kc:nth-of-type(2) svg{color:#9b8049;background:#f5ecd7}
-.earnings-prep .kc .topic-name{font-size:var(--earnings-subtitle);font-weight:550;line-height:1.6}
+.earnings-prep .kc svg{grid-row:1/3;width:48px;height:48px;color:var(--ink,#191a19)}
+.earnings-prep .kc .lucide-calendar-days rect,.earnings-prep .kc .lucide-receipt-text>path:first-child{fill:var(--topic-color)}
+.earnings-prep .kc .topic-name{font:650 17px/1.3 var(--f-body);letter-spacing:-.2px}
 .earnings-prep .kc .topic-description{grid-column:2;font-size:14px;line-height:1.45;margin-top:4px;color:var(--ink-2,#6c7764)}
 .earnings-prep .kc:after{content:"";grid-area:1/3/3/4;width:7px;height:7px;border:solid #7b8870;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
 .earnings-prep .kc:hover,.earnings-prep .kc:focus-visible{border-color:var(--ink,#252c23)}
+
+.earnings-prep .prep-concept{color:inherit;font:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:currentColor;text-underline-offset:3px}
+.earnings-prep .prep-concept:hover,.earnings-prep .prep-concept:focus-visible{text-decoration-style:solid}
+.earnings-prep .prep-concept:focus-visible{outline:2px solid #80996b;outline-offset:3px;border-radius:2px}
+
+.earnings-prep .kc .lucide,.earnings-prep .prep-step svg{stroke-width:1.5}

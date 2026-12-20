@@ -72,7 +72,7 @@ html:has(#v-following:not([hidden])){background:#fff}
 #v-learn .home-follow-toggle:focus-visible{outline:2px solid #80996b;outline-offset:-3px}
 #v-learn #cards .home-follow-card .drink-name{margin-top:0;max-height:150px}
 
-/* Follow belongs to the front card; flipping the card hides the entire control. */
+/* Company title row. */
 #taste .detail-card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 #taste .detail-card-title h2{margin:0;min-width:0;overflow-wrap:anywhere}
 #taste .detail-card-title .detail-follow{flex:none;margin-top:0;background:#fff}
@@ -88,6 +88,10 @@ main.nv .card-flip:focus-visible{outline:2px solid #8fa576;outline-offset:1px}
 #taste .detail-card-title .detail-follow{color:var(--ink);border-color:var(--line)}
 #taste .detail-card-title .detail-follow[aria-pressed=true] svg{fill:#93ad7c;stroke:#637953}
 
-/* Titlebar follow is available on the front only; card flip controls stay in the card. */
-main.nv>header>.detail-follow{justify-self:end;align-self:center;margin:0 0 0 4px}
+/* Titlebar follow remains available on both sides of the company card. */
+main.nv>header>.detail-follow{justify-self:end;align-self:center;margin:0 0 0 4px;box-sizing:border-box;width:84px;min-width:84px;height:36px;min-height:36px;white-space:nowrap}
+html:lang(en) main.nv>header>.detail-follow{width:104px;min-width:104px}
+main.nv>header>.detail-follow svg{flex:none}
 main.nv>header>.detail-follow[hidden]{display:none!important}
+
+.detail-follow-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}

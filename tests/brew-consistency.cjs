@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const read = file => readFileSync(file,'utf8');
-const data = read('brews.js');
+const data = (read('brews.js')+'\ninstallCards('+read('data/v1/companies.public.json')+');\n');
 const home = read('home.js');
 for(const [lang,file] of ['index.html','en/index.html'].entries()){
   const html = read(file);
@@ -34,4 +34,18 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
   }
   assert.deepEqual(lib.brewBands('amzn'),[38,24,18,16,4]);
   console.log(file,listed.length,'home cards,',ids.length,'company recipes and receipts passed');
+}
+const snapshot=JSON.parse(read('data/v1/companies.public.json'));
+const boot=new Function(read('brews.js')+'\nreturn {installCards,menu29,brews}')();
+assert.throws(()=>boot.installCards({...snapshot,schemaVersion:2}));
+const broken=structuredClone(snapshot);
+broken.companies.UNH.zh.tags=[];
+assert.throws(()=>boot.installCards(broken));
+assert.equal(Object.keys(boot.menu29).length,0);
+snapshot.companies.AAPL.zh.micro_conclusion='Edited in public JSON';
+boot.installCards(snapshot);
+assert.equal(boot.menu29.aapl.takeaway[0],'Edited in public JSON');
+for(const {id,zh,en} of Object.values(snapshot.companies)){
+  assert.deepEqual(boot.menu29[id].tags,[zh,en].map(copy=>copy.tags.join(' · ')));
+  assert.equal(boot.brews[id].name,zh.company_name+'|'+en.company_name);
 }

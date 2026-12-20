@@ -1,0 +1,21 @@
+// Local preview phases must never overwrite editorial data or published-review flags.
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const source=fs.readFileSync('devbox.js','utf8')+fs.readFileSync('earnings-prep.js','utf8');
+function boot(saved,blocked=false){
+ const editorial={phase:'preheat',review:null},window={SugarEarnings:{companies:{aapl:editorial}}};
+ new Function('window','document','localStorage',source)(window,{addEventListener(){}},{getItem(){if(blocked)throw Error('blocked');return saved},setItem(){}});
+ return {window,editorial};
+}
+for(const phase of ['regular','preheat','released']){
+ const {window,editorial}=boot(JSON.stringify({enabled:true,aaplPhase:phase}));
+ assert.equal(window.SugarDevbox.phaseFor('aapl'),phase);
+ assert.equal(window.SugarDevbox.phaseFor('msft'),undefined);
+ for(const en of [false,true])assert.equal(Boolean(window.SugarEarningsPrep.get('aapl',en)),phase==='preheat');
+ assert.deepEqual(editorial,{phase:'preheat',review:null});
+}
+const off=boot(JSON.stringify({enabled:false,aaplPhase:'released'})).window;
+assert.equal(off.SugarDevbox.phaseFor('aapl'),undefined);
+assert.ok(off.SugarEarningsPrep.get('aapl'));
+for(const saved of [null,'{broken','false','{"enabled":true,"aaplPhase":"invalid"}'])assert.doesNotThrow(()=>boot(saved));
+assert.equal(boot(null,true).window.SugarDevbox.read().persistent,false);
+console.log('Devbox: local phase overrides, disabled fallback, bilingual prep and editorial boundaries passed.');

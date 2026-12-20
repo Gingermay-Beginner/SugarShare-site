@@ -2,7 +2,14 @@
   const svg = document.querySelector('.mix svg');
   const cup = document.querySelector('#tumbler');
   const rim = svg.querySelector('#rim');
+  const rimOutline = svg.querySelector('#rim-outline');
+  const rimUpperEdge = svg.querySelector('#rim-upper-edge');
+  const bodyMaskRim = svg.querySelector('#body-mask-rim');
+  const bodyMaskLid = svg.querySelector('#body-mask-lid');
+  const baseMaskLid = svg.querySelector('#base-mask-lid');
   const lidTop = svg.querySelector('#lid-top');
+  const lidShoulder = svg.querySelector('#lid-shoulder');
+  const lidBottomEdge = svg.querySelector('#lid-bottom');
   const lidFace = svg.querySelector('#lid-face');
   const rimEdge = svg.querySelector('#rim-edge');
   const opening=svg.querySelector('#opening');
@@ -70,18 +77,49 @@
       ? `M16 44.5 ${arc(44,false)} 104 44.5 ${arc(44,false)} 16 44.5Z`
       : 'M16 44.5H104';
     // A rounded shoulder has one continuous silhouette, with an inset concentric top ring.
-    const lidY=34.5,lidBottom=41.5,lidDepth=42*ratio;
-    // Two quarter-ellipse curves preserve the far rim's curvature and smooth tangents.
-    const ellipseK=.55228475;
-    lidTop.setAttribute('d',ratio>0
-      ? `M18 ${lidBottom}V${lidY}
-        C18 ${lidY-lidDepth*ellipseK} ${60-42*ellipseK} ${lidY-lidDepth} 60 ${lidY-lidDepth}
-        C${60+42*ellipseK} ${lidY-lidDepth} 102 ${lidY-lidDepth*ellipseK} 102 ${lidY}
-        V${lidBottom}A42 ${lidDepth} 0 0 1 18 ${lidBottom}Z`
-      : `M18 ${lidBottom}V${lidY+3}Q18 ${lidY} 21 ${lidY}H99Q102 ${lidY} 102 ${lidY+3}V${lidBottom}`);
+    const lidY=34.5,lidBottom=41.5+Math.sqrt(44*44-42*42)*ratio,lidDepth=42*ratio;
+    // Use the same rounded shoulder at every angle, including the settled frame.
+    const ellipseK=.55228475,topDepth=39*ratio;
+    const shoulderY=lidY+3,shoulderDepth=3+topDepth;
+    const mixPoint=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+    // Split the rounded arc into two matching curves, then blend from a flat crown.
+    const p0=[18,shoulderY],p1=[18,shoulderY-shoulderDepth*ellipseK];
+    const p2=[60-42*ellipseK,lidY-topDepth],p3=[60,lidY-topDepth];
+    const a=mixPoint(p0,p1,.25),b=mixPoint(p1,p2,.25),c=mixPoint(p2,p3,.25);
+    const d=mixPoint(a,b,.25),e=mixPoint(b,c,.25),f=mixPoint(d,e,.25);
+    const rounded=[a,d,f,e,c,p3];
+    const flat=[[18,lidY+3-3*ellipseK],[21-3*ellipseK,lidY],[21,lidY],
+      [21+9*ellipseK,lidY],[47,lidY],[60,lidY]];
+    const turn=Math.min(1,ratio/.06),blend=turn*turn*(3-2*turn);
+    const points=flat.map((point,i)=>mixPoint(point,rounded[i],blend));
+    const point=p=>p.join(' '),mirror=p=>[120-p[0],p[1]];
+    const shoulder=`M18 ${lidBottom}V${shoulderY}
+      C${points.slice(0,3).map(point).join(' ')}
+      C${points.slice(3,6).map(point).join(' ')}
+      C${[points[4],points[3],points[2]].map(mirror).map(point).join(' ')}
+      C${[points[1],points[0],p0].map(mirror).map(point).join(' ')}V${lidBottom}`;
+    const lower=`M102 ${lidBottom}
+      C102 ${lidBottom+lidDepth*ellipseK} ${60+42*ellipseK} ${lidBottom+lidDepth} 60 ${lidBottom+lidDepth}
+      C${60-42*ellipseK} ${lidBottom+lidDepth} 18 ${lidBottom+lidDepth*ellipseK} 18 ${lidBottom}`;
+    const lidShape=shoulder+lower.replace(/^M102[^C]+/,'')+'Z';
+    lidTop.setAttribute('d',lidShape);
+    bodyMaskLid.setAttribute('d',lidShape);
+    baseMaskLid.setAttribute('d',lidShape);
+    lidShoulder.setAttribute('d',shoulder);
+    lidBottomEdge.setAttribute('d',lower);
+    const reveal=Math.min(1,ratio/.05),visibility=reveal*reveal*(3-2*reveal);
+    lidBottomEdge.style.opacity=0;
+    // Trim the lip's front arc to the two raised-lid contact points.
+    const edgeDepth=44*ratio,joinWidth=Math.sqrt(44*44-42*42);
+    const joinK=4/3*Math.tan((Math.PI/2-Math.acos(42/44))/4);
+    rimUpperEdge.setAttribute('d',`M18 ${lidBottom}
+      C${18+joinK*joinWidth} ${lidBottom+joinK*42*ratio} ${60-joinK*44} ${41.5+edgeDepth} 60 ${41.5+edgeDepth}
+      C${60+joinK*44} ${41.5+edgeDepth} ${102-joinK*joinWidth} ${lidBottom+joinK*42*ratio} 102 ${lidBottom}`);
     lidFace.setAttribute('ry',35*ratio);
-    lidFace.style.display=ratio>.015?'':'none';
+    lidFace.style.opacity=visibility;
     rim.setAttribute('d',lip);
+    rimOutline.setAttribute('d',lip);
+    bodyMaskRim.setAttribute('d',lip);
     rimEdge.setAttribute('d',lip);
     opening.setAttribute('ry',41*ratio);
     surface.style.display=depth>0?'':'none';

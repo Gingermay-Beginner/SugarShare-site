@@ -1,13 +1,16 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-company-detail>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title data-en="NVIDIA · AI Power Brew | Boba Shares">英伟达 · 高能算力杯 | 奶茶看公司</title>
+<title>英伟达 · 算力军火抹茶</title>
 <link rel="stylesheet" href="./nvda.css">
-<link rel="stylesheet" href="./brew.css?v=zh174">
+<link rel="stylesheet" href="./brew.css?v=front172">
 <link id="light-palette" rel="stylesheet" href="./palette.css?v=cups104">
-<link rel="stylesheet" href="./earnings-prep.css?v=watch116"><script src="./earnings-prep.js?v=icons122"></script><link rel="stylesheet" href="./following.css?v=compact136"><script defer src="./following.js?v=zh174"></script>
-<link rel="stylesheet" href="./earnings-type.css?v=icons122">
+<script src="./earnings-follow-data.js?v=phase161"></script>
+<link rel="stylesheet" href="./devbox.css?v=dev169"><script src="./devbox.js?v=json175"></script>
+<link rel="stylesheet" href="./earnings-prep.css?v=actions164"><script src="./earnings-prep.js?v=dev169"></script><link rel="stylesheet" href="./following.css?v=stable145">
+<link rel="stylesheet" href="./earnings-type.css?v=thin170">
+<link rel="stylesheet" href="./receipt.css?v=shared152">
 <main class="nv"></main>
 <template id="nvdaMargins">
 <details><summary data-en="Margins &amp; cloud spending">毛利率曲线与四大客户开支</summary>
@@ -21,7 +24,7 @@
 <p data-en="Gross profit fell by $5.40 per $100 of sales from Q1 to Q4. Check production costs for new chips and the mix of products sold.">从第一季到第四季，每 100 美元收入留下的毛利少了 5.4 美元。要结合新品量产成本和销售组合一起看。</p>
 <h3 data-en="Four big buyers to watch next quarter">四大云厂商 · 下季开支追踪清单</h3>
 <p data-en="How much of Microsoft’s budget goes to servers versus buildings? How much new capacity will Google run on its own chips?">微软的预算里，有多少用来买服务器，又有多少花在建机房上？谷歌新增的算力里，自研芯片占多少？</p>
-<div hidden>
+<div data-pass-content hidden>
 <table><tr><th data-en="Company">公司</th><th data-en="What to look for">读财报时找什么</th></tr>
 <tr><td data-en="Microsoft">微软</td><td data-en="How much goes to servers versus buildings?">服务器采购和机房建设各占多少？</td></tr>
 <tr><td data-en="Google">谷歌</td><td data-en="How much new capacity uses its own TPUs?">新增算力里，自研 TPU 用了多少？</td></tr>
@@ -54,7 +57,7 @@
 <small data-en="One reading per fiscal year-end. Values can move outside this range during the year. ">每个财年末取一个样本，单位为年。区间只覆盖这五个时点，年内高低点可能超出两端。<a href="https://stockanalysis.com/stocks/nvda/financials/ratios/" data-en="Historical P/E ratios">查看历年市盈率</a></small>
 <h3 data-en="What if growth falls short?">如果增长没跟上预期呢？</h3>
 <p data-en="If earnings grow more slowly than expected and the share price stays the same, how much more are you paying for each dollar of earnings?">股价不变时，如果明年每股利润的增速低于预期，同样花一块钱，能买到的利润会少多少？</p>
-<div hidden>
+<div data-pass-content hidden>
 <div class="actions"><button data-growth="50" data-en="Fast +50%">高增 +50%</button><button data-growth="10" data-en="Slow +10%">放缓 +10%</button><button data-growth="0" data-en="Flat 0%">持平 0%</button></div>
 <output aria-live="polite"></output>
 <p id="gap"></p>
@@ -62,60 +65,10 @@
 </div>
 </details>
 </template>
-<script src="brews.js?v=zh174"></script>
-<script src="home.js?v=zh174"></script>
+<script src="brews.js?v=json175"></script><script src="./card-data.js?v=json175"></script>
+<script src="home.js?v=cards173"></script>
 <script src="brew-previews.js?v=alerts34"></script>
-<link rel="stylesheet" href="./toppings.css?v=icons98"><script src="./toppings.js?v=icons98"></script>
+<link rel="stylesheet" href="./toppings.css?v=devpass171"><script src="./toppings.js?v=json175"></script>
 <script src="valuation.js?v=tube58"></script>
-<script src="brew-page.js?v=zh174"></script>
-<script>
-if(english){
-  document.documentElement.lang='en';
-  document.querySelectorAll('[data-en]').forEach(node=>node.firstChild.textContent=node.dataset.en);
-  document.querySelector('.info').setAttribute('aria-label','Calculation details');
-  document.querySelector('#price svg').setAttribute('aria-label','FY2025 quarterly gross margins: 78.4%, 75.1%, 74.6%, 73.0%');
-}
-const yearEnds=valuations.nvda.past.slice().reverse();
-const position=years=>years/120*100+'%';
-document.querySelector('#nvda-plot').innerHTML=historyPlot(
-  yearEnds.slice().sort((a,b)=>a-b),14,x=>Math.round(x)+tr(' 年| yrs'),tr,'','PE',
-  {current:tr('英伟达现在|NVIDIA today'),title:tr('美股大盘 · 标普 500|S&P 500'),value:23}
-);
-document.querySelector('#history-bars').innerHTML=yearEnds.map((years,index)=>
-  `<div class="history-row"><span>${2022+index}</span><div class="history-pearls" aria-hidden="true" style="width:${position(years)}"></div><b>${years.toFixed(1)} ${english?'yrs':'年'}</b></div>`
-).join('');
-const pearlRows=new ResizeObserver(entries=>{
-  for(const {target,contentRect:{width}} of entries){
-    if(!width)continue;
-    const count=Math.min(80,Math.max(2,1+Math.round((width-11)/8.5)));
-    target.innerHTML=Array.from({length:count},(_,i)=>`<i style="left:calc((100% - 11px) * ${i/(count-1)})"></i>`).join('');
-  }
-});
-document.querySelectorAll('.history-pearls').forEach(row=>pearlRows.observe(row));
-const choices=document.querySelectorAll('[data-growth]');
-function calculate(selected){
-  choices.forEach(button=>button.setAttribute('aria-pressed',button===selected));
-  const growth=Number(selected.dataset.growth);
-  const years=14/(1+growth/100);
-  const extra=years-14/1.5;
-  if(english){
-    const result=growth===50?'As expected':growth===10?'Below expectations':'No earnings growth';
-    document.querySelector('output').textContent=years.toFixed(1)+' years · '+result;
-    document.querySelector('#gap').textContent=extra===0
-      ? 'At 50% growth, the same price buys 9.3 years of earnings instead of 14.'
-      : 'That’s '+extra.toFixed(1)+' more years than the expected 9.3. The same price buys less profit.';
-    return;
-  }
-  const outcome=growth===50?'增长符合预期':growth===10?'增长低于预期':'利润没有增长';
-  document.querySelector('output').textContent=`约 ${years.toFixed(1)} 年 · ${outcome}`;
-  document.querySelector('#gap').textContent=extra===0
-    ? '利润如期增长，同样的买价从约 14 年降到约 9.3 年。'
-    : `比原先预想的 9.3 年多约 ${extra.toFixed(1)} 年。同样的买价，能换来的利润少于预期。`;
-}
-choices.forEach(button=>button.onclick=()=>calculate(button));
-calculate(choices[1]);
-</script>
-<script src="brew-front.js?v=zh174"></script>
-<script src="ingredient-notes.js?v=close96"></script>
-<script src="nvda-cup.js?v=restore-arc134"></script>
+<script>loadCardDetail(["following.js?v=json175", "brew-page.js?v=cards173", "nvda-detail.js?v=json175", "brew-front.js?v=front172", "ingredient-notes.js?v=close96", "nvda-cup.js?v=lip-trim146"]);</script>
 </html>

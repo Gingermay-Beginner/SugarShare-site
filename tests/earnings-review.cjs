@@ -5,9 +5,12 @@ assert.equal(review.render('msft'),'');
 for(const period of Object.values(review.raw)){
  assert.equal(period.revenue-period.cost-period.opex+period.other-period.tax,period.net);
 }
+assert.equal(review.raw.current.iphone,57583);assert.equal(review.raw.prior.iphone,49025);
 for(const en of [false,true]){
  const html=review.render('aapl',en);assert.match(html,/FY2026 Q4/);assert.match(html,en?/Earnings rehearsal/:/本次财报演练/);
- assert.match(html,/26\.83/);assert.match(html,/FY2027 Q1/);assert.match(html,en?/not FY2027 Q1 actuals/:/不代表FY2027 Q1实际业绩/);
+ assert.match(html,/26\.83/);assert.match(html,en?/Scenario: suppose/:/演练场景/);assert.doesNotMatch(html,/er-historical|模拟同比对照/);
+ assert.match(html,/17\.5%/);assert.match(html,/9\.8%/);assert.match(html,/75\.95%/);assert.match(html,/75\.28%/);
+ assert.match(html,/topic=yoy/);assert.match(html,/topic=profit/);assert.ok(html.indexOf('er-answers')<html.indexOf('er-more'));
  assert.match(html,/href="#earnings-watch"/);assert.match(html,/rel="noopener noreferrer"/);
  // More charts are nested inside a wrapper, outside the existing article > details paywall selector.
  assert.match(html,/<div class="er-body">/);assert.doesNotMatch(html,/addToppingPrompt|已更新|published:true/);

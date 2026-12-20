@@ -1,6 +1,6 @@
 // Apple pre-earnings content must link to the existing card, not publish past results.
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const read=f=>fs.readFileSync(f,'utf8'),window={};
+const read=f=>fs.readFileSync(f,'utf8'),window={SugarEarnings:{companies:{aapl:{phase:'preheat'}}}};
 new Function('window',read('earnings-prep.js'))(window);
 for(const en of [false,true]){
  const prep=window.SugarEarningsPrep.get('aapl',en),markup=window.SugarEarningsPrep.render('aapl',en);
@@ -10,8 +10,10 @@ for(const en of [false,true]){
  assert.equal(window.SugarEarningsPrep.get('msft',en),null);
 }
 assert.equal(window.SugarEarningsPrep.render('msft'), '');
+for(const phase of ['released','regular',undefined]){window.SugarEarnings.companies.aapl.phase=phase;for(const en of [false,true]){assert.equal(window.SugarEarningsPrep.get('aapl',en),null);assert.equal(window.SugarEarningsPrep.render('aapl',en),'');}}
+window.SugarEarnings.companies.aapl.phase='preheat';
 const context={window:{...window,addEventListener(){},dispatchEvent(){}},document:{addEventListener(){}},localStorage:{getItem:()=> '["aapl"]'},URL,Intl,Date};
-vm.createContext(context);vm.runInContext(read('brews.js')+read('earnings-follow-data.js')+read('following.js'),context);
+vm.createContext(context);vm.runInContext((read('brews.js')+'\ninstallCards('+read('data/v1/companies.public.json')+');\n')+read('earnings-follow-data.js')+read('following.js'),context);
 for(const en of [false,true]){
  const nodes={};const root={querySelector:s=>nodes[s]??=( {addEventListener(){}}),addEventListener(){}};
  context.location={href:'http://localhost/index.html'};

@@ -19,23 +19,40 @@ document.querySelector('.mix').innerHTML=`
 <defs>
 <path id="glass" d="M17 44 Q60 28 103 44 L92 157 C91 168 29 168 28 157Z"/>
 <clipPath id="cup"><use href="#glass"/></clipPath>
+<mask id="body-line-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="190">
+<rect width="120" height="190" fill="#fff"/>
+<path id="body-mask-rim" fill="#000" stroke="#000" stroke-width="${rimBand+2*glassStroke}"/>
+<path id="body-mask-lid" fill="#000" stroke="#000" stroke-width="${glassStroke}"/>
+</mask>
+<mask id="base-line-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="190">
+<rect width="120" height="190" fill="#fff"/><path id="base-mask-lid" fill="#000" stroke="#000" stroke-width="${glassStroke}"/>
+</mask>
 </defs>
 <ellipse cx="60" cy="167" rx="32" ry="3" fill="#222" opacity=".07"/>
 <g id="tumbler">
-<use href="#glass" fill="var(--glass)"/>
+<use href="#glass" fill="#fff"/>
 <g clip-path="url(#cup)">
 <g id="layers" stroke="#fff" stroke-width="1"></g>
 <path id="surface" fill="var(--c4)" stroke="#fff" stroke-width=".8"/>
 <g id="boba">${detailPearls()}</g>
 
 </g>
-<use href="#glass" stroke="var(--cup-ink)" stroke-width="${glassStroke}" fill="none"/>
+<!-- Draw opaque surfaces first, then masked outlines; fills never paint over visible edges. -->
 <g fill="#fff" stroke-linecap="round" stroke-linejoin="round">
-<path id="rim" fill="#eef0ec" stroke="var(--cup-ink)" stroke-width="${rimBand+2*glassStroke}"/>
-<path id="rim-edge" fill="none" stroke="#fafbf8" stroke-width="${rimBand}"/>
-<ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#eef0ec"/>
-<path id="lid-top" fill="var(--glass)" stroke="var(--cup-ink)" stroke-width="${glassStroke}"/>
+<path id="rim" fill="#fff" stroke="#fff" stroke-width="${rimBand+2*glassStroke}"/>
+<ellipse id="opening" cx="60" cy="44.5" rx="41" ry="0" fill="#fff"/>
+<path id="lid-top" fill="#fff"/>
+</g>
+<use href="#glass" stroke="var(--cup-ink)" stroke-width="${glassStroke}" fill="none" mask="url(#body-line-mask)"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g mask="url(#base-line-mask)">
+<path id="rim-outline" stroke="var(--cup-ink)" stroke-width="${rimBand+2*glassStroke}"/>
+<path id="rim-edge" stroke="#fff" stroke-width="${rimBand}"/>
+</g>
+<path id="lid-shoulder" fill="none" stroke="var(--cup-ink)" stroke-width="${glassStroke}"/>
+<path id="lid-bottom" fill="none" stroke="var(--cup-ink)" stroke-width="${glassStroke}"/>
 <ellipse id="lid-face" cx="60" cy="34.5" rx="35" ry="0" fill="none" stroke="var(--cup-ink)" stroke-width="1.3"/>
+<path id="rim-upper-edge" fill="none" stroke="var(--cup-ink)" stroke-width="${glassStroke}"/>
 </g>
 
 </g>

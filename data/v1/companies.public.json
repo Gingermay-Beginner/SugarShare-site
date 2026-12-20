@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026-12-20.2",
-  "source": "Current brews.js recipe plus bilingual MVP card CSVs",
+  "dataVersion": "2026-12-20.3",
+  "source": "recipes.json and bilingual card CSVs",
   "companies": {
     "AAPL": {
       "id": "aapl",
@@ -617,7 +617,7 @@
           "会员费",
           "薄利多销"
         ],
-        "micro_conclusion": "续卡稳、容错高，但卖货单件几乎不赚钱",
+        "micro_conclusion": "老会员愿意续卡，但卖货单件赚得薄",
         "business_logic": "卖货只赚微薄毛利，靠低价吸引高频囤货，让老会员年年掏钱续卡。"
       },
       "en": {
@@ -1343,7 +1343,7 @@
           "搜索广告",
           "云计算"
         ],
-        "micro_conclusion": "老牌广告很能打，但搜索入口正被 AI 抢戏",
+        "micro_conclusion": "搜索优势仍强，但 AI 正抢走用户入口",
         "business_logic": "靠搜索和 YouTube 聚拢高频流量，再向商家收广告费并出租云服务。"
       },
       "en": {
@@ -1514,7 +1514,7 @@
           "云计算",
           "重资产履约"
         ],
-        "micro_conclusion": "高利润业务能扛压，但重资产物流拖累弹性",
+        "micro_conclusion": "高利润业务能扛压，但物流投入大、拖慢赚钱速度",
         "business_logic": "线上卖货建立高频入口，真正赚厚利润靠出租云服务器和卖广告。"
       },
       "en": {
@@ -1982,7 +1982,7 @@
           "政府大单",
           "高预期"
         ],
-        "micro_conclusion": "大单绑定度高，但市场期待太满容错空间小",
+        "micro_conclusion": "大客户不易走，但市场期待太高，稍不达标就可能跌",
         "business_logic": "向政府和企业售卖数据分析与 AI 决策软件，靠大单绑定长期合作。"
       },
       "en": {
@@ -3119,7 +3119,7 @@
           "付费订阅",
           "版权成本高"
         ],
-        "micro_conclusion": "双线收钱顺，但上游版权分成压着毛利",
+        "micro_conclusion": "两头收入都在涨，但版权分走不少钱",
         "business_logic": "让用户选听广告或付会员费两头收钱，再将大头收入分给音乐版权方。"
       },
       "en": {
@@ -3975,21 +3975,7 @@
         "business_logic": "It collects premiums while delivering care and pharmacy services, keeping whatever sits below medical costs."
       },
       "recipe": {
-        "name": "联合健康|UnitedHealth",
-        "nickname": [
-          "养生草本汤",
-          "Herbal Care Tonic"
-        ],
-        "tags": [
-          "医疗保险 · 赔付敏感",
-          "Health Insurance · MCR-Sensitive"
-        ],
-        "takeaway": [
-          "刚需客群极大，但看病赔付一高就直接咬利润",
-          "Massive essential demand; medical payout ratios bite straight into profit."
-        ],
         "title": "医疗巨无霸杯 · 赔付率定生死|Medical costs",
-        "intro": "一边向参保人收保费，一边提供看病配药服务，靠控费能力赚差价。|It collects premiums while delivering care and pharmacy services, keeping whatever sits below medical costs.",
         "recipe": "保费、产品销售、医疗服务、投资及其他|Premiums、Products、Services、Investments & other",
         "shares": [
           79,
@@ -4016,7 +4002,21 @@
         "price": "医疗保险 · 保费能覆盖医疗账单吗？|Medical costs · Can premiums cover claims?",
         "view": "经历此前医疗成本与政策扰动带来的估值波动后，当前估值取决于“赔付率控制 + 盈利修复兑现”是否符合预期。|Small changes in claims can erase much of the margin. Compare premium increases with medical spending.",
         "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各板块利润修复与全年盈利指引|Track medical costs and membership./Check Optum profits and guidance.",
-        "ticker": "UNH"
+        "name": "联合健康|UnitedHealth",
+        "ticker": "UNH",
+        "nickname": [
+          "养生草本汤",
+          "Herbal Care Tonic"
+        ],
+        "tags": [
+          "医疗保险 · 赔付敏感",
+          "Health Insurance · MCR-Sensitive"
+        ],
+        "takeaway": [
+          "刚需客群极大，但看病赔付一高就直接咬利润",
+          "Massive essential demand; medical payout ratios bite straight into profit."
+        ],
+        "intro": "一边向参保人收保费，一边提供看病配药服务，靠控费能力赚差价。|It collects premiums while delivering care and pharmacy services, keeping whatever sits below medical costs."
       }
     },
     "BRK.B": {

@@ -78,8 +78,8 @@ document.querySelector('main').innerHTML=`
   <article><div class="detail-card-title"><h2 class="drink-name">${drinkName}</h2><div class="card-corner-actions"><a id="flipFront" class="card-flip" href="#check" aria-label="${tr('翻到背面|Flip to back')}" title="${tr('翻到背面|Flip to back')}">${flipIcon}</a></div></div><p class="flavors">${detailTags(id)}</p>
   ${takeaway?`<p class="front-takeaway">${takeaway}</p>`:''}
   <div class="mix"></div>
-  <aside style="font-weight:400">${frontCopy.pitch?local(frontCopy.pitch):tr(card.intro)}</aside>${earningsPrep?`<div class="earnings-entry-links"><a class="prep-front-link" href="${rehearsalHref}">${tr("本次财报演练|Earnings rehearsal")} ↗</a><a class="prep-front-link" data-earnings-link href="#earnings-watch">${earningsPrep.front} ↗</a></div>`:''}</article>
-  <a class="next" href="#check">${tr('翻面看风险、利润和估值|Flip for risks, profit & valuation')}${flipIcon}</a>
+  <aside style="font-weight:400">${frontCopy.pitch?local(frontCopy.pitch):tr(card.intro)}</aside></article>
+  ${earningsPrep?`<div class="card-primary-actions"><a class="next earnings-preview-action" data-earnings-link href="#earnings-watch"><img class="seasonal-fruit" src="./icons/seasonal-strawberry.svg?v=original163" alt="" aria-hidden="true"><span class="primary-action-copy"><strong>${tr('财报看点|Earnings preview')}</strong><small>${tr('应季上新|Seasonal special')}</small></span></a><a class="next" href="#check"><span class="primary-action-copy"><strong>${tr('公司详情|Company details')}</strong><small>${tr('风险 · 利润 · 估值|Risks · profit · value')}</small></span></a></div>`:`<a class="next" href="#check">${tr('风险 · 利润 · 估值|Risks · profit · value')}</a>`}
 </section>
 <section id="check" hidden>
   <article><div class="detail-card-title"><h2>${tr('饮用须知|Before You Sip')}</h2><a id="flipBack" class="card-flip" href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">${flipIcon}</a></div>${risks}
@@ -88,7 +88,7 @@ document.querySelector('main').innerHTML=`
   <div id="price">
   <article><h2>${en?`${money(profit)} ${metric.toLowerCase()} on $100 in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':'净赚'} ${money(profit)}`}</h2>
   ${!entry||loss?`<small>${[!entry&&card.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
-  <div class="bill"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
+  <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
   ${receiptLines}</div></div>
   <p>${financials.per100Note}</p>

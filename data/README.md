@@ -5,7 +5,7 @@
 ## Read in the web site or App
 
 ```js
-const response = await fetch('/data/v1/companies.public.json');
+const response = await fetch(new URL('data/v1/companies.public.json', siteRoot), {cache:'no-cache'});
 if (!response.ok) throw new Error(`Company data: ${response.status}`);
 const { schemaVersion, companies } = await response.json();
 if (schemaVersion !== 1) throw new Error('Unsupported company data schema');
@@ -13,12 +13,24 @@ const apple = companies['AAPL'];
 console.log(apple.en.tags, apple.recipe.parts);
 ```
 
-The existing UI still reads `brews.js`; this file is a parallel public contract for web and App integration. Before switching the UI, map its current `menu29` and `brews` readers to this contract and compare rendered home, detail and comparison pages.
+Set `siteRoot` to the site base URL including the trailing slash. The website resolves this URL relative to `card-data.js`. The home feed, company cards, following list and comparison use this snapshot. On a failed fetch the site tries the last validated local copy and offers a retry if none is available. The three additional comparison-only companies still use `brews.js`. Market quotes and earnings calendars are separate feeds.
+
+The App can use https://raw.githubusercontent.com/Gingermay-Beginner/SugarShare-site/main/data/v1/companies.public.json and bundle a last-known-good snapshot. Index by ticker, keep the stable `id` for navigation, read two tags per language, and use the original percentages for labels. Recipe weights are for drawing only. UNH uses the v1 legacy recipe with `shares` and `recipe` instead of `parts`.
 
 ## Update
 
-Run `python3 scripts/build-public-data.py <zh-csv> <en-csv>` from the repository root. Omit arguments to use the committed `data/v1/cards_zh.csv` and `cards_en.csv`. Run with `--check` to verify the committed JSON is current. The script joins by ticker, rejects duplicate or missing ticker rows and incomplete copy, requires exactly two tags in each language, and checks the 29 CSV tickers against the current brew source. Review the JSON diff and increment `dataVersion` for a release. Keep `brews.js` and the CSVs aligned until the UI reads the JSON directly.
+Edit the two card CSVs for copy or `v1/recipes.json` for recipe facts. Update the vessel mapping mirror for name changes. Increment `dataVersion` in the builder on release. Run the following from the repository root and commit the resulting public JSON with its sources.
+
+```sh
+python3 scripts/audit-micro-conclusions.py
+python3 scripts/build-public-data.py
+python3 scripts/build-public-data.py --check
+python3 scripts/validate-public-data.py
+node tests/brew-consistency.cjs
+```
 
 The GitHub workflow runs the importer in check mode and validates the public cards and vessel CSV mirror on pull requests. Publish the reviewed JSON as a versioned static asset after merge. A financial report update should revise recipe facts and period together, record primary filing references and an as-of date, and verify the home, detail and comparison views against the same snapshot. The App can cache by `dataVersion` and retain the last validated version offline. Store paid articles or entitlements in a separately controlled location and endpoint.
 
 `status` is `approved` for the 29 supplied cards. `vessel_type` is assigned from `v1/vessel_types.json`, the sole enum and ticker mapping source. The companion schema and BOM CSV support validation and manual review. The importer rejects missing, duplicate or unknown vessel assignments; it never derives a type from a nickname.
+
+Chinese `micro_conclusion` copy is audited by `scripts/audit-micro-conclusions.py` before export and in PR validation. Its blacklist and overlap checks catch likely jargon; editors still review clarity and whether each sentence describes the business outcome rather than repeating the revenue mechanism.
