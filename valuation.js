@@ -1,5 +1,12 @@
 // Stock Analysis snapshot, 2026-12-15. Historical samples newest first. Null means unavailable.
 const valuations = {
+  tencent: {
+    metric:'PE', now:11.38, date:'2026-12-18', fy:2025, past:[21.63,18.44,21.63,14.88,15.79],
+    source:'https://stockanalysis.com/quote/hkg/0700/financials/ratios/',
+    benchmark:{index:'HSI',title:'恒生指数|Hang Seng Index',value:9.88,date:'2026-12-18',
+      source:'https://guzhi.suilang.net/i/HSI/',
+      note:'恒指采用蛋卷／雪球的周频滚动市盈率，非更新日沿用最近一期。腾讯按滚动利润估值，与小票的 2024 年经调整利润口径不同。|Hang Seng trailing P/E uses weekly Xueqiu data carried forward between updates. Tencent’s trailing earnings differ from the adjusted FY2024 earnings on the receipt.'}
+  },
   aapl: {"metric": "PE", "now": 36.59, "past": [37.66, 33.85, 36.95, 27.6, 24.22], "fy": 2026},
   amzn: {"metric": "PE", "now": 20.59, "past": [31.77, 38.94, 51.61, null, 50.68], "fy": 2025},
   ant: {"metric": "price", "now": 127.54, "past": [123.21, 121.64, 116.2, 118.47, 116.8, 115.68, 126.0, 121.04, 111.78, 110.76, 106.45, 91.88, 82.79, 81.91, 87.64], "start": "2026-11-23", "end": "2026-12-14"},
@@ -56,19 +63,20 @@ const sugarLevels=['Mild','Balanced','Full'];
 function screenSugar(id,ticker,tr){
   const base=valuations[id],metric=base.metric;
   const sample=sweetnessSnapshot?.companies?.[ticker];
-  const ref=sweetnessSnapshot?.benchmarks?.[metric];
+  const ref=base.benchmark ?? sweetnessSnapshot?.benchmarks?.[metric];
   const auditing=sample?.sweetness_status==='Needs Audit' && sample.sweetness_tier==='Pending';
   const approved=sample?.sweetness_status==='Locked' && sugarLevels.includes(sample.sweetness_tier);
   const confirmed=sample?.metric_type===metric && Number.isFinite(sample.now) && sample.now>0 &&
     Number.isFinite(ref?.value) && ref.value>0 && (auditing || approved);
   const current=confirmed?sample:null;
-  const date=current?sweetnessSnapshot.as_of_date:'2026-12-15';
+  const date=current?sweetnessSnapshot.as_of_date:base.date??'2026-12-15';
   const now=current?.now??base.now;
   const past=base.past.map((v,i)=>current?.excluded_fy?.includes(base.fy-i)?null:v);
   const valid=past.filter(Number.isFinite).sort((a,b)=>a-b);
   const rank=valid.filter(x=>x<now).length/valid.length;
   const own=metric==='price'||!valid.length?'NA':rank<=0.25?'Low':rank>=0.75?'High':'Mid';
-  const benchmark=metric==='PE'?{value:current?ref.value:23,title:tr('标普 500|S&P 500'),date:current?date:'2026-12-11'}:
+  const benchmark=base.benchmark?{...base.benchmark,title:tr(base.benchmark.title)}:
+    metric==='PE'?{value:current?ref.value:23,title:tr('标普 500|S&P 500'),date:current?date:'2026-12-11'}:
     current&&metric==='PS'&&id==='rivn'?{value:ref.value,title:'GM',peer:true,date}:null;
   const ratio=benchmark?now/benchmark.value:null;
   const external=!benchmark||benchmark.peer?'NA':ratio<=0.8?'Low':ratio>=1.25?'High':'Mid';
@@ -76,7 +84,7 @@ function screenSugar(id,ticker,tr){
   const matching=['Low','Mid','High'].flatMap((v,i)=>[own,external].includes(v)?[sugarLevels[i]]:[]);
   const rule=current?.rule_type??'annual';
   // Annual observations can never grant a lock, even with matching anchors.
-  const locked=!!(approved && aligned && rule==='continuous' && metric==='PE' &&
+  const locked=!!(approved && aligned && benchmark?.date===date && !benchmark?.note && rule==='continuous' && metric==='PE' &&
     sweetnessSnapshot.basis==='Continuous history' && current.history_sufficient===true &&
     current.basis_matched===true && current.exceptions_cleared===true &&
     Number.isFinite(current.history_percentile) && current.history_percentile>=0 && current.history_percentile<=1 &&
@@ -102,7 +110,9 @@ function screenSugar(id,ticker,tr){
     rule,locked,derived,audit:!!current && !locked};
 }
 
-function sugarExplanation({benchmark,own,external},tr){
+function sugarExplanation({benchmark,own,external,now,valid},tr){
+  if(benchmark?.index==='HSI' && valid.length===5 && now<valid[0] && external==='Mid' && benchmark.value<now)
+    return tr('同样一元利润，腾讯现在比过去五个财年末都便宜，但比恒生指数贵一点。|A dollar of Tencent earnings costs less than at any of the last five fiscal year-ends, but a little more than the Hang Seng average.');
   if(benchmark?.peer)return tr('公司尚未盈利，和通用汽车所处的阶段不同，不能只看市销率判断贵不贵。|Rivian is unprofitable and at a different stage from GM, so P/S alone can’t tell us whether it’s expensive.');
   if(!benchmark)return tr({
     Low:'现在的估值比过去多数年份低，但缺少可比的同行数据，还不能说便宜。|The multiple is below most past year-ends, but without comparable peers that alone doesn’t mean it’s cheap.',
@@ -174,7 +184,7 @@ function historicalValuation(id,ticker,tr,customHistory){
   const prices=metric==='price';
   const format=x=>prices?'$'+x.toFixed(2):x.toFixed(2)+'×';
   const metricName=tr({PE:'滚动市盈率|Trailing P/E',PS:'市销率|Price to sales',PB:'市净率|Price to book',price:'收盘价（美元）|Closing price (USD)'}[metric]);
-  const url='https://stockanalysis.com/'+(id==='byddy'?'quote/otc/BYDDY':'stocks/'+ticker.toLowerCase())+(prices?'/history/':'/financials/ratios/');
+  const url=valuations[id].source??'https://stockanalysis.com/'+(id==='byddy'?'quote/otc/BYDDY':'stocks/'+ticker.toLowerCase())+(prices?'/history/':'/financials/ratios/');
 
   const basis=tr({PE:'股价除以过去十二个月每股收益，按利润不变折算成年数，珍珠取整。实际回本时间会有差异。|Price divided by trailing twelve-month earnings per share, expressed as years at flat earnings. Pearls are rounded. Actual payback may differ.',PS:'盈利波动或可比年份较少，用市值除以过去十二个月的收入。收入不等于利润。|With uneven earnings history, compare market cap to trailing sales. Sales are not profit.',PB:'市值除以股东权益。|Market cap divided by shareholders’ equity.',price:'仅比较美元收盘价。|USD closing prices only.'}[metric]);
   const dates=prices?start+' – '+end:'FY'+(fy-4)+' – FY'+fy;
@@ -193,7 +203,7 @@ function historicalValuation(id,ticker,tr,customHistory){
     <div popover id="sugar-help" aria-labelledby="sugar-help-title">
       <button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="sugar-help" popovertargetaction="hide"></button>
       <strong id="sugar-help-title">${tr('什么是初筛参考？|What does preliminary mean?')}</strong>
-      <p>${tr('我们把当前估值和过去几个财年末的估值、标普 500 做了对比。年末数据看不到年内的起伏，所以甜度只能作参考，还没正式定档。|We compare today’s valuation with past fiscal year-ends and the S&P 500. Year-end snapshots miss swings during the year, so the sweetness rating isn’t final.')}</p>
+      <p>${tr('我们把当前估值和过去几个财年末的估值、'+benchmark.title+'做了对比。年末数据看不到年内的起伏，所以甜度只能作参考，还没正式定档。|We compare today’s valuation with past fiscal year-ends and the '+benchmark.title+'. Year-end snapshots miss swings during the year, so the sweetness rating isn’t final.')}</p>
     </div>`:`<span class="sugar-status">${status}</span>`;
   const badges=candidates.length?levels.map((level,i)=>
     `<span class="tag receipt-tag${candidates.includes(sugarLevels[i])?screen.locked?' locked':' candidate':''}">${tr(level)}</span>`).join(''):'';
@@ -210,8 +220,8 @@ function historicalValuation(id,ticker,tr,customHistory){
   ${prices?'':tr('年度初筛按当前倍数高于多少个财年末样本计算。占比不超过 25% 为偏低，至少 75% 为偏高。与大盘相比，倍数比值不超过 0.8 为偏低，至少 1.25 为偏高。其余居中。正式定档还需连续历史分位、两项同向且口径一致，并排除异常。|Annual screen: a multiple above 25% or fewer of the samples is low, and above at least 75% is high. Relative to the market, ratios ≤0.8 are low and ≥1.25 are high. Other readings are mid-range. Confirmation requires continuous history, aligned comparable readings and no exceptions.')}
   ${missing?missing+tr(' 缺少有效倍数，已剔除。| excluded because the multiple was unavailable.'):''}
   ${excluded?.length?tr('已剔除上市初期极端值。|IPO-period outlier excluded.')+' FY'+excluded.join(', '):''}
-  ${benchmark?.peer?tr('亏损期改用市销率。|Using P/S during losses.'):benchmark&&date!==benchmark.date?tr('标普 500 与公司快照相差 4 天。|The S&P 500 snapshot is four days earlier.'):''}
-  ${benchmark&&date===benchmark.date?`<a href="${benchmark.peer?'https://stockanalysis.com/stocks/gm/financials/ratios/':'https://streetstats.finance/valuation/market'}" target="_blank" rel="noopener">${benchmark.title}</a>`:''}
+  ${benchmark?.note?tr(benchmark.note)+'<br>':benchmark?.peer?tr('亏损期改用市销率。|Using P/S during losses.'):benchmark&&date!==benchmark.date?tr('标普 500 与公司快照相差 4 天。|The S&P 500 snapshot is four days earlier.'):''}
+  ${benchmark&&date===benchmark.date?`<a href="${benchmark.source??(benchmark.peer?'https://stockanalysis.com/stocks/gm/financials/ratios/':'https://streetstats.finance/valuation/market')}" target="_blank" rel="noopener">${benchmark.title}</a>`:''}
   <br><a href="${url}" target="_blank" rel="noopener">Stock Analysis · ${ticker}</a></small></div>
   <div class="receipt-badges sugar-levels">${badges}${statusTag}</div>
   ${prices?`<p>${tr('缺少可比的财年末估值，近期股价不能代替估值。|Recent prices alone cannot establish a historical valuation range.')}</p>`:

@@ -1,5 +1,19 @@
 const menu29 = Object.create(null);
 const brews = {
+  // Search-only card restored from the bilingual FY2024 Tencent example.
+  tencent: {
+    ticker:'00700', name:'腾讯控股|Tencent', title:'微信游戏双拼杯|WeChat & Games Duo',
+    tags:['微信生态 · 游戏大厂','WeChat ecosystem · Game publisher'],
+    takeaway:['游戏和会员撑起近半收入，支付和广告也靠微信连接商家。','Games and memberships bring in nearly half of revenue, while WeChat connects merchants to payments and ads.'],
+    intro:'玩家买道具、用户开会员，商家为收款和广告付费。|Players buy in-game items, users pay for memberships, and merchants pay for payment processing and ads.',
+    recipe:'游戏与会员等、支付与企业服务、广告、其他|Games & memberships、Payments & business services、Ads、Other',
+    shares:[48,32,18,2],period:'FY2024',pearls:3,
+    receipt:[47,19,34],labels:['营业成本|Cost of sales','开支与税费等|Other costs & tax'],
+    note:'按 2024 年经调整利润粗算，每收 100 元，扣掉服务器、带宽、版权等成本和各项开支后，约留下 34 元。|On an adjusted basis in 2024, Tencent kept about ¥34 of every ¥100 after server, bandwidth, licensing and other costs.',
+    receiptBackdrop:{badges:{zh:['游戏与会员','经调整利润'],en:['Games & memberships','Adjusted earnings']}},
+    risks:'新游戏审批节奏变化，可能推迟新作上线。/防沉迷规则会影响玩家的游戏时间。|Changes in game approvals can delay releases./Playtime limits can affect engagement.',
+    watch:'游戏和会员收入能否继续增长？/广告收入能否跟上商家需求？|Can games and membership revenue keep growing?/Is ad revenue keeping pace with merchant demand?'
+  },
   "ant": {
     "name": "Anthropic|Anthropic",
     "title": "前沿 AI 杯 · 高增速高烧钱|Frontier AI",

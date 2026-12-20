@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc,#v-know .kc .topic-description,#v-know .kc p,#v-know .kc span{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=cards173"><script src="./brews.js?v=badges201"></script><script src="./card-data.js?v=json175"></script><script src="./home.js?v=cards173"></script><link rel="stylesheet" href="./toppings.css?v=devpass171"><script src="./toppings.js?v=mvp177"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=cups110">
+<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=cards173"><script src="./brews.js?v=tx204"></script><script src="./card-data.js?v=json175"></script><script src="./home.js?v=cards173"></script><link rel="stylesheet" href="./toppings.css?v=devpass171"><script src="./toppings.js?v=mvp177"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=tx205">
 <link rel="stylesheet" href="./devbox.css?v=dev169"><script src="./devbox.js?v=json175"></script>
 <link rel="stylesheet" href="./earnings-prep.css?v=actions164"><script src="./earnings-prep.js?v=dev169"></script><link rel="stylesheet" href="./following.css?v=stable145"><script src="./earnings-follow-data.js?v=phase161"></script><script src="./following.js?v=json175"></script>
 </head><body>
@@ -1590,6 +1590,7 @@ const canCompare=id=>isGlobalCompany(id)||Object.hasOwn(brews,id);
 function compareCard(id){
   if(!Object.hasOwn(brews,id))return CARDS[id];
   const brew=brews[id];
+  if(id==="tencent")return {...CARDS[id],...brewFinancials(id,false),mkt:"港股 · "+brew.ticker,currency:"元"};
   return {
     ...(CARDS[id]??brewFinancials(id,false)),
     name:brew.name.split('|')[0],mkt:"美股 · "+brew.ticker,currency:"美元"
@@ -1805,7 +1806,7 @@ const ALIAS={
   geely:["港股 · 00175","jiliqiche jili jlqc geely 0175 lingke jike"],
   xpeng:["港股 · 09868","xiaopengqiche xiaopeng xpqc xpeng xpev 9868"],
   nio:["港股 · 09866","weilai wl nio 9866"],
-  tencent:["港股 · 00700","tengxunkonggu tengxun txkg tencent 0700 weixin wechat"],
+  tencent:["港股 · 00700","tengxunkonggu tengxun txkg tencent 0700 0700hk 00700hk 700hk weixin wechat 微信"],
   netease:["港股 · 09999","wangyi wy netease ntes 9999"],
   popmart:["港股 · 09992","paopaomate ppmt popmart 9992 labubu molly"],
   ks:["港股 · 01024","kuaishou ks 1024"],
@@ -1920,7 +1921,7 @@ function saveWants(){try{localStorage.setItem(WANT_KEY,JSON.stringify(wants))}ca
 function wanted(name){return wants.includes(name)}
 function toggleWant(name){if(wanted(name))wants=wants.filter(w=>w!==name);else wants.unshift(name);wants=wants.slice(0,20);saveWants();return wanted(name)}
 const SEARCH_POOL=[];
-Object.values(ALL).filter(c=>isGlobalCompany(c.id)).forEach(c=>{const a=ALIAS[c.id]||["",""];SEARCH_POOL.push({id:c.id,name:c.name,mkt:a[0],keys:a[1],does:c.does,seen:c.seen})});
+Object.values(ALL).filter(c=>isGlobalCompany(c.id)||c.id==="tencent").forEach(c=>{const a=ALIAS[c.id]||["",""];SEARCH_POOL.push({id:c.id,name:c.name,mkt:a[0],keys:a[1],does:c.does,seen:c.seen})});
 EXTRA.filter(r=>/· (NFLX|V)$/.test(r[1])).forEach(r=>SEARCH_POOL.push({id:r[1].endsWith("NFLX")?"nflx":"visa",name:r[0],mkt:r[1],keys:r[2],does:r[3],seen:""}));
 addMenuSearch(SEARCH_POOL,false);
 const normQ=s=>s.toLowerCase().replace(/[\s.·'’&\-_]/g,"");

@@ -28,10 +28,10 @@ const ingredients=financials.pie.map(([label,share],i)=>{
 const rows=financials.per100;
 const profit=rows[2];
 const loss=profit<0;
-const metric=loss?tr('净亏损|Net loss'):tr('净赚|Net profit');
+const metric=id==='tencent'?tr('经调整净赚|Adjusted profit'):loss?tr('净亏损|Net loss'):tr('净赚|Net profit');
 const labels=[...financials.per100Labels,metric];
 const colors=['#e1ddd6','var(--c4)',loss?'var(--receipt-loss)':'var(--c2)'];
-const money=x=>en?'$'+Math.abs(x):Math.abs(x)+' 元';
+const money=x=>en?(id==='tencent'?'¥':'$')+Math.abs(x):Math.abs(x)+' 元';
 const dots=receiptCounts(rows).map((count,i)=>
   `<i style="background:${colors[i]}"></i>`.repeat(count)
 ).join('');
@@ -57,10 +57,10 @@ if(/^[0-5]$/.test(query.get('pearls')||''))rehearsalUrl.searchParams.set('pearls
 const rehearsalHref=rehearsalUrl.pathname+rehearsalUrl.search;
 if(id==='aapl' && location.hash==='#earnings-review')location.replace(rehearsalHref);
 const extra=key=>document.getElementById(key)?.innerHTML||'';
-const [riskQuestion,riskFocus,riskNote,alertTitle,alertCase,alertNote]=local(brewPreviews[id]);
-const riskPreview=extra('nvdaRivals') || `<details><summary>${riskQuestion}</summary>
+const [riskQuestion,riskFocus,riskNote,alertTitle,alertCase,alertNote]=local(brewPreviews[id]??[])??[];
+const riskPreview=!riskQuestion?'':extra('nvdaRivals') || `<details><summary>${riskQuestion}</summary>
   <h3>${riskFocus}</h3><p>${riskNote}</p></details>`;
-const watchAlert=`<details><summary>${tr('异动提醒|Performance alerts')}</summary>
+const watchAlert=!alertTitle?'':`<details><summary>${tr('异动提醒|Performance alerts')}</summary>
   <div class="risk alert-heading"><b>${alertTitle}</b><span>${tr('模拟消息|Simulated alert')}</span></div>
   <p>${alertCase}</p><h3>${tr('这意味着什么？|What does that mean?')}</h3><p>${alertNote}</p>
 </details>`;
@@ -85,18 +85,18 @@ document.querySelector('main').innerHTML=`
     ${riskPreview}
   </article>
   <div id="price">
-  <article class="profit-receipt"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on $100 in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':'净赚'} ${money(profit)}`}</h2>
+  <article class="profit-receipt"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2>
   ${!entry||loss?`<small>${[!entry&&card.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
   <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
   ${receiptLines}</div></div>
   <p class="receipt-note"></p>
-  ${!entry?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
+  ${!entry&&card.source?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
   ${extra('nvdaMargins') || `<details><summary>${tr('小票里的利润怎么变？|What moves profit?')}</summary>
     <h3>${tr('如果每卖 100 元，成本多 1 元呢？|What if costs rise by $1 per $100 in sales?')}</h3>
     <p>${en?`Suppose sales, taxes and other expenses stay the same. For ${name}, a $1 increase in costs would bring the result to ${profit<1?'a net loss of':'net earnings of'} ${money(Number((profit-1).toFixed(2)))} per $100 in sales.`:`假设营收、税费和其他开支不变，${name}每卖 100 元，成本多出 1 元，最后就会${profit<1?'净亏':'净赚'} ${money(Number((profit-1).toFixed(2)))}。对照下季小票，看看是哪笔支出变了。`}</p></details>`}
   </article>
-  ${historicalValuation(id,card.ticker,tr,extra('nvdaHistory'))}
+  ${valuations[id]?historicalValuation(id,card.ticker,tr,extra('nvdaHistory')):`<article><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
   <article id="earnings-watch" tabindex="-1"><h2>${tr('下次财报，盯这两件事|Two checks for next quarter')}</h2>${earningsPrep?SugarEarningsPrep.render(id,en):watch}${watchAlert}</article>
   <a class="next" href="#taste">${tr('翻回正面|Flip back')}${flipIcon}</a>
   </div>
@@ -105,7 +105,7 @@ document.querySelector('main').innerHTML=`
 
 const receiptArticle=document.querySelector('#price .profit-receipt');
 receiptArticle.querySelector('.receipt-note').textContent=financials.per100Note;
-const receiptBadges=menu29[id]?.receiptBackdrop?.badges?.[en?'en':'zh'] ?? [];
+const receiptBadges=(menu29[id]?.receiptBackdrop??card.receiptBackdrop)?.badges?.[en?'en':'zh'] ?? [];
 if(receiptBadges.length){
   const row=document.createElement('div');
   row.className='receipt-badges';

@@ -1,5 +1,10 @@
 // Additional companies outside the 28-drink menu.
 const ingredientNotes={
+ tencent:[
+ '这是最浓的茶底。玩家买游戏道具，用户为视频、音乐等会员服务付费。|The base comes from in-game purchases and subscriptions to services such as video and music.',
+ '这是第二层茶。商家为收款付手续费，企业也会购买云服务。|Merchants pay processing fees and businesses buy cloud services.',
+ '这一层靠广告添味。品牌付费在微信等平台展示广告。|Brands pay to place ads on WeChat and other platforms.',
+ '杯顶的少量配料，合并了上述三类以外的收入。|A small topping covers revenue outside the three main categories.'],
  ant:[
  '这一层按客户地区划分。美国企业和开发者为 Claude 订阅或按调用量付费，是主要收入来源。|This is a geographic split. US customers account for most revenue through Claude subscriptions and usage fees.',
  '美国以外的客户也能订阅 Claude 或把模型接入自己的应用。海外收入增长能降低对单一市场的依赖。|Customers outside the US subscribe to Claude or integrate it into apps. International growth spreads demand across markets.'],

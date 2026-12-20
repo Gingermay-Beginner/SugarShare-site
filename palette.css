@@ -53,7 +53,7 @@
 :is([data-brew=nke],[data-brew=amzn],[data-brew=li],[data-brew=baba],[data-brew=brkb]){
   --paper:var(--boba-color-peach-paper);--tea:var(--boba-color-peach);--foam:var(--boba-color-seafoam);--top:var(--boba-color-rose);--extra:var(--boba-color-lilac);--finish:var(--boba-color-sky);--boba:var(--boba-color-peach-pearl)
 }
-:is([data-brew=wmt],[data-brew=msft],[data-brew=nio],[data-brew=pypl]){
+:is([data-brew=tencent],[data-brew=wmt],[data-brew=msft],[data-brew=nio],[data-brew=pypl]){
   --paper:var(--boba-color-blue-paper);--tea:var(--boba-color-blue);--foam:var(--boba-color-custard);--top:var(--boba-color-pink);--extra:var(--boba-color-mint);--finish:var(--boba-color-lilac);--boba:var(--boba-color-blue-pearl)
 }
 :is([data-brew=meta],[data-brew=rivn],[data-brew=nflx],[data-brew=pdd]){
