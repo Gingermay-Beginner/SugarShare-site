@@ -1,14 +1,26 @@
 // Resolve relative to this script so /en/ and GitHub Pages project paths share one feed.
 const companyDataURL=new URL('data/v1/companies.public.json',document.currentScript.src);
-const companyDataReady=(async()=>{
-  const key='boba-cards:'+companyDataURL.pathname;
+const companyDataFallback='https://raw.githubusercontent.com/Gingermay-Beginner/SugarShare-site/main/data/v1/companies.public.json';
+async function fetchCompanyData(url){
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),8000);
   try{
-    const response=await fetch(companyDataURL,{cache:'no-cache',signal:controller.signal});
+    const response=await fetch(url,{cache:'no-cache',signal:controller.signal});
     if(!response.ok)throw Error('Company data HTTP '+response.status);
     const data=await response.json();
     installCards(data);
+    return data;
+  }finally{clearTimeout(timeout)}
+}
+const companyDataReady=(async()=>{
+  const key='boba-cards:'+companyDataURL.pathname;
+  try{
+    let data;
+    try{data=await fetchCompanyData(companyDataURL)}
+    catch(primaryError){
+      console.warn('Trying public company data fallback',primaryError);
+      data=await fetchCompanyData(companyDataFallback);
+    }
     try{localStorage.setItem(key,JSON.stringify(data))}catch{}
     return data.dataVersion;
   }catch(error){
@@ -18,7 +30,7 @@ const companyDataReady=(async()=>{
     installCards(saved);
     console.warn('Using saved company data',saved.dataVersion,error);
     return saved.dataVersion;
-  }finally{clearTimeout(timeout)}
+  }
 })();
 function showCardError(error){
   console.error(error);
