@@ -170,6 +170,10 @@
     {
       "ticker": "UNH",
       "vessel_type": "tonic"
+    },
+    {
+      "ticker": "SHOP",
+      "vessel_type": "cheese_foam"
     }
   ]
 }

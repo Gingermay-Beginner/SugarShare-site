@@ -22,8 +22,8 @@ window.SugarComparison=(()=>{
     const note=(title,copy)=>'<b>'+esc(title)+'</b><p>'+esc(copy)+'</p>';
     return rows(t('甜度','Sweetness'),id=>valuations[id]&&brews[id]?'<div data-compare-sugar>'+t('加载中…','Loading…')+'</div>':'')+
       rows(t('饮用须知','Before You Sip'),id=>{
-        const notes=menu29[id]?.readingNotes?.[en?'en':'zh'];
-        if(notes)return note(t('最怕哪件事翻车','What could go wrong?'),notes.risk)+note(t('账面容易出现什么假象','What could skew the numbers?'),notes.distortion);
+        const notes=(menu29[id]??brews[id])?.readingNotes?.[en?'en':'zh'];
+        if(notes?.risk&&notes.distortion)return note(t('最怕哪件事翻车','What could go wrong?'),notes.risk)+note(t('账面容易出现什么假象','What could skew the numbers?'),notes.distortion);
         return brews[id]?.risks?tr(brews[id].risks).split('/').map(r=>'<p>'+esc(r)+'</p>').join(''):'';
       })+
       rows(t('风味因子','Flavor Factor'),id=>brews[id]?flavorFactors(id,en).map(([title,text])=>note(title,text)).join(''):'');
@@ -60,7 +60,8 @@ window.SugarComparison=(()=>{
   }
   function company(id,all){
     const q=caps[id];
-    if(!q)return all[id];
+    // The legacy Tencent example is in CNY. Never scale it as a USD quote.
+    if(!q)return id==='tencent'?null:all[id];
     return {...all[id],id,name:brews[id]?.name.split('|')[Number(en)]??all[id]?.name,
       ticker:q.ticker,marketCapUSDDate:q.date,cap:q.marketCapUSD/1e8,region:'gl',chg:q.changePct,quoteDate:q.date};
   }
@@ -102,7 +103,7 @@ window.SugarComparison=(()=>{
     if(!width)return;
     const [lead,...rest]=Object.values(groups);
     const first=lead.map(row=>row[0]);
-    const others=[...new Set([...rest.flat().map(row=>row[0]),...drinkGroups.flatMap(g=>g[2])])].filter(id=>!first.includes(id));
+    const others=[...new Set([...rest.flat().map(row=>row[0]),'tencent',...drinkGroups.flatMap(g=>g[2]).filter(id=>brews[id])])].filter(id=>!first.includes(id));
     const canvas=document.createElement('canvas').getContext('2d');
     const font=getComputedStyle(el).fontFamily;
     const lookup=id=>company(id,all)??{id,name:brews[id].name.split('|')[Number(en)]};
@@ -112,16 +113,16 @@ window.SugarComparison=(()=>{
       [Object.keys(groups)[0],first],
       [t('AI 与芯片','AI & chips'),['ant','tsm','pltr']],
       [t('航天与卫星','Space & satellites'),['spcx']],
-      [t('零售与电商','Retail & e-commerce'),['wmt','cost','baba','pdd']],
+      [t('零售与电商','Retail & e-commerce'),['wmt','cost','baba','pdd','shop']],
       [t('金融与支付','Finance & payments'),['brkb','visa','pypl','coin']],
       [t('食品、饮料与烟草','Food, beverages & tobacco'),['cola','mcd','sbux','mo']],
-      [t('影视、音乐与游戏','Entertainment & gaming'),['nflx','dis','spot','ntdo']],
+      [t('社交、影音与游戏','Social, media & gaming'),['tencent','nflx','dis','spot','ntdo']],
       [t('美妆与时尚','Beauty & fashion'),['hermes','loreal','nke']],
       [t('医疗健康','Health care'),['unh']],
       [t('新能源汽车','Electric vehicles'),['byddy','li','nio','rivn']]
     ];
     const remaining=new Set([...first,...others]);
-    const describe=c=>[c.name,c.ticker||tickers[c.id],c.marketCapUSDDate?'$'+(c.cap/10).toFixed(1)+'B':'',Number.isFinite(c.chg)?pct(c.chg):'',c.quoteDate].filter(Boolean).join(' · ');
+    const describe=c=>[c.name,c.id==='tencent'?'HK · 00700':c.ticker||tickers[c.id],c.marketCapUSDDate?'$'+(c.cap/10).toFixed(1)+'B':'',Number.isFinite(c.chg)?pct(c.chg):'',c.quoteDate].filter(Boolean).join(' · ');
     let html='';
     function section(label,ids){
       const sorted=ids.filter(id=>remaining.delete(id)).map(lookup).sort((a,b)=>(b.cap||0)-(a.cap||0));

@@ -5,6 +5,7 @@
 window.SugarEarnings = {
   "checked": "2026-12-16",
   "companies": {
+    "shop": {"start":"2027-02-10","end":"2027-02-10","confirmed":false,"source":"https://stockanalysis.com/stocks/shop/statistics/","checked":"2026-12-22","review":null},
     "tsm": {
       "start": "2027-01-11",
       "end": "2027-01-15",

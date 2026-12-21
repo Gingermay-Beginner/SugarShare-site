@@ -90,7 +90,7 @@ const drinkGroups=[
   ['高能算力杯','AI & Core Tech',['nvda','msft','googl','amzn','meta','tsm','pltr']],
   ['跨界特调杯','Mobility & Clean Energy',['tsla','byddy','li','nio','rivn']],
   ['多巴胺气泡杯','Social & Streaming',['nflx','dis','spot','baba','pdd']],
-  ['笔笔抽成杯','Transaction Tolls',['visa','pypl','coin']],
+  ['笔笔抽成杯','Transaction Tolls',['visa','pypl','shop','coin']],
   ['养生草本杯','Care & Herbal',['unh']],
   ['其他','Other',['brkb']]
 ];
@@ -152,7 +152,7 @@ function renderDrinkMenu(container,renderCard){
     }
     const cards=document.createElement('div');
     cards.className='list-grid';
-    cards.innerHTML=group[2].map(id=>window.SugarFollow?SugarFollow.homeCard(id,renderCard(id),en):renderCard(id)).join('');
+    cards.innerHTML=group[2].filter(id=>brews[id]).map(id=>window.SugarFollow?SugarFollow.homeCard(id,renderCard(id),en):renderCard(id)).join('');
     section.append(cards);
     sections.push(section);
     grid.append(section);
@@ -220,13 +220,12 @@ function renderDrinkMenu(container,renderCard){
     }),{signal});
   });
 }
-function brewOnlyCard(id,cupSVG){
+function brewOnlyCard(id,cupSVG,growth){
   const en=document.documentElement.lang==='en';
   const card=brews[id];
   const name=card.name.split('|')[Number(en)];
-  const label=en?'Revenue growth unavailable':'营收增速数据不足';
-  return `<a class="lc lc-${id}" href="${brewLink(id)}"><div class="lc-top"><div><b>${name}</b><br><span class="tag">${en?'US':'美股'} · ${card.ticker}</span></div></div>
-    ${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true,recipeOnly:{name,growth:{count:0,label}}})}${homeTags(id)}</a>`;
+  return `<a class="lc lc-${id}" href="${brewLink(id,growth.count)}"><div class="lc-top"><div><b>${name}</b><br><span class="tag">${en?'US':'美股'} · ${card.ticker}</span></div></div>
+    ${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true,recipeOnly:{name,growth}})}${homeTags(id)}</a>`;
 }
 
 function addMenuSearch(pool,en){

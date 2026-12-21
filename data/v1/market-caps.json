@@ -209,6 +209,27 @@
       "date": "2026-12-18",
       "marketCapUSD": 964311264000,
       "ticker": "WMT"
+    },
+    "shop": {
+      "changePct": -0.55,
+      "date": "2026-12-18",
+      "marketCapUSD": 213765900000,
+      "ticker": "SHOP",
+      "source": "https://stockanalysis.com/stocks/shop/statistics/",
+      "estimated": true
+    },
+    "tencent": {
+      "ticker": "00700",
+      "date": "2026-12-18",
+      "changePct": -0.29,
+      "marketCapUSD": 391703892789,
+      "estimated": true,
+      "closeHKD": 341,
+      "sharesApprox": 9000000000,
+      "hkdPerUSD": 7.835,
+      "source": "https://stockanalysis.com/quote/hkg/0700/history/",
+      "sharesSource": "https://stockanalysis.com/quote/hkg/0700/statistics/",
+      "fxSource": "https://ycharts.com/indicators/us_dollar_to_hong_kong_dollar_exchange_rate"
     }
   },
   "source": "https://qt.gtimg.cn/q="

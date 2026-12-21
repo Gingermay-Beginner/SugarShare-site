@@ -11,11 +11,12 @@
     "COST": {"date": "2026-12-18", "own": "Mid", "external": "High", "candidates": ["Balanced", "Full"], "line": "市场一直愿意为开市客多付钱，会员续费率一旦下滑，业绩就容易低于预期。|Investors have long paid a premium for Costco, leaving little room for a drop in membership renewals."},
     "NVDA": {"date": "2026-12-18", "own": "Low", "external": "Low", "candidates": ["Mild"], "line": "英伟达利润涨得快，市盈率看起来就低，关键看后续订单能不能跟上。|Rapid profit growth can make NVIDIA’s P/E look low, so the question is whether new orders can keep pace."},
     "TSM": {"date": "2026-12-18", "own": "High", "external": "Mid", "candidates": ["Balanced", "Full"], "line": "市场对台积电的期待不低，关键看新制程能否尽快量产，赚回扩厂投入。|Expectations for TSMC are high, so new chip processes need to reach volume production quickly enough to pay for expansion."},
-    "TSLA": {"date": "2026-12-15", "own": "High", "external": "High", "candidates": [], "line": "市场对特斯拉未来的增长寄予厚望，交付量或利润率稍有下滑，都可能放大股价波动。|Tesla’s price reflects high expectations for growth, so even a small dip in deliveries or margins could amplify price swings."},
-    "BABA": {"date": "2026-12-15", "own": "Low", "external": "Low", "candidates": [], "line": "市场对阿里的期待不高，给业绩留了些余地，但能否夺回市场份额还要看。|Modest expectations give Alibaba some room for setbacks, but it still has to show it can regain market share."},
-    "PYPL": {"date": "2026-12-15", "own": "Low", "external": "Low", "candidates": [], "line": "市场对 PayPal 的期待不高，但还得看结账时选择它的用户占比能否止跌。|Expectations for PayPal are modest, but the key question is whether its share of online checkouts can stabilize."}
+    "TSLA": {"date":"2026-12-18","own":"High","external":"High","candidates":["Full"],"line":"市场对特斯拉未来的增长寄予厚望，交付量或利润率稍有下滑，都可能放大股价波动。|Tesla’s price reflects high expectations for growth, so even a small dip in deliveries or margins could amplify price swings."},
+    "BABA": {"date":"2026-12-18","own":"Low","external":"Low","candidates":["Mild"],"line":"市场对阿里的期待不高，给业绩留了些余地，但能否夺回市场份额还要看。|Modest expectations give Alibaba some room for setbacks, but it still has to show it can regain market share."},
+    "PYPL": {"date":"2026-12-18","own":"Low","external":"Low","candidates":["Mild"],"line":"市场对 PayPal 的期待不高，但还得看结账时选择它的用户占比能否止跌。|Expectations for PayPal are modest, but the key question is whether its share of online checkouts can stabilize."}
   },
   "companies": {
+    "SHOP": {"rule_type": "annual", "metric_type": "PE", "now": 101.66, "close_usd": 165.71, "ttm_eps_usd": 1.63, "sample_size": 4, "anchor_self_hist": "Mid", "anchor_benchmark": "High", "sweetness_status": "Needs Audit", "sweetness_tier": "Pending", "sweetness_candidate_tiers": ["Balanced", "Full"], "sweetness_audit_reason": "2022 财年亏损，投资损益也会影响其他年份的市盈率。|FY2022 was loss-making. Investment gains and losses also affect P/E in other years."},
     "AAPL": {
       "rule_type":"annual",
       "metric_type":"PE","now":37.61,"sample_size":5,
@@ -50,6 +51,25 @@
       "anchor_self_hist":"Low","anchor_benchmark":"NA",
       "sweetness_status":"Needs Audit","sweetness_tier":"Pending","sweetness_candidate_tiers":[],
       "sweetness_audit_reason":"公司仍亏损，通用汽车与它处于不同发展阶段。|Rivian is loss-making and at a different stage from GM."
-    }
+    },
+    "SBUX": {"rule_type":"annual","metric_type":"PE","now":47.46,"close_usd":104.88,"ttm_eps_usd":2.21,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"High","anchor_benchmark":"High","sweetness_candidate_tiers":["Full"]},
+    "KO": {"rule_type":"annual","metric_type":"PE","now":27.55,"close_usd":93.38,"ttm_eps_usd":3.39,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"High","anchor_benchmark":"High","sweetness_candidate_tiers":["Full"]},
+    "MCD": {"rule_type":"annual","metric_type":"PE","now":22.36,"close_usd":282.6,"ttm_eps_usd":12.64,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Mid","sweetness_candidate_tiers":["Mild","Balanced"]},
+    "NKE": {"rule_type":"annual","metric_type":"PE","now":16.62,"close_usd":31.75,"ttm_eps_usd":1.91,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Mid","sweetness_candidate_tiers":["Mild","Balanced"]},
+    "WMT": {"rule_type":"annual","metric_type":"PE","now":46.48,"close_usd":121.78,"ttm_eps_usd":2.62,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"High","anchor_benchmark":"High","sweetness_candidate_tiers":["Full"]},
+    "MSFT": {"rule_type":"annual","metric_type":"PE","now":23.61,"close_usd":452.15,"ttm_eps_usd":19.15,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Mid","sweetness_candidate_tiers":["Mild","Balanced"]},
+    "GOOGL": {"rule_type":"annual","metric_type":"PE","now":14.77,"close_usd":282.49,"ttm_eps_usd":19.12,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Low","sweetness_candidate_tiers":["Mild"]},
+    "AMZN": {"rule_type":"annual","metric_type":"PE","now":21.37,"close_usd":264.38,"ttm_eps_usd":12.37,"sample_size":4,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Mid","sweetness_candidate_tiers":["Mild","Balanced"]},
+    "META": {"rule_type":"annual","metric_type":"PE","now":24.29,"close_usd":712.46,"ttm_eps_usd":29.33,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"High","anchor_benchmark":"Mid","sweetness_candidate_tiers":["Balanced","Full"]},
+    "TSLA": {"rule_type":"annual","metric_type":"PE","now":432.23,"close_usd":393.33,"ttm_eps_usd":0.91,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"High","anchor_benchmark":"High","sweetness_candidate_tiers":["Full"]},
+    "NFLX": {"rule_type":"annual","metric_type":"PE","now":17.83,"close_usd":61.53,"ttm_eps_usd":3.45,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Mid","sweetness_candidate_tiers":["Mild","Balanced"]},
+    "DIS": {"rule_type":"annual","metric_type":"PE","now":22.93,"close_usd":129.12,"ttm_eps_usd":5.63,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Mid","anchor_benchmark":"Mid","sweetness_candidate_tiers":["Balanced"]},
+    "BABA": {"rule_type":"annual","metric_type":"PE","now":11.83,"close_usd":83.64,"ttm_eps_usd":7.07,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Low","sweetness_candidate_tiers":["Mild"]},
+    "PDD": {"rule_type":"annual","metric_type":"PE","now":9.39,"close_usd":87.51,"ttm_eps_usd":9.32,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Low","sweetness_candidate_tiers":["Mild"]},
+    "V": {"rule_type":"annual","metric_type":"PE","now":35.04,"close_usd":428.21,"ttm_eps_usd":12.22,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"High","anchor_benchmark":"High","sweetness_candidate_tiers":["Full"]},
+    "PYPL": {"rule_type":"annual","metric_type":"PE","now":10.53,"close_usd":55.37,"ttm_eps_usd":5.26,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Low","sweetness_candidate_tiers":["Mild"]},
+    "UNH": {"rule_type":"annual","metric_type":"PE","now":19.84,"close_usd":347.28,"ttm_eps_usd":17.5,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Mid","sweetness_candidate_tiers":["Mild","Balanced"]},
+    "MO": {"rule_type":"annual","metric_type":"PE","now":15.78,"close_usd":76.39,"ttm_eps_usd":4.84,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"High","anchor_benchmark":"Low","sweetness_candidate_tiers":["Mild","Full"]},
+    "BYDDY": {"rule_type":"annual","metric_type":"PE","now":13.51,"sample_size":5,"sweetness_status":"Needs Audit","sweetness_tier":"Pending","anchor_self_hist":"Low","anchor_benchmark":"Low","sweetness_candidate_tiers":["Mild"]}
   }
 }

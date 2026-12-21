@@ -1,20 +1,31 @@
 const menu29 = Object.create(null);
 const brews = {
-  // Search-only card restored from the bilingual FY2024 Tencent example.
+  // Search and comparison card restored from the bilingual FY2024 Tencent example.
   tencent: {
-    ticker:'00700', name:'腾讯控股|Tencent', title:'微信游戏双拼杯|WeChat & Games Duo',
-    tags:['微信生态 · 游戏大厂','WeChat ecosystem · Game publisher'],
-    takeaway:['游戏和会员撑起近半收入，支付和广告也靠微信连接商家。','Games and memberships bring in nearly half of revenue, while WeChat connects merchants to payments and ads.'],
-    intro:'玩家买道具、用户开会员，商家为收款和广告付费。|Players buy in-game items, users pay for memberships, and merchants pay for payment processing and ads.',
-    recipe:'游戏与会员等、支付与企业服务、广告、其他|Games & memberships、Payments & business services、Ads、Other',
-    shares:[48,32,18,2],period:'FY2024',pearls:3,
+    ticker:'00700', name:'腾讯控股|Tencent', title:"社交广告游戏奶盖杯|Social-Ad & Game Milk-Cap",
+    tags:["生态变现 · 算力投入", "Ecosystem Monetization · Compute Spend"],
+    takeaway:["游戏和广告带来收入，但 AI 和算力投入增长过快会挤压现金流。", "Games and ads bring in revenue, but rapid growth in AI and computing costs can squeeze cash flow."],
+    intro:"用户每天用微信和 QQ 聊天、社交，腾讯靠游戏内购、广告、支付和云服务赚钱。|People use WeChat and QQ to stay in touch. Tencent earns money from in-game purchases, ads, payments and cloud services.",
+    recipe:'增值服务、金融科技及企业服务、其他、营销服务|Value-Added Services、FinTech & Business Services、Other、Marketing Services',
+    layerRoles:['茶底|Base','小料|Mix-ins','边角料|Extras','奶盖|Cream'],
+    layerShort:['增值服务|Value-added','金融科技及企业服务|FinTech & business','其他|Other','营销服务|Marketing'],
+    shares:[48,32,2,18],period:'FY2024',pearls:3,
     receipt:[47,19,34],labels:['营业成本|Cost of sales','开支与税费等|Other costs & tax'],
     note:'按 2024 年经调整利润粗算，每收 100 元，扣掉服务器、带宽、版权等成本和各项开支后，约留下 34 元。|On an adjusted basis in 2024, Tencent kept about ¥34 of every ¥100 after server, bandwidth, licensing and other costs.',
     receiptBackdrop:{badges:{zh:['游戏与会员','经调整利润'],en:['Games & memberships','Adjusted earnings']}},
-    risks:'新游戏审批节奏变化，可能推迟新作上线。/防沉迷规则会影响玩家的游戏时间。|Changes in game approvals can delay releases./Playtime limits can affect engagement.',
     readingNotes:{
-      zh:{growth:'游戏、会员和广告收入有没有继续增长',balance:'服务器、带宽和版权成本涨得比收入快不快'},
-      en:{growth:'Are games, memberships and ad sales growing?',balance:'Are server, bandwidth and licensing costs rising faster than revenue?'}
+      "zh": {
+        "risk": "新游戏接不上、广告主削减预算，或监管收紧，都可能拖慢收入增长。",
+        "distortion": "预付算力费用会先减少现金流，投资涨跌会影响净利润。用港元股价和人民币利润算市盈率时，还要看汇率。",
+        "growth": "玩家花的钱稳不稳？广告收入在涨吗，视频号能带来更多广告收入吗？",
+        "balance": "买芯片和增加算力的支出有没有超出预期？营业利润率能否稳住？"
+      },
+      "en": {
+        "risk": "Gaps between game launches, smaller ad budgets or tighter rules could slow revenue growth.",
+        "distortion": "Prepaying for computing capacity reduces cash flow upfront. Investment gains and losses affect net income. Exchange rates matter when comparing a price in HKD with earnings in RMB.",
+        "growth": "Is player spending holding steady? Are ad sales growing, including ads on Weixin Channels?",
+        "balance": "Is Tencent spending more than expected on chips and computing capacity? Can operating margins hold up?"
+      }
     },
     watchItems: [[["游戏和会员", "游戏和会员收入还能继续增长吗？"], ["Games and memberships", "Can gaming and membership revenue keep growing?"]], [["广告收入", "广告收入能跟上商家的投放需求吗？"], ["Ad revenue", "Is ad revenue keeping pace with advertiser demand?"]]],
   },
@@ -135,7 +146,7 @@ function flavorFactors(id,en){
 // Adapt the public v1 contract to the existing bilingual rendering helpers.
 function installCards(snapshot){
   const companies=Object.entries(snapshot?.companies??{});
-  if(snapshot?.schemaVersion!==1 || !snapshot.dataVersion || companies.length!==29)
+  if(snapshot?.schemaVersion!==1 || !snapshot.dataVersion || companies.length<29)
     throw Error('Unsupported or incomplete company data');
   const menu=Object.create(null), cards=Object.create(null);
   for(const [ticker,{id,ticker:code,zh,en,recipe,reading_notes:readingNotes,receipt_backdrop:receiptBackdrop}] of companies){
@@ -183,6 +194,7 @@ function brewFinancials(id,en){
   });
   const per100Labels=entry?[translate(entry.costLabel||'营业成本|Cost of sales'),translate('开支与税费等|Other costs & tax')]:card.labels.map(translate);
   return {
+    ...(entry?.years?{years:entry.years,rev:entry.rev,prof:entry.prof}:{}),
     pie,period,per100Labels,per100:entry?.receipt??card.receipt,
     pieTitle:period?period+translate(' · 营收占比（约数）| · Revenue mix (rounded)'):translate('营收占比估算，层厚为示意|Estimated revenue mix. Layer sizes are approximate.'),
     per100Note:(menu29[id]?.receiptBackdrop ?? card.receiptBackdrop)?.note?.[en?'en':'zh'] ?? (entry?entry.note[lang]:translate(card.note))

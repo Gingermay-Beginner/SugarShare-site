@@ -31,6 +31,7 @@ const valuations = {
   pltr: {"metric": "PS", "now": 58.15, "past": [94.66, 60.12, 16.79, 7.01, 23.68], "fy": 2025},
   pypl: {"metric": "PE", "now": 10.21, "past": [10.44, 20.63, 15.59, 33.57, 53.15], "fy": 2025},
   rivn: {"metric": "PS", "now": 2.71, "past": [4.49, 2.73, 5.07, 10.24, 1697.34], "fy": 2025},
+  shop: {"metric":"PE","now":101.66,"date":"2026-12-18","past":[170.23,68.05,758.99,null,59.36],"fy":2025},
   sbux: {"metric": "PE", "now": 46.85, "past": [42.79, 51.06, 29.34, 25.35, 29.46], "fy": 2026},
   spcx: {"metric": "price", "now": 147.95, "past": [146.95, 144.76, 139.22, 137.98, 135.13, 128.2, 132.01, 138.74, 139.87, 137.5, 137.92, 133.59, 127.44, 125.81, 133.35], "start": "2026-11-23", "end": "2026-12-14"},
   spot: {"metric": "PS", "now": 5.85, "past": [5.93, 5.57, 2.5, 1.22, 4.08], "fy": 2025},
@@ -66,7 +67,9 @@ function screenSugar(id,ticker,tr){
   const ref=base.benchmark ?? sweetnessSnapshot?.benchmarks?.[metric];
   const auditing=sample?.sweetness_status==='Needs Audit' && sample.sweetness_tier==='Pending';
   const approved=sample?.sweetness_status==='Locked' && sugarLevels.includes(sample.sweetness_tier);
-  const confirmed=sample?.metric_type===metric && Number.isFinite(sample.now) && sample.now>0 &&
+  const confirmed=sample?.metric_type===metric &&
+    (!sample.as_of_date || sample.as_of_date===sweetnessSnapshot.as_of_date) &&
+    (!ref?.as_of_date || ref.as_of_date===sweetnessSnapshot.as_of_date) && Number.isFinite(sample.now) && sample.now>0 &&
     Number.isFinite(ref?.value) && ref.value>0 && (auditing || approved);
   const current=confirmed?sample:null;
   const date=current?sweetnessSnapshot.as_of_date:base.date??'2026-12-15';
@@ -76,7 +79,8 @@ function screenSugar(id,ticker,tr){
   const rank=valid.filter(x=>x<now).length/valid.length;
   const own=metric==='price'||!valid.length?'NA':rank<=0.25?'Low':rank>=0.75?'High':'Mid';
   const benchmark=base.benchmark?{...base.benchmark,title:tr(base.benchmark.title)}:
-    metric==='PE'?{value:current?ref.value:23,title:tr('标普 500|S&P 500'),date:current?date:'2026-12-11'}:
+    current && metric==='PE' && ref.basis==='S&P 500 trailing P/E'?
+      {value:ref.value,title:tr('标普 500|S&P 500'),date,source:ref.source}:
     current&&metric==='PS'&&id==='rivn'?{value:ref.value,title:'GM',peer:true,date}:null;
   const ratio=benchmark?now/benchmark.value:null;
   const external=!benchmark||benchmark.peer?'NA':ratio<=0.8?'Low':ratio>=1.25?'High':'Mid';
@@ -180,6 +184,7 @@ function sugarRulers(screen,metric,tr,format){
 
 // Annual net profit from the USD comparison series in index.html, converted from $100M to USD.
 const annualProfitUSD={
+  shop:[2025,1231000000],
   "aapl": [
     2026,
     132175000000
@@ -404,6 +409,10 @@ function historicalValuation(id,ticker,tr){
   const prices=metric==='price';
   const format=x=>prices?'$'+x.toFixed(2):x.toFixed(2)+'×';
   const metricName=tr({PE:'滚动市盈率|Trailing P/E',PS:'市销率|Price to sales',PB:'市净率|Price to book',price:'收盘价（美元）|Closing price (USD)'}[metric]);
+  const inputs=sweetnessSnapshot?.companies?.[ticker];
+  const stockRoot='https://stockanalysis.com/stocks/'+ticker.toLowerCase()+'/';
+  const calculation=benchmark && inputs?.close_usd && inputs?.ttm_eps_usd ?
+    '<br><a href="'+stockRoot+'history/">'+tr('收盘价|Close')+' $'+inputs.close_usd.toFixed(2)+'</a> ÷ <a href="'+stockRoot+'statistics/">'+tr('滚动每股收益|TTM EPS')+' $'+inputs.ttm_eps_usd.toFixed(2)+'</a> ≈ '+format(now):'';
   const url=valuations[id].source??'https://stockanalysis.com/'+(id==='byddy'?'quote/otc/BYDDY':'stocks/'+ticker.toLowerCase())+(prices?'/history/':'/financials/ratios/');
 
   const basis=tr({PE:'股价除以过去十二个月每股收益，按利润不变折算成年数，珍珠取整。实际回本时间会有差异。|Price divided by trailing twelve-month earnings per share, expressed as years at flat earnings. Pearls are rounded. Actual payback may differ.',PS:'盈利波动或可比年份较少，用市值除以过去十二个月的收入。收入不等于利润。|With uneven earnings history, compare market cap to trailing sales. Sales are not profit.',PB:'市值除以股东权益。|Market cap divided by shareholders’ equity.',price:'仅比较美元收盘价。|USD closing prices only.'}[metric]);
@@ -446,14 +455,14 @@ function historicalValuation(id,ticker,tr){
   <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></div>
   <div popover id="method"><small>
   <b>${auditLabel} · ${prices?status:ruleName}${candidateLabel?' · '+candidateLabel:''}</b><br>${prices?basis:reason.replaceAll('&','&amp;').replaceAll('<','&lt;')}
-  <br><br>${date} · ${metricName} ${format(now)}<br>${dates} · ${valid.length}${tr(' 个样本| samples')} · ${tr('中位数 |Median ')}${display(historyMedian(valid))}<br>${prices?'':basis}
+  <br><br>${date} · ${metricName} ${format(now)}${calculation}<br>${dates} · ${valid.length}${tr(' 个样本| samples')} · ${tr('中位数 |Median ')}${display(historyMedian(valid))}<br>${prices?'':basis}
   <br><br>${tr('自身历史|Own history')} · ${tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'无可比数据|No comparable data'}[screen.own])}
   ${benchmark?'<br>'+benchmark.title+' · '+benchmark.date+' · '+tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'代理参照|Proxy'}[screen.external]):''}<br>
   ${benchmark&&!benchmark.peer?sugarComparison(screen,tr)+'<br>':''}
   ${prices?'':tr('年度初筛按当前倍数高于多少个财年末样本计算。占比不超过 25% 为偏低，至少 75% 为偏高。与大盘相比，倍数比值不超过 0.8 为偏低，至少 1.25 为偏高。其余居中。正式定档还需连续历史分位、两项同向且口径一致，并排除异常。|Annual screen: a multiple above 25% or fewer of the samples is low, and above at least 75% is high. Relative to the market, ratios ≤0.8 are low and ≥1.25 are high. Other readings are mid-range. Confirmation requires continuous history, aligned comparable readings and no exceptions.')}
   ${missing?missing+tr(' 缺少有效倍数，已剔除。| excluded because the multiple was unavailable.'):''}
   ${excluded?.length?tr('已剔除上市初期极端值。|IPO-period outlier excluded.')+' FY'+excluded.join(', '):''}
-  ${benchmark?.note?tr(benchmark.note)+'<br>':benchmark?.peer?tr('亏损期改用市销率。|Using P/S during losses.'):benchmark&&date!==benchmark.date?tr('标普 500 与公司快照相差 4 天。|The S&P 500 snapshot is four days earlier.'):''}
+  ${benchmark?.note?tr(benchmark.note)+'<br>':benchmark?.peer?tr('亏损期改用市销率。|Using P/S during losses.'):''}
   ${benchmark&&date===benchmark.date?`<a href="${benchmark.source??(benchmark.peer?'https://stockanalysis.com/stocks/gm/financials/ratios/':'https://streetstats.finance/valuation/market')}" target="_blank" rel="noopener">${benchmark.title}</a>`:''}
   <br><a href="${url}" target="_blank" rel="noopener">Stock Analysis · ${ticker}</a></small></div>
   <div class="receipt-badges sugar-levels">${badges}${statusTag}</div>

@@ -13,10 +13,10 @@
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc,#v-know .kc .topic-description,#v-know .kc p,#v-know .kc span{font-family:LessonPen,"HanziPen SC","Ma Shan Zheng","Kaiti SC",cursive}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=flow240"><script src="./brews.js?v=factor218"></script><script src="./card-data.js?v=fallback233"></script><script src="./home.js?v=turn247"></script><link rel="stylesheet" href="./toppings.css?v=group232"><script src="./toppings.js?v=mvp177"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=tx205">
-<script src="./valuation.js?v=compare223"></script><script src="./comparison.js?v=group230"></script>
+<link rel="stylesheet" href="./nvda.css"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=shop262"><script src="./brews.js?v=tx267"></script><script src="./card-data.js?v=fallback233"></script><script src="./home.js?v=shop262"></script><link rel="stylesheet" href="./toppings.css?v=group232"><script src="./toppings.js?v=mvp177"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=shop262">
+<script src="./valuation.js?v=shop262"></script><script src="./comparison.js?v=tx264"></script>
 <link rel="stylesheet" href="./devbox.css?v=dev169"><script src="./devbox.js?v=local235"></script>
-<link rel="stylesheet" href="./earnings-prep.css?v=actions164"><script src="./earnings-prep.js?v=window220"></script><link rel="stylesheet" href="./following.css?v=flow240"><script src="./earnings-follow-data.js?v=window220"></script><script src="./following.js?v=window220"></script>
+<link rel="stylesheet" href="./earnings-prep.css?v=actions164"><script src="./earnings-prep.js?v=window220"></script><link rel="stylesheet" href="./following.css?v=flow240"><script src="./earnings-follow-data.js?v=shop262"></script><script src="./following.js?v=window220"></script>
 </head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1559,7 +1559,7 @@ const canCompare=id=>isGlobalCompany(id)||Object.hasOwn(brews,id);
 function compareCard(id){
   if(!Object.hasOwn(brews,id))return CARDS[id];
   const brew=brews[id];
-  if(id==="tencent")return {...CARDS[id],...brewFinancials(id,false),mkt:"港股 · "+brew.ticker,currency:"元"};
+  if(id==="tencent")return {...CARDS[id],...brewFinancials(id,false),pieTitle:"FY2024 · 营收占比约数，利润率按经调整利润计算",mkt:"港股 · "+brew.ticker,currency:"元"};
   return {
     ...(CARDS[id]??brewFinancials(id,false)),
     name:brew.name.split('|')[0],mkt:"美股 · "+brew.ticker,currency:"美元"
@@ -1761,7 +1761,7 @@ const ALIAS={
   geely:["港股 · 00175","jiliqiche jili jlqc geely 0175 lingke jike"],
   xpeng:["港股 · 09868","xiaopengqiche xiaopeng xpqc xpeng xpev 9868"],
   nio:["港股 · 09866","weilai wl nio 9866"],
-  tencent:["港股 · 00700","tengxunkonggu tengxun txkg tencent 0700 0700hk 00700hk 700hk weixin wechat 微信"],
+  tencent:["港股 · 00700","tengxunkonggu tengxun txkg tencent 0700 0700.hk tcehy 0700hk 00700hk 700hk weixin wechat 微信"],
   netease:["港股 · 09999","wangyi wy netease ntes 9999"],
   popmart:["港股 · 09992","paopaomate ppmt popmart 9992 labubu molly"],
   ks:["港股 · 01024","kuaishou ks 1024"],
@@ -1904,7 +1904,7 @@ function wantBtn(name){const on=wanted(name);return `<button class="want" data-w
 function searchRow(it){
   const logo=`<div class="logo" style="background:${logoColor(it.id||it.name)}">${esc(it.name[0])}</div>`;
   const meta=`<span class="sr-m"><b>${esc(it.name)}</b> <span class="tag">${esc(it.mkt||"")}</span><small>${esc(it.does)}</small></span>`;
-  const url=brewLink(it.id,CARDS[it.id]?cupGrowth(CARDS[it.id]).count:0)||(CARDS[it.id]?"#c-"+it.id:"");
+  const url=brewLink(it.id,cupGrowth(compareCard(it.id)??{}).count)||(CARDS[it.id]?"#c-"+it.id:"");
   if(url)return `<a class="sr" href="${url}">${logo}${meta}${nextGlyph}</a>`;
   if(it.mkt==="未上市")return `<div class="sr">${logo}${meta}<span class="sr-r mute">还没上市</span></div>`;
   return `<div class="sr">${logo}${meta}${wantBtn(it.name)}</div>`;
@@ -1927,7 +1927,7 @@ function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
   $("#learnHead").innerHTML=`<button id="toggleSearch" aria-controls="companySearch" aria-haspopup="dialog" aria-label="搜索公司">${SEARCH_IC}</button><dialog id="companySearch" aria-labelledby="companySearchTitle"><header class="pick-head"><h2 id="companySearchTitle">搜索公司</h2><button type="button" class="dialog-close" id="closeHomeSearch" aria-label="关闭"></button></header>${searchBoxHTML()}</dialog>`;
   $("#toggleSearch").onclick=openHomeSearch;
-  renderDrinkMenu($("#cards"),id=>{const k=compareCard(id);if(!CARDS[id])return brewOnlyCard(id,cupSVG);const sc=stepCount(id);
+  renderDrinkMenu($("#cards"),id=>{const k=compareCard(id);if(!CARDS[id])return brewOnlyCard(id,cupSVG,cupGrowth(k));const sc=stepCount(id);
     return `<a class="lc lc-${id}" href="${brewLink(id,cupGrowth(k).count)||"#c-"+id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt.includes("·")||!TICK[id]?k.mkt:k.mkt+" · "+TICK[id]}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
       ${homeTags(id)}
       ${sealed(id)||sc?`<span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"看懂了":`做到第 ${sc} / 6 步`}</span>`:""}</a>`});
@@ -2273,7 +2273,7 @@ $("#resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.confirm!=="1"){b
 
 /* ---------------- routing ---------------- */
 const refreshPreferences=setupPreferences();
-const renderFollowing=SugarFollow.init({root:document.getElementById('v-following'),en:false,link:id=>brewLink(id,cupGrowth(compareCard(id)).count),renderCup:id=>CARDS[id]?cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true}):cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true,recipeOnly:{name:brews[id].name.split('|')[0],growth:{count:0,label:"营收增速数据不足"}}})});
+const renderFollowing=SugarFollow.init({root:document.getElementById('v-following'),en:false,link:id=>brewLink(id,cupGrowth(compareCard(id)).count),renderCup:id=>CARDS[id]?cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true}):cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true,recipeOnly:{name:brews[id].name.split('|')[0],growth:cupGrowth(compareCard(id))}})});
 const VIEWS=["learn","know","compare","compare-results","jar","following"];
 function show(h,initialY=0){
   const legacyCard=/^c-([^/]+)(?:\/(?:price|bet))?$/.exec(h);

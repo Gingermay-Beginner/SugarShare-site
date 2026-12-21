@@ -13,10 +13,10 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=flow240"><script src="../brews.js?v=factor218"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=turn247"></script><link rel="stylesheet" href="../toppings.css?v=group232"><script src="../toppings.js?v=mvp177"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=tx205">
-<script src="../valuation.js?v=compare223"></script><script src="../comparison.js?v=group230"></script>
+<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=shop262"><script src="../brews.js?v=tx267"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=shop262"></script><link rel="stylesheet" href="../toppings.css?v=group232"><script src="../toppings.js?v=mvp177"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=shop262">
+<script src="../valuation.js?v=shop262"></script><script src="../comparison.js?v=tx264"></script>
 <link rel="stylesheet" href="../devbox.css?v=dev169"><script src="../devbox.js?v=local235"></script>
-<link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=flow240"><script src="../earnings-follow-data.js?v=window220"></script><script src="../following.js?v=window220"></script>
+<link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=flow240"><script src="../earnings-follow-data.js?v=shop262"></script><script src="../following.js?v=window220"></script>
 </head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3431,7 +3431,7 @@ const canCompare=id=>isGlobalCompany(id)||Object.hasOwn(brews,id);
 function compareCard(id){
   if(!Object.hasOwn(brews,id))return CARDS[id];
   const brew=brews[id];
-  if(id==="tencent")return {...CARDS[id],...brewFinancials(id,true),mkt:"HK · "+brew.ticker,currency:"¥"};
+  if(id==="tencent")return {...CARDS[id],...brewFinancials(id,true),pieTitle:"FY2024 · Rounded revenue mix. Margin uses adjusted earnings.",mkt:"HK · "+brew.ticker,currency:"¥"};
   return {
     ...(CARDS[id]??brewFinancials(id,true)),
     name:brew.name.split('|')[1],mkt:"US · "+brew.ticker,currency:"$"
@@ -3633,7 +3633,7 @@ const ALIAS={
   geely:["HK · 00175","jiliqiche jili jlqc geely 0175 lingke jike 吉利汽车"],
   xpeng:["HK · 09868","xiaopengqiche xiaopeng xpqc xpeng xpev 9868 小鹏汽车"],
   nio:["HK · 09866","weilai wl nio 9866 蔚来"],
-  tencent:["HK · 00700","tengxunkonggu tengxun txkg tencent 0700 0700hk 00700hk 700hk weixin wechat 微信 腾讯控股"],
+  tencent:["HK · 00700","tengxunkonggu tengxun txkg tencent 0700 0700.hk tcehy 0700hk 00700hk 700hk weixin wechat 微信 腾讯控股"],
   netease:["HK · 09999","wangyi wy netease ntes 9999 网易"],
   popmart:["HK · 09992","paopaomate ppmt popmart 9992 labubu molly 泡泡玛特"],
   ks:["HK · 01024","kuaishou ks 1024 快手"],
@@ -3778,7 +3778,7 @@ function wantBtn(name){const on=wanted(name);return `<button class="want" data-w
 function searchRow(it){
   const logo=`<div class="logo" style="background:${logoColor(it.id||it.name)}">${esc(it.name[0])}</div>`;
   const meta=`<span class="sr-m"><b>${esc(it.name)}</b> <span class="tag">${esc(it.mkt||"")}</span><small>${esc(it.does)}</small></span>`;
-  const url=brewLink(it.id,CARDS[it.id]?cupGrowth(CARDS[it.id]).count:0)||(CARDS[it.id]?"#c-"+it.id:"");
+  const url=brewLink(it.id,cupGrowth(compareCard(it.id)??{}).count)||(CARDS[it.id]?"#c-"+it.id:"");
   if(url)return `<a class="sr" href="${url}">${logo}${meta}${nextGlyph}</a>`;
   if(it.mkt==="Not listed")return `<div class="sr">${logo}${meta}<span class="sr-r mute">Not listed yet</span></div>`;
   return `<div class="sr">${logo}${meta}${wantBtn(it.name)}</div>`;
@@ -3801,7 +3801,7 @@ function renderLearnList(){
   const n=CARD_ORDER.filter(sealed).length;
   $("#learnHead").innerHTML=`<button id="toggleSearch" aria-controls="companySearch" aria-haspopup="dialog" aria-label="Search companies">${SEARCH_IC}</button><dialog id="companySearch" aria-labelledby="companySearchTitle"><header class="pick-head"><h2 id="companySearchTitle">Search companies</h2><button type="button" class="dialog-close" id="closeHomeSearch" aria-label="Close"></button></header>${searchBoxHTML()}</dialog>`;
   $("#toggleSearch").onclick=openHomeSearch;
-  renderDrinkMenu($("#cards"),id=>{const k=compareCard(id);if(!CARDS[id])return brewOnlyCard(id,cupSVG);const sc=stepCount(id);
+  renderDrinkMenu($("#cards"),id=>{const k=compareCard(id);if(!CARDS[id])return brewOnlyCard(id,cupSVG,cupGrowth(k));const sc=stepCount(id);
     return `<a class="lc lc-${id}" href="${brewLink(id,cupGrowth(k).count)||"#c-"+id}"><div class="lc-top"><div><b>${esc(k.name)}</b><br><span class="tag">${k.mkt.includes("·")||!TICK[id]?k.mkt:k.mkt+" · "+TICK[id]}</span></div></div>${cupSVG(id,108,{uniformSize:true,full:true,hideRiskBadge:true})}
       ${homeTags(id)}
       ${sealed(id)||sc?`<span class="lc-sw${sealed(id)?" full":""}">${sealed(id)?"Got it":`Step ${sc} of 6`}</span>`:""}</a>`});
@@ -4148,7 +4148,7 @@ $("#resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.confirm!=="1"){b
 
 /* ---------------- routing ---------------- */
 const refreshPreferences=setupPreferences();
-const renderFollowing=SugarFollow.init({root:document.getElementById('v-following'),en:true,link:id=>brewLink(id,cupGrowth(compareCard(id)).count),renderCup:id=>CARDS[id]?cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true}):cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true,recipeOnly:{name:brews[id].name.split('|')[1],growth:{count:0,label:"Revenue growth unavailable"}}})});
+const renderFollowing=SugarFollow.init({root:document.getElementById('v-following'),en:true,link:id=>brewLink(id,cupGrowth(compareCard(id)).count),renderCup:id=>CARDS[id]?cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true}):cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true,recipeOnly:{name:brews[id].name.split('|')[1],growth:cupGrowth(compareCard(id))}})});
 const VIEWS=["learn","know","compare","compare-results","jar","following"];
 function show(h,initialY=0){
   const legacyCard=/^c-([^/]+)(?:\/(?:price|bet))?$/.exec(h);

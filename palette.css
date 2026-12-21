@@ -47,7 +47,7 @@
 :is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin],[data-brew=ant],[data-brew=spcx],[data-brew=mo]){
   --paper:var(--boba-color-purple-paper);--tea:var(--boba-color-purple);--foam:var(--boba-color-vanilla);--top:var(--boba-color-aqua);--extra:var(--boba-color-sky);--finish:var(--boba-color-coral);--boba:var(--boba-color-purple-pearl)
 }
-:is([data-brew=sbux],[data-brew=nvda],[data-brew=byddy],[data-brew=spot],[data-brew=unh]){
+:is([data-brew=sbux],[data-brew=shop],[data-brew=nvda],[data-brew=byddy],[data-brew=spot],[data-brew=unh]){
   --paper:var(--boba-color-mint-paper);--tea:var(--boba-color-mint);--foam:var(--boba-color-cream);--top:var(--boba-color-blush);--extra:var(--boba-color-lilac);--finish:var(--boba-color-sky);--boba:var(--boba-color-mint-pearl)
 }
 :is([data-brew=nke],[data-brew=amzn],[data-brew=li],[data-brew=baba],[data-brew=brkb]){

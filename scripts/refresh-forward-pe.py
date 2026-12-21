@@ -10,7 +10,7 @@ import sys
 import urllib.request
 
 FILE = Path(__file__).resolve().parents[1] / 'data/v1/forward-pe.json'
-SYMBOLS = 'AAPL NVDA MSFT KO V GOOGL AMZN COST DIS MCD META MO NFLX NKE PDD PYPL SBUX TSLA TSM UNH WMT 00700 BABA BYDDY'.split()
+SYMBOLS = 'AAPL NVDA MSFT KO V GOOGL AMZN COST DIS MCD META MO NFLX NKE PDD PYPL SBUX TSLA TSM UNH WMT 00700 BABA BYDDY SHOP'.split()
 METRIC = 'forward_pe_ratio'
 
 

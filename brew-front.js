@@ -71,8 +71,9 @@ for(const [index,[name,share,color,description]] of ingredients.entries()){
   document.querySelector('#layers').prepend(layer);
   layers.push(layer);
   const [flavor,detail]=description.split('。');
+  const showRole=ingredients.length<=3 || !!card.layerRoles?.[index];
   document.querySelector('.ingredients').insertAdjacentHTML('afterbegin',
-    `<button type="button" data-layer="${index}" aria-haspopup="dialog" aria-controls="layerNote"><small>${ingredients.length>3?"":flavor}${share==null?'':(ingredients.length>3?'':' · ')+percent(index)}</small><b>${name}</b>${detail?'<small>'+detail+'</small>':''}</button>`);
+    `<button type="button" data-layer="${index}" aria-haspopup="dialog" aria-controls="layerNote"><small>${showRole?flavor:""}${share==null?'':(showRole?' · ':'')+percent(index)}</small><b>${name}</b>${detail?'<small>'+detail+'</small>':''}</button>`);
 }
 
 document.querySelector('#surface').setAttribute('fill',ingredients.at(-1)[2]);
@@ -123,20 +124,18 @@ document.querySelector('[data-earnings-link]')?.addEventListener('click',event=>
 window.addEventListener('hashchange',positionScreen);
 positionScreen();
 if(detailAnchors.includes(location.hash))document.fonts?.ready.then(positionScreen);
-let mobileCardTurn;
 if(originCard && !detailAnchors.includes(location.hash) && !reduceMotion.matches && front.animate){
   const face=front.querySelector('article');
   const rect=face.getBoundingClientRect();
   // Both layers follow the same path. Only their angle and opacity differ.
-  const mobile=matchMedia('(pointer: coarse), (max-width: 600px)').matches;
-  const timing={duration:mobile?350:420,easing:'cubic-bezier(.26,.08,.24,1)'};
+  const timing={duration:420,easing:'cubic-bezier(.26,.08,.24,1)'};
   function frames(box,outgoing){
     return [0,.36,.54,1].map((t,i)=>{
       const width=originCard.width+(rect.width-originCard.width)*t;
       const height=originCard.height+(rect.height-originCard.height)*t;
       const x=originCard.left+(rect.left-originCard.left)*t-box.left+(width-box.width)/2;
       const y=originCard.top+(rect.top-originCard.top)*t-box.top+(height-box.height)/2;
-      const angle=(outgoing?[0,-32,-44,-44][i]:[44,44,32,0][i])*(mobile ? .68:1);
+      const angle=outgoing?[0,-32,-44,-44][i]:[44,44,32,0][i];
       return {
         offset:t,opacity:outgoing?[1,1,0,0][i]:pendingCup?[0,1,1,1][i]:1,
         transform:`translate3d(${x}px,${y}px,0) perspective(1200px) rotateY(${angle}deg) scale(${width/box.width},${height/box.height})`
@@ -147,11 +146,8 @@ if(originCard && !detailAnchors.includes(location.hash) && !reduceMotion.matches
     const turn=pendingCup.animate(frames(originCard,true),{...timing,fill:'forwards'});
     turn.onfinish=()=>pendingCup.remove();
   }
-  const arrival=face.animate(frames(rect,false),timing);
-  if(mobile)mobileCardTurn=arrival;
-  // Avoid compositing the entire scrollable detail page on smaller GPUs.
-  const below=document.querySelector(mobile?'#check .profit-receipt':'#check');
-  below?.animate([{opacity:0},{opacity:1}],{duration:195,delay:120,fill:'backwards'});
+  face.animate(frames(rect,false),timing);
+  document.querySelector('#check').animate([{opacity:0},{opacity:1}],{duration:195,delay:120,fill:'backwards'});
 }else{
   pendingCup?.remove();
 }

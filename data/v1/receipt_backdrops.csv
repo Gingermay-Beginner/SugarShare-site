@@ -28,3 +28,4 @@ PYPL,PayPal,承压桶,Margin-Squeeze,分流抽成承压型,Take-Rate Squeeze,结
 COIN,Coinbase,承压桶,Margin-Squeeze,周期冷清承压型,Cycle-Lull Squeeze,牛市赚得快，但行情一冷清收入掉得也快,不靠卖自家货，也没有厂房机器能兜底，没人下单时 100 块几乎剩不下什么,"No house-made goods or factory gear to fall back on, so quiet orders leave almost nothing out of $100."
 UNH,联合健康,承压桶,Margin-Squeeze,赔付跳升承压型,Claims-Jump Squeeze,刚需客群极大，但看病赔付一高就直接吃掉利润,100 块先扣掉看病报销账单，剩下能走完管理开销的余粮很窄,"Medical bills take the first cut out of $100, leaving tight room after overhead."
 BRK.B,伯克希尔·哈撒韦,稳健桶,Steady-Core,分散抗跌稳健型,Diversified Steady Model,多业务分散抗跌，适合做稳健对照但难暴涨,保险浮存金加上多个板块互相补位，100 块分完不容易出现大起大落,"Insurance float and mixed lines cushion each other, keeping $100 steadier across swings."
+SHOP,Shopify,走量桶,Volume,支付走量型,Payment Volume,老店续费让收入更稳，商家卖得越多，平台收的手续费通常也越多,支付业务带来更多收入，也要给银行和支付网络付费，所以每多收一元，能留下的比订阅业务少。,"Payments bring in more revenue, but fees to banks and card networks leave less gross profit per dollar than subscriptions do."

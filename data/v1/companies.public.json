@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026-12-20.9",
+  "dataVersion": "2026-12-22.1",
   "source": "recipes.json and bilingual card CSVs",
   "companies": {
     "AAPL": {
@@ -5312,6 +5312,192 @@
           "distortion": "Stock swings blur net income; watch core ops",
           "growth": "Underwriting profit; float",
           "balance": "Combined cost; cash reserves"
+        }
+      }
+    },
+    "SHOP": {
+      "id": "shop",
+      "ticker": "SHOP",
+      "status": "approved",
+      "vessel_type": "cheese_foam",
+      "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "订阅打底",
+            "支付走量"
+          ],
+          "en": [
+            "Recurring Fees",
+            "Payment Volume"
+          ]
+        },
+        "bucket": {
+          "zh": "走量桶",
+          "en": "Volume"
+        },
+        "short_tag": {
+          "zh": "支付走量型",
+          "en": "Payment Volume"
+        },
+        "note": {
+          "zh": "支付业务带来更多收入，也要给银行和支付网络付费，所以每多收一元，能留下的比订阅业务少。",
+          "en": "Payments bring in more revenue, but fees to banks and card networks leave less gross profit per dollar than subscriptions do."
+        }
+      },
+      "zh": {
+        "company_name": "Shopify",
+        "drink_nickname": "建站抽成奶盖杯",
+        "tags": [
+          "商户抽成",
+          "履约变量"
+        ],
+        "micro_conclusion": "老店续费让收入更稳，商家卖得越多，平台收的手续费通常也越多",
+        "business_logic": "商家付订阅费搭建网店，用 Shopify 收款时再按交易支付手续费。"
+      },
+      "en": {
+        "company_name": "Shopify",
+        "drink_nickname": "Storefront Fee Milk Cap",
+        "tags": [
+          "Merchant Take-Rate",
+          "Fulfillment Drag"
+        ],
+        "micro_conclusion": "Renewals bring in steady income, and higher sales usually mean more payment fees.",
+        "business_logic": "Merchants pay a subscription to run their stores and a fee on each transaction processed through Shopify Payments."
+      },
+      "recipe": {
+        "period": "FY2025",
+        "accounting_basis": "US GAAP",
+        "source": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm",
+        "years": [
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "rev": [
+          70.6,
+          88.8,
+          115.56
+        ],
+        "prof": [
+          1.32,
+          20.19,
+          12.31
+        ],
+        "pearls": 5,
+        "parts": [
+          {
+            "label": [
+              "商家解决方案",
+              "Merchant Solutions"
+            ],
+            "short": "Merchant Solutions",
+            "weight": 76,
+            "copy": [
+              "整杯的茶底。商家用 Shopify 收款，平台按交易收手续费，处理的成交额越大，通常收得越多。",
+              "The tea base. Shopify charges a fee each time it processes a payment. Higher sales through Shopify Payments generally mean more fee income."
+            ],
+            "role": [
+              "茶底",
+              "Base"
+            ]
+          },
+          {
+            "label": [
+              "订阅方案",
+              "Subscription Solutions"
+            ],
+            "short": "Subscription Solutions",
+            "weight": 24,
+            "copy": [
+              "杯顶的奶盖。商家按月或按年付费使用建站工具，老店按期续费，就能给平台带来稳定收入。",
+              "The cream on top. Merchants pay monthly or yearly to run their stores. Renewals give Shopify a steady stream of revenue."
+            ],
+            "role": [
+              "奶盖",
+              "Cream"
+            ]
+          }
+        ],
+        "risks": [
+          {
+            "red": true,
+            "text": [
+              [
+                "运费上涨",
+                "运费太高可能让买家放弃下单，平台收取的支付手续费也会减少。"
+              ],
+              [
+                "Higher shipping costs",
+                "High shipping costs can make shoppers abandon checkout, reducing payment fees."
+              ]
+            ]
+          },
+          {
+            "red": false,
+            "text": [
+              [
+                "投资波动",
+                "持股涨跌会影响净利润。"
+              ],
+              [
+                "Investment swings",
+                "Changes in investment values affect net income."
+              ]
+            ]
+          }
+        ],
+        "receipt": [
+          51.9,
+          37.4,
+          10.7
+        ],
+        "note": [
+          "支付业务带来更多收入，也要给银行和支付网络付费，所以每多收一元，能留下的比订阅业务少。",
+          "Payments bring in more revenue, but fees to banks and card networks leave less gross profit per dollar than subscriptions do."
+        ],
+        "valuationLabel": [
+          "关注利润波动",
+          "Earnings swings"
+        ],
+        "view": [
+          "看营业利润能否跟上商家成交额的增长。",
+          "Can operating profit keep up with merchant sales?"
+        ],
+        "watch": [
+          [
+            [
+              "商家成交额",
+              "商家卖出的商品总额比去年同期增长多少？"
+            ],
+            [
+              "Merchant sales",
+              "How fast is gross merchandise volume growing year over year?"
+            ]
+          ],
+          [
+            [
+              "支付使用率",
+              "每 100 元成交额里，有多少通过 Shopify Payments 收款？"
+            ],
+            [
+              "Payment adoption",
+              "How much of every $100 in sales goes through Shopify Payments?"
+            ]
+          ]
+        ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "运费太高，买家可能在结账时放弃下单，Shopify 也会少收支付手续费。",
+          "distortion": "商家承担的仓储和配送费不等于 Shopify 的自营物流成本，平台卖运单的收入已计入商家解决方案。",
+          "growth": "商家成交额还在涨吗？老商家愿不愿意续订？",
+          "balance": "商家发货成本上涨后，订单还稳吗？Shopify 扣掉支付处理成本后，利润率守得住吗？"
+        },
+        "en": {
+          "risk": "High shipping costs can make shoppers abandon checkout, leaving Shopify with less payment fee income.",
+          "distortion": "Merchants pay to store and ship goods. Shopify includes shipping label revenue in Merchant Solutions, not a separate logistics segment.",
+          "growth": "Are merchant sales growing? Are existing merchants renewing their plans?",
+          "balance": "Do orders hold up when merchants face higher shipping costs? Can Shopify maintain its margins after payment processing costs?"
         }
       }
     }

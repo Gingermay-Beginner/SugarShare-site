@@ -9,8 +9,8 @@ FIELDS = ['ticker','company_name','drink_nickname','tags','micro_conclusion','bu
 def read(path):
     with path.open(encoding='utf-8-sig',newline='') as f:
         rows=list(csv.DictReader(f))
-    if len(rows)!=29 or any(set(row)!=set(FIELDS) or any(not row[k].strip() for k in FIELDS) for row in rows):
-        raise ValueError(f'{path}: expected 29 complete rows with {FIELDS}')
+    if len(rows)<30 or any(set(row)!=set(FIELDS) or any(not row[k].strip() for k in FIELDS) for row in rows):
+        raise ValueError(f'{path}: expected at least 30 complete rows with {FIELDS}')
     result={}
     for row in rows:
         key=row['ticker'].strip().upper()
@@ -26,24 +26,24 @@ for lang, rows in [('zh',zh),('en',en)]:
         if not re.fullmatch(r'[A-Z]+(?:\.[A-Z]+)?',ticker): raise ValueError(f'{lang}: invalid ticker {ticker}')
         if len([x for x in re.split(r'\s*·\s*',row['tags']) if x])!=2: raise ValueError(f'{lang}: {ticker} requires exactly two tags')
 recipes=json.loads((ROOT/'data/v1/recipes.json').read_text())
-if set(recipes)!=set(zh) or len({x['id'] for x in recipes.values()})!=29:
-    raise ValueError('Recipe IDs and CSV tickers must match the 29 companies')
+if set(recipes)!=set(zh) or len({x['id'] for x in recipes.values()})!=len(zh):
+    raise ValueError('Recipe IDs and CSV tickers must match the company list')
 vessels=json.loads((ROOT/'data/v1/vessel_types.json').read_text())
 codes=[item['code'] for item in vessels['types']]
 if len(codes)!=13 or len(set(codes))!=13 or any(not re.fullmatch(r'[a-z]+(?:_[a-z]+)*',c) for c in codes): raise ValueError('vessel type definitions must contain 13 unique codes')
 rows=vessels['mappings']
-if len(rows)!=29 or len({row['ticker'] for row in rows})!=29: raise ValueError('vessel mapping must have 29 unique tickers')
+if len(rows)!=len(zh) or len({row['ticker'] for row in rows})!=len(zh): raise ValueError('vessel mapping must have unique tickers for every company')
 vessel_by_ticker={row['ticker']:row['vessel_type'] for row in rows}
-if set(vessel_by_ticker)!=set(zh) or any(code not in codes for code in vessel_by_ticker.values()): raise ValueError('vessel mapping does not match the 29 cards or allowed codes')
+if set(vessel_by_ticker)!=set(zh) or any(code not in codes for code in vessel_by_ticker.values()): raise ValueError('vessel mapping does not match the cards or allowed codes')
 BACKDROP_FIELDS=['ticker','company_name_zh','bucket_zh','bucket_en','short_tag_zh','short_tag_en','micro_conclusion_zh','receipt_line_zh','receipt_line_en']
 with (ROOT/'data/v1/receipt_backdrops.csv').open(encoding='utf-8-sig',newline='') as f:
     reader=csv.DictReader(f)
     if reader.fieldnames!=BACKDROP_FIELDS: raise ValueError('Invalid receipt backdrop columns')
     backdrop_rows=list(reader)
-if len(backdrop_rows)!=29 or any(any(not row[k].strip() for k in BACKDROP_FIELDS) for row in backdrop_rows):
-    raise ValueError('Expected 29 complete receipt backdrops')
+if len(backdrop_rows)!=len(zh) or any(any(not row[k].strip() for k in BACKDROP_FIELDS) for row in backdrop_rows):
+    raise ValueError('Expected complete receipt backdrops')
 backdrops={row['ticker']:row for row in backdrop_rows}
-if len(backdrops)!=29 or set(backdrops)!=set(zh): raise ValueError('Receipt backdrops must cover each ticker exactly once')
+if len(backdrops)!=len(zh) or set(backdrops)!=set(zh): raise ValueError('Receipt backdrops must cover each ticker exactly once')
 for ticker,row in backdrops.items():
     if row['company_name_zh']!=zh[ticker]['company_name']: raise ValueError(f'{ticker}: backdrop company name differs')
 BADGE_FIELDS=['ticker','company_name_zh','company_name_en','badge1_zh','badge2_zh','badge1_en','badge2_en']
@@ -51,10 +51,10 @@ with (ROOT/'data/v1/receipt_badges.csv').open(encoding='utf-8-sig',newline='') a
     reader=csv.DictReader(f)
     if reader.fieldnames!=BADGE_FIELDS: raise ValueError('Invalid receipt badge columns')
     badge_rows=list(reader)
-if len(badge_rows)!=29 or any(any(not row[k].strip() for k in BADGE_FIELDS) for row in badge_rows):
-    raise ValueError('Expected 29 complete receipt badge rows')
+if len(badge_rows)!=len(zh) or any(any(not row[k].strip() for k in BADGE_FIELDS) for row in badge_rows):
+    raise ValueError('Expected complete receipt badge rows')
 badges={row['ticker']:row for row in badge_rows}
-if len(badges)!=29 or set(badges)!=set(zh): raise ValueError('Receipt badges must cover each ticker exactly once')
+if len(badges)!=len(zh) or set(badges)!=set(zh): raise ValueError('Receipt badges must cover each ticker exactly once')
 for ticker,row in badges.items():
     if row['company_name_zh']!=zh[ticker]['company_name'] or row['company_name_en']!=en[ticker]['company_name'] and (ticker,row['company_name_en'])!=('GOOGL','Alphabet / Google'):
         raise ValueError(f'{ticker}: badge company name differs')
@@ -82,7 +82,7 @@ for ticker in zh:
     if len(tags)!=2 or len(tags_en)!=2: raise ValueError(f'{ticker}: expected exactly two tags per language')
     companies[ticker]={'id':id,'ticker':ticker,'status':'approved','vessel_type':vessel_by_ticker[ticker],'receipt_backdrop':{'badges':{lang:[badges[ticker]['badge1_'+lang],badges[ticker]['badge2_'+lang]] for lang in ('zh','en')},'bucket':{'zh':backdrops[ticker]['bucket_zh'],'en':backdrops[ticker]['bucket_en']},'short_tag':{'zh':backdrops[ticker]['short_tag_zh'],'en':backdrops[ticker]['short_tag_en']},'note':{'zh':backdrops[ticker]['receipt_line_zh'],'en':backdrops[ticker]['receipt_line_en']}},**{lang:{'company_name':row['company_name'],'drink_nickname':row['drink_nickname'],'tags':re.split(r'\s*·\s*',row['tags']),'micro_conclusion':row['micro_conclusion'],'business_logic':row['business_logic']} for lang,row in [('zh',zh[ticker]),('en',en[ticker])]},'recipe':recipe}
     companies[ticker]['reading_notes']=reading_notes[ticker]
-out={'schemaVersion':1,'dataVersion':'2026-12-20.9','source':'recipes.json and bilingual card CSVs','companies':companies}
+out={'schemaVersion':1,'dataVersion':'2026-12-22.1','source':'recipes.json and bilingual card CSVs','companies':companies}
 path=ROOT/'data/v1/companies.public.json'
 rendered=json.dumps(out,ensure_ascii=False,indent=2)+'\n'
 if '--check' in sys.argv:

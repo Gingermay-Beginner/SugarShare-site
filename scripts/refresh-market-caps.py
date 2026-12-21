@@ -30,6 +30,9 @@ def refresh():
     symbols.update(ant='ANT', spcx='SPCX', mo='MO', hermes='HESAY', loreal='LRLCY', ntdo='NTDOY')
     saved = json.loads(FILE.read_text())['companies'] if FILE.exists() else {}
     rows = {k:v for k,v in saved.items() if symbols.get(k)==v['ticker']}
+    # Preserve the dated HKD conversion until a new matched HK close and FX rate are available.
+    if saved.get('tencent',{}).get('ticker')=='00700':
+        rows['tencent']=saved['tencent']
     url = SOURCE + ','.join('us'+t for t in symbols.values())
     with urllib.request.urlopen(url,timeout=40) as response:
         raw = response.read().decode('gb18030',errors='replace')
@@ -44,7 +47,7 @@ def refresh():
         valid += 1
         if row['date'] >= rows.get(key,{}).get('date',''):
             rows[key] = row
-    if not valid or set(rows)!=set(symbols):
+    if not valid or not set(symbols).issubset(rows):
         raise ValueError('Incomplete quote coverage: '+str(set(symbols)-set(rows)))
     FILE.write_text(json.dumps(dict(source=SOURCE,companies=rows),sort_keys=True,indent=2)+'\n')
     print(f'{valid}/{len(symbols)} verified quotes, keeping prior dates for missing updates')

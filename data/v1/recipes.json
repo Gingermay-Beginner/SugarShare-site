@@ -3526,5 +3526,130 @@
         ]
       ]
     }
+  },
+  "SHOP": {
+    "id": "shop",
+    "recipe": {
+      "period": "FY2025",
+      "accounting_basis": "US GAAP",
+      "source": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm",
+      "years": [
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "rev": [
+        70.6,
+        88.8,
+        115.56
+      ],
+      "prof": [
+        1.32,
+        20.19,
+        12.31
+      ],
+      "pearls": 5,
+      "parts": [
+        {
+          "label": [
+            "商家解决方案",
+            "Merchant Solutions"
+          ],
+          "short": "Merchant Solutions",
+          "weight": 76,
+          "copy": [
+            "整杯的茶底。商家用 Shopify 收款，平台按交易收手续费，处理的成交额越大，通常收得越多。",
+            "The tea base. Shopify charges a fee each time it processes a payment. Higher sales through Shopify Payments generally mean more fee income."
+          ],
+          "role": [
+            "茶底",
+            "Base"
+          ]
+        },
+        {
+          "label": [
+            "订阅方案",
+            "Subscription Solutions"
+          ],
+          "short": "Subscription Solutions",
+          "weight": 24,
+          "copy": [
+            "杯顶的奶盖。商家按月或按年付费使用建站工具，老店按期续费，就能给平台带来稳定收入。",
+            "The cream on top. Merchants pay monthly or yearly to run their stores. Renewals give Shopify a steady stream of revenue."
+          ],
+          "role": [
+            "奶盖",
+            "Cream"
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "red": true,
+          "text": [
+            [
+              "运费上涨",
+              "运费太高可能让买家放弃下单，平台收取的支付手续费也会减少。"
+            ],
+            [
+              "Higher shipping costs",
+              "High shipping costs can make shoppers abandon checkout, reducing payment fees."
+            ]
+          ]
+        },
+        {
+          "red": false,
+          "text": [
+            [
+              "投资波动",
+              "持股涨跌会影响净利润。"
+            ],
+            [
+              "Investment swings",
+              "Changes in investment values affect net income."
+            ]
+          ]
+        }
+      ],
+      "receipt": [
+        51.9,
+        37.4,
+        10.7
+      ],
+      "note": [
+        "支付业务带来更多收入，也要给银行和支付网络付费，所以每多收一元，能留下的比订阅业务少。",
+        "Payments bring in more revenue, but fees to banks and card networks leave less gross profit per dollar than subscriptions do."
+      ],
+      "valuationLabel": [
+        "关注利润波动",
+        "Earnings swings"
+      ],
+      "view": [
+        "看营业利润能否跟上商家成交额的增长。",
+        "Can operating profit keep up with merchant sales?"
+      ],
+      "watch": [
+        [
+          [
+            "商家成交额",
+            "商家卖出的商品总额比去年同期增长多少？"
+          ],
+          [
+            "Merchant sales",
+            "How fast is gross merchandise volume growing year over year?"
+          ]
+        ],
+        [
+          [
+            "支付使用率",
+            "每 100 元成交额里，有多少通过 Shopify Payments 收款？"
+          ],
+          [
+            "Payment adoption",
+            "How much of every $100 in sales goes through Shopify Payments?"
+          ]
+        ]
+      ]
+    }
   }
 }

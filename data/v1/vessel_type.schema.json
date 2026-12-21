@@ -50,8 +50,7 @@
     },
     "mappings": {
       "type": "array",
-      "minItems": 29,
-      "maxItems": 29,
+      "minItems": 30,
       "items": {
         "type": "object",
         "required": [

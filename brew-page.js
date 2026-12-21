@@ -19,11 +19,13 @@ document.title=name+' · '+drinkName;
 const financials=brewFinancials(id,en);
 function percent(i){
   const value=financials.pie[i][2];
-  return entry && /^[\d.]+%$/.test(value)?(en?'~':'约 ')+value:value;
+  return (entry || card.layerShort) && /^[\d.]+%$/.test(value)?(en?'~':'约 ')+value:value;
 }
 const ingredients=financials.pie.map(([label,share],i)=>{
-  const flavor=share===Math.max(...financials.pie.map(p=>p[1]))?tr('茶底|Base'):share>=15?tr('配料|Blend'):tr('小料|Extras');
-  return [en&&entry?entry.parts[i].short:label,share,recipeColors[i],flavor];
+  const role=entry?.parts[i].role;
+  const flavor=role?local(role):share===Math.max(...financials.pie.map(p=>p[1]))?tr('茶底|Base'):share>=15?tr('配料|Blend'):tr('小料|Extras');
+  const short=card.layerShort?.[i];
+  return [short?tr(short):en&&entry?entry.parts[i].short:label,share,recipeColors[i],card.layerRoles?.[i]?tr(card.layerRoles[i]):flavor];
 });
 const rows=financials.per100;
 const profit=rows[2];
@@ -66,6 +68,7 @@ document.querySelector('main').innerHTML=`
 <section id="taste">
   <article><div class="detail-card-title"><h2 class="drink-name">${drinkName}</h2></div><p class="flavors">${detailTags(id)}</p>
   ${takeaway?`<p class="front-takeaway">${takeaway}</p>`:''}
+  ${id==='tencent'?'<small>'+financials.pieTitle+'</small>':''}
   <div class="mix"></div>
   <aside style="font-weight:400">${frontCopy.pitch?local(frontCopy.pitch):tr(card.intro)}</aside></article>
   ${earningsPrep?`<a class="earnings-jump" data-earnings-link href="#earnings-watch"><img src="./icons/seasonal-strawberry.svg" width="19" height="21" alt="">${tr('财报看点|Earnings preview')} ↓</a>`:''}
