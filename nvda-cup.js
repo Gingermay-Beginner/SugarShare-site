@@ -29,7 +29,8 @@
   }).reverse();
   // Center each leader on its label even when a long name wraps.
   const labels=Array.from(document.querySelectorAll('.ingredients button'));
-  const layoutObserver=new ResizeObserver(()=>{
+  function alignGuides(){
+    if(turning)return;
     const bounds=svg.getBoundingClientRect();
     if(!bounds.width)return;
     const view=svg.viewBox.baseVal;
@@ -38,7 +39,8 @@
       guides[i][2]=view.y+(rect.top+rect.height/2-bounds.top)*view.height/bounds.height;
     });
     draw();
-  });
+  }
+  const layoutObserver=new ResizeObserver(alignGuides);
   layoutObserver.observe(svg);
   labels.forEach(label=>layoutObserver.observe(label));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -272,7 +274,18 @@
     neutral=null;
     sway=bob=0;
   }
+  // Measuring transformed labels mid-turn also skews the ingredient leaders.
+  let turning=typeof mobileCardTurn!=='undefined' && mobileCardTurn;
+  if(turning){
+    const resume=()=>{
+      turning=null;
+      alignGuides();
+      syncMotion();
+    };
+    turning.finished.then(resume,resume);
+  }
   function syncMotion(){
+    if(turning)return;
     pauseRipple();
     if(front.hidden || document.hidden || reduced.matches){
       stopSensors();

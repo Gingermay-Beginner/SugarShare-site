@@ -273,12 +273,14 @@ function pePanel(value,caption,tr,status=''){
     <div class="pe-result">${status?`<strong>${status}</strong>`:`<strong>${tr('约 '+years+' 年|≈ '+years+' years')}</strong><span>${tr('市盈率 |P/E ')}${years}×</span>`}</div>
     <div class="pe-key">${tr('杯子代表公司的市值|The cup represents market cap')}</div>
     <div class="pe-key pearl">${tr('1 颗珍珠 ≈ '+unit+' 年净利润|1 pearl ≈ '+unit+(unit===1?' year':' years')+' of earnings')}</div>
-    <small>${tr('按利润不变折算，不代表实际回本时间。|Assumes flat earnings. Actual payback may differ.')}</small>`;
+    <small></small>`;
 }
 function peTabs(now,tr){
   const labels=['滚动 TTM|TTM','静态|Last FY','动态|Forward'];
-  return `<div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map((label,i)=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
-    <div class="pe-output" aria-live="polite">${pePanel(now,peCaptions(tr)[0],tr)}</div>`;
+  return `<small class="pe-subtitle">${tr('按当前利润算大概要等几年；数字越长，容错越窄|Years at current earnings; longer means less room for error')}</small>
+    <div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map((label,i)=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
+    <div class="pe-output" aria-live="polite">${pePanel(now,peCaptions(tr)[0],tr)}</div>
+    <small class="pe-disclaimer">${tr('假设利润不变，实际回本时间会随业务起伏|Assumes flat earnings; actual payback may differ.')}</small>`;
 }
 function updatePePanel(output,html){
   const old=[...output.querySelectorAll('.pe-dot')];
@@ -366,7 +368,7 @@ function bindPeTabs(id,ticker,tr){
       source.target='_blank';
       source.rel='noopener noreferrer';
       source.textContent='GuruFocus';
-      note.replaceChildren(source,tr(' · 预测会变化，不代表实际回本时间。| · Estimates can change. Actual payback may differ.'));
+      note.replaceChildren(source,tr(' · 预测会变化。| · Estimates can change.'));
       if(date!==row.date)note.append(tr(' 与滚动市盈率日期不同。| Date differs from TTM.'));
       return;
     }
@@ -433,8 +435,9 @@ function historicalValuation(id,ticker,tr){
     price:'目前只有收盘价，缺少可比的估值倍数。|Only closing prices are available. No comparable valuation multiple is available.'
   }[metric]);
   return `<article class="valuation-summary">
-  <div class="line"><h2>${tr('估值|Valuation')}</h2><small>${date}</small></div>
+  <div class="line"><h2>${tr('回本年数|Payback Years')}</h2><small>${date}</small></div>
   ${metric==='PE'?peTabs(now,tr):`
+  <small class="pe-subtitle">${tr('当前指标无法折算成回本年数。|This measure cannot be converted into payback years.')}</small>
   ${prices?'':`<div class="valuation-metric"><strong>${format(now)}</strong> ${metricName}</div>`}
   <p>${meaning}</p>`}
   </article>

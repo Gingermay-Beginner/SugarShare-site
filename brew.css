@@ -259,4 +259,6 @@ main.nv .pe-tabs button[aria-pressed=true]{background:var(--ink);color:var(--sur
 .pe-key{display:flex;align-items:center;gap:8px;color:var(--ink-2);margin:6px 0}
 .pe-key:before{content:"";width:13px;height:13px;box-sizing:border-box;border:2px solid;border-radius:2px;flex:none}
 .pe-key.pearl:before{background:currentColor;border-radius:50%}
-.pe-output small{display:block;margin-top:12px;font-size:12px}
+.pe-output small:not(:empty),.valuation-summary .pe-disclaimer{display:block;margin-top:12px;font-size:12px;line-height:1.5}
+
+.valuation-summary .pe-subtitle{display:block;margin-top:6px;line-height:1.5;text-wrap:balance}
