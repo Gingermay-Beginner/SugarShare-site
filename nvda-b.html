@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-company-detail>
+<html lang="zh-CN" data-company-detail data-nvda>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>英伟达 · 算力军火抹茶</title>
@@ -12,53 +12,9 @@
 <link rel="stylesheet" href="./earnings-type.css?v=thin170">
 <link rel="stylesheet" href="./receipt.css?v=badges201">
 <main class="nv"></main>
-<template id="nvdaMargins">
-<details><summary data-en="Margins &amp; cloud spending">毛利率曲线与四大客户开支</summary>
-<b data-en="How much of each $100 is left after product costs?">每卖 100 美元，扣完产品成本还剩多少？</b>
-<svg viewBox="0 0 300 113" role="img" aria-label="英伟达2025财年第一至第四季度美国会计准则毛利率依次为78.4%、75.1%、74.6%、73.0%">
-<path d="M26 24L109 57L191 62L274 78V88H26Z" fill="#f7e4cc"/>
-<path d="M26 24L109 57L191 62L274 78" fill="none" stroke="var(--ink)" stroke-width="3"/>
-<g fill="var(--ink)"><circle cx="26" cy="24" r="4"/><circle cx="109" cy="57" r="4"/><circle cx="191" cy="62" r="4"/><circle cx="274" cy="78" r="4"/></g>
-<g text-anchor="middle" font-size="12" fill="var(--ink)"><text x="26" y="15">78.4%</text><text x="109" y="47">75.1%</text><text x="191" y="52">74.6%</text><text x="274" y="68">73.0%</text><text x="26" y="105">Q1</text><text x="109" y="105">Q2</text><text x="191" y="105">Q3</text><text x="274" y="105">Q4</text></g></svg>
-<small data-en="FY2025 · GAAP gross margin · ">2025 财年 · GAAP 毛利率 · <a href="https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2025/" data-en="NVIDIA results">英伟达财报</a></small>
-<p data-en="Gross profit fell by $5.40 per $100 of sales from Q1 to Q4. Check production costs for new chips and the mix of products sold.">从第一季到第四季，每 100 美元收入留下的毛利少了 5.4 美元。要结合新品量产成本和销售组合一起看。</p>
-<h3 data-en="Four big buyers to watch next quarter">四大云厂商 · 下季开支追踪清单</h3>
-<p data-en="How much of Microsoft’s budget goes to servers versus buildings? How much new capacity will Google run on its own chips?">微软的预算里，有多少用来买服务器，又有多少花在建机房上？谷歌新增的算力里，自研芯片占多少？</p>
-<div data-pass-content hidden>
-<table><tr><th data-en="Company">公司</th><th data-en="What to look for">读财报时找什么</th></tr>
-<tr><td data-en="Microsoft">微软</td><td data-en="How much goes to servers versus buildings?">服务器采购和机房建设各占多少？</td></tr>
-<tr><td data-en="Google">谷歌</td><td data-en="How much new capacity uses its own TPUs?">新增算力里，自研 TPU 用了多少？</td></tr>
-<tr><td data-en="Amazon">亚马逊</td><td data-en="When will new AWS capacity go live?">AWS 新增容量何时投入使用？</td></tr>
-<tr><td>Meta</td><td data-en="Did Meta raise its full-year spending plans?">全年资本开支指引有没有上调？</td></tr></table>
-<small data-en="Capital spending also covers land, construction and power. Only part goes toward chips.">资本开支还包括土地、建筑和供电，只有一部分会变成芯片订单。</small>
-</div>
-</details>
-</template>
-<template id="nvdaRivals">
-<details><summary data-en="Who could win orders?">谁在分走英伟达的订单？</summary>
-<h3 data-en="Google TPU and Amazon Trainium">谷歌 TPU 和亚马逊 Trainium</h3><p data-en="Watch whether customers outside Google and Amazon start using these chips for large training runs.">看自研芯片能否从内部使用，扩展到更多外部客户的大规模训练任务。</p>
-<h3 data-en="AMD and NVIDIA launches">AMD 与英伟达的新品交付</h3><p data-en="Compare launch dates with when customers can actually rent the chips. That gap can span several quarters. Then look for repeat orders.">对照云厂商宣布上线和真正开放租用的时间，再看客户是否追加采购。发布新品和大规模交付之间，可能隔着好几个季度。</p>
-</details>
-</template>
-<template id="nvdaHistory">
-<details><summary data-en="History &amp; growth scenarios">近五年估值与增长情景</summary>
-<h3 data-en="Five years of valuation">过去五年，估值怎么变？</h3>
-<div id="history-bars"></div>
-<small data-en="One reading per fiscal year-end. Values can move outside this range during the year. ">每个财年末取一个样本，单位为年。区间只覆盖这五个时点，年内高低点可能超出两端。<a href="https://stockanalysis.com/stocks/nvda/financials/ratios/" data-en="Historical P/E ratios">查看历年市盈率</a></small>
-<h3 data-en="What if growth falls short?">如果增长没跟上预期呢？</h3>
-<p data-en="If earnings grow more slowly than expected and the share price stays the same, how much more are you paying for each dollar of earnings?">股价不变时，如果明年每股利润的增速低于预期，同样花一块钱，能买到的利润会少多少？</p>
-<div data-pass-content hidden>
-<div class="actions"><button data-growth="50" data-en="Fast +50%">高增 +50%</button><button data-growth="10" data-en="Slow +10%">放缓 +10%</button><button data-growth="0" data-en="Flat 0%">持平 0%</button></div>
-<output aria-live="polite"></output>
-<p id="gap"></p>
-<small data-en="Illustration only. Divide 14 by next year’s earnings per share relative to this year’s. The scenarios show how attractive the price looks against expectations.">教学推演 · 用约 14 倍除以明年每股利润相对今年的倍数。增速为假设值，用来对比不同增长情景下的估值。</small>
-</div>
-</details>
-</template>
 <script src="brews.js?v=factor218"></script><script src="./card-data.js?v=fallback233"></script>
 <script src="home.js?v=motion238"></script>
-<script src="brew-previews.js?v=alerts34"></script>
-<link rel="stylesheet" href="./toppings.css?v=sweet196"><script src="./toppings.js?v=mvp177"></script>
-<script src="valuation.js?v=tx205"></script>
-<script>loadCardDetail(["following.js?v=window220", "brew-page.js?v=factor218", "nvda-detail.js?v=notes206", "brew-front.js?v=front172", "ingredient-notes.js?v=tx204", "nvda-cup.js?v=lip-trim146"],loadSweetness());</script>
+<link rel="stylesheet" href="./toppings.css?v=sweet196"><script src="./toppings.js?v=public239"></script>
+<script src="valuation.js?v=public239"></script>
+<script>loadCardDetail(["following.js?v=window220", "brew-page.js?v=public239", "brew-front.js?v=front172", "ingredient-notes.js?v=tx204", "nvda-cup.js?v=lip-trim146"],loadSweetness());</script>
 </html>

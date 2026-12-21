@@ -1,4 +1,3 @@
-const toppingIcon=`<svg width="46" height="46" viewBox="0 0 50 48" fill="none" stroke="#262726" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#fff" d="M4 18L8 38Q8.7 42 13 42H31Q35.3 42 36 38L40 18"/><g fill="#262726" stroke="none"><circle cx="12" cy="16" r="3.2"/><circle cx="20" cy="11" r="3.2"/><circle cx="11" cy="24.5" r="3.2"/><circle cx="19.5" cy="20.8" r="3.2"/><circle cx="27" cy="25" r="3.2"/><circle cx="14" cy="33.4" r="3.2"/><circle cx="22" cy="35.5" r="3.2"/><circle cx="30.2" cy="33" r="3.2"/><circle cx="19" cy="28.2" r="3.2"/><circle cx="25.5" cy="17" r="3.2"/></g><circle cx="39" cy="15" r="9.5" fill="#262726" stroke="white"/><path d="M35 15h8" stroke="white"/><path class="plus-stem" d="M39 11v8" stroke="white"/></svg>`;
 const bobaPassIcon=`<svg width="56" height="46" viewBox="0 0 56 46" fill="none" stroke="#262726" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <g transform="rotate(-9 28 23)">
     <rect x="4" y="7" width="48" height="32" rx="6" fill="#addecf"/>
@@ -10,62 +9,8 @@ const bobaPassIcon=`<svg width="56" height="46" viewBox="0 0 56 46" fill="none" 
     <path d="M38 23c-2.1-2.7-3.1-4-5-4a4 4 0 0 0 0 8c3.6 0 6.4-8 10-8a4 4 0 0 1 0 8c-1.9 0-2.9-1.3-5-4Z"/>
   </g>
 </svg>`;
-// Keep the existing preview templates dormant until the MVP design is ready.
-const toppingPreviewsEnabled=false;
-// UI rehearsal only. Never treat a browser flag as a subscription entitlement.
-const localDevBar=toppingPreviewsEnabled && ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-const passPreviewKey='sugarshare-devbar-pass';
-function previewingPass(){
-  if(!localDevBar)return false;
-  try{return localStorage.getItem(passPreviewKey)==='1'}catch{return false}
-}
-if(localDevBar){
-  const syncPassPreview=()=>{
-    const active=previewingPass();
-    document.documentElement.toggleAttribute('data-pass-preview',active);
-    document.getElementById('devbar-pass')?.setAttribute('aria-checked',String(active));
-    document.querySelectorAll('#check [data-pass-content]').forEach(el=>el.hidden=!active);
-    if(active)document.querySelector('#topping-required[open]')?.close();
-    document.dispatchEvent(new Event('pass-preview-change'));
-  };
-  document.addEventListener(document.documentElement?.hasAttribute('data-company-detail')?'company-rendered':'DOMContentLoaded',()=>{
-    const settings=document.querySelector('#v-know .preferences');
-    if(settings){
-      const en=document.documentElement.lang==='en';
-      const row=document.createElement('div');
-      row.className='pref-row';
-      row.innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24">
-        <g transform="rotate(-9 12 12)"><rect x="2" y="5" width="20" height="14" rx="3" fill="#addecf"/>
-        <path d="M6 10h5l-.6 5H6.6ZM15 12h4m-2-2v4"/></g></svg>
-        <div><b id="devbar-label">Dev Bar</b><span class="devbox-hint" id="devbar-hint">${en?'Boba Pass preview · Local only':'畅饮卡预览 · 仅本机有效'}</span></div>
-        <button type="button" id="devbar-pass" class="devbox-switch" role="switch" aria-checked="false" aria-labelledby="devbar-label" aria-describedby="devbar-hint"></button>`;
-      settings.append(row);
-      row.querySelector('button').onclick=()=>{
-        try{
-          if(previewingPass())localStorage.removeItem(passPreviewKey);
-          else localStorage.setItem(passPreviewKey,'1');
-          syncPassPreview();
-        }catch{
-          row.querySelector('.devbox-hint').textContent=en?'Enable browser storage to preview.':'请允许浏览器存储后再试。';
-        }
-      };
-    }
-    syncPassPreview();
-  });
-  window.addEventListener('storage',e=>{if(!e.key||e.key===passPreviewKey)syncPassPreview()});
-  window.addEventListener('pageshow',e=>{if(e.persisted)syncPassPreview()});
-}
-
-function addToppingPrompt(preview){
-  const en=document.documentElement.lang==='en';
-  const button=document.createElement('button');
-  button.type='button';
-  button.className='topping-toggle';
-  button.setAttribute('aria-haspopup','dialog');
-  button.innerHTML=`${toppingIcon}<span>${en?'No topping yet · Unlock to view':'未加料 · 解锁后查看'}</span>`;
-  button.onclick=()=>showToppingRequired();
-  preview.append(button);
-}
+// Public pages only show the pass offer. No local flag grants access.
+function previewingPass(){return false}
 
 // The preview never requests a purchase or grants an entitlement.
 function showToppingRequired(){
@@ -137,7 +82,6 @@ function showToppingRequired(){
 
 // Capture before search closes or a legacy company sheet changes the route.
 function interceptLegacyLink(event){
-  if(previewingPass())return;
   if(event.type==='auxclick' && event.button!==1)return;
   const link=event.target.closest('a[href],[data-go]');
   if(!link)return;

@@ -177,7 +177,7 @@ function sugarRulers(screen,metric,tr,format){
   </figure>`;
 }
 
-function historicalValuation(id,ticker,tr,customHistory){
+function historicalValuation(id,ticker,tr){
   const {metric,past,fy,start,end}=valuations[id];
   const screen=screenSugar(id,ticker,tr);
   const {now,valid,date,benchmark,candidates,reason,excluded}=screen;
@@ -189,7 +189,6 @@ function historicalValuation(id,ticker,tr,customHistory){
   const basis=tr({PE:'股价除以过去十二个月每股收益，按利润不变折算成年数，珍珠取整。实际回本时间会有差异。|Price divided by trailing twelve-month earnings per share, expressed as years at flat earnings. Pearls are rounded. Actual payback may differ.',PS:'盈利波动或可比年份较少，用市值除以过去十二个月的收入。收入不等于利润。|With uneven earnings history, compare market cap to trailing sales. Sales are not profit.',PB:'市值除以股东权益。|Market cap divided by shareholders’ equity.',price:'仅比较美元收盘价。|USD closing prices only.'}[metric]);
   const dates=prices?start+' – '+end:'FY'+(fy-4)+' – FY'+fy;
   const missing=prices?'':past.map((v,i)=>v===null?'FY'+(fy-i):'').filter(Boolean).join(', ');
-  const growth=tr({PE:'每股收益|earnings per share',PS:'每股营收|sales per share',PB:'每股净资产|book value per share',price:'股价|share price'}[metric]);
   const levels=['微糖|Mild','标准糖|Balanced','全糖|Full'];
 
   const candidateLabel=candidates.map(t=>tr(levels[sugarLevels.indexOf(t)])).join(tr('至| to '));
@@ -227,10 +226,5 @@ function historicalValuation(id,ticker,tr,customHistory){
   ${prices?`<p>${tr('缺少可比的财年末估值，近期股价不能代替估值。|Recent prices alone cannot establish a historical valuation range.')}</p>`:
     sugarRulers(screen,metric,tr,display)}
   <small class="sugar-disclaimer">${tr('估值预期水位参考，非买卖建议。|Valuation context only. Not a recommendation to buy or sell.')}</small>
-  ${prices?'':customHistory || `<details><summary>${tr('历史估值与增长情景|Valuation history &amp; growth')}</summary>
-  <h3>${tr('过去五年，估值怎么变？|How has the multiple changed?')}</h3>
-  ${past.map((v,i)=>`<div class="line ratio-year"><span>FY${fy-i}</span><b>${v===null?'—':format(v)}</b></div>`).join('')}
-  <h3>${tr('如果增长放慢呢？|What if growth slows?')}</h3>
-  <p>${tr('假设股价不变，'+growth+'增长 10%，倍数会降到 '+format(now/1.1)+'。如果只增长 5%，同样的买价对应 '+format(now/1.05)+'。|At a fixed share price, 10% growth in '+growth+' would bring the multiple to '+format(now/1.1)+'. At 5% growth it would be '+format(now/1.05)+'.')}</p></details>`}
   </article>`;
 }

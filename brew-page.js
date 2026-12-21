@@ -4,7 +4,7 @@ const en=english;
 const local=pair=>pair[Number(en)];
 const tr=text=>local(text.split('|'));
 const requestedId=query.get('id');
-const nvdaPage=!!document.querySelector('#nvdaMargins');
+const nvdaPage=document.documentElement.hasAttribute('data-nvda');
 const id=nvdaPage?'nvda':Object.hasOwn(brews,requestedId)?requestedId:'aapl';
 document.documentElement.dataset.brew=id;
 const card=brews[id];
@@ -61,14 +61,6 @@ if(query.get('from')==='following')rehearsalUrl.searchParams.set('from','followi
 if(/^[0-5]$/.test(query.get('pearls')||''))rehearsalUrl.searchParams.set('pearls',query.get('pearls'));
 const rehearsalHref=rehearsalUrl.pathname+rehearsalUrl.search;
 if(id==='aapl' && location.hash==='#earnings-review')location.replace(rehearsalHref);
-const extra=key=>document.getElementById(key)?.innerHTML||'';
-const [riskQuestion,riskFocus,riskNote,alertTitle,alertCase,alertNote]=local(brewPreviews[id]??[])??[];
-const riskPreview=!riskQuestion?'':extra('nvdaRivals') || `<details><summary>${riskQuestion}</summary>
-  <h3>${riskFocus}</h3><p>${riskNote}</p></details>`;
-const watchAlert=!alertTitle?'':`<details><summary>${tr('异动提醒|Performance alerts')}</summary>
-  <div class="risk alert-heading"><b>${alertTitle}</b><span>${tr('模拟消息|Simulated alert')}</span></div>
-  <p>${alertCase}</p><h3>${tr('这意味着什么？|What does that mean?')}</h3><p>${alertNote}</p>
-</details>`;
 // Lucide refresh-cw · LICENSE-lucide.txt
 const flipIcon=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
@@ -94,14 +86,11 @@ document.querySelector('main').innerHTML=`
   ${receiptLines}</div></div>
   <p class="receipt-note"></p>
   ${!entry&&card.source?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
-  ${extra('nvdaMargins') || `<details><summary>${tr('小票里的利润怎么变？|What moves profit?')}</summary>
-    <h3>${tr('如果每卖 100 元，成本多 1 元呢？|What if costs rise by $1 per $100 in sales?')}</h3>
-    <p>${en?`Suppose sales, taxes and other expenses stay the same. For ${name}, a $1 increase in costs would bring the result to ${profit<1?'a net loss of':'net earnings of'} ${money(Number((profit-1).toFixed(2)))} per $100 in sales.`:`假设营收、税费和其他开支不变，${name}每卖 100 元，成本多出 1 元，最后就会${profit<1?'净亏':'净赚'} ${money(Number((profit-1).toFixed(2)))}。对照下季小票，看看是哪笔支出变了。`}</p></details>`}
   </article>
-  ${valuations[id]?historicalValuation(id,card.ticker,tr,extra('nvdaHistory')):`<article><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
-  <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}${riskPreview}</article>
-  <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}${earningsPrep?'':watchAlert}</article>
-  ${earningsPrep?`<article id="earnings-watch" tabindex="-1"><h2>${tr('财报看点|Earnings preview')}</h2>${SugarEarningsPrep.render(id,en)}${watchAlert}</article>`:''}
+  ${valuations[id]?historicalValuation(id,card.ticker,tr):`<article><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
+  <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
+  <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}</article>
+  ${earningsPrep?`<article id="earnings-watch" tabindex="-1"><h2>${tr('财报看点|Earnings preview')}</h2>${SugarEarningsPrep.render(id,en)}</article>`:''}
   <a class="next" href="#taste">${tr('翻回正面|Flip back')}${flipIcon}</a>
   </div>
 </section>
@@ -124,14 +113,3 @@ if(receiptBadges.length){
 
 document.querySelector('#method')?.insertAdjacentHTML('afterbegin',
   `<button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="method" popovertargetaction="hide"></button>`);
-
-document.querySelectorAll('#check article > details').forEach(preview=>{
-  if(!toppingPreviewsEnabled){
-    // NVIDIA's chart setup still needs the nodes, even while the section is hidden.
-    preview.hidden=true;
-    return;
-  }
-  const tail=preview.querySelector(':scope > p:last-of-type');
-  if(tail && !tail.querySelector('a,button')) tail.classList.add('preview-fade');
-  addToppingPrompt(preview);
-});
