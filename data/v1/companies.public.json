@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026-12-22.1",
+  "dataVersion": "2026-12-22.2",
   "source": "recipes.json and bilingual card CSVs",
   "companies": {
     "AAPL": {
@@ -4129,6 +4129,24 @@
         "business_logic": "It charges merchants promo and service fees on its marketplaces while renting cloud capacity to firms."
       },
       "recipe": {
+        "reportingCurrency": "CNY",
+        "accounting_basis": "US GAAP",
+        "source": "https://www.sec.gov/Archives/edgar/data/1577552/000095017025090161/R2.htm",
+        "years": [
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "rev": [
+          8686.87,
+          9411.68,
+          9963.47
+        ],
+        "prof": [
+          655.73,
+          713.32,
+          1259.76
+        ],
         "parts": [
           {
             "label": [
@@ -5498,6 +5516,177 @@
           "distortion": "Merchants pay to store and ship goods. Shopify includes shipping label revenue in Merchant Solutions, not a separate logistics segment.",
           "growth": "Are merchant sales growing? Are existing merchants renewing their plans?",
           "balance": "Do orders hold up when merchants face higher shipping costs? Can Shopify maintain its margins after payment processing costs?"
+        }
+      }
+    },
+    "00700": {
+      "id": "tencent",
+      "ticker": "00700",
+      "status": "approved",
+      "vessel_type": "cheese_foam",
+      "receipt_backdrop": {
+        "badges": {
+          "zh": [
+            "游戏与会员",
+            "经调整利润"
+          ],
+          "en": [
+            "Games & memberships",
+            "Adjusted earnings"
+          ]
+        },
+        "bucket": {
+          "zh": "稳健桶",
+          "en": "Steady-Core"
+        },
+        "short_tag": {
+          "zh": "游戏与会员",
+          "en": "Games & memberships"
+        },
+        "note": {
+          "zh": "按 2024 年经调整利润粗算，每收 100 元，扣掉服务器、带宽、版权等成本和各项开支后，约留下 34 元。",
+          "en": "On an adjusted basis in 2024, Tencent kept about ¥34 of every ¥100 after server, bandwidth, licensing and other costs."
+        }
+      },
+      "zh": {
+        "company_name": "腾讯控股",
+        "drink_nickname": "社交广告游戏奶盖杯",
+        "tags": [
+          "生态变现",
+          "算力投入"
+        ],
+        "micro_conclusion": "游戏和广告带来收入，但 AI 和算力投入增长过快会挤压现金流。",
+        "business_logic": "用户每天用微信和 QQ 聊天、社交，腾讯靠游戏内购、商家推广、支付和云服务赚钱。"
+      },
+      "en": {
+        "company_name": "Tencent",
+        "drink_nickname": "Social-Ad & Game Milk-Cap",
+        "tags": [
+          "Ecosystem Monetization",
+          "Compute Spend"
+        ],
+        "micro_conclusion": "Games and ads bring in revenue, but rapid growth in AI and computing costs can squeeze cash flow.",
+        "business_logic": "People use WeChat and QQ to stay in touch. Tencent earns money from in-game purchases, ads, payments and cloud services."
+      },
+      "recipe": {
+        "period": "FY2024",
+        "accounting_basis": "Non-IFRS",
+        "market": "HK",
+        "aliases": [
+          "0700.HK",
+          "TCEHY"
+        ],
+        "parts": [
+          {
+            "label": [
+              "增值服务",
+              "Value-Added Services"
+            ],
+            "short": "Value-added",
+            "role": [
+              "茶底",
+              "Base"
+            ],
+            "weight": 48,
+            "copy": [
+              "整杯的浓茶底。玩家买游戏道具，用户开视频和音乐会员，新游戏能不能吸引人、老玩家愿不愿意继续花钱，都影响收入。",
+              "The strong tea base. Players buy in-game items and fans pay for video and music subscriptions. Growth depends in part on new games drawing players in and old favorites keeping them spending."
+            ]
+          },
+          {
+            "label": [
+              "金融科技及企业服务",
+              "FinTech & Business Services"
+            ],
+            "short": "FinTech & business",
+            "role": [
+              "小料",
+              "Mix-ins"
+            ],
+            "weight": 32,
+            "copy": [
+              "一勺混合小料。商家收款、用户理财、企业租用云服务都能带来收入，但扩充算力得先花钱买设备。",
+              "A scoop of mixed toppings. Tencent earns fees from payments, wealth management and cloud services, but expanding computing capacity takes cash upfront."
+            ]
+          },
+          {
+            "label": [
+              "其他",
+              "Other"
+            ],
+            "short": "Other",
+            "role": [
+              "边角料",
+              "Extras"
+            ],
+            "weight": 2,
+            "copy": [
+              "杯里的一点配料。三大业务以外的收入合在这一层。",
+              "A pinch of extras. This layer groups revenue outside the three main businesses."
+            ]
+          },
+          {
+            "label": [
+              "营销服务",
+              "Marketing Services"
+            ],
+            "short": "Marketing",
+            "role": [
+              "奶盖",
+              "Cream"
+            ],
+            "weight": 18,
+            "copy": [
+              "铺在茶面上的奶盖。商家在视频号等平台投广告，能带来多少订单，影响他们下次愿意花多少钱。",
+              "The cream on top. Businesses advertise on Weixin Channels and other platforms. The orders those ads generate help determine how much they spend next time."
+            ]
+          }
+        ],
+        "pearls": 3,
+        "receipt": [
+          47,
+          19,
+          34
+        ],
+        "note": [
+          "按 2024 年经调整利润粗算，每收 100 元，扣掉服务器、带宽、版权等成本和各项开支后，约留下 34 元。",
+          "On an adjusted basis in 2024, Tencent kept about ¥34 of every ¥100 after server, bandwidth, licensing and other costs."
+        ],
+        "watch": [
+          [
+            [
+              "游戏和会员",
+              "游戏和会员收入还能继续增长吗？"
+            ],
+            [
+              "Games and memberships",
+              "Can gaming and membership revenue keep growing?"
+            ]
+          ],
+          [
+            [
+              "广告收入",
+              "广告收入能跟上商家的投放需求吗？"
+            ],
+            [
+              "Ad revenue",
+              "Is ad revenue keeping pace with advertiser demand?"
+            ]
+          ]
+        ]
+      },
+      "reading_notes": {
+        "zh": {
+          "risk": "新游戏接不上、广告主削减预算，或监管收紧，都可能拖慢收入增长。",
+          "distortion": "预付算力费用会先减少现金流，投资涨跌会影响净利润。用港元股价和人民币利润算市盈率时，还要看汇率。",
+          "growth": "玩家花的钱稳不稳？广告收入在涨吗，视频号能带来更多广告收入吗？",
+          "balance": "买芯片和增加算力的支出有没有超出预期？营业利润率能否稳住？"
+        },
+        "en": {
+          "risk": "Gaps between game launches, smaller ad budgets or tighter rules could slow revenue growth.",
+          "distortion": "Prepaying for computing capacity reduces cash flow upfront. Investment gains and losses affect net income. Exchange rates matter when comparing a price in HKD with earnings in RMB.",
+          "growth": "Is player spending holding steady? Are ad sales growing, including ads on Weixin Channels?",
+          "balance": "Is Tencent spending more than expected on chips and computing capacity? Can operating margins hold up?"
         }
       }
     }

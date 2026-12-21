@@ -19,13 +19,12 @@ document.title=name+' · '+drinkName;
 const financials=brewFinancials(id,en);
 function percent(i){
   const value=financials.pie[i][2];
-  return (entry || card.layerShort) && /^[\d.]+%$/.test(value)?(en?'~':'约 ')+value:value;
+  return entry && /^[\d.]+%$/.test(value)?(en?'~':'约 ')+value:value;
 }
 const ingredients=financials.pie.map(([label,share],i)=>{
   const role=entry?.parts[i].role;
   const flavor=role?local(role):share===Math.max(...financials.pie.map(p=>p[1]))?tr('茶底|Base'):share>=15?tr('配料|Blend'):tr('小料|Extras');
-  const short=card.layerShort?.[i];
-  return [short?tr(short):en&&entry?entry.parts[i].short:label,share,recipeColors[i],card.layerRoles?.[i]?tr(card.layerRoles[i]):flavor];
+  return [en&&entry?entry.parts[i].short:label,share,recipeColors[i],flavor];
 });
 const rows=financials.per100;
 const profit=rows[2];
@@ -76,7 +75,7 @@ document.querySelector('main').innerHTML=`
 <section id="check">
   <div id="price">
   <article class="profit-receipt"><div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
-  ${!entry||loss?`<small>${[!entry&&card.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
+  ${!entry||entry.accounting_basis==='Non-IFRS'||loss?`<small>${[(!entry||entry.accounting_basis==='Non-IFRS')&&financials.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
   <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
   ${receiptLines}</div></div>

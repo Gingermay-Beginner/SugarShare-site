@@ -232,7 +232,7 @@ function addMenuSearch(pool,en){
   for(const [id,entry] of Object.entries(menu29)){
     const existing=pool.find(item=>item.id===id);
     if(existing){
-      existing.keys+=' '+entry.name.join(' ')+' '+entry.ticker;
+      existing.keys+=' '+entry.name.join(' ')+' '+entry.ticker+' '+(entry.aliases??[]).join(' ');
       continue;
     }
     pool.push({id,name:entry.name[Number(en)],mkt:(en?'US':'美股')+' · '+entry.ticker,

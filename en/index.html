@@ -6,15 +6,15 @@
 
 .slot-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 0}.company-slots{display:flex;gap:6px}.company-slot{box-sizing:border-box;width:clamp(52px,15vw,72px);aspect-ratio:1;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:var(--surface);position:relative}.company-slot.add{cursor:pointer;font-size:26px;color:var(--accent)}.company-slot.vacant{border:1px dashed var(--ink-2);background:transparent;opacity:.5}.company-slot.picked{cursor:pointer;padding:12px 3px 3px;font:inherit;font-size:11px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}.company-slot.picked{padding-top:20px}.company-slot small{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#000;color:#fff;font:600 13px/1 sans-serif}.slot-bar #compareJump{margin:0;white-space:nowrap}
 :is(#addCompanyPanel,#companySearch){box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:80dvh;margin:auto;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink)}:is(#addCompanyPanel,#companySearch)::backdrop{background:rgba(38,32,29,.42)}.pick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pick-head h2{margin:0;font-size:19px}#addCompanyPanel .compare-matches{max-height:45dvh}
-.rev-controls{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.rev-controls select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}.rev-original{display:block}.rev-history{background:var(--surface2);border-radius:10px;width:100%;margin-top:auto}.rev-history text{text-anchor:middle;fill:var(--ink-2);font:9px sans-serif}.app:has(#v-compare-results:not([hidden]))>.topbar,body:has(#v-compare-results:not([hidden])) nav.bottom{display:none}body:has(#v-compare-results:not([hidden])) .app{padding-bottom:env(safe-area-inset-bottom,0px)}.rev-controls label{display:inline-flex;gap:8px;align-items:center}.native-select{position:relative;display:inline-flex}.rev-controls .native-select select{appearance:none;-webkit-appearance:none;min-height:36px;padding:5px 38px 5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.native-select svg{pointer-events:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}.native-select select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.market-toolbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}.market-toolbar .mseg{flex:1 1 250px;margin:0}.market-toolbar .chip{white-space:nowrap}.in-card .steps{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:4;background:var(--bg);margin:0;padding:6px 0}.company-reading{display:block;border:0;width:100%;height:calc(100dvh - 150px)}
+.rev-controls{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.rev-controls select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px}.rev-original{display:block}.rev-history{background:transparent;width:100%;margin-top:auto}.rev-history text{text-anchor:middle;fill:var(--ink-2);font:9px sans-serif}.app:has(#v-compare-results:not([hidden]))>.topbar,body:has(#v-compare-results:not([hidden])) nav.bottom{display:none}body:has(#v-compare-results:not([hidden])) .app{padding-bottom:env(safe-area-inset-bottom,0px)}.rev-controls label{display:inline-flex;gap:8px;align-items:center}.native-select{position:relative;display:inline-flex}.rev-controls .native-select select{appearance:none;-webkit-appearance:none;min-height:36px;padding:5px 38px 5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}.native-select svg{pointer-events:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.65}.native-select select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.market-toolbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px}.market-toolbar .mseg{flex:1 1 250px;margin:0}.market-toolbar .chip{white-space:nowrap}.in-card .steps{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:4;background:var(--bg);margin:0;padding:6px 0}.company-reading{display:block;border:0;width:100%;height:calc(100dvh - 150px)}
 .in-card .steps{align-items:stretch}.in-card .steps li{min-height:44px;display:grid;place-items:stretch;padding:0}.in-card .steps li>a,.in-card .steps li>b{display:grid;place-items:center;padding:6px 4px;text-align:center;line-height:1.2;overflow-wrap:anywhere}.in-card .steps li b{font-size:clamp(12px,3vw,14px);text-wrap:balance}.map-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;color:var(--ink-2);font-size:12px}.map-note #dayChip{white-space:nowrap}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;display=swap&amp;text=Compare%20companies%20Basics%20Read%20companies%20like%20you%20pick%20boba%20Market%20value%20P%2FE%20Discounting%20Tracking%20a%20company">
 <style>#v-compare > h1,#v-know > h1,#learnHead > h1{font-family:"SugarShare Noteworthy","Noteworthy","Caveat","Segoe Print",cursive;font-weight:700;font-size:1.9rem;line-height:1.15;margin-block:4px 0}#v-know > h1 + .sub,#learnHead > h1 + *{margin-block-start:8px}#v-compare > h1,#v-know > h1{padding-block-start:16px}#v-compare > h1 + .slot-bar{margin-block-start:16px}</style>
 <style>.know .kc .topic-name{display:block;font-family:"SugarShare Noteworthy","Noteworthy","Caveat",cursive;font-size:1.45rem;line-height:1.2;font-weight:700}.know .kc .topic-description{display:block;margin-top:3px;font:inherit;font-weight:600}</style>
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=shop262"><script src="../brews.js?v=tx267"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=shop262"></script><link rel="stylesheet" href="../toppings.css?v=group232"><script src="../toppings.js?v=mvp177"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=shop262">
-<script src="../valuation.js?v=shop262"></script><script src="../comparison.js?v=tx264"></script>
+<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=shop262"><script src="../brews.js?v=json270"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=json270"></script><link rel="stylesheet" href="../toppings.css?v=group232"><script src="../toppings.js?v=mvp177"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=shop262">
+<script src="../valuation.js?v=shop262"></script><script src="../comparison.js?v=metrics271"></script>
 <link rel="stylesheet" href="../devbox.css?v=dev169"><script src="../devbox.js?v=local235"></script>
 <link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=flow240"><script src="../earnings-follow-data.js?v=shop262"></script><script src="../following.js?v=window220"></script>
 </head><body>
@@ -325,7 +325,7 @@ section[hidden]{display:none}
 .compare-cell .coins-row{flex-direction:column;align-items:flex-start;gap:10px}
 .compare-cell .coin-k{gap:5px}.compare-cell .ck b{font-size:15px}
 .compare-cell .mb{margin-top:8px}
-.compare-value{font-family:var(--f-num);font-weight:700;display:block;margin-top:3px}
+[data-compare-sugar] p strong{color:var(--ink);font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums}[data-compare-sugar] p:first-of-type strong{font-size:16px}.compare-metric{container-type:inline-size}.compare-metric .compare-value{font-size:19px;line-height:1.35;font-variant-numeric:tabular-nums}.compare-metric .compare-value.long{font-size:clamp(15px,8.8cqi,19px)}.compare-value{font-family:var(--f-num);font-weight:700;display:block;margin-top:3px}
 .compare-empty{margin-top:12px}
 
 /* ---------- search ---------- */
@@ -367,7 +367,7 @@ body.in-card .bottom{border-top:0;background:none}
 .tabs a svg{width:24px;height:24px}
 .tabs a{opacity:.6}.tabs a svg path,.tabs a svg rect{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tabs a svg circle{fill:currentColor}.tabs a[aria-current="page"]{color:var(--accent);font-weight:700;opacity:1}.tabs a[data-v="learn"][aria-current="page"] svg path:first-child{fill:var(--c1)}.tabs a[data-v="compare"][aria-current="page"] svg rect{fill:var(--c3)}.tabs a[data-v="know"][aria-current="page"] svg rect{fill:var(--c2)}
 .toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.compare-limit{width:max-content;bottom:calc(80px + env(safe-area-inset-bottom,0px));padding:8px 14px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #00000012;font-size:13px;line-height:1.4}.toast.on{opacity:1;transform:translate(-50%,0)}
 @keyframes drop{from{transform:translateY(-140px);opacity:0}to{transform:none;opacity:1}}
 .candy.new{animation:drop .6s cubic-bezier(.3,1.4,.5,1) both}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -3414,7 +3414,7 @@ function logoColor(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;
 function fmtB(yi,cur){const neg=yi<0,b=Math.abs(yi)/10;let t;if(b>=1000)t=(b/1000).toFixed(b>=10000?1:2).replace(/\.?0+$/,"")+"T";else t=(b>=100?Math.round(b).toLocaleString("en-US"):b>=10?b.toFixed(1).replace(/\.0$/,""):b.toFixed(2).replace(/\.?0+$/,""))+"B";return (neg?"-":"")+cur+t}
 function fmtCap(c){const u=c.region==="cn"?"¥":"$";return (c.cap>=10000?"":"about ")+fmtB(c.cap,u)}
 function fmtPct(v){if(!Number.isFinite(v))return "—";return (v>0?"+":"")+v.toFixed(1)+"%"}
-let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+let toastT;function toast(m,compareLimit=false){const t=$("#toast");t.classList.toggle("compare-limit",compareLimit);t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
 
 /* ---------------- state ---------------- */
 const KEY="tangguan-v4";
@@ -3861,7 +3861,7 @@ function revenueComparison(ids,cards){
   if(revenueKey!==ids.join(',')){
     revenueKey=ids.join(',');revenueYear=years.filter(y=>series.every(m=>m.has(y))).pop()||years.at(-1)||'';revenueUnit='USD';
   }
-  const origin=c=>compareCurrency(c)==="$"?'USD':'CNY';
+  const origin=c=>c.reportingCurrency??(compareCurrency(c)==="$"?'USD':'CNY');
   const converted=(v,c)=>origin(c)===revenueUnit?v:revenueUnit==='USD'?v/COMPARE_CNY_PER_USD:v*COMPARE_CNY_PER_USD;
   const amount=(v,unit)=>unit+' '+(v/10).toLocaleString('en-US',{maximumFractionDigits:2})+'B';
   const max=Math.max(0,...series.flatMap((m,i)=>[...m.values()].map(v=>converted(v,cards[i]))))||1;
@@ -3881,7 +3881,7 @@ function revenueComparison(ids,cards){
   const metricRow=(label,format)=>'<h2>'+label+'</h2>'+cards.map((card,i)=>{
     const index=card?.years?.map(String).indexOf(revenueYear)??-1;
     const value=index<0?null:format(card,index);
-    return '<div class="compare-cell"><strong class="compare-value">'+(value??'—')+'</strong></div>';
+    return '<div class="compare-cell compare-metric"><strong class="compare-value'+(value?.length>11?' long':'')+'">'+(value??'—')+'</strong></div>';
   }).join('');
   return revenue+metricRow("Revenue growth · YoY",(card,i)=>{
     const prior=card.years.map(Number).indexOf(Number(revenueYear)-1);
@@ -3972,7 +3972,7 @@ function renderCompare(){
 function toggleCompareCompany(id){
   if(!canCompare(id))return;
   if(compareSelection.has(id))compareSelection.delete(id);
-  else if(compareSelection.size>=COMPARE_LIMIT){toast("You can compare two companies. Remove one to add another.");return;}
+  else if(compareSelection.size>=COMPARE_LIMIT){toast("Tap × to replace a company.",true);return;}
   else compareSelection.add(id);
   animateCompareSelection(renderCompare);
 }

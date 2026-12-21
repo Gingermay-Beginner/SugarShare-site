@@ -23,7 +23,7 @@ for lang, rows in [('zh',zh),('en',en)]:
     nicknames=[row['drink_nickname'].casefold() for row in rows.values()]
     if len(nicknames)!=len(set(nicknames)): raise ValueError(f'{lang}: duplicate drink nickname')
     for ticker,row in rows.items():
-        if not re.fullmatch(r'[A-Z]+(?:\.[A-Z]+)?',ticker): raise ValueError(f'{lang}: invalid ticker {ticker}')
+        if not re.fullmatch(r'(?:[A-Z]+(?:\.[A-Z]+)?|[0-9]{5})',ticker): raise ValueError(f'{lang}: invalid ticker {ticker}')
         if len([x for x in re.split(r'\s*·\s*',row['tags']) if x])!=2: raise ValueError(f'{lang}: {ticker} requires exactly two tags')
 recipes=json.loads((ROOT/'data/v1/recipes.json').read_text())
 if set(recipes)!=set(zh) or len({x['id'] for x in recipes.values()})!=len(zh):
@@ -82,7 +82,7 @@ for ticker in zh:
     if len(tags)!=2 or len(tags_en)!=2: raise ValueError(f'{ticker}: expected exactly two tags per language')
     companies[ticker]={'id':id,'ticker':ticker,'status':'approved','vessel_type':vessel_by_ticker[ticker],'receipt_backdrop':{'badges':{lang:[badges[ticker]['badge1_'+lang],badges[ticker]['badge2_'+lang]] for lang in ('zh','en')},'bucket':{'zh':backdrops[ticker]['bucket_zh'],'en':backdrops[ticker]['bucket_en']},'short_tag':{'zh':backdrops[ticker]['short_tag_zh'],'en':backdrops[ticker]['short_tag_en']},'note':{'zh':backdrops[ticker]['receipt_line_zh'],'en':backdrops[ticker]['receipt_line_en']}},**{lang:{'company_name':row['company_name'],'drink_nickname':row['drink_nickname'],'tags':re.split(r'\s*·\s*',row['tags']),'micro_conclusion':row['micro_conclusion'],'business_logic':row['business_logic']} for lang,row in [('zh',zh[ticker]),('en',en[ticker])]},'recipe':recipe}
     companies[ticker]['reading_notes']=reading_notes[ticker]
-out={'schemaVersion':1,'dataVersion':'2026-12-22.1','source':'recipes.json and bilingual card CSVs','companies':companies}
+out={'schemaVersion':1,'dataVersion':'2026-12-22.2','source':'recipes.json and bilingual card CSVs','companies':companies}
 path=ROOT/'data/v1/companies.public.json'
 rendered=json.dumps(out,ensure_ascii=False,indent=2)+'\n'
 if '--check' in sys.argv:

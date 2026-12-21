@@ -22,7 +22,7 @@
       "type": "object",
       "minProperties": 30,
       "patternProperties": {
-        "^[A-Z]+(?:\\.[A-Z]+)?$": {
+        "^(?:[A-Z]+(?:\\.[A-Z]+)?|[0-9]{5})$": {
           "type": "object",
           "required": [
             "id",
@@ -42,7 +42,7 @@
             },
             "ticker": {
               "type": "string",
-              "pattern": "^[A-Z]+(?:\\.[A-Z]+)?$"
+              "pattern": "^(?:[A-Z]+(?:\\.[A-Z]+)?|[0-9]{5})$"
             },
             "status": {
               "enum": [

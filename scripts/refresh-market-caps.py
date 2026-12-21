@@ -26,7 +26,7 @@ def parse(line, ticker):
 
 
 def refresh():
-    symbols = {c['id']: t for t,c in json.loads((ROOT/'companies.public.json').read_text())['companies'].items()}
+    symbols = {c['id']: t for t,c in json.loads((ROOT/'companies.public.json').read_text())['companies'].items() if c['recipe'].get('market')!='HK'}
     symbols.update(ant='ANT', spcx='SPCX', mo='MO', hermes='HESAY', loreal='LRLCY', ntdo='NTDOY')
     saved = json.loads(FILE.read_text())['companies'] if FILE.exists() else {}
     rows = {k:v for k,v in saved.items() if symbols.get(k)==v['ticker']}

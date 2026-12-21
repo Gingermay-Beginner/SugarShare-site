@@ -60,7 +60,7 @@
         "properties": {
           "ticker": {
             "type": "string",
-            "pattern": "^[A-Z]+(?:\\.[A-Z]+)?$"
+            "pattern": "^(?:[A-Z]+(?:\\.[A-Z]+)?|[0-9]{5})$"
           },
           "vessel_type": {
             "enum": [

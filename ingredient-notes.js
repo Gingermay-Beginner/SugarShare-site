@@ -1,11 +1,5 @@
 // Additional companies outside the 28-drink menu.
 const ingredientNotes={
- tencent:[
-  "整杯的浓茶底。玩家买游戏道具，用户开视频和音乐会员，新游戏能不能吸引人、老玩家愿不愿意继续花钱，都影响收入。|The strong tea base. Players buy in-game items and fans pay for video and music subscriptions. Growth depends in part on new games drawing players in and old favorites keeping them spending.",
-  "一勺混合小料。商家收款、用户理财、企业租用云服务都能带来收入，但扩充算力得先花钱买设备。|A scoop of mixed toppings. Tencent earns fees from payments, wealth management and cloud services, but expanding computing capacity takes cash upfront.",
-  "杯里的一点配料。三大业务以外的收入合在这一层。|A pinch of extras. This layer groups revenue outside the three main businesses.",
-  "铺在茶面上的奶盖。商家在视频号等平台投广告，能带来多少订单，影响他们下次愿意花多少钱。|The cream on top. Businesses advertise on Weixin Channels and other platforms. The orders those ads generate help determine how much they spend next time."
-],
  ant:[
  '这一层按客户地区划分。美国企业和开发者为 Claude 订阅或按调用量付费，是主要收入来源。|This is a geographic split. US customers account for most revenue through Claude subscriptions and usage fees.',
  '美国以外的客户也能订阅 Claude 或把模型接入自己的应用。海外收入增长能降低对单一市场的依赖。|Customers outside the US subscribe to Claude or integrate it into apps. International growth spreads demand across markets.'],

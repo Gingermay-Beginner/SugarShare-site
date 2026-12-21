@@ -71,7 +71,7 @@ for(const [index,[name,share,color,description]] of ingredients.entries()){
   document.querySelector('#layers').prepend(layer);
   layers.push(layer);
   const [flavor,detail]=description.split('。');
-  const showRole=ingredients.length<=3 || !!card.layerRoles?.[index];
+  const showRole=ingredients.length<=3 || !!entry?.parts[index].role;
   document.querySelector('.ingredients').insertAdjacentHTML('afterbegin',
     `<button type="button" data-layer="${index}" aria-haspopup="dialog" aria-controls="layerNote"><small>${showRole?flavor:""}${share==null?'':(showRole?' · ':'')+percent(index)}</small><b>${name}</b>${detail?'<small>'+detail+'</small>':''}</button>`);
 }

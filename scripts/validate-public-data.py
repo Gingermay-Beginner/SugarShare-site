@@ -12,7 +12,7 @@ assert all(re.fullmatch(r'[a-z]+(?:_[a-z]+)*',code) for code in codes)
 assert len(vessels['mappings'])==len(public["companies"])
 mapping={row['ticker']:row['vessel_type'] for row in vessels['mappings']}
 assert len(mapping)==len(public["companies"]) and set(mapping)==set(public['companies'])
-assert all(re.fullmatch(r'[A-Z]+(?:\.[A-Z]+)?',ticker) and code in codes for ticker,code in mapping.items())
+assert all(re.fullmatch(r'(?:[A-Z]+(?:\.[A-Z]+)?|[0-9]{5})',ticker) and code in codes for ticker,code in mapping.items())
 for ticker,card in public['companies'].items():
     assert card['ticker']==ticker and card['status']=='approved' and card['vessel_type']==mapping[ticker]
     for lang in ('zh','en'):

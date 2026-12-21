@@ -29,3 +29,4 @@ COIN,Coinbase,承压桶,Margin-Squeeze,周期冷清承压型,Cycle-Lull Squeeze,
 UNH,联合健康,承压桶,Margin-Squeeze,赔付跳升承压型,Claims-Jump Squeeze,刚需客群极大，但看病赔付一高就直接吃掉利润,100 块先扣掉看病报销账单，剩下能走完管理开销的余粮很窄,"Medical bills take the first cut out of $100, leaving tight room after overhead."
 BRK.B,伯克希尔·哈撒韦,稳健桶,Steady-Core,分散抗跌稳健型,Diversified Steady Model,多业务分散抗跌，适合做稳健对照但难暴涨,保险浮存金加上多个板块互相补位，100 块分完不容易出现大起大落,"Insurance float and mixed lines cushion each other, keeping $100 steadier across swings."
 SHOP,Shopify,走量桶,Volume,支付走量型,Payment Volume,老店续费让收入更稳，商家卖得越多，平台收的手续费通常也越多,支付业务带来更多收入，也要给银行和支付网络付费，所以每多收一元，能留下的比订阅业务少。,"Payments bring in more revenue, but fees to banks and card networks leave less gross profit per dollar than subscriptions do."
+00700,腾讯控股,稳健桶,Steady-Core,游戏与会员,Games & memberships,游戏和广告带来收入，但 AI 和算力投入增长过快会挤压现金流。,按 2024 年经调整利润粗算，每收 100 元，扣掉服务器、带宽、版权等成本和各项开支后，约留下 34 元。,"On an adjusted basis in 2024, Tencent kept about ¥34 of every ¥100 after server, bandwidth, licensing and other costs."

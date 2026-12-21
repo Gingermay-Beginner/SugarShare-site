@@ -43,8 +43,8 @@ window.SugarComparison=(()=>{
         const metric={PE:'P/E',PS:'P/S',PB:'P/B',price:t('股价','Price')}[base.metric];
         target.innerHTML='<b>'+esc(tier||t('暂不定档','Not rated'))+'</b>'+
           (tier&&!locked?'<small>'+t('初筛参考','Preliminary')+'</small>':'')+
-          '<p>'+metric+' '+format(now)+'<br>'+esc(date)+'</p>'+
-          (valid.length?'<p>'+t('历史区间','Historical range')+'<br>'+format(valid[0])+' – '+format(valid.at(-1))+'</p>':'');
+          '<p><strong>'+metric+' '+format(now)+'</strong><br>'+esc(date)+'</p>'+
+          (valid.length?'<p>'+t('历史区间','Historical range')+'<br><strong>'+format(valid[0])+' – '+format(valid.at(-1))+'</strong></p>':'');
       }
     });
   }
@@ -103,7 +103,7 @@ window.SugarComparison=(()=>{
     if(!width)return;
     const [lead,...rest]=Object.values(groups);
     const first=lead.map(row=>row[0]);
-    const others=[...new Set([...rest.flat().map(row=>row[0]),'tencent',...drinkGroups.flatMap(g=>g[2]).filter(id=>brews[id])])].filter(id=>!first.includes(id));
+    const others=[...new Set([...rest.flat().map(row=>row[0]),...(brews.tencent?['tencent']:[]),...drinkGroups.flatMap(g=>g[2]).filter(id=>brews[id])])].filter(id=>!first.includes(id));
     const canvas=document.createElement('canvas').getContext('2d');
     const font=getComputedStyle(el).fontFamily;
     const lookup=id=>company(id,all)??{id,name:brews[id].name.split('|')[Number(en)]};
