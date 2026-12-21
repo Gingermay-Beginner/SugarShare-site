@@ -177,6 +177,223 @@ function sugarRulers(screen,metric,tr,format){
   </figure>`;
 }
 
+
+// Annual net profit from the USD comparison series in index.html, converted from $100M to USD.
+const annualProfitUSD={
+  "aapl": [
+    2026,
+    132175000000
+  ],
+  "meta": [
+    2025,
+    60458000000
+  ],
+  "tsla": [
+    2025,
+    3794000000
+  ],
+  "mo": [
+    2025,
+    6947000000
+  ],
+  "cola": [
+    2025,
+    13107000000
+  ],
+  "mcd": [
+    2025,
+    8563000000
+  ],
+  "sbux": [
+    2026,
+    2526700000
+  ],
+  "cost": [
+    2026,
+    9226000000
+  ],
+  "nke": [
+    2026,
+    3108000000
+  ],
+  "dis": [
+    2026,
+    9899000000
+  ],
+  "amzn": [
+    2025,
+    77670000000
+  ],
+  "googl": [
+    2025,
+    132170000000
+  ],
+  "msft": [
+    2026,
+    133749000000
+  ],
+  "unh": [
+    2025,
+    12056000000
+  ]
+};
+// Same tapered cup and staggered packing as the P/E lesson.
+function valuationPearls(years){
+  const top=46,bot=236,k=16/190,xl=y=>40-(bot-y)*k,xr=y=>160+(bot-y)*k,H=bot-top-8;
+  const full=Math.floor(years+1e-9),frac=years-full,n=full+(frac>.05?1:0);
+  const rowsFor=(r,step)=>{const d=2*r+1.5,rows=[];let row=0,c=0;while(c<n&&row<80){const cy=bot-3-r-row*step,L=xl(cy)+r+3,R=xr(cy)-r-3,off=row%2?d/2:0;const cnt=Math.min(n-c,Math.max(1,Math.floor((R-L-off)/d)+1));rows.push(cnt);c+=cnt;row++}return rows};
+  let lo=1,hi=50;
+  for(let it=0;it<30;it++){const r=(lo+hi)/2,rows=rowsFor(r,(2*r+1.5)*.88);const h=2*r+(rows.length-1)*(2*r+1.5)*.88;if(h<=H)lo=r;else hi=r}
+  const r=lo,d=2*r+1.5,rows=rowsFor(r,d*.88),step=rows.length>1?Math.min(d,(H-2*r)/(rows.length-1)):0;
+  const ps=[];rows.forEach((cnt,ri)=>{const cy=bot-3-r-ri*step,L=xl(cy)+r+3,R=xr(cy)-r-3,w=(cnt-1)*d,x0=(L+R-w)/2;for(let q=0;q<cnt;q++)ps.push({x:x0+q*d,y:cy,r,h:1})});
+  if(frac>.05)ps[n-1].h=frac;
+  return ps;
+};
+
+function peCaptions(tr){
+  return [
+    tr('按最近四个季度的净利润计算|Based on earnings over the last four quarters'),
+    tr('市值 ÷ 最近完整财年净利润|Market cap ÷ last fiscal year’s earnings'),
+    tr('股价 ÷ 未来 12 个月预计每股收益|Price ÷ estimated EPS (next 12 months)')
+  ];
+}
+function pePanel(value,caption,tr,status=''){
+  const years=value?.toFixed(2);
+  const unit=Math.max(1,Math.ceil(value/500));
+  const dots=status?'<text x="100" y="147" text-anchor="middle" font-size="36" fill="var(--ink-2)">—</text>':valuationPearls(value/unit).map(({x,y,r,h})=>{
+    const shape=h===1?`<circle r="${r}"/>`:
+      `<circle r="${r}" fill="none" stroke="currentColor"/><svg x="-${r}" y="-${r}" width="${2*r*h}" height="${2*r}" overflow="hidden"><circle cx="${r}" cy="${r}" r="${r}"/></svg>`;
+    return `<g class="pe-dot" transform="translate(${x} ${y})">${shape}</g>`;
+  }).join('');
+  return `<div class="pe-caption"><span>${caption}</span>${peCaptions(tr).map(text=>`<span aria-hidden="true">${text}</span>`).join('')}</div>
+    <svg class="pe-cup" viewBox="16 38 168 204" aria-hidden="true">
+      <g fill="currentColor">${dots}</g>
+      <path d="M24 46H176L161.35 220Q160 236 144 236H56Q40 236 38.65 220Z M21 46H179" stroke="var(--ink-2)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="pe-result">${status?`<strong>${status}</strong>`:`<strong>${tr('约 '+years+' 年|≈ '+years+' years')}</strong><span>${tr('市盈率 |P/E ')}${years}×</span>`}</div>
+    <div class="pe-key">${tr('杯子代表公司的市值|The cup represents market cap')}</div>
+    <div class="pe-key pearl">${tr('1 颗珍珠 ≈ '+unit+' 年净利润|1 pearl ≈ '+unit+(unit===1?' year':' years')+' of earnings')}</div>
+    <small>${tr('按利润不变折算，不代表实际回本时间。|Assumes flat earnings. Actual payback may differ.')}</small>`;
+}
+function peTabs(now,tr){
+  const labels=['滚动 TTM|TTM','静态|Last FY','动态|Forward'];
+  return `<div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map((label,i)=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
+    <div class="pe-output" aria-live="polite">${pePanel(now,peCaptions(tr)[0],tr)}</div>`;
+}
+function updatePePanel(output,html){
+  const old=[...output.querySelectorAll('.pe-dot')];
+  output.innerHTML=html;
+  if(!output.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const layer=output.querySelector('.pe-cup > g');
+  const dots=[...layer.querySelectorAll('.pe-dot')];
+  const count=Math.max(old.length,dots.length);
+  const pose=(x,y,scale)=>`translate(${x}px,${y}px) scale(${scale})`;
+  for(let i=0;i<count;i++){
+    const before=old[i],after=dots[i],node=after||before;
+    const start=(before||after).transform.baseVal.getItem(0).matrix;
+    const end=node.transform.baseVal.getItem(0).matrix;
+    const radius=Number(node.firstElementChild.getAttribute('r'));
+    const ratio=before?Number(before.firstElementChild.getAttribute('r'))/radius:0;
+    const delay=75*(after?i:count-i)/count;
+    if(!after){
+      node.removeAttribute('class');
+      layer.append(node);
+    }
+    const motion=node.animate([
+      {transform:pose(start.e,start.f-(before?0:9),ratio),opacity:before?1:0},
+      {transform:pose(end.e,end.f+(after?0:5),after?1:0),opacity:after?1:0}
+    ],{duration:after?340:200,delay,easing:'cubic-bezier(.22,.72,.28,1)',fill:'backwards'});
+    if(!after)motion.onfinish=()=>node.remove();
+    if(before&&after&&node.children.length>1){
+      const width=el=>Number(el.children[1]?.getAttribute('width')??2*el.firstElementChild.getAttribute('r'));
+      node.children[1].animate([{width:width(before)/ratio+'px'},{width:width(node)+'px'}],{duration:340,easing:'ease-out'});
+    }
+  }
+}
+function forwardPeRow(data,ticker,now=Date.now()){
+  if(data?.version!==1 || data.provider!=='GuruFocus' || data.metric!=='forward_pe_ratio')return null;
+  const row=data.companies?.[ticker];
+  if(!Number.isFinite(row?.value)||row.value<=0||row.value>10000)return null;
+  const time=Date.parse(row.date+'T00:00:00Z');
+  if(!Number.isFinite(time)||new Date(time).toISOString().slice(0,10)!==row.date||
+     time>now||now-time>=8*86400000)return null;
+  return row;
+}
+async function loadForwardPe(){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),4500);
+  try{
+    const response=await fetch('./data/v1/forward-pe.json',{signal:controller.signal,cache:'no-cache'});
+    if(!response.ok)throw Error('Forward P/E unavailable');
+    return await response.json();
+  }finally{clearTimeout(timeout)}
+}
+function bindPeTabs(id,ticker,tr){
+  const tabs=document.querySelector('.pe-tabs');
+  if(!tabs)return;
+  const output=document.querySelector('.pe-output');
+  const ttm=output.innerHTML;
+  const show=html=>updatePePanel(output,html);
+  const {date}=screenSugar(id,ticker,tr);
+  const stamp=tabs.parentElement.querySelector(".line small");
+  let caps,forecasts,revision=0;
+  tabs.addEventListener('click',async event=>{
+    const button=event.target.closest('button[data-pe]');
+    if(!button||button.getAttribute('aria-pressed')==='true')return;
+    const request=++revision;
+    output.style.minHeight=output.getBoundingClientRect().height+'px';
+    for(const item of tabs.children)item.setAttribute('aria-pressed',String(item===button));
+    stamp.textContent=button.dataset.pe==='0'?date:'';
+    if(button.dataset.pe==='0'){show(ttm);return}
+    if(button.dataset.pe==='2'){
+      const caption=peCaptions(tr)[2];
+      output.querySelector('.pe-result').textContent=tr('加载中…|Loading…');
+      let row;
+      try{
+        forecasts??=loadForwardPe();
+        row=forwardPeRow(await forecasts,ticker);
+      }catch{forecasts=null}
+      if(request!==revision)return;
+      if(!row){
+        show(pePanel(null,caption,tr,tr('暂无近期预测|No recent forecast')));
+        return;
+      }
+      stamp.textContent=row.date;
+      show(pePanel(row.value,caption,tr));
+      const note=output.querySelector('small');
+      const source=document.createElement('a');
+      source.href='https://www.gurufocus.com/term/forward-pe-ratio/'+(ticker==='00700'?'HKSE:00700':encodeURIComponent(ticker));
+      source.target='_blank';
+      source.rel='noopener noreferrer';
+      source.textContent='GuruFocus';
+      note.replaceChildren(source,tr(' · 预测会变化，不代表实际回本时间。| · Estimates can change. Actual payback may differ.'));
+      if(date!==row.date)note.append(tr(' 与滚动市盈率日期不同。| Date differs from TTM.'));
+      return;
+    }
+    const [fy,profit]=annualProfitUSD[id]||[];
+    const basis=peCaptions(tr)[1];
+    const missing=pePanel(null,basis,tr,tr('暂无数据|No data'));
+    if(!profit || fy!==valuations[id].fy){show(missing);return}
+    output.querySelector('.pe-result').textContent=tr('加载中…|Loading…');
+    try{
+      caps??=fetch('./data/v1/market-caps.json').then(r=>r.json());
+      const row=(await caps).companies[id];
+      if(request!==revision)return;
+      if(!row?.date || !Number.isFinite(row.marketCapUSD) || row.marketCapUSD<=0){
+        show(missing);
+        return;
+      }
+      stamp.textContent=row.date;
+      const caption=tr('市值 ÷ '+fy+' 财年净利润|Market cap ÷ FY'+fy+' net income');
+      show(pePanel(row.marketCapUSD/profit,caption,tr));
+      if(row.date!==date)output.querySelector('small').append(tr(' 市值日期与滚动市盈率不同。| Market cap date differs from TTM.'));
+    }catch{
+      caps=null;
+      if(request===revision)show(missing);
+    }
+  });
+}
+
 function historicalValuation(id,ticker,tr){
   const {metric,past,fy,start,end}=valuations[id];
   const screen=screenSugar(id,ticker,tr);
@@ -208,7 +425,20 @@ function historicalValuation(id,ticker,tr){
     `<span class="tag receipt-tag${candidates.includes(sugarLevels[i])?screen.locked?' locked':' candidate':''}">${tr(level)}</span>`).join(''):'';
   const auditLabel=screen.locked?'Locked':screen.audit?'Needs Audit':screen.derived?tr('双标尺初筛|Preliminary comparison'):tr('无评级记录|Unrated');
   const display=x=>metric==='PE'?Number(x.toFixed(2))+tr(' 年| yrs'):format(x);
-  return `<article class="own-history sweetness">
+  const multiple=now.toFixed(2);
+  const meaning=tr({
+    PE:`过去一年公司每赚 1 元，市场就愿意出约 ${multiple} 元。|Investors paid about $${multiple} for every $1 the company earned over the past year.`,
+    PS:`过去一年公司每卖出 1 元，市场就给它约 ${multiple} 元的估值。|The market valued each $1 of sales over the past year at about $${multiple}.`,
+    PB:`公司每有 1 元账面净资产，市场就给它约 ${multiple} 元的估值。|The market valued each $1 of net assets on the books at about $${multiple}.`,
+    price:'目前只有收盘价，缺少可比的估值倍数。|Only closing prices are available. No comparable valuation multiple is available.'
+  }[metric]);
+  return `<article class="valuation-summary">
+  <div class="line"><h2>${tr('估值|Valuation')}</h2><small>${date}</small></div>
+  ${metric==='PE'?peTabs(now,tr):`
+  ${prices?'':`<div class="valuation-metric"><strong>${format(now)}</strong> ${metricName}</div>`}
+  <p>${meaning}</p>`}
+  </article>
+  <article class="own-history sweetness">
   <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></div>
   <div popover id="method"><small>
   <b>${auditLabel} · ${prices?status:ruleName}${candidateLabel?' · '+candidateLabel:''}</b><br>${prices?basis:reason.replaceAll('&','&amp;').replaceAll('<','&lt;')}

@@ -61,25 +61,18 @@ if(query.get('from')==='following')rehearsalUrl.searchParams.set('from','followi
 if(/^[0-5]$/.test(query.get('pearls')||''))rehearsalUrl.searchParams.set('pearls',query.get('pearls'));
 const rehearsalHref=rehearsalUrl.pathname+rehearsalUrl.search;
 if(id==='aapl' && location.hash==='#earnings-review')location.replace(rehearsalHref);
-// Lucide refresh-cw · LICENSE-lucide.txt
-const flipIcon=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-  <path d="M21 3v5h-5" />
-  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-  <path d="M8 16H3v5" />
-</svg>`;
 document.querySelector('main').innerHTML=`
 <header><a id="home" href="${homePath}#learn" aria-label="${tr('返回首页|Back to home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1 class="company-title${name.length>14?' long-name':''}"><span>${name}</span><small>${card.ticker}</small></h1></header>
 <section id="taste">
-  <article><div class="detail-card-title"><h2 class="drink-name">${drinkName}</h2><div class="card-corner-actions"><a id="flipFront" class="card-flip" href="#check" aria-label="${tr('翻到背面|Flip to back')}" title="${tr('翻到背面|Flip to back')}">${flipIcon}</a></div></div><p class="flavors">${detailTags(id)}</p>
+  <article><div class="detail-card-title"><h2 class="drink-name">${drinkName}</h2></div><p class="flavors">${detailTags(id)}</p>
   ${takeaway?`<p class="front-takeaway">${takeaway}</p>`:''}
   <div class="mix"></div>
   <aside style="font-weight:400">${frontCopy.pitch?local(frontCopy.pitch):tr(card.intro)}</aside></article>
-  ${earningsPrep?`<div class="card-primary-actions"><a class="next earnings-preview-action" data-earnings-link href="#earnings-watch"><img class="seasonal-fruit" src="./icons/seasonal-strawberry.svg?v=original163" alt="" aria-hidden="true"><span class="primary-action-copy"><strong>${tr('财报看点|Earnings preview')}</strong><small>${tr('应季上新|Seasonal special')}</small></span></a><a class="next" href="#check"><span class="primary-action-copy"><strong>${tr('公司详情|Company details')}</strong><small>${tr('利润 · 估值 · 风险|Profit · value · risks')}</small></span></a></div>`:`<a class="next" href="#check">${tr('利润 · 估值 · 风险|Profit · value · risks')}</a>`}
+  ${earningsPrep?`<a class="earnings-jump" data-earnings-link href="#earnings-watch"><img src="./icons/seasonal-strawberry.svg" width="19" height="21" alt="">${tr('财报看点|Earnings preview')} ↓</a>`:''}
 </section>
-<section id="check" hidden>
+<section id="check">
   <div id="price">
-  <article class="profit-receipt"><div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2><a id="flipBack" class="card-flip" href="#taste" aria-label="${tr('翻回正面|Flip back')}" title="${tr('翻回正面|Flip back')}">${flipIcon}</a></div>
+  <article class="profit-receipt"><div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
   ${!entry||loss?`<small>${[!entry&&card.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
   <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
@@ -91,11 +84,11 @@ document.querySelector('main').innerHTML=`
   <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
   <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}</article>
   ${earningsPrep?`<article id="earnings-watch" tabindex="-1"><h2>${tr('财报看点|Earnings preview')}</h2>${SugarEarningsPrep.render(id,en)}</article>`:''}
-  <a class="next" href="#taste">${tr('翻回正面|Flip back')}${flipIcon}</a>
   </div>
 </section>
 <footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
+bindPeTabs(id,card.ticker,tr);
 const receiptArticle=document.querySelector('#price .profit-receipt');
 receiptArticle.querySelector('.receipt-note').textContent=financials.per100Note;
 const receiptBadges=(menu29[id]?.receiptBackdrop??card.receiptBackdrop)?.badges?.[en?'en':'zh'] ?? [];

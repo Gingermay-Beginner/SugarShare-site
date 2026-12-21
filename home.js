@@ -33,6 +33,58 @@ function brewLink(id,count=0){
   const path=id==='nvda'?'nvda-b.html?':'brew.html?id='+id+'&';
   return prefix+path+'pearls='+count+(en?'&lang=en':'')+'#taste';
 }
+// Keep the cup visible during document navigation and asynchronous data loading.
+function cupPreview(card){
+  const svg=card.querySelector('.cupsvg');
+  if(!svg)return;
+  const copy=svg.cloneNode(true);
+  const shapes=svg.querySelectorAll('path,circle,rect,ellipse,line,polyline,polygon');
+  copy.querySelectorAll('path,circle,rect,ellipse,line,polyline,polygon').forEach((shape,i)=>{
+    const style=getComputedStyle(shapes[i]);
+    shape.style.fill=style.fill;
+    shape.style.stroke=style.stroke;
+  });
+  return new XMLSerializer().serializeToString(copy);
+}
+function showCupPreview(){
+  if(!document.documentElement.hasAttribute('data-company-detail') ||
+     matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let saved;
+  try{saved=JSON.parse(sessionStorage.getItem('brew-origin'))}catch{return}
+  if(!saved?.preview || saved.target!==location.href || Date.now()-saved.time>15000)return;
+  const {left,top,width,height}=saved;
+  const preview=document.createElement('div');
+  preview.setAttribute('aria-hidden','true');
+  Object.assign(preview.style,{
+    position:'fixed',pointerEvents:'none',zIndex:'20',display:'grid',placeItems:'center',
+    left:left+'px',top:top+'px',width:width+'px',height:height+'px',
+    background:'#f8fbf5',border:'1px solid #e8ebe6',borderRadius:'12px'
+  });
+  const image=new Image();
+  image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(saved.preview);
+  image.style.cssText='width:80%;height:72%;object-fit:contain';
+  preview.append(image);
+  document.body.append(preview);
+  const clear=()=>preview.remove();
+  window.addEventListener('pagehide',clear,{once:true});
+  setTimeout(clear,5000);
+  return preview;
+}
+const pendingCup=showCupPreview();
+function openCupCard(event){
+  const card=event.target.closest('a.lc[href*="nvda-b.html"],a.lc[href*="brew.html"]');
+  if(!card || event.defaultPrevented || event.target.closest('button,[data-home-follow]') ||
+     event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+  const {left,top,width,height}=card.getBoundingClientRect();
+  const target=card.href;
+  const animate=card.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Navigate immediately. The detail page runs both faces on one timeline.
+  try{
+    sessionStorage.setItem('brew-origin',JSON.stringify({
+      left,top,width,height,preview:animate?cupPreview(card):null,url:location.href,target,time:Date.now()
+    }));
+  }catch{}
+}
 const drinkGroups=[
   ['日常口粮杯','Everyday Staples',['aapl','sbux','cola','mcd','cost','nke','wmt']],
   ['高能算力杯','AI & Core Tech',['nvda','msft','googl','amzn','meta','tsm','pltr']],
@@ -42,6 +94,32 @@ const drinkGroups=[
   ['养生草本杯','Care & Herbal',['unh']],
   ['其他','Other',['brkb']]
 ];
+function returnCupCard(grid){
+  let saved;
+  try{
+    saved=JSON.parse(sessionStorage.getItem('brew-return'));
+    if(!saved)return false;
+    sessionStorage.removeItem('brew-return');
+  }catch{return false}
+  if(saved.url!==location.href || Date.now()-saved.time>8000)return false;
+  const link=Array.from(grid.querySelectorAll('a.lc')).find(a=>a.href===saved.target);
+  if(!link)return false;
+  const card=link.closest('.home-follow-card')||link;
+  const delta=card.getBoundingClientRect().top-saved.top;
+  if(Math.abs(delta)>1)window.scrollTo({top:window.scrollY+delta,behavior:'instant'});
+  if(!card.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return true;
+  const rect=card.getBoundingClientRect();
+  const dx=(innerWidth/2-rect.left-rect.width/2)*.68;
+  const dy=(innerHeight/2-rect.top-rect.height/2)*.6;
+  const zoom=Math.min(1.55,(innerWidth-24)/rect.width);
+  const frame=(t,angle)=>({
+    transform:`translate3d(${dx*t}px,${dy*t}px,0) perspective(1200px) rotateY(${angle}deg) scale(${1+(zoom-1)*t})`,
+    zIndex:5
+  });
+  card.animate([frame(1,0),{...frame(.58,24),offset:.42},frame(0,0)],
+    {duration:280,easing:'cubic-bezier(.24,.06,.26,1)'});
+  return true;
+}
 let menuEvents;
 function renderDrinkMenu(container,renderCard){
   menuEvents?.abort();
@@ -132,10 +210,14 @@ function renderDrinkMenu(container,renderCard){
   signal.addEventListener('abort',()=>resize.disconnect());
   requestAnimationFrame(()=>{
     if(signal.aborted||!grid.getClientRects().length)return;
-    if(!window.scrollY&&saved&&sections[saved])jump(saved);
+    if(!returnCupCard(grid)&&!window.scrollY&&saved&&sections[saved])jump(saved);
     sync();
     window.addEventListener('scroll',sync,{passive:true,signal});
-    window.addEventListener('pageshow',sync,{signal});
+    window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+      if(signal.aborted||!grid.getClientRects().length)return;
+      returnCupCard(grid);
+      sync();
+    }),{signal});
   });
 }
 function brewOnlyCard(id,cupSVG){

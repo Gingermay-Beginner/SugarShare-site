@@ -82,17 +82,21 @@ const homeView=new URLSearchParams(location.search).get('from')==='following'?'f
 home.href=(english?'./en/index.html#':'./index.html#')+homeView;
 if(homeView==='following')home.setAttribute('aria-label',english?'Back to following':'返回我关注的');
 const front=document.querySelector('#taste');
-const back=document.querySelector('#check');
-const price=document.querySelector('#price');
-const screens=[front,back];
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let originCard;
 try{
   const saved=JSON.parse(sessionStorage.getItem('brew-origin'));
   sessionStorage.removeItem('brew-origin');
-  if(homeView!=='following' && saved && Date.now()-saved.time<15000 && saved.url.split('#')[0]===document.referrer){
+  if(homeView!=='following' && saved && Date.now()-saved.time<15000 && saved.target===location.href && new URL(saved.url).origin===location.origin){
     originCard=saved;
     home.href=saved.url;
+    // Record only geometry, including when the browser's Back gesture is used.
+    window.addEventListener('pagehide',()=>{
+      const {url,target,top}=saved;
+      try{
+        sessionStorage.setItem('brew-return',JSON.stringify({url,target,top,time:Date.now()}));
+      }catch{}
+    });
     home.onclick=event=>{
       if(event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
@@ -100,68 +104,49 @@ try{
     };
   }
 }catch{}
-let current;
+const detailAnchors=['#price','#check','#earnings-watch'];
 function positionScreen(){
-  const target=['#earnings-watch'].includes(location.hash)?document.querySelector(location.hash):location.hash==='#price'?price:null;
-  window.scrollTo(0,target?Math.max(0,window.scrollY+target.getBoundingClientRect().top-document.querySelector('main > header').offsetHeight-12):0);
-
+  if(location.hash==='#taste')return window.scrollTo(0,0);
+  if(!detailAnchors.includes(location.hash))return;
+  const target=document.querySelector(location.hash);
+  if(!target)return;
+  const header=document.querySelector('main > header');
+  window.scrollTo(0,Math.max(0,window.scrollY+target.getBoundingClientRect().top-header.offsetHeight-12));
 }
-function showScreen(){
-  current=['#price','#check','#earnings-watch'].includes(location.hash)?back:front;
-  screens.forEach(screen=>screen.hidden=screen!==current);
-  document.querySelector('#flipBack').hidden=current===front;
-  front.dispatchEvent(new Event('visibilitychange'));
-  positionScreen();
-}
-
-let flipping=false;
-async function navigate(hash){
-  if(flipping) return;
-  flipping=true;
-  const turn=!reduceMotion.matches && (current===front || hash==='#taste');
-  const direction=current===front?1:-1;
-  if(turn){
-    await current.animate([
-      {transform:'perspective(1100px) rotateY(0)'},
-      {transform:`perspective(1100px) rotateY(${direction*90}deg) scale(.94)`}
-    ],{duration:240,easing:'ease-in'}).finished;
-  }
-  history.replaceState(null,'',hash);
-  showScreen();
-  if(turn){
-    await current.animate([
-      {transform:`perspective(1100px) rotateY(${-direction*90}deg) scale(.94)`},
-      {transform:'perspective(1100px) rotateY(0) scale(1)'}
-    ],{duration:320,easing:'ease-out'}).finished;
-  }
-  flipping=false;
-}
-document.querySelector('main').addEventListener('click',event=>{
-  const link=event.target.closest('a.next,#flipBack,#flipFront,[data-earnings-link]');
-  if(!link || !["#taste","#check","#price","#earnings-watch"].includes(link.hash) || event.metaKey || event.ctrlKey || event.shiftKey) return;
+document.querySelector('[data-earnings-link]')?.addEventListener('click',event=>{
+  if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
   event.preventDefault();
-  navigate(link.hash);
+  history.replaceState(history.state,'','#earnings-watch');
+  positionScreen();
+  document.querySelector('#earnings-watch')?.focus({preventScroll:true});
 });
-let press;
-front.addEventListener('pointerdown',event=>{press={x:event.clientX,y:event.clientY}});
-front.addEventListener('pointermove',event=>{
-  if(press && Math.hypot(event.clientX-press.x,event.clientY-press.y)>6) press=null;
-});
-front.addEventListener('pointercancel',()=>press=null);
-front.addEventListener('click',event=>{
-  if(press && !event.target.closest('a,button,.mix svg')) navigate('#check');
-  press=null;
-});
-window.addEventListener('hashchange',showScreen);
-window.addEventListener('pageshow',()=>requestAnimationFrame(positionScreen));
-showScreen();
-if(['#earnings-watch'].includes(location.hash))document.fonts?.ready.then(()=>{if(['#earnings-watch'].includes(location.hash))positionScreen()});
-if(originCard && current===front && !reduceMotion.matches){
-  const rect=front.getBoundingClientRect();
-  const dx=originCard.left+originCard.width/2-rect.left-rect.width/2;
-  const dy=originCard.top+originCard.height/2-rect.top-rect.height/2;
-  front.animate([
-    {transform:`translate(${dx}px,${dy}px) scale(${originCard.width/rect.width},${originCard.height/rect.height})`},
-    {transform:'none'}
-  ],{duration:300,easing:'cubic-bezier(.14,.85,.22,1)'});
+window.addEventListener('hashchange',positionScreen);
+positionScreen();
+if(detailAnchors.includes(location.hash))document.fonts?.ready.then(positionScreen);
+if(originCard && !detailAnchors.includes(location.hash) && !reduceMotion.matches && front.animate){
+  const face=front.querySelector('article');
+  const rect=face.getBoundingClientRect();
+  // Both layers follow the same path. Only their angle and opacity differ.
+  const timing={duration:420,easing:'cubic-bezier(.26,.08,.24,1)'};
+  function frames(box,outgoing){
+    return [0,.36,.54,1].map((t,i)=>{
+      const width=originCard.width+(rect.width-originCard.width)*t;
+      const height=originCard.height+(rect.height-originCard.height)*t;
+      const x=originCard.left+(rect.left-originCard.left)*t-box.left+(width-box.width)/2;
+      const y=originCard.top+(rect.top-originCard.top)*t-box.top+(height-box.height)/2;
+      const angle=outgoing?[0,-32,-44,-44][i]:[44,44,32,0][i];
+      return {
+        offset:t,opacity:outgoing?[1,1,0,0][i]:pendingCup?[0,1,1,1][i]:1,
+        transform:`translate3d(${x}px,${y}px,0) perspective(1200px) rotateY(${angle}deg) scale(${width/box.width},${height/box.height})`
+      };
+    });
+  }
+  if(pendingCup){
+    const turn=pendingCup.animate(frames(originCard,true),{...timing,fill:'forwards'});
+    turn.onfinish=()=>pendingCup.remove();
+  }
+  face.animate(frames(rect,false),timing);
+  document.querySelector('#check').animate([{opacity:0},{opacity:1}],{duration:195,delay:120,fill:'backwards'});
+}else{
+  pendingCup?.remove();
 }

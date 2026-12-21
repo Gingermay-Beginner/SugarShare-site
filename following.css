@@ -88,11 +88,7 @@ html:has(#v-following:not([hidden])){background:#fff}
 
 main.nv .detail-card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
 main.nv .detail-card-title h2{margin:0;min-width:0;overflow-wrap:anywhere}
-.card-corner-actions{display:flex;align-items:center;gap:4px;flex:none}
-main.nv .detail-card-title .card-flip{display:grid;place-items:center;flex:none;width:36px;height:36px;margin:0;padding:8px;border:0;border-radius:50%;color:var(--ink);text-decoration:none;line-height:1}
-main.nv .card-flip svg{width:19px;height:19px}
-main.nv .card-flip:focus-visible{outline:2px solid #8fa576;outline-offset:1px}
-@media(max-width:360px){#taste .detail-card-title{gap:6px}#taste .detail-card-title h2{font-size:24px}.card-corner-actions{gap:1px}.card-corner-actions .detail-follow{padding-inline:8px;font-size:11px}}
+@media(max-width:360px){#taste .detail-card-title{gap:6px}#taste .detail-card-title h2{font-size:24px}}
 #taste .detail-card-title .detail-follow{color:var(--ink);border-color:var(--line)}
 #taste .detail-card-title .detail-follow[aria-pressed=true] svg{fill:#93ad7c;stroke:#637953}
 

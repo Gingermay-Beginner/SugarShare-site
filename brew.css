@@ -90,8 +90,7 @@ output{display:block;padding:12px 0;font-size:19px;font-weight:700}
 svg{width:100%;display:block}
 table{width:100%;font-size:14px;border-collapse:collapse}
 td,th{padding:8px 3px;border-bottom:1px solid var(--line);text-align:left}
-main.nv{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
-main.nv>footer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:7;width:min(100%,520px);box-sizing:border-box;padding:5px 12px;background:var(--bg);text-align:center;font-size:11px;line-height:1.4;pointer-events:none}
+main.nv>footer{text-align:center;margin-top:32px;line-height:1.5;font-size:11px}
 @media(max-width:375px){main{padding-inline:10px}article{--card-pad:13px}.key{font-size:13px}}
 html:lang(zh) .tag[lang="en"]{display:none}
 html:lang(en) summary::after{content:"Topping Preview"}
@@ -105,11 +104,9 @@ html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
 .mix svg:active{cursor:grabbing}
 #home{font-size:16px;text-decoration:none;color:var(--ink)}
 .flavors{display:flex;flex-wrap:wrap;gap:6px}
-#taste{cursor:pointer;transform-origin:center}
 #taste article{border:1px solid var(--line);box-shadow:0 8px 26px #1a28130b}
 #taste h2{font-size:30px}
 #taste .tag{padding:3px 6px}
-section{backface-visibility:hidden}
 
 /* Keep the header visible when opening a card via a fragment. */
 .nv > section{scroll-margin-top:10rem}
@@ -162,8 +159,6 @@ main.nv #taste .front-takeaway{margin:12px 0 0;font-size:clamp(14px,4vw,16px);fo
 #price h3{overflow-wrap:anywhere}
 @media(max-width:360px){#layerNote.recipe-overview strong{font-size:15px}.mix .ingredients b{font-size:13px}}
 
-#flipBack svg{width:18px;height:18px}
-#flipBack{justify-self:end;padding:13px;margin:-8px -8px -8px 0;color:var(--ink);line-height:0}
 .nv article > details{margin:18px 0 0;padding:0;border:0;background:transparent}
 .nv article > details::before{content:"";display:block;height:1px;margin:0 calc(-1 * var(--card-pad)) 16px;background:repeating-linear-gradient(to right,#aaa 0 5px,transparent 5px 12px)}
 .nv article:has(> details[open]){background:linear-gradient(to top,#f0f6e8,white 145px)}
@@ -240,3 +235,28 @@ main.nv .reading-row p{margin:4px 0 0;line-height:1.55;text-wrap:pretty}
   -webkit-mask:var(--indicator) center/contain no-repeat;
   mask:var(--indicator) center/contain no-repeat;
 }
+
+main.nv .earnings-jump{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;font-weight:600;text-decoration:none;color:var(--ink)}
+
+main.nv .valuation-summary h2{margin:0}
+.valuation-summary .line{display:flex;align-items:center;justify-content:space-between}
+.valuation-summary small,.valuation-metric{font-size:14px;color:var(--ink-2)}
+.valuation-metric{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
+.valuation-metric strong{font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink)}
+main.nv .valuation-summary p{margin:8px 0 0;line-height:1.6}
+.pe-tabs{display:flex;gap:8px;margin:14px 0}
+main.nv .pe-tabs button{flex:1;min-width:0;background:var(--surface-2);border:0;border-radius:999px;padding:10px 3px;color:var(--ink-2);font:600 clamp(13px,3.6vw,15px)/1.4 var(--f-body);white-space:nowrap;cursor:pointer}
+main.nv .pe-tabs button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.pe-output{font-size:15px;line-height:1.55}
+/* Share the tallest wrapped caption across tabs, including while loading. */
+.pe-caption{display:grid}
+.pe-caption>span{grid-area:1/1}
+.pe-caption>[aria-hidden]{visibility:hidden}
+.pe-cup,.pe-key.pearl:before{color:var(--boba-color-peach,#ffc28f)}
+.pe-cup{display:block;width:148px;height:auto;margin:16px auto}
+.pe-result{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px;color:var(--ink-2)}
+.pe-result strong{font-size:clamp(27px,8vw,38px);line-height:1.25;color:var(--ink);letter-spacing:-.03em}
+.pe-key{display:flex;align-items:center;gap:8px;color:var(--ink-2);margin:6px 0}
+.pe-key:before{content:"";width:13px;height:13px;box-sizing:border-box;border:2px solid;border-radius:2px;flex:none}
+.pe-key.pearl:before{background:currentColor;border-radius:50%}
+.pe-output small{display:block;margin-top:12px;font-size:12px}
