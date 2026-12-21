@@ -276,7 +276,7 @@ function pePanel(value,caption,tr,status=''){
     <small></small>`;
 }
 function peTabs(now,tr){
-  const labels=['滚动 TTM|TTM','静态|Last FY','动态|Forward'];
+  const labels=['滚动 TTM|TTM','静态|Last FY'];
   return `<small class="pe-subtitle">${tr('按当前利润算大概要等几年；数字越长，容错越窄|Years at current earnings; longer means less room for error')}</small>
     <div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map((label,i)=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
     <div class="pe-output" aria-live="polite">${pePanel(now,peCaptions(tr)[0],tr)}</div>
@@ -338,7 +338,18 @@ function bindPeTabs(id,ticker,tr){
   const show=html=>updatePePanel(output,html);
   const {date}=screenSugar(id,ticker,tr);
   const stamp=tabs.parentElement.querySelector(".line small");
-  let caps,forecasts,revision=0;
+  let caps,forecast,revision=0;
+  // The two default buttons fill the row until this ticker has a valid forecast.
+  loadForwardPe().then(data=>{
+    forecast=forwardPeRow(data,ticker);
+    if(!forecast || !tabs.isConnected)return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.pe='2';
+    button.setAttribute('aria-pressed','false');
+    button.textContent=tr('动态|Forward');
+    tabs.append(button);
+  }).catch(()=>{/* Optional feed is absent on public or offline builds. */});
   tabs.addEventListener('click',async event=>{
     const button=event.target.closest('button[data-pe]');
     if(!button||button.getAttribute('aria-pressed')==='true')return;
@@ -349,17 +360,7 @@ function bindPeTabs(id,ticker,tr){
     if(button.dataset.pe==='0'){show(ttm);return}
     if(button.dataset.pe==='2'){
       const caption=peCaptions(tr)[2];
-      output.querySelector('.pe-result').textContent=tr('加载中…|Loading…');
-      let row;
-      try{
-        forecasts??=loadForwardPe();
-        row=forwardPeRow(await forecasts,ticker);
-      }catch{forecasts=null}
-      if(request!==revision)return;
-      if(!row){
-        show(pePanel(null,caption,tr,tr('暂无近期预测|No recent forecast')));
-        return;
-      }
+      const row=forecast;
       stamp.textContent=row.date;
       show(pePanel(row.value,caption,tr));
       const note=output.querySelector('small');
