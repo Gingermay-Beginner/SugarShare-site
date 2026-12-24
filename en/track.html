@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="../lesson-equation.css?v=pe153">
 <link rel="stylesheet" href="../palette.css?v=tx205">
 <link rel="stylesheet" href="../basics.css?v=spacing53">
-<link rel="stylesheet" href="../track.css?v=8">
+<link rel="stylesheet" href="../track.css?v=14">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>Tracking earnings</b><span></span></div></header>
 <main>
 <h1>Sales rose. Why did profit fall?</h1>
@@ -28,18 +28,48 @@
 <h2>Market, share and net margin</h2>
 <div class="panel">
  <div class="controls" role="group" aria-label="Choose a metric"><button aria-pressed="true">Market</button><button aria-pressed="false">Share</button><button aria-pressed="false">Net margin</button></div>
- <div class="readings" aria-live="polite"><section aria-label="All tea sales" aria-hidden="false">
-   <h3>How fast did the market grow?</h3>
-   <div class="chart" style="--fill:var(--boba-color-mint)"><div><b>$1,000</b><i style="--height:56.0px"></i><span>Summer 2025</span></div><div><b>$1,500</b><i style="--height:84.0px"></i><span>Summer 2026</span></div></div>
-   <p>Total tea sales on the street rose 50%. The shop’s revenue grew 20%, so it gained sales but grew more slowly than the market.</p>
+ <div class="readings" aria-live="polite"><section aria-label="Market and shop revenue growth" aria-hidden="false">
+   <h3>Did the shop keep up?</h3>
+   <small class="chart-basis">Bar heights show change from each group’s summer 2025 sales.</small>
+   <div class="growth-pairs">
+    <figure class="street">
+     <figcaption><strong>+50%</strong><span>Street sales</span></figcaption>
+     <div class="chart"><div><b>$1,000</b><i style="--height:60px"></i><span>2025</span></div><div><b>$1,500</b><i style="--height:90px"></i><span>2026</span></div></div>
+    </figure>
+    <figure class="shop">
+     <figcaption><strong>+20%</strong><span>Shop revenue</span></figcaption>
+     <div class="chart"><div><b>$100</b><i style="--height:60px"></i><span>2025</span></div><div><b>$120</b><i style="--height:72px"></i><span>2026</span></div></div>
+    </figure>
+   </div>
+   <p>From summer 2025 to summer 2026, the shop’s revenue grew 20%, trailing the market by 30 percentage points.</p>
   </section><section aria-label="Market share" aria-hidden="true">
    <h3>How much went to this shop?</h3>
-   <div class="chart" style="--fill:var(--boba-color-blue)"><div><b>10%</b><i style="--height:84.0px"></i><span>Summer 2025</span></div><div><b>8%</b><i style="--height:67.2px"></i><span>Summer 2026</span></div></div>
-   <p>For every $100 spent on tea on this street, the shop took in $8 in summer 2026, down from $10 in summer 2025. Keeping its 10% share would have meant $150 in sales, $30 above actual sales.</p>
+   <small class="chart-basis">Shop revenue ÷ total tea sales on the street</small>
+   <div class="growth-pairs">
+    <figure class="shop">
+     <figcaption><strong>+20%</strong><span>Shop revenue</span></figcaption>
+     <div class="chart"><div><b>$100</b><i style="--height:60px"></i><span>2025</span></div><div><b>$120</b><i style="--height:72px"></i><span>2026</span></div></div>
+    </figure>
+    <figure class="share">
+     <figcaption><strong>−2 pp</strong><span>Market share</span></figcaption>
+     <div class="chart"><div><b>10%</b><i style="--height:60px"></i><span>2025</span></div><div><b>8%</b><i style="--height:48px"></i><span>2026</span></div></div>
+    </figure>
+   </div>
+   <p>Shop revenue rose 20%, but street sales grew 50%. Of every $100 spent on tea, the shop took in $8, down from $10.</p>
   </section><section aria-label="Net margin" aria-hidden="true">
    <h3>How much did the shop keep?</h3>
-   <div class="chart" style="--fill:var(--boba-color-gold)"><div><b>25%</b><i style="--height:84.0px"></i><span>Summer 2025</span></div><div><b>20%</b><i style="--height:67.2px"></i><span>Summer 2026</span></div></div>
-   <p>The shop kept $20 per $100 in sales, down from $25. At a 20% net margin, $120 in summer 2026 sales left just $24 in profit.</p>
+   <small class="chart-basis">Net profit ÷ shop revenue</small>
+   <div class="growth-pairs">
+    <figure class="shop">
+     <figcaption><strong>+20%</strong><span>Shop revenue</span></figcaption>
+     <div class="chart"><div><b>$100</b><i style="--height:60px"></i><span>2025</span></div><div><b>$120</b><i style="--height:72px"></i><span>2026</span></div></div>
+    </figure>
+    <figure class="margin">
+     <figcaption><strong>−5 pp</strong><span>Net margin</span></figcaption>
+     <div class="chart"><div><b>25%</b><i style="--height:60px"></i><span>2025</span></div><div><b>20%</b><i style="--height:48px"></i><span>2026</span></div></div>
+    </figure>
+   </div>
+   <p>The shop kept $20 per $100 in sales, down from $25. Even as revenue rose from $100 to $120, net profit fell from $25 to $24.</p>
   </section></div>
 </div>
 <h2>How the numbers fit together</h2>

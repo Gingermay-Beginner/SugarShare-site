@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="./lesson-equation.css?v=pe153">
 <link rel="stylesheet" href="./palette.css?v=tx205">
 <link rel="stylesheet" href="./basics.css?v=spacing53">
-<link rel="stylesheet" href="./track.css?v=8">
+<link rel="stylesheet" href="./track.css?v=14">
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>财报跟踪</b><span></span></div></header>
 <main>
 <h1>收入涨了，怎么反而少赚了？</h1>
@@ -28,18 +28,48 @@
 <h2>市场、份额和净利率</h2>
 <div class="panel">
  <div class="controls" role="group" aria-label="查看指标"><button aria-pressed="true">市场</button><button aria-pressed="false">份额</button><button aria-pressed="false">净利率</button></div>
- <div class="readings" aria-live="polite"><section aria-label="全街奶茶销售额" aria-hidden="false">
-   <h3>整条街的生意涨了多少？</h3>
-   <div class="chart" style="--fill:var(--boba-color-mint)"><div><b>1,000 元</b><i style="--height:56.0px"></i><span>2025 年夏季</span></div><div><b>1,500 元</b><i style="--height:84.0px"></i><span>2026 年夏季</span></div></div>
-   <p>整条街的奶茶销售额增长了 50%，这家店的营收只增长了 20%。店里收的钱多了，但增长没赶上同行。</p>
+ <div class="readings" aria-live="polite"><section aria-label="全街与店铺的营收增速" aria-hidden="false">
+   <h3>这家店跟上市场了吗？</h3>
+   <small class="chart-basis">柱高表示相对各组 2025 年夏季的变化</small>
+   <div class="growth-pairs">
+    <figure class="street">
+     <figcaption><strong>+50%</strong><span>全街销售额</span></figcaption>
+     <div class="chart"><div><b>1,000 元</b><i style="--height:60px"></i><span>2025</span></div><div><b>1,500 元</b><i style="--height:90px"></i><span>2026</span></div></div>
+    </figure>
+    <figure class="shop">
+     <figcaption><strong>+20%</strong><span>这家店营收</span></figcaption>
+     <div class="chart"><div><b>100 元</b><i style="--height:60px"></i><span>2025</span></div><div><b>120 元</b><i style="--height:72px"></i><span>2026</span></div></div>
+    </figure>
+   </div>
+   <p>2026 年夏季，这家店的营收同比增长了 20%，比整条街的增速低了 30 个百分点。</p>
   </section><section aria-label="这家店的份额" aria-hidden="true">
    <h3>每卖 100 元，这家店占多少？</h3>
-   <div class="chart" style="--fill:var(--boba-color-blue)"><div><b>10%</b><i style="--height:84.0px"></i><span>2025 年夏季</span></div><div><b>8%</b><i style="--height:67.2px"></i><span>2026 年夏季</span></div></div>
-   <p>2025 年夏季，街上每卖 100 元奶茶，这家店能分到 10 元，2026 年同期只有 8 元。如果还能占到 10%，2026 年夏季的营收就有 150 元，比实际多 30 元。</p>
+   <small class="chart-basis">这家店的营收 ÷ 全街奶茶销售额</small>
+   <div class="growth-pairs">
+    <figure class="shop">
+     <figcaption><strong>+20%</strong><span>这家店营收</span></figcaption>
+     <div class="chart"><div><b>100 元</b><i style="--height:60px"></i><span>2025</span></div><div><b>120 元</b><i style="--height:72px"></i><span>2026</span></div></div>
+    </figure>
+    <figure class="share">
+     <figcaption><strong>−2 个百分点</strong><span>市场份额</span></figcaption>
+     <div class="chart"><div><b>10%</b><i style="--height:60px"></i><span>2025</span></div><div><b>8%</b><i style="--height:48px"></i><span>2026</span></div></div>
+    </figure>
+   </div>
+   <p>这家店的营收涨了 20%，没赶上全街的 50%。全街每卖 100 元奶茶，这家店的收入从 10 元降到了 8 元。</p>
   </section><section aria-label="净利率" aria-hidden="true">
    <h3>每卖 100 元，能净赚多少？</h3>
-   <div class="chart" style="--fill:var(--boba-color-gold)"><div><b>25%</b><i style="--height:84.0px"></i><span>2025 年夏季</span></div><div><b>20%</b><i style="--height:67.2px"></i><span>2026 年夏季</span></div></div>
-   <p>2025 年夏季，每卖 100 元净赚 25 元，2026 年同期只赚 20 元。虽然营收涨到了 120 元，按 20% 的净利率算，最后只赚了 24 元。</p>
+   <small class="chart-basis">净利润 ÷ 这家店的营收</small>
+   <div class="growth-pairs">
+    <figure class="shop">
+     <figcaption><strong>+20%</strong><span>这家店营收</span></figcaption>
+     <div class="chart"><div><b>100 元</b><i style="--height:60px"></i><span>2025</span></div><div><b>120 元</b><i style="--height:72px"></i><span>2026</span></div></div>
+    </figure>
+    <figure class="margin">
+     <figcaption><strong>−5 个百分点</strong><span>净利率</span></figcaption>
+     <div class="chart"><div><b>25%</b><i style="--height:60px"></i><span>2025</span></div><div><b>20%</b><i style="--height:48px"></i><span>2026</span></div></div>
+    </figure>
+   </div>
+   <p>每卖 100 元，净赚的钱从 25 元降到 20 元。尽管营收从 100 元涨到 120 元，净利润却从 25 元降到了 24 元。</p>
   </section></div>
 </div>
 <h2>把三个数连起来看</h2>

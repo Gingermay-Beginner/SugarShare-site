@@ -64,8 +64,8 @@ aside{background:var(--bg);padding:12px 14px;border-radius:14px;margin-top:12px}
 .risk p{margin-top:5px}
 .timeline{margin:20px 0 16px;font-size:clamp(11px,3.3vw,14px);font-variant-numeric:tabular-nums}
 button.info{background:none;border:none;padding:0;width:36px;height:36px;font:18px sans-serif;color:var(--ink-2);vertical-align:middle}
-#method,#sugar-help{width:min(320px,85vw);padding:18px 52px 18px 18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
-#method::backdrop,#sugar-help::backdrop{background:#0002}
+#method,#pe-dates,#sugar-help{width:min(320px,85vw);padding:18px 52px 18px 18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
+#method::backdrop,#pe-dates::backdrop,#sugar-help::backdrop{background:#0002}
 .timeline h3{text-align:left;font-size:15px;margin-bottom:14px}
 .plot{display:grid;gap:16px;margin:0 2px 12px}
 .plot .line{font-size:14px;line-height:1.3;margin-bottom:7px}
@@ -228,8 +228,8 @@ main.nv .sweetness > p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 }
 button.sugar-status{display:inline-flex;align-items:center;gap:4px;flex:none;font-weight:400;background:transparent;position:relative}
 button.sugar-status::before{content:"";position:absolute;inset:-8px 0}
-#sugar-help{font-size:15px;line-height:1.6;color:var(--ink);background:var(--surface)}
-#sugar-help p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
+#pe-dates,#sugar-help{font-size:15px;line-height:1.6;color:var(--ink);background:var(--surface)}
+#pe-dates p,#sugar-help p{margin:8px 0 0;font-size:14px;color:var(--ink-2)}
 
 main.nv .profit-receipt .detail-card-title{align-items:center;margin-bottom:7px}
 main.nv .profit-receipt .detail-card-title h2{margin:0}
@@ -249,7 +249,7 @@ main.nv .reading-row p{margin:4px 0 0;line-height:1.55;text-wrap:pretty}
 main.nv .earnings-jump{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;font-weight:600;text-decoration:none;color:var(--ink)}
 
 main.nv .valuation-summary h2{margin:0}
-.valuation-summary .line{display:flex;align-items:center;justify-content:space-between}
+.valuation-summary .line{min-height:36px;display:flex;align-items:center;justify-content:space-between}
 .valuation-summary small,.valuation-metric{font-size:14px;color:var(--ink-2)}
 .valuation-metric{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
 .valuation-metric strong{font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -270,6 +270,6 @@ main.nv .pe-tabs button[aria-pressed=true]{background:var(--ink);color:var(--sur
 .pe-key{display:flex;align-items:center;gap:6px}
 .pe-key:before{content:"";width:11px;height:11px;box-sizing:border-box;border:2px solid;border-radius:2px;flex:none}
 .pe-key.pearl:before{background:currentColor;border-radius:50%}
-.pe-output small:not(:empty),.valuation-summary .pe-disclaimer{display:block;margin-top:12px;font-size:12px;line-height:1.5}
+.valuation-summary .pe-disclaimer{display:block;margin-top:12px;font-size:12px;line-height:1.5}
 
 .valuation-summary .pe-subtitle,.sweetness .pe-subtitle{display:block;margin-top:6px;line-height:1.5;text-wrap:balance}

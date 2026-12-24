@@ -257,9 +257,9 @@ function valuationPearls(years){
 
 function peCaptions(tr){
   return [
-    tr('按最近四个季度的净利润计算|Based on the last four quarters’ earnings'),
-    tr('市值 ÷ 最近完整财年净利润|Market cap ÷ last fiscal year’s earnings'),
-    tr('股价 ÷ 未来 12 个月预计每股收益|Price ÷ estimated EPS (next 12 months)')
+    tr('按最近 12 个月的净利润计算|Based on the past 12 months’ earnings'),
+    tr('按上一完整财年的净利润计算|Based on last fiscal year’s earnings'),
+    tr('按未来 12 个月的预计净利润计算|Based on the next 12 months’ estimated earnings')
   ];
 }
 function pePanel(value,caption,tr,status=''){
@@ -278,13 +278,17 @@ function pePanel(value,caption,tr,status=''){
     <div class="pe-result">${status?`<strong>${status}</strong>`:`<strong>${tr('约 '+years+' 年|≈ '+years+' years')}</strong><span>${tr('市盈率 |P/E ')}${years}×</span>`}</div>
     ${status?'':`<div class="pe-legend"><span class="pe-key">${tr('杯子 = 市值|Cup = market cap')}</span>
       <span class="pe-key pearl">${tr('1 颗珍珠 ≈ '+unit+' 年净利润|1 pearl ≈ '+unit+(unit===1?' year':' years')+' of earnings')}</span></div>`}
-    <small></small>`;
+    <small class="pe-disclaimer">${tr("假设利润不变，实际回本时间仅供参考|Assumes flat earnings. Payback is an estimate.")}</small>`;
 }
 function peTabs(now,tr){
   const labels=[[1,'静态|Last FY'],[0,'滚动 TTM|TTM']];
   return `<div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map(([i,label])=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
     <div class="pe-output" aria-live="polite">${pePanel(now,peCaptions(tr)[0],tr)}</div>
-    <small class="pe-disclaimer">${tr('假设利润不变，实际回本时间会随业务起伏|Assumes flat earnings; actual payback may differ.')}</small>`;
+    <div popover id="pe-dates" aria-labelledby="pe-dates-title">
+      <button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="pe-dates" popovertargetaction="hide"></button>
+      <strong id="pe-dates-title">${tr('数据日期不同|Different data dates')}</strong>
+      <p></p>
+    </div>`;
 }
 function updatePePanel(output,html){
   const old=[...output.querySelectorAll('.pe-dot')];
@@ -342,6 +346,18 @@ function bindPeTabs(id,ticker,tr){
   const show=html=>updatePePanel(output,html);
   const {date}=screenSugar(id,ticker,tr);
   const stamp=tabs.parentElement.querySelector(".line small");
+  function showDate(value,label){
+    stamp.textContent=value;
+    if(!date || value===date)return;
+    const info=document.createElement('button');
+    info.type='button';
+    info.className='info';
+    info.setAttribute('popovertarget','pe-dates');
+    info.setAttribute('aria-label',tr('查看数据日期|See data dates'));
+    info.textContent='ⓘ';
+    stamp.append(info);
+    document.querySelector('#pe-dates p').textContent=label+' '+value+' · '+tr('滚动市盈率|TTM P/E')+' '+date;
+  }
   let caps,forecast,revision=0;
   // The two default buttons fill the row until this ticker has a valid forecast.
   loadForwardPe().then(data=>{
@@ -365,7 +381,7 @@ function bindPeTabs(id,ticker,tr){
     if(button.dataset.pe==='2'){
       const caption=peCaptions(tr)[2];
       const row=forecast;
-      stamp.textContent=row.date;
+      showDate(row.date,tr('动态市盈率|Forward P/E'));
       show(pePanel(row.value,caption,tr));
       const note=output.querySelector('small');
       const source=document.createElement('a');
@@ -373,8 +389,7 @@ function bindPeTabs(id,ticker,tr){
       source.target='_blank';
       source.rel='noopener noreferrer';
       source.textContent='GuruFocus';
-      note.replaceChildren(source,tr(' · 预测会变化。| · Estimates can change.'));
-      if(date!==row.date)note.append(tr(' 与滚动市盈率日期不同。| Date differs from TTM.'));
+      note.replaceChildren(source,tr(' · 预测可能变化，实际回本时间仅供参考| · Forecasts may change. Payback is an estimate.'));
       return;
     }
     const [fy,profit]=annualProfitUSD[id]||[];
@@ -390,10 +405,8 @@ function bindPeTabs(id,ticker,tr){
         show(missing);
         return;
       }
-      stamp.textContent=row.date;
-      const caption=tr('市值 ÷ '+fy+' 财年净利润|Market cap ÷ FY'+fy+' net income');
-      show(pePanel(row.marketCapUSD/profit,caption,tr));
-      if(row.date!==date)output.querySelector('small').append(tr(' 市值日期与滚动市盈率不同。| Market cap date differs from TTM.'));
+      showDate(row.date,tr('市值|Market cap'));
+      show(pePanel(row.marketCapUSD/profit,basis,tr));
     }catch{
       caps=null;
       if(request===revision)show(missing);
