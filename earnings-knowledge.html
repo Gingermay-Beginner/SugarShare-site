@@ -29,7 +29,7 @@ main.yoy-lesson{max-width:520px;padding:12px 16px 36px;line-height:1.6}
 .comparison-panel #result{margin:16px 0 0;padding-top:12px}
 .result-conclusion{font-size:clamp(18px,5vw,22px);line-height:1.4}
 .result-formula{color:var(--ink2);font-size:15px;margin-top:4px}
-#period-note{margin:8px 0 0;font-size:15px;text-align:left}
+#period-note{display:grid;margin:8px 0 0;font-size:15px;text-align:left}
 .profit-equation .receipt-illustration>g>path:first-child{fill:var(--boba-color-purple)}
 .profit-equation{margin-bottom:20px}
 #gross-equation .receipt-illustration>g>path:first-child{fill:var(--direct-cost)}
@@ -67,7 +67,7 @@ document.documentElement.lang=en?'en':'zh-CN';document.title=t('小知识 · 奶
 const fromMore=q.get('from')==='know';
 document.querySelector('#back').href=fromMore?`${en?'en/':''}index.html#know`:`brew.html?id=aapl&pearls=4${en?'&lang=en':''}#earnings-watch`;
 document.querySelector('#back').ariaLabel=fromMore?t('返回更多','Back to More'):t('返回苹果卡片','Back to Apple');document.querySelector('#name').textContent=profit?t('毛利与净利润','Gross and net profit'):t('同比','Year-over-year');
-// Spring and summer sales, last year then this year within each pair.
+// Spring and summer sales, 2025 then 2026 within each pair.
 const quarters=[70,80,100,120];
 const seasonNames=en?['Spring','Summer']:['春','夏'];
 const seasonColors=['var(--boba-color-mint)','var(--boba-color-gold)'];
@@ -79,13 +79,13 @@ const quarterCup=(x,value,season,i)=>{
  const liquid=H*value/150;
  return `<g class="column" data-column="${i}"><defs><clipPath id="quarter-cup-${i}"><path d="${body}"/></clipPath></defs><path d="${body}" fill="var(--glass)"/><g clip-path="url(#quarter-cup-${i})"><rect x="${x-18}" y="${bot-liquid}" width="36" height="${liquid}" fill="${seasonColors[season]}"/></g><path d="${body}" fill="none" stroke="var(--ink2)" stroke-width="1.2" stroke-linejoin="round"/><path d="M${x-14} 60v-3q0-2 2-2h24q2 0 2 2v3" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="1.2"/><rect x="${x-16}" y="59" width="32" height="4" rx="2" fill="var(--surface)" stroke="var(--ink2)" stroke-width="1.2"/><text class="amount" x="${x}" y="44" text-anchor="middle">${value}</text></g>`;
 };
-const seasonChart=()=>`<svg class="season-chart" viewBox="0 0 264 144" role="img" aria-label="${t('春季收入去年 70 元，今年 80 元。夏季收入去年 100 元，今年 120 元。','Spring sales rose from $70 last year to $80 this year. Summer sales rose from $100 to $120.')}">
+const seasonChart=()=>`<svg class="season-chart" viewBox="0 0 264 154" role="img" aria-label="${t('2025 年和 2026 年春季收入分别为 70 元和 80 元，夏季分别为 100 元和 120 元。','From 2025 to 2026, spring sales rose from $70 to $80 and summer sales from $100 to $120.')}">
 ${seasonNames.map((name,season)=>{
  const center=62+season*140;
  return `<text class="season-label" x="${center}" y="16" text-anchor="middle">${name}</text>`+
  [0,1].map(year=>{
   const i=season*2+year,x=center+(year?30:-30);
-  return quarterCup(x,quarters[i],season,i)+`<text class="year-label" x="${x}" y="135" text-anchor="middle">${t(year?'今年':'去年',year?'This year':'Last year')}</text>`;
+  return quarterCup(x,quarters[i],season,i)+`<text class="year-label" x="${x}" y="139" text-anchor="middle" transform="rotate(-45 ${x} 135)">${2025+year}</text>`;
  }).join('');
 }).join('')}
 <line id="comparison-guide" class="comparison-guide" x1="10" x2="254" y1="80" y2="80" aria-hidden="true"/></svg>`;
@@ -96,12 +96,12 @@ if(!profit){
  const summer=quarters[3];
  const periods=[
   {name:t('同比','Year over year'),value:quarters[2],index:2,
-   note:t('去年夏天收入 100 元，今年夏天收入 120 元。多出的 20 元相当于去年夏天收入的 20%。','Revenue rose from $100 last summer to $120 this summer. The $20 increase equals 20% of last summer’s revenue.')},
+   note:t('2025 年夏季收入 100 元，2026 年夏季收入 120 元。多出的 20 元相当于上年同期收入的 20%。','Sales rose from $100 in summer 2025 to $120 in summer 2026. The extra $20 is 20% of the 2025 summer total.')},
   {name:t('环比','Quarter over quarter'),value:quarters[1],index:1,
-   note:t('今年春天收入 80 元，夏天收入 120 元。多出的 40 元相当于春天收入的 50%。','Revenue rose from $80 this spring to $120 this summer. The $40 increase equals 50% of spring revenue.')}
+   note:t('2026 年春季收入 80 元，夏季收入 120 元。多出的 40 元相当于春季收入的 50%。','In 2026, sales rose from $80 in spring to $120 in summer. The extra $40 is 50% of spring sales.')}
  ];
  root.innerHTML=`<h1>${t('涨了 20% 还是 50%？','Up 20% or 50%?')}</h1>
- <p>${t('一家奶茶店今年夏天收入 120 元。跟去年夏天比，涨了 20%。跟今年春天比，涨了 50%。为什么同一笔收入，能算出两个增长率？','The tea shop took in $120 this summer. That’s up 20% from last summer and 50% from this spring. How can both be right?')}</p>
+ <p>${t('一家奶茶店 2026 年夏季收入 120 元。跟 2025 年夏季比，涨了 20%。跟 2026 年春季比，涨了 50%。为什么同一笔收入，能算出两个增长率？','A tea shop took in $120 in summer 2026. That’s up 20% from summer 2025 and 50% from spring 2026. How can both be right?')}</p>
  <div class="panel comparison-panel">
   <div class="controls" role="group" aria-label="${t('选择比较方式','Compare sales')}">
    <button data-base="100">${t('同比','YoY')}</button>
@@ -109,13 +109,13 @@ if(!profit){
   </div>
   <div id="base-cup">${seasonChart()}</div>
   <p class="small">${t('示例数据 · 满杯代表 150 元营收','Example · A full cup represents $150 in sales')}</p>
-  <div id="result" aria-live="polite" aria-atomic="true"><strong class="result-conclusion"></strong><span class="result-formula"></span><p id="period-note"></p></div>
+  <div id="result" aria-live="polite" aria-atomic="true"><strong class="result-conclusion"></strong><span class="result-formula"></span><div id="period-note">${periods.map(p=>`<span style="grid-area:1/1">${p.note}</span>`).join('')}</div></div>
  </div>
- <h2>${t('为什么要和去年同一季比？','Why compare two summers?')}</h2>
- <p>${t('天一热，买冷饮的人就多了。去年这家店的收入也从春天的 70 元涨到了夏天的 100 元。今年环比增长 50%，其中一部分可能只是赶上了旺季。','Hot weather brings in more customers for cold drinks. Last year, sales also rose from $70 in spring to $100 in summer. The summer rush may explain part of this year’s 50% jump.')}</p>
- <p>${t('把两个夏天放在一起比，能减少季节变化的影响。这家店今年夏天比去年同期多收了 20 元。','Comparing summer with summer helps reduce the effect of the seasons. This summer, the shop took in $20 more than last summer.')}</p>
+ <h2>${t('为什么要和上年同一季比？','Why compare two summers?')}</h2>
+ <p>${t('天一热，买冷饮的人就多了。2025 年，这家店的收入也从春季的 70 元涨到了夏季的 100 元。2026 年夏季环比增长 50%，其中一部分可能是因为赶上了旺季。','Hot weather brings in more customers for cold drinks. In 2025, sales also rose from $70 in spring to $100 in summer. The summer rush may explain part of the 50% jump in 2026.')}</p>
+ <p>${t('把两个夏天放在一起比，能减少季节变化的影响。2026 年夏季，这家店比 2025 年同期多收了 20 元。','Comparing two summers helps reduce the effect of the seasons. The shop took in $20 more in summer 2026 than in summer 2025.')}</p>
  <h2>${t('收入涨了，卖得也更多吗？','Did the shop sell more cups?')}</h2>
- <p>${t('不一定。假设去年夏天卖了 10 杯，每杯 10 元。今年夏天还是卖了 10 杯，每杯涨到 12 元。销量没变，收入却从 100 元涨到了 120 元。','Not necessarily. Suppose the shop sold 10 cups at $10 each last summer and 10 cups at $12 each this summer. Sales rose from $100 to $120 without selling a single extra cup.')}</p>
+ <p>${t('不一定。假设 2025 年夏季卖了 10 杯，每杯 10 元。2026 年夏季还是卖了 10 杯，每杯涨到 12 元。销量没变，收入却从 100 元涨到了 120 元。','Not necessarily. Suppose the shop sold 10 cups at $10 each in summer 2025 and 10 cups at $12 each in summer 2026. Sales rose from $100 to $120 without selling a single extra cup.')}</p>
  <p><strong>${t('财报里说营收同比增长，靠的是卖得更多、卖得更贵，还是两者都有？','When a company reports higher revenue year over year, ask what changed. Did it sell more, charge more, or both?')}</strong></p>`;
  const buttons=root.querySelectorAll('[data-base]');
  const baseCup=root.querySelector('#base-cup');
@@ -129,7 +129,7 @@ if(!profit){
   cups.forEach(cup=>cup.classList.toggle('is-compared',[3,period.index].includes(+cup.dataset.column)));
   root.querySelector('.result-conclusion').textContent=t(`${period.name}增长 ${growth}%`,`Up ${growth}% ${period.name.toLowerCase()}`);
   root.querySelector('.result-formula').textContent=`(${summer} − ${period.value}) ÷ ${period.value} = ${growth}%`;
-  root.querySelector('#period-note').textContent=period.note;
+  root.querySelectorAll('#period-note span').forEach((note,i)=>note.style.visibility=period===periods[i]?'visible':'hidden');
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.base===period.value)));
  }
  buttons.forEach((button,i)=>button.onclick=()=>update(periods[i]));
