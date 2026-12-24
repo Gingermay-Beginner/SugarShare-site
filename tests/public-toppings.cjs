@@ -18,6 +18,9 @@ for (const lang of ['', 'en/']) {
   }
 }
 for(const file of ['toppings.js','brew-page.js','nvda-b.html','valuation.js']){
-  assert.doesNotMatch(read(file),/brewPreviews|nvdaMargins|nvdaHistory|nvdaRivals|sugarshare-devbar-pass|<details>/);
+  const source=read(file);
+  const disclosures=source.match(/<details\b[^>]*>/gi) || [];
+  assert.deepEqual(disclosures,file==='valuation.js'?['<details class="rating-method">']:[],file);
+  assert.doesNotMatch(source,/brewPreviews|nvdaMargins|nvdaHistory|nvdaRivals|sugarshare-devbar-pass/);
 }
 console.log(entries.length+' public entry pages checked');

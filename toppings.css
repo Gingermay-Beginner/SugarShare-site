@@ -133,9 +133,6 @@ html[data-pass-preview]:lang(en) #check details>summary::after{content:'Unlocked
 #map .map-sector+.map-sector{margin-top:12px}
 #map .map-sector h2{margin:0 0 4px;padding:2px 4px;font:700 11px/1.4 var(--f-body,system-ui);letter-spacing:.5px;color:var(--ink-2)}
 
-@container (width < 100px) or (height < 110px){
-  #map .map-blocks .tile[aria-pressed=true]::before{width:clamp(13px,15cqmin,var(--map-check-size))}
-}
 @container (min-width:100px) and (min-height:110px){
   #map .map-blocks .tile[aria-pressed=true] .p{display:block}
   #map .map-blocks .tile[aria-pressed=true] .n{transform:none}

@@ -1,5 +1,4 @@
-<!-- Filled adaptation of Lucide Eye, see LICENSE. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="1 1 22 22" fill="currentColor" fill-rule="evenodd">
-  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0Z
-           M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0Z"/>
+<!-- Outlined color adaptation of Lucide eye, see LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#f8d675" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0Z"/><circle cx="12" cy="12" r="3.3" fill="#262626" stroke="none"/>
 </svg>

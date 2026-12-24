@@ -224,3 +224,16 @@ html:lang(en) #cards .drink-name{
 #v-know .kc .lucide,#v-know .pref-row>svg{stroke-width:1.5}
 
 body:not(.in-card):has(#v-learn:not([hidden])) .disc-foot{padding-left:var(--menu-inset)}
+
+/* Keep the learning note in normal flow, including on short tab pages. */
+body:not(.in-card) .app:has(> :is(#v-learn,#v-compare,#v-following,#v-know):not([hidden])){
+  display:flex;
+  flex-direction:column;
+  min-height:100dvh;
+  padding-bottom:calc(65px + env(safe-area-inset-bottom,0px));
+}
+.app > .disc-foot{margin-top:auto;padding-block:32px 24px;width:100%}
+.app #v-following{padding-bottom:0}
+#v-following .follow-message:empty{display:none}
+#v-following .follow-list > :last-child,#v-compare .legend{margin-bottom:0}
+#v-know .more-brand{padding-bottom:0}

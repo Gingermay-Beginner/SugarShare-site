@@ -106,7 +106,6 @@ html:lang(en) .history-row{grid-template-columns:40px 1fr 70px}
 .flavors{display:flex;flex-wrap:wrap;gap:6px}
 #taste article{border:1px solid var(--line);box-shadow:0 8px 26px #1a28130b}
 #taste h2{font-size:30px}
-#taste .tag{padding:3px 6px}
 
 /* Keep the header visible when opening a card via a fragment. */
 .nv > section{scroll-margin-top:10rem}
@@ -206,7 +205,20 @@ main.nv .sweetness .sugar-heading h3{font-size:14px;font-weight:500}
 .sweetness > .line:first-child h2{flex:none}
 .sweetness > .line:first-child{justify-content:flex-start;gap:0}
 .sweetness > .line:first-child > .info{margin:0;flex:0 0 36px}
-.sweetness #method{max-height:80dvh;overflow:auto}
+.sweetness #method{width:min(370px,92vw);padding:0;overflow:hidden;background:#fff;color:var(--ink);border-radius:18px}
+#method-title{padding:18px 54px 14px 20px;font-size:18px;line-height:26px;font-weight:700}
+#method .method-body{max-height:calc(82dvh - 60px);overflow:auto;overscroll-behavior:contain;padding:0 20px 18px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#method strong{font-size:16px}
+#method p{margin:5px 0 0;font:inherit;color:var(--ink-2)}
+#method p:empty,#method summary::after{display:none}
+#method dl{display:grid;grid-template-columns:1fr fit-content(45%);align-items:baseline;gap:12px 10px;margin:16px 0 0;padding:14px 0;border-block:1px solid var(--line)}
+#method dt span{display:block;font-size:12px;color:var(--ink-2)}
+#method dd{margin:0;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+#method details{margin:0;padding:0;background:transparent;border:0;font-size:13px}
+#method summary{margin:0;padding:13px 0;color:var(--ink)}
+#method details p{margin-bottom:12px}
+#method footer{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--ink-2);font-size:12px}
+#method a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 main.nv .sweetness > p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 .sweetness .sugar-levels .tag{color:#626662;border-color:transparent;background:#eff1ef}
 .sweetness .sugar-levels :is(.locked,.candidate){color:#fff;background:var(--ink);border-color:var(--ink)}
@@ -224,16 +236,14 @@ main.nv .profit-receipt .detail-card-title h2{margin:0}
 main.nv .reading-row{margin-top:16px}
 main.nv .reading-row p{margin:4px 0 0;line-height:1.55;text-wrap:pretty}
 
-.flavor-changes .growth{--indicator:url("./icons/lucide/trending-up.svg?v=solid208");--tone:var(--boba-color-mint-pearl)}
-.flavor-changes .balance{--indicator:url("./icons/lucide/shield.svg?v=solid208");--tone:var(--boba-color-blue-pearl)}
-.sip-notes .risk{--indicator:url("./icons/lucide/triangle-alert.svg");--tone:var(--up)}
-.sip-notes .risk.amber{--indicator:url("./icons/lucide/eye.svg");--tone:#d0a34c}
+.flavor-changes .growth{--indicator:url("./icons/lucide/trending-up.svg?v=trend277")}
+.flavor-changes .balance{--indicator:url("./icons/lucide/shield.svg?v=color276")}
+.sip-notes .risk{--indicator:url("./icons/lucide/triangle-alert.svg?v=color276")}
+.sip-notes .risk.amber{--indicator:url("./icons/lucide/eye.svg?v=color276")}
 :is(.sip-notes,.flavor-changes) .reading-row b{display:flex;align-items:center;gap:6px}
 :is(.sip-notes,.flavor-changes) .reading-row b::before{
   clip-path:none;transform:none;
-  content:"";flex:0 0 18px;height:18px;margin-left:-2px;background:var(--tone);
-  -webkit-mask:var(--indicator) center/contain no-repeat;
-  mask:var(--indicator) center/contain no-repeat;
+  content:"";flex:0 0 18px;height:18px;margin-left:-2px;background:var(--indicator) center/contain no-repeat;
 }
 
 main.nv .earnings-jump{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px;font-weight:600;text-decoration:none;color:var(--ink)}
@@ -261,4 +271,4 @@ main.nv .pe-tabs button[aria-pressed=true]{background:var(--ink);color:var(--sur
 .pe-key.pearl:before{background:currentColor;border-radius:50%}
 .pe-output small:not(:empty),.valuation-summary .pe-disclaimer{display:block;margin-top:12px;font-size:12px;line-height:1.5}
 
-.valuation-summary .pe-subtitle{display:block;margin-top:6px;line-height:1.5;text-wrap:balance}
+.valuation-summary .pe-subtitle,.sweetness .pe-subtitle{display:block;margin-top:6px;line-height:1.5;text-wrap:balance}

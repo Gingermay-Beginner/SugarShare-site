@@ -281,9 +281,9 @@ function pePanel(value,caption,tr,status=''){
     <small></small>`;
 }
 function peTabs(now,tr){
-  const labels=['滚动 TTM|TTM','静态|Last FY'];
+  const labels=[[1,'静态|Last FY'],[0,'滚动 TTM|TTM']];
   return `<small class="pe-subtitle">${tr('按当前利润算大概要等几年；数字越长，容错越窄|Years at current earnings; longer means less room for error')}</small>
-    <div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map((label,i)=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
+    <div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map(([i,label])=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
     <div class="pe-output" aria-live="polite">${pePanel(now,peCaptions(tr)[0],tr)}</div>
     <small class="pe-disclaimer">${tr('假设利润不变，实际回本时间会随业务起伏|Assumes flat earnings; actual payback may differ.')}</small>`;
 }
@@ -453,18 +453,33 @@ function historicalValuation(id,ticker,tr){
   </article>
   <article class="own-history sweetness">
   <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></div>
-  <div popover id="method"><small>
-  <b>${auditLabel} · ${prices?status:ruleName}${candidateLabel?' · '+candidateLabel:''}</b><br>${prices?basis:reason.replaceAll('&','&amp;').replaceAll('<','&lt;')}
-  <br><br>${date} · ${metricName} ${format(now)}${calculation}<br>${dates} · ${valid.length}${tr(' 个样本| samples')} · ${tr('中位数 |Median ')}${display(historyMedian(valid))}<br>${prices?'':basis}
-  <br><br>${tr('自身历史|Own history')} · ${tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'无可比数据|No comparable data'}[screen.own])}
-  ${benchmark?'<br>'+benchmark.title+' · '+benchmark.date+' · '+tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'代理参照|Proxy'}[screen.external]):''}<br>
-  ${benchmark&&!benchmark.peer?sugarComparison(screen,tr)+'<br>':''}
-  ${prices?'':tr('年度初筛按当前倍数高于多少个财年末样本计算。占比不超过 25% 为偏低，至少 75% 为偏高。与大盘相比，倍数比值不超过 0.8 为偏低，至少 1.25 为偏高。其余居中。正式定档还需连续历史分位、两项同向且口径一致，并排除异常。|Annual screen: a multiple above 25% or fewer of the samples is low, and above at least 75% is high. Relative to the market, ratios ≤0.8 are low and ≥1.25 are high. Other readings are mid-range. Confirmation requires continuous history, aligned comparable readings and no exceptions.')}
-  ${missing?missing+tr(' 缺少有效倍数，已剔除。| excluded because the multiple was unavailable.'):''}
-  ${excluded?.length?tr('已剔除上市初期极端值。|IPO-period outlier excluded.')+' FY'+excluded.join(', '):''}
-  ${benchmark?.note?tr(benchmark.note)+'<br>':benchmark?.peer?tr('亏损期改用市销率。|Using P/S during losses.'):''}
+  <small class="pe-subtitle">${tr('市场对这家公司的预期有多高？|How high are the market’s expectations?')}</small>
+  <div popover id="method" aria-labelledby="method-title">
+    <div id="method-title">${tr('甜度解读|Understanding sweetness')}</div>
+    <div class="method-body">
+      <strong>${candidateLabel||status}</strong>
+      <p>${benchmark&&!benchmark.peer?sugarComparison(screen,tr):prices?basis:reason.replaceAll('&','&amp;').replaceAll('<','&lt;')}</p>
+      <dl>
+        <dt>${metricName}<span>${date}</span></dt><dd>${format(now)}</dd>
+        <dt>${tr('历史中位数|Historical median')}<span>${dates} · ${valid.length}${tr(' 个样本| samples')}</span></dt><dd>${format(historyMedian(valid))}</dd>
+        <dt>${tr('自身历史|Own history')}</dt><dd>${tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'无可比数据|No comparable data'}[screen.own])}</dd>
+        ${benchmark?`<dt>${benchmark.title}<span>${benchmark.date}</span></dt><dd>${tr({Low:'偏低|Low',Mid:'居中|Mid',High:'偏高|High',NA:'代理参照|Proxy'}[screen.external])}</dd>`:''}
+      </dl>
+      <details class="rating-method">
+        <summary>${tr('计算方法与评级依据|How the rating works')}</summary>
+        <b>${prices?status:ruleName} · ${auditLabel}</b>
+        ${benchmark&&!benchmark.peer&&!prices?`<p>${reason.replaceAll('&','&amp;').replaceAll('<','&lt;')}</p>`:''}
+        ${prices?'':`<p>${basis}${calculation}</p>`}
+        <p>${prices?'':tr('年度初筛按当前倍数高于多少个财年末样本计算。占比不超过 25% 为偏低，至少 75% 为偏高。与大盘相比，倍数比值不超过 0.8 为偏低，至少 1.25 为偏高。其余居中。正式定档还需连续历史分位、两项同向且口径一致，并排除异常。|Annual screen: a multiple above 25% or fewer of the samples is low, and above at least 75% is high. Relative to the market, ratios ≤0.8 are low and ≥1.25 are high. Other readings are mid-range. Confirmation requires continuous history, aligned comparable readings and no exceptions.')}</p>
+        <p>${missing?missing+tr(' 缺少有效倍数，已剔除。| excluded because the multiple was unavailable.'):''}</p>
+        <p>${excluded?.length?tr('已剔除上市初期极端值。|IPO-period outlier excluded.')+' FY'+excluded.join(', '):''}</p>
+        <p>${benchmark?.note?tr(benchmark.note):benchmark?.peer?tr('亏损期改用市销率。|Using P/S during losses.'):''}</p>
+      </details>
+      <footer>${tr('来源|Sources')}
   ${benchmark&&date===benchmark.date?`<a href="${benchmark.source??(benchmark.peer?'https://stockanalysis.com/stocks/gm/financials/ratios/':'https://streetstats.finance/valuation/market')}" target="_blank" rel="noopener">${benchmark.title}</a>`:''}
-  <br><a href="${url}" target="_blank" rel="noopener">Stock Analysis · ${ticker}</a></small></div>
+  <a href="${url}" target="_blank" rel="noopener">Stock Analysis · ${ticker}</a></footer>
+    </div>
+  </div>
   <div class="receipt-badges sugar-levels">${badges}${statusTag}</div>
   ${prices?`<p>${tr('缺少可比的财年末估值，近期股价不能代替估值。|Recent prices alone cannot establish a historical valuation range.')}</p>`:
     sugarRulers(screen,metric,tr,display)}

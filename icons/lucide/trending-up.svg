@@ -1,14 +1,11 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="3.5"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path fill="currentColor" stroke-width="2.5" d="M15 6h7v7Z" />
-  <path d="m22 7-8.5 8.5-5-5L2 17" />
+<!-- Lucide TrendingUp paths with a two-tone stroke, see LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 26 26" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="trend">
+      <path d="M16 7h6v6"/>
+      <path d="m22 7-8.5 8.5-5-5L2 17"/>
+    </g>
+  </defs>
+  <use href="#trend" stroke="#262626" stroke-width="5"/>
+  <use href="#trend" stroke="#94ddc5" stroke-width="2.2"/>
 </svg>

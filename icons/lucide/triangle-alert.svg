@@ -1,6 +1,4 @@
-<!-- Filled adaptation of Lucide Triangle Alert, see LICENSE. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
-  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z
-           M10.75 9a1.25 1.25 0 0 1 2.5 0v4a1.25 1.25 0 0 1-2.5 0Z
-           M10.65 17a1.35 1.35 0 1 0 2.7 0 1.35 1.35 0 1 0-2.7 0Z"/>
+<!-- Outlined color adaptation of Lucide triangle-alert, see LICENSE. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#ffadab" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4m0 4h.01" stroke-width="2.4"/>
 </svg>
