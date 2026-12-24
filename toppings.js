@@ -20,7 +20,6 @@ function showToppingRequired(){
   const dialog=document.createElement('dialog');
   dialog.id='topping-required';
   dialog.setAttribute('aria-labelledby','topping-title');
-  dialog.setAttribute('aria-describedby','topping-copy');
   const icon=art=>`<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#262726" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${art}</svg>`;
   const benefits=[
     [icon(`<g fill="#addecf">
@@ -28,7 +27,7 @@ function showToppingRequired(){
       <circle cx="8" cy="19" r="5"/>
       <circle cx="20" cy="19" r="5"/>
     </g>`),
-     t('每杯都能加料','Toppings for every company'),t('拆解业务风险、利润变化和估值假设','Explore risks, profit trends and growth scenarios.')],
+     t('每杯都能加料','Company deep dives'),t('看懂业务风险、利润变化和估值假设','Explore risks, profit trends and valuation.')],
     [icon(`<g class="cheers-left">
         <path fill="#fff" d="M1.5 5h9L9.5 22q-.1 1.5-1.5 1.5H4q-1.4 0-1.5-1.5Z"/>
         <path fill="#c4aff7" stroke="none" d="M2.65 10h6.7l-.68 12q0 .7-.67.7H4q-.67 0-.67-.7Z"/>
@@ -38,19 +37,26 @@ function showToppingRequired(){
         <path fill="#c4aff7" stroke="none" d="M18.7 14h6.6l-.6 8q0 .7-.7.7h-4q-.7 0-.7-.7Z"/>
         <path d="M16.5 9h11"/>
       </g>`),
-     t('两家公司，完整对比','Full side-by-side comparisons'),t('再比营收、增速和利润','Compare revenue, growth and earnings too.')],
+     t('完整对比','Full comparisons'),t('并排看两家公司的营收、增速和净利润','Compare revenue, growth and net profit.')],
     [icon(`<g transform="translate(14 14) scale(.94 .87) translate(-12 -13.75)">
       <path fill="#ffa6b7" d="M12 7C5 5 1 9 2.3 15.2C3.4 20.6 8.6 26 12 26s8.6-5.4 9.7-10.8C23 9 19 5 12 7Z"/>
       <path fill="#a8dfc9" stroke-width="1.4" d="M8.8 6Q7 4 5.4 3.6Q8.6 3 10.8 4.7L12 1.5l1.6 3.2Q15.5 3.3 18 4l-2.8 2.6L18.6 9q-3 .8-5.1-.3L12 11l-1.8-2.4Q8 10 5.4 9Z"/>
       <path stroke-width="1.5" d="M6.6 13v1m5.4 0v1m5.4-2v1m-8.2 3.5v1m5.6-1v1M12 21v.8"/>
     </g>`),
-     t('财报上新，及时提醒','Fresh earnings alerts'),t('关注你喜欢的公司，追踪指标变化，回看往季表现','Follow companies, track key changes and revisit past quarters.')]
+     t('财报上新提醒','Earnings alerts'),t('关注的公司发布财报时，及时收到提醒','Get alerts for companies you follow.')]
   ];
   dialog.innerHTML=`
     <button class="dialog-close" type="button" autofocus aria-label="${t('关闭','Close')}"></button>
-    ${bobaPassIcon}
-    <h2 id="topping-title">${t('畅饮卡','Boba Pass')}</h2>
-    <p id="topping-copy">${t('一张卡，解锁所有公司的加料内容','One pass unlocks every topping.')}</p>
+    <div class="pass-glass">
+      <div class="pass-brand" aria-hidden="true">
+        <svg width="23" height="25" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M1 2h18M3 2l1.5 16q.2 2 2 2h7q1.8 0 2-2L17 2"/>
+          <g fill="currentColor" stroke="none"><circle cx="8" cy="15" r="1.5"/><circle cx="12" cy="15" r="1.5"/><circle cx="10" cy="11.5" r="1.5"/></g>
+        </svg>
+      </div>
+      <h2 id="topping-title">${t('畅饮卡','Boba Pass')}</h2>
+      <svg class="pass-infinity" aria-hidden="true" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M17 9C13 4 11 2 8.5 2a7 7 0 0 0 0 14C15 16 19 2 25.5 2a7 7 0 0 1 0 14C23 16 21 14 17 9Z"/></svg>
+    </div>
     <ul>${benefits.map(([graphic,title,copy])=>`<li>${graphic}<b>${title}</b><span>${copy}</span></li>`).join('')}</ul>
     <fieldset aria-label="${t('订阅周期','Billing period')}">
       <div class="pass-plans">
