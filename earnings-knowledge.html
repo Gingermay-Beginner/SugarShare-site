@@ -82,7 +82,9 @@ const quarterCup=(x,value,season,i)=>{
 const seasonChart=()=>`<svg class="season-chart" viewBox="0 0 264 154" role="img" aria-label="${t('2025 年和 2026 年春季收入分别为 70 元和 80 元，夏季分别为 100 元和 120 元。','From 2025 to 2026, spring sales rose from $70 to $80 and summer sales from $100 to $120.')}">
 ${seasonNames.map((name,season)=>{
  const center=62+season*140;
- return `<text class="season-label" x="${center}" y="16" text-anchor="middle">${name}</text>`+
+ const gap=en?(season===0?25:31):12;
+ return `<path aria-hidden="true" fill="none" stroke="var(--ink2)" opacity=".42" stroke-width="1" stroke-linecap="round" d="M${center-46} 9v6m0-3H${center-gap} M${center+46} 9v6m0-3H${center+gap}"/>
+ <text class="season-label" x="${center}" y="16" text-anchor="middle">${name}</text>`+
  [0,1].map(year=>{
   const i=season*2+year,x=center+(year?30:-30);
   return quarterCup(x,quarters[i],season,i)+`<text class="year-label" x="${x}" y="139" text-anchor="middle" transform="rotate(-45 ${x} 135)">${2025+year}</text>`;
