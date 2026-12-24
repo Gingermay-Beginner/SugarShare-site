@@ -106,6 +106,7 @@ try{
   }
 }catch{}
 const detailAnchors=['#price','#check','#earnings-watch'];
+detailAnchors.push('#payback');
 function positionScreen(){
   if(location.hash==='#taste')return window.scrollTo(0,0);
   if(!detailAnchors.includes(location.hash))return;
@@ -121,9 +122,16 @@ document.querySelector('[data-earnings-link]')?.addEventListener('click',event=>
   positionScreen();
   document.querySelector('#earnings-watch')?.focus({preventScroll:true});
 });
+document.querySelectorAll('.card-lesson').forEach(link=>link.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  history.replaceState({...history.state,lessonScroll:window.scrollY},'');
+}));
 window.addEventListener('hashchange',positionScreen);
-positionScreen();
-if(detailAnchors.includes(location.hash))document.fonts?.ready.then(positionScreen);
+const lessonScroll=history.state?.lessonScroll;
+const returningFromLesson=Number.isFinite(lessonScroll) && performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+const positionInitialScreen=()=>returningFromLesson?window.scrollTo(0,lessonScroll):positionScreen();
+positionInitialScreen();
+if(returningFromLesson||detailAnchors.includes(location.hash))document.fonts?.ready.then(positionInitialScreen);
 if(originCard && !detailAnchors.includes(location.hash) && !reduceMotion.matches && front.animate){
   const face=front.querySelector('article');
   const rect=face.getBoundingClientRect();

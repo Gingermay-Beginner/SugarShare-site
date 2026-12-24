@@ -259,15 +259,16 @@ main.nv .pe-tabs button{flex:1;min-width:0;background:var(--surface-2);border:0;
 main.nv .pe-tabs button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .pe-output{font-size:15px;line-height:1.55}
 /* Share the tallest wrapped caption across tabs, including while loading. */
-.pe-caption{display:grid}
+.pe-caption{display:grid;color:var(--ink-2);font-size:14px}
 .pe-caption>span{grid-area:1/1}
 .pe-caption>[aria-hidden]{visibility:hidden}
 .pe-cup,.pe-key.pearl:before{color:var(--boba-color-peach,#ffc28f)}
 .pe-cup{display:block;width:148px;height:auto;margin:16px auto}
 .pe-result{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px;color:var(--ink-2)}
 .pe-result strong{font-size:clamp(27px,8vw,38px);line-height:1.25;color:var(--ink);letter-spacing:-.03em}
-.pe-key{display:flex;align-items:center;gap:8px;color:var(--ink-2);margin:6px 0}
-.pe-key:before{content:"";width:13px;height:13px;box-sizing:border-box;border:2px solid;border-radius:2px;flex:none}
+.pe-legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;color:var(--ink-2);font-size:13px}
+.pe-key{display:flex;align-items:center;gap:6px}
+.pe-key:before{content:"";width:11px;height:11px;box-sizing:border-box;border:2px solid;border-radius:2px;flex:none}
 .pe-key.pearl:before{background:currentColor;border-radius:50%}
 .pe-output small:not(:empty),.valuation-summary .pe-disclaimer{display:block;margin-top:12px;font-size:12px;line-height:1.5}
 

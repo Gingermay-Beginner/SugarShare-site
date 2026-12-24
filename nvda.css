@@ -29,3 +29,15 @@
 .nv-options [aria-pressed=true] {background:var(--ink);color:var(--surface)}
 .nv-pearls {display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:164px;margin:12px auto;min-height:91px;align-content:end}
 .nv-pearls i {aspect-ratio:1;border-radius:50%;background:linear-gradient(to right,#663e2a var(--fill),#ddceba var(--fill))}
+
+/* Shared P/E question in More and Payback Years. */
+.pe-question{display:block;container-type:inline-size;white-space:nowrap}
+.pe-question > span:last-child{display:none}
+@container (max-width: 303px){
+  .pe-question.en > span:first-child{display:none}
+  .pe-question.en > span:last-child{display:inline}
+}
+@container (max-width: 222px){
+  .pe-question.zh > span:first-child{display:none}
+  .pe-question.zh > span:last-child{display:inline}
+}

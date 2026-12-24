@@ -1,239 +1,84 @@
 <!doctype html>
 <html data-lesson="pe" lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../pe.html"><link rel="alternate" hreflang="en" href="./pe.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
-<title>P/E: years to earn it back</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;500;600&family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<style>
-/* Quick lesson: future money gets a discount. Same tokens as the NVIDIA explainer. */
-:root{color-scheme:light dark;
---bg:light-dark(#F5F1EA,#221F1C);--surface:light-dark(#FFFDF9,#2A2623);--surface2:light-dark(#EDE7DD,#34302C);
---ink:light-dark(#4A423B,#F3EEE6);--ink2:light-dark(#766A5E,#B5ACA2);--line:light-dark(#E2DACD,#403A35);
---accent:light-dark(#7A5F4B,#D9BFA8);--rose:#D99AA0;--rose2:light-dark(#E8BFC3,#B98389);--roseInk:light-dark(#9E5A62,#E8B3B8);
---sugar:light-dark(#DCC59C,#CDB487);--sugar2:light-dark(#E9DABD,#A8936B);--mist:light-dark(#B5C0C9,#8E9AA4);--mist2:light-dark(#CFD7DD,#6F7B85);
---lav:light-dark(#BDB4D0,#9D93B3);--milk:light-dark(#FBF8F2,#2E2925);--pearlSp:light-dark(#B3AA9E,#9A9187);--pearlNv:light-dark(#C27D86,#D9969E);--glass:light-dark(#EFE9DF,#38322D)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.7 Manrope,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
-.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1120px;margin:0 auto}
-h1,h2,h3{font-family:Newsreader,"Noto Serif SC","Songti SC",serif;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:0}
-h1{font-size:clamp(30px,5vw,48px)}
-h2{font-size:clamp(22px,3vw,30px);margin-bottom:8px}
-h3{font-size:18px;margin-bottom:6px}
-p{margin:0 0 12px;max-width:68ch}
-.num{font-family:Manrope,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.muted{color:var(--ink2)}
-.small{font-size:14px}
-.tiny{font-size:13px;color:var(--ink2)}
-.lead{font-size:clamp(17px,2vw,19px);margin-top:12px;max-width:60ch}
-.cups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,40px);margin-top:26px;align-items:end}
-.cupcard{text-align:center}
-.cupcard svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto}
-.cupcard .yr{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.1}
-.cupcard .yr small{font-size:15px;font-weight:600;font-family:Manrope,"Noto Sans SC"}
-.cupcard .who{font-weight:700;font-size:15px}
-.cupcard .how{font-size:13px;color:var(--ink2);line-height:1.4}
-.straws{display:grid;gap:6px;margin-top:28px}
-.srow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.6em;gap:14px;align-items:center}
-.slab b{display:block;font-size:16px}.slab span{font-size:13px;color:var(--ink2);line-height:1.3;display:block}
-.sfig{position:relative;height:52px}.sfig.axis{height:30px}.sfig>svg{position:absolute;inset:0;width:100%;height:100%}
-.sval{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,34px);white-space:nowrap;text-align:right}.sval small{font-size:14px;font-family:Manrope,'Noto Sans SC'}.sval.nv{color:var(--roseInk)}
-@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr) 3.8em;gap:4px 10px}.slab{grid-column:1/-1;margin-top:6px}.sfig{height:34px}}
-.key{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:18px;font-size:14px;color:var(--ink2)}
-.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-align:center;margin-top:18px}
-.eq .op{font-family:Manrope;font-size:32px;font-weight:800;color:var(--ink2);height:76px;display:flex;align-items:center;justify-content:center}
-.eq b{display:block;font-family:Manrope;font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2}
-.eq span{font-size:13.5px;color:var(--ink2)}
-.eq svg{width:76px;height:76px;display:block;margin:0 auto 6px}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;align-items:center}
-.big{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,7vw,72px);line-height:1;color:var(--roseInk)}
-input[type=range]{width:100%;accent-color:var(--accent);height:44px}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.presets button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--milk);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
-.presets button:hover,.presets button:focus-visible{border-color:var(--accent);outline:none}
-.presets button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-#calcCup svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
-.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{font-family:Manrope,"Noto Sans SC",sans-serif}
-.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:220px}
-.coins i{aspect-ratio:1;border-radius:50%;background:var(--surface2)}
-.coins i.on{background:var(--rose)}
-.coins i.half{background:linear-gradient(90deg,var(--rose) 30%,var(--surface2) 30%)}
-.coins.sp i.on{background:var(--mist)}
-.coins.sp i.half{background:linear-gradient(90deg,var(--mist) 50%,var(--surface2) 50%)}
-.coinrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
-.coinrow b{font-family:Manrope;font-size:28px;font-weight:800}
-.dcf{display:flex;align-items:flex-end;gap:5px;flex-wrap:nowrap;margin:16px 0 6px;overflow:hidden}
-.dcf i{display:block;background:var(--sugar);border-radius:4px;flex:none}
-.warn{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
-.warn:first-child{border-top:0}
-.warn svg{width:52px;height:52px}
-.scroll{overflow-x:auto}.eq2{margin-top:14px}.eq2 .op{height:auto}
-.ftab{margin-top:6px}.ftab td.when{white-space:nowrap}.ftab th{font-weight:700;color:var(--ink);text-align:left;vertical-align:bottom;padding:6px 8px}.ftab td{padding:6px 8px;border-bottom:1px solid var(--line)}.ftab th span{font-weight:400;font-size:12.5px;color:var(--ink2)}.ftab td:nth-child(odd):not(:first-child),.ftab th:nth-child(odd):not(:first-child){color:var(--ink2);text-align:center;width:1.5em}.ftab td.hl{color:var(--roseInk);font-weight:700}.ftab tr.sep td{border-top:2px solid var(--line)}
-.tool{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:14px;align-items:center}
-.tool svg{width:96px;height:72px}
-.tag{font-size:12.5px;font-weight:500;font-family:Manrope,"Noto Sans SC";background:var(--surface2);border-radius:999px;padding:2px 10px;color:var(--ink2);white-space:nowrap}
-.tag.rec{background:var(--rose);color:#3b2326}
-.phone{max-width:340px;margin:0 auto;background:var(--milk);border:1px solid var(--line);border-radius:30px;padding:22px 18px;box-shadow:0 6px 24px rgba(74,66,59,.08)}
-.phone .t{font-family:Newsreader,"Noto Serif SC";font-size:20px;font-weight:700;margin:2px 0 8px}
-.phone .mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center}
-.phone .mini svg{width:100%;max-width:120px;height:auto}
-.phone .pill{background:var(--surface2);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:14px}
-.foot{font-size:13.5px;color:var(--ink2)}
-.foot a{color:var(--accent)}
-.foot li{margin-bottom:4px;overflow-wrap:anywhere}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-.pop{transform-box:fill-box;transform-origin:center;animation:pop .35s cubic-bezier(.3,1.4,.5,1) both}
-@keyframes pour{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.lay{transform-box:fill-box;transform-origin:bottom;animation:pour .35s ease-out both}
-@media(prefers-reduced-motion:reduce){.lay,.pop{animation:none}}
-@media(max-width:820px){.calc,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.eq{gap:4px}.eq svg{width:48px;height:48px}.eq .op{font-size:20px;height:48px}.eq b{font-size:17px}.eq span{font-size:12px;line-height:1.35;display:block}.cupcard .how{font-size:12px}.tool{grid-template-columns:minmax(0,1fr) 72px}.tool svg{width:72px}}
-:root{--pearl:light-dark(#9C7F68,#B8997F);--band:light-dark(#5E7183,#A9BBCB)}.band a{color:var(--accent)}[data-cup] svg,[data-one] svg{width:100%;height:auto;display:block}.eq [data-cup]{width:76px!important}.eq [data-cup] svg,.eq [data-one] svg,.eq [data-coin] svg,.eq [data-shares] svg{width:100%!important;height:auto!important;margin:0!important}@media(max-width:560px){.eq [data-cup]{width:48px!important}.eq [data-one],.eq [data-coin],.eq [data-shares]{width:48px!important}}.kc2{display:flex;align-items:flex-end;gap:12px;margin-top:10px}.kc2>span{width:58px;flex:none}.kinds .kc2 .num{margin:0 0 6px}.pefig{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:center;margin-top:14px}.pefig svg{width:100%;height:auto;display:block}@media(max-width:560px){.pefig{grid-template-columns:minmax(0,1fr)}.pefig>div:first-child{max-width:180px;margin:0 auto}}.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}@media(max-width:820px){.kinds{grid-template-columns:minmax(0,1fr)}}.kinds h3{font-size:16px;margin:0 0 4px}.kinds p{margin:0}.kinds .num{display:block;font-family:Manrope,sans-serif;font-weight:800;font-size:26px;margin-top:8px;color:var(--roseInk)}.trap .ex{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}.hb a{fill:var(--accent)}
-</style>
-<style>
-.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:8px}
-.ctrl b{font-family:Manrope;font-weight:800;font-size:22px;min-width:3.2em;text-align:right}
-.yrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;text-align:center;margin-top:14px}
-.yrs svg{width:100%;height:auto;display:block}
-.yrs b{font-family:Manrope;font-weight:800;font-size:clamp(16px,2.4vw,22px);display:block}
-.yrs span{font-size:12.5px;color:var(--ink2)}
-.strip svg{width:100%;height:auto;display:block}
-.mult{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.vs svg{width:100%;height:auto;display:block}
-.vs .pct{font-family:Manrope;font-weight:800;font-size:26px}
-@media(max-width:560px){.yrs{grid-template-columns:repeat(3,minmax(0,1fr))}.vs{grid-template-columns:minmax(0,1fr)}.ctrl{grid-template-columns:minmax(0,1fr) auto}.ctrl .lab{grid-column:1/-1}}
-</style>
-
-<style>.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-.005em}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../pe.html"><link rel="alternate" hreflang="en" href="./pe.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here&&new URLSearchParams(location.search).get("from")!=="payback"){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>P/E · Boba Shares</title>
 <link rel="stylesheet" href="../basics.css?v=spacing53">
-<link rel="stylesheet" href="../toppings.css?v=devpass171"><script src="../toppings.js?v=devpass171"></script>
-<script src="../lesson-illustrations.js?v=colors168"></script><link rel="stylesheet" href="../lesson-equation.css?v=pe153"><header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>P/E</b><span></span></div></header>
-
-<section class="band hero"><div class="wrap">
-  <h1>Why do both methods give 10×?</h1>
-  <p class="lead">The shop has a market cap of $1 million and earns $100,000 a year. Its shares cost 10 times its annual earnings. That’s a <b>P/E of 10</b>. Profits can change and may stay in the business, so a ten-year payback is not guaranteed.</p>
-  <div class="panel" style="margin-top:22px"><div class="eq lesson-equation"><div><span data-cup="0" data-tag="$1M" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$1M</b><span>Price of the shop</span></div><div class="op">÷</div><div><span data-one="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$100K</b><span>Earnings per year</span></div><div class="op">=</div><div><span data-clock="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">10 years</b><span>Years to earn it back<br>(P/E)</span></div></div></div>
-  <div class="panel" style="margin-top:18px">
-    <div class="ctrl"><span class="lab small">The shop earns per year</span><input type="range" id="earn" min="5" max="25" step="1" value="10" aria-label="The shop earns per year"><b id="earnV"></b></div>
-    <div class="pefig"><div id="cup"></div><div>
-      <div class="mult"><span class="big" id="yrsV"></span><span class="small muted" id="yrsF"></span></div>
-      <div class="key" style="justify-content:flex-start;margin-top:14px"><span><i style="background:none;border:2px solid var(--ink2)"></i>Cup = price of the shop, $1M</span><span><i style="background:var(--pearl);border-radius:50%"></i>One pearl = a year of earnings</span></div>
-    </div></div>
-  </div>
-  <div class="panel math-pair">
-    <h3>The whole shop or one share?</h3>
-    <p>Assume one million shares at $1 each throughout. Move the slider above to change annual earnings for both calculations.</p>
-    <p>① Market cap ÷ annual earnings</p>
-    <strong id="wholePE"></strong>
-    <p>② Share price ÷ earnings per share</p>
-    <strong id="sharePE"></strong>
-    <p class="small muted">Dividing both the price and earnings by one million shares leaves their ratio unchanged.</p>
-  </div>
-  <div class="panel" style="margin-top:18px"><h3 style="margin:0">For a stock: two steps</h3><p class="small" style="margin:6px 0 0">A stock has no “price of the shop”, so look it up first. NVIDIA as the example:</p><p style="margin:16px 0 0"><b>Step 1: look up the market value, the price tag on the whole company. NVIDIA: about $3.07T (how it’s worked out: <a href="./mcap.html">Market value: the price tag on the whole company</a>).</b></p><p style="margin:18px 0 0"><b>Step 2: market value ÷ a year of earnings</b></p><div class="eq lesson-equation"><div><span data-cup="0" data-tag="$3.07T" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$3.07T</b><span>Market value</span></div><div class="op">÷</div><div><span data-one="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">$226.3B</b><span>Earnings per year<br>(last 12 months)</span></div><div class="op">=</div><div><span data-clock="1" style="display:block;width:76px;margin:0 auto 6px"></span><b class="num">≈ 14 years</b><span>Years to earn it back<br>(P/E)</span></div></div><p class="small" style="margin:18px 0 0">Or in one step: share price ÷ earnings per share ($127.53 ÷ $9.31 ≈ 14 years). That’s how stock apps work out P/E, and both figures round to 14×. Price at the close on Dec 11, 2026. <a href="./nvda-payback.html">How NVIDIA’s is worked out</a></p></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Which year’s earnings?</h2>
-  <p>For the same shop, the years change depending on which year’s earnings you use. Stock apps usually show three kinds:</p>
-  <div class="kinds"><div class="panel"><h3>Last fiscal year</h3><p class="small">Uses earnings from the last full fiscal year. The shop earned $80K last year:</p><div class="kc2"><span data-cup="12.5"></span><b class="num">12.5 years</b></div></div><div class="panel"><h3>Trailing (TTM)</h3><p class="small">Uses the last 12 months of earnings; most apps show this by default. The shop earned $100K in the last 12 months:</p><div class="kc2"><span data-cup="10"></span><b class="num">10 years</b></div></div><div class="panel"><h3>Forward</h3><p class="small">Uses expected earnings, usually analysts’ estimate for next year. Next year’s estimate is $125K:</p><div class="kc2"><span data-cup="8"></span><b class="num">8 years</b></div></div></div>
-  <p class="tiny" style="margin-top:10px">Some apps build the forward number by annualizing the quarters reported so far this year, so numbers can differ between apps.</p>
-  <p style="margin-top:14px">The faster earnings grow, the further apart the three numbers are. NVIDIA, for example: about 14 years on the last 12 months, about 9 years on analysts’ estimate for next year (<a href="./nvda-payback.html">how NVIDIA’s is worked out</a>). The forward number rests on a forecast, and forecasts can miss. To compare two companies, use the same kind for both.</p>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>When the number misleads</h2>
-  <div class="grid3" style="margin-top:12px"><div class="panel trap"><h3>A one-off in earnings</h3><p class="small" style="margin:0">This year the shop sold the unit next door for an extra $100K, so earnings were $200K and it looks like 5 years. But the unit can only be sold once.</p><p class="small muted ex">Google looks like about 14 years on the last 12 months, but $130.7B of its earnings came from outside the core business, mostly paper gains on stocks it holds, which can’t be counted on next year. On analysts’ estimate for next year it’s about 20. <a href="./googl-payback.html">How Google’s is worked out</a></p></div><div class="panel trap"><h3>The company is losing money</h3><p class="small" style="margin:0">With negative earnings, the division means nothing. Apps often show a negative number, “loss” or a blank. Look at something else instead, like how fast sales grow and when it might start earning.</p><p class="small muted ex">Anthropic lost about $41.97B in 2025, of which about $34.31B was value changes on paper.</p></div><div class="panel trap"><h3>Profit at a peak</h3><p class="small" style="margin:0">A big fair came to town this year and the shop earned $250K, so it looks like 4 years. When the fair leaves, business goes back to normal.</p><p class="small muted ex">In up-and-down industries like chips, steel and shipping, the years look shortest at the profit peak; once profit falls back, the same price takes more years to earn back.</p></div></div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>Several companies side by side</h2>
-  <p>They can only be compared when all use analysts’ estimate of next year’s earnings:</p>
-  <div class="panel"><div class="hb" id="hb"></div></div>
-  <p class="tiny" style="margin-top:10px">Prices at the close on Dec 11, 2026; the US market is the S&P 500, per FactSet on Dec 11, 2026. Tap a name to see how each is worked out.</p>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>How many years is a lot?</h2>
-  <p>The number of years alone doesn’t say whether something is pricey. A company that stops growing from next year is worth about 10 to 12.5 years of earnings; see <a href="./discount.html">Discounting: future money gets a discount</a> for where that comes from. Far more than that means the market expects the company to earn more later; about the same means the price is saying it won’t grow much.</p>
-  <p class="tiny">The years only show what the market expects. They don’t mean pricey or cheap, and they aren’t advice to buy or sell.</p>
-</div></section>
-
-<section class="band"><div class="wrap foot">
-  <p>The boba shop numbers are made up for illustration. Sources:</p>
-  <ul><li>Share prices, share counts, earnings and years for NVIDIA, Tencent, BYD, Meta, Google, Microsoft, Amazon and Costco: see the sources at the bottom of each “Is it pricey?” page (<a href="./nvda-payback.html">NVIDIA</a>, <a href="./tencent-payback.html">Tencent</a>, <a href="./byd-payback.html">BYD</a>, <a href="./meta-payback.html">Meta</a>, <a href="./googl-payback.html">Google</a>, <a href="./msft-payback.html">Microsoft</a>, <a href="./amzn-payback.html">Amazon</a>, <a href="./cost-payback.html">Costco</a>)</li><li>S&amp;P 500 about 16.6 years on analysts’ estimates (forward P/E 16.6): <a href="https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_121126.pdf">FactSet Earnings Insight, Dec 11, 2026</a></li><li>Anthropic’s 2025 net loss of about $41.97B, of which about $34.31B was value changes: <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm">Anthropic IPO prospectus</a></li></ul>
-  <p>For learning only. Not investment advice.</p>
-</div></section>
-
-<script>
-{
-const $=id=>document.getElementById(id);
-const L={"unitW": "K", "yrs": "years", "approx": "~", "unit": "yrs", "band": "No growth ≈10–12.5 yrs", "aria": "Years to earn it back on analysts’ estimate for next year: NVIDIA about 9, Tencent about 11, BYD A-share about 14, US market about 17, Google about 20, Meta about 21, Microsoft about 21, Amazon about 25, Costco about 46", "zh": false};
-const ROWS=[["NVIDIA", 9, 9, "./nvda-payback.html"], ["Tencent", 11, 11, "./tencent-payback.html"], ["BYD", 14, 14, "./byd-payback.html"], ["US market", 16.6, 16.6, ""], ["Google", 20, 20, "./googl-payback.html"], ["Meta", 21, 21, "./meta-payback.html"], ["Microsoft", 21, 21, "./msft-payback.html"], ["Amazon", 25, 25, "./amzn-payback.html"], ["Costco", 46, 46, "./cost-payback.html"]];
-const money=v=>L.zh?'$'+v+' 万':v>=100?'$'+(v/100)+'M':'$'+(v*10)+'K';
-const yr=v=>(Math.round(v*10)/10).toString();
-const E=$('earn');
-/*icons*/
-const cupD=(lt,rt,top,lb,rb,bot,r)=>{const kx=(x0,x1)=>x1+(x0-x1)*r/(bot-top);const f=v=>(+v).toFixed(1);
-  return `M${f(lt)} ${f(top)} L${f(rt)} ${f(top)} L${f(kx(rt,rb))} ${f(bot-r)} Q${f(rb)} ${f(bot)} ${f(rb-r)} ${f(bot)} L${f(lb+r)} ${f(bot)} Q${f(lb)} ${f(bot)} ${f(kx(lt,lb))} ${f(bot-r)} Z`};
-const rim=(x0,x1,y,w)=>`<line x1="${(x0-3).toFixed(1)}" x2="${(x1+3).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ink2)" stroke-width="${w||3}" stroke-linecap="round"/>`;
-const layout=(years,m)=>{
-  const top=46,bot=236,k=16/190,xl=y=>40-(bot-y)*k,xr=y=>160+(bot-y)*k,H=bot-top-8;
-  const full=Math.floor(years+1e-9),frac=years-full,n=full+(frac>.05?1:0);
-  const rowsFor=(r,step)=>{const d=2*r+1.5,rows=[];let row=0,c=0;while(c<n&&row<80){const cy=bot-3-r-row*step,L=xl(cy)+r+3,R=xr(cy)-r-3,off=row%2?d/2:0;const cnt=Math.min(n-c,Math.max(1,Math.floor((R-L-off)/d)+1));rows.push(cnt);c+=cnt;row++}return rows};
-  let lo=3,hi=70;
-  for(let it=0;it<30;it++){const r=(lo+hi)/2,rows=rowsFor(r,(2*r+1.5)*.88);const h=2*r+(rows.length-1)*(2*r+1.5)*.88;if(h<=H)lo=r;else hi=r}
-  const r=lo,d=2*r+1.5,rows=rowsFor(r,d*.88),step=rows.length>1?Math.min(d,(H-2*r)/(rows.length-1)):0;
-  const ps=[];rows.forEach((cnt,ri)=>{const cy=bot-3-r-ri*step,L=xl(cy)+r+3,R=xr(cy)-r-3,w=(cnt-1)*d,x0=(L+R-w)/2;for(let q=0;q<cnt;q++)ps.push({x:x0+q*d,y:cy,r,h:1})});
-  if(frac>.05)ps[n-1].h=.5;
-  return ps;
-};
-const pearlCup=(n,aria,id)=>{const top=46,bot=236,shape=cupD(24,176,top,40,160,bot,16);const ps=n>0?layout(n,0):[];
-  const g=ps.filter(p=>p.r>.3).map((p,i)=>{const cw=(2*p.r*p.h).toFixed(1);return `<clipPath id="${id}k${i}"><rect x="${(p.x-p.r-1).toFixed(1)}" y="0" width="${(+cw+1).toFixed(1)}" height="300"/></clipPath><g clip-path="url(#${id}k${i})"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="var(--pearl)"/></g>`}).join('');
-  return `<svg viewBox="-12 30 212 214" ${aria?`role="img" aria-label="${aria}"`:'aria-hidden="true"'}><path d="${shape}" fill="var(--glass)"/><g>${g}</g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top,3.5)}</svg>`};
-const cupSvg=(n,_r,aria,_t,id)=>pearlCup(n,aria,id);
-const ICON={
- tag:t=>`<svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="var(--accent)">${t}</text></g></svg>`,
- coin:()=>`<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="26" fill="var(--sugar)" stroke="var(--accent)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="var(--accent)">$</text></svg>`,
- shares:()=>`<svg viewBox="0 0 76 76" aria-hidden="true"><g stroke="var(--accent)" stroke-width="2"><rect x="16" y="18" width="40" height="28" rx="4" fill="var(--surface2)"/><rect x="20" y="26" width="40" height="28" rx="4" fill="var(--glass)"/><rect x="24" y="34" width="40" height="28" rx="4" fill="var(--milk)"/></g><line x1="30" x2="56" y1="44" y2="44" stroke="var(--ink2)" stroke-width="2"/><line x1="30" x2="48" y1="52" y2="52" stroke="var(--ink2)" stroke-width="2"/></svg>`,
- earn:()=>LessonIllustrations.moneyStack(),
- clock:()=>`<svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 52 Z" fill="var(--rose)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg>`};
-document.querySelectorAll('[data-cup]').forEach((el,i)=>{el.innerHTML=el.dataset.tag?ICON.tag(el.dataset.tag):pearlCup(+el.dataset.cup,'','ic'+i)});
-document.querySelectorAll('[data-one]').forEach(el=>{el.innerHTML=ICON.earn()});
-document.querySelectorAll('[data-coin]').forEach(el=>{el.innerHTML=ICON.coin()});
-document.querySelectorAll('[data-shares]').forEach(el=>{el.innerHTML=ICON.shares()});
-document.querySelectorAll('[data-clock]').forEach(el=>{el.innerHTML=ICON.clock()});
-/*end icons*/
-
-const drawCup=e=>{const n=100/e;$('cup').innerHTML=cupSvg(n,11,L.zh?'杯子是店的价钱，每颗珍珠是一年净赚，要 '+yr(n)+' 颗':'The cup is the shop’s price; each pearl is a year of earnings; it takes '+yr(n)+' pearls','','pc')};
-const upd=()=>{const e=+E.value;$('earnV').textContent=money(e);$('yrsV').textContent=(100/e%1?'≈ ':'')+yr(100/e)+' '+L.yrs;$('yrsF').textContent=money(100)+' ÷ '+money(e)+(100/e%1?' ≈ ':' = ')+yr(100/e);const result=(100%e?' ≈ ':' = ')+yr(100/e)+(L.zh?' 倍':'×');
-  $('wholePE').textContent=money(100)+' ÷ '+money(e)+result;
-  $('sharePE').textContent='$1 ÷ $'+(e/100).toFixed(2)+result;
-  drawCup(e)};
-E.addEventListener('input',upd);upd();
-const HB=$('hb');
-const drawHb=()=>{
-  const W=HB.clientWidth||600,nar=W<480,lw=nar?84:120,rh=nar?34:38,max=50,x0=lw,x1=W-(nar?58:70),sc=(x1-x0)/max,T=24,H=ROWS.length*rh+24+T;let s='';
-  s+=`<rect x="${x0+10*sc}" y="${T-6}" width="${2.5*sc}" height="${H-20-T+6}" fill="var(--band)" opacity=".22"/><text x="${x0+10*sc}" y="${T-11}" font-size="12.5" font-weight="700" fill="var(--band)">${L.band}</text>`;
-  ROWS.forEach(([lab,lo,hi,href],i)=>{const y=T+i*rh+4,bh=rh-14,mid=(lo+hi)/2,c=href?'var(--sugar)':'var(--surface2)';
-    const t=`<text x="${x0-10}" y="${y+bh/2+5}" text-anchor="end" font-size="${nar?13:14}" font-weight="600" fill="var(--ink)">${lab}</text>`;
-    s+=href?`<a href="${href}">${t}</a>`:t;
-    s+=`<rect x="${x0}" y="${y}" width="${(mid*sc).toFixed(1)}" height="${bh}" rx="4" fill="${c}"/>`;
-    s+=`<text x="${(x0+mid*sc+8).toFixed(1)}" y="${y+bh/2+5}" font-size="${nar?13:14}" font-weight="800" font-family="Manrope,sans-serif" fill="var(--ink)">${L.approx}${hi>lo?lo+'–'+hi:hi}</text>`});
-  [10,12.5].forEach(v=>{s+=`<line x1="${x0+v*sc}" x2="${x0+v*sc}" y1="${T-6}" y2="${H-20}" stroke="var(--band)" stroke-width="1.6" stroke-dasharray="4 3"/>`});
-  for(let v=0;v<=max;v+=10)s+=`<text x="${x0+v*sc}" y="${H-4}" text-anchor="middle" font-size="11" fill="var(--ink2)">${v}${v===max?' '+L.unit:''}</text>`;
-  HB.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L.aria}" style="width:100%;height:auto;display:block;overflow:visible">${s}</svg>`;
-};
-new ResizeObserver(drawHb).observe(HB);
-}
-</script>
-</html>
+<link rel="stylesheet" href="../pe-lesson.css?v=288">
+<link rel="stylesheet" href="../lesson-equation.css?v=pe153">
+<body>
+<header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>P/E</b><span></span></div></header>
+<script src="../lesson-return.js?v=lesson286"></script>
+<main>
+  <h1>Does 20× P/E mean 20 years to break even?</h1>
+  <section>
+    <h2>Start with one share</h2>
+    <p>Imagine paying $20 for one share of a boba shop. Over the past year, the shop earned $1 per share.</p>
+    <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="26" fill="var(--sugar)" stroke="var(--accent)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="var(--accent)">$</text></svg><strong>$20</strong><span>Share price</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g stroke="var(--ink2)" stroke-width="2"><path d="M14 38 V46 A24 8 0 0 0 62 46 V38" fill="var(--rose)"/><ellipse cx="38" cy="38" rx="24" ry="8" fill="var(--rose2)"/></g></svg><strong>$1</strong><span>Earnings per share</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 52 Z" fill="var(--rose)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><strong>20×</strong><span>P/E</span></div></div>
+  </section>
+  <section>
+    <h2>Now look at the whole company</h2>
+    <p>The shop has 50,000 shares. At $20 each, the company is worth $1 million. Earnings of $1 per share add up to $50,000 in annual profit.</p>
+    <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="8" font-weight="800" fill="var(--accent)">$1M</text></g></svg><strong>$1M</strong><span>Market cap</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="var(--rose)" stroke="var(--ink2)" stroke-width="2"><ellipse cx="38" cy="62" rx="24" ry="8"/><ellipse cx="38" cy="52" rx="24" ry="8"/><ellipse cx="38" cy="42" rx="24" ry="8"/><ellipse cx="38" cy="32" rx="24" ry="8"/><ellipse cx="38" cy="22" rx="24" ry="8" fill="var(--rose2)"/></g></svg><strong>$50K</strong><span>Net income</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 52 Z" fill="var(--rose)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><strong>20×</strong><span>P/E</span></div></div>
+    <p class="note">Multiply both share price and earnings per share by 50,000. You get market cap and annual profit, and the ratio stays at 20×.</p>
+  </section>
+  <section>
+    <h2>So will you break even in 20 years?</h2>
+    <p>Not necessarily. If the shop keeps earning $1 per share each year and pays you that entire dollar as a dividend, 20 years of dividends would cover your $20 purchase. Both profits and dividends can change.</p>
+  </section>
+  <section>
+    <h2>Try both calculations</h2>
+    <p>Keep the price at $20 and the share count at 50,000. Move annual profit from $50K to $100K and see how both calculations change.</p>
+    <div class="demo">
+      <label for="earn">Annual net profit<output id="earnV" for="earn"></output></label>
+      <input id="earn" type="range" min="5" max="25" step="1" value="5">
+      <div class="visual">
+        <div id="cup"></div>
+        <div><span>At flat earnings</span><strong id="yrsV" aria-live="polite"></strong><span class="key">1 pearl ≈ 1 year of profit</span></div>
+      </div>
+      <div class="math"><span>Per share · Price ÷ earnings per share</span><strong id="share"></strong></div>
+      <div class="math"><span>Company · Market cap ÷ annual net income</span><strong id="whole"></strong></div>
+    </div>
+  </section>
+  <section>
+    <h2>Why can one company have three P/E ratios?</h2>
+    <p>A year later, suppose the shop is still worth $1 million and earned $100K over the last 12 months. The ratio depends on which earnings period you use.</p>
+    <div class="kinds">
+      <div class="kind">
+        <span data-cup="12.5"></span>
+        <div><h3>Last FY</h3><span>Last full fiscal year</span><span>Net income $80K</span></div>
+        <strong>12.5 years</strong>
+      </div>
+      <div class="kind">
+        <span data-cup="10"></span>
+        <div><h3>TTM</h3><span>Last 12 months</span><span>Net income $100K</span></div>
+        <strong>10 years</strong>
+      </div>
+      <div class="kind">
+        <span data-cup="8"></span>
+        <div><h3>Forward</h3><span>Next 12 months, estimated</span><span>Net income $125K</span></div>
+        <strong>8 years</strong>
+      </div>
+    </div>
+    <p class="note">Forward earnings are estimates. If profit comes in at $100K, the same price works out to 10×. Use the same earnings period when comparing companies.</p>
+  </section>
+  <section>
+    <h2>Does a low P/E always mean a bargain?</h2>
+    <div class="checks">
+      <h3>Check for one-time gains</h3>
+      <p>The shop earns $100K from tea and another $100K from selling a property. That brings P/E down to 5×. Can the shop repeat that gain next year?</p>
+      <h3>Check for an unusually good year</h3>
+      <p>A nearby convention lifts annual profit to $250K, bringing P/E to 4×. If profit returns to $100K after the event, the same price means 10× again.</p>
+      <h3>When the business loses money</h3>
+      <p>With zero or negative earnings, P/E can’t tell you how long payback might take. Check whether sales are growing and losses are narrowing.</p>
+    </div>
+  </section>
+  <section class="apply">
+    <h2>Try it on a company card</h2>
+    <p>Start with TTM, then select Forward if available. If the forward ratio is lower, what could drive the expected profit growth? Look for clues in Flavor Factor.</p>
+    <a id="case-link" href="../brew.html?id=aapl&amp;lang=en#payback">See Apple’s payback years <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+  </section>
+  <footer>Illustrative shop figures · For learning only · Not investment advice</footer>
+</main>
+<script src="../pe-lesson.js?v=288"></script>
+</body></html>

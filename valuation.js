@@ -257,7 +257,7 @@ function valuationPearls(years){
 
 function peCaptions(tr){
   return [
-    tr('按最近四个季度的净利润计算|Based on earnings over the last four quarters'),
+    tr('按最近四个季度的净利润计算|Based on the last four quarters’ earnings'),
     tr('市值 ÷ 最近完整财年净利润|Market cap ÷ last fiscal year’s earnings'),
     tr('股价 ÷ 未来 12 个月预计每股收益|Price ÷ estimated EPS (next 12 months)')
   ];
@@ -276,14 +276,13 @@ function pePanel(value,caption,tr,status=''){
       <path d="M24 46H176L161.35 220Q160 236 144 236H56Q40 236 38.65 220Z M21 46H179" stroke="var(--ink-2)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
     </svg>
     <div class="pe-result">${status?`<strong>${status}</strong>`:`<strong>${tr('约 '+years+' 年|≈ '+years+' years')}</strong><span>${tr('市盈率 |P/E ')}${years}×</span>`}</div>
-    <div class="pe-key">${tr('杯子代表公司的市值|The cup represents market cap')}</div>
-    <div class="pe-key pearl">${tr('1 颗珍珠 ≈ '+unit+' 年净利润|1 pearl ≈ '+unit+(unit===1?' year':' years')+' of earnings')}</div>
+    ${status?'':`<div class="pe-legend"><span class="pe-key">${tr('杯子 = 市值|Cup = market cap')}</span>
+      <span class="pe-key pearl">${tr('1 颗珍珠 ≈ '+unit+' 年净利润|1 pearl ≈ '+unit+(unit===1?' year':' years')+' of earnings')}</span></div>`}
     <small></small>`;
 }
 function peTabs(now,tr){
   const labels=[[1,'静态|Last FY'],[0,'滚动 TTM|TTM']];
-  return `<small class="pe-subtitle">${tr('按当前利润算大概要等几年；数字越长，容错越窄|Years at current earnings; longer means less room for error')}</small>
-    <div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map(([i,label])=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
+  return `<div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map(([i,label])=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
     <div class="pe-output" aria-live="polite">${pePanel(now,peCaptions(tr)[0],tr)}</div>
     <small class="pe-disclaimer">${tr('假设利润不变，实际回本时间会随业务起伏|Assumes flat earnings; actual payback may differ.')}</small>`;
 }

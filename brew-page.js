@@ -62,6 +62,20 @@ if(query.get('from')==='following')rehearsalUrl.searchParams.set('from','followi
 if(/^[0-5]$/.test(query.get('pearls')||''))rehearsalUrl.searchParams.set('pearls',query.get('pearls'));
 const rehearsalHref=rehearsalUrl.pathname+rehearsalUrl.search;
 if(id==='aapl' && location.hash==='#earnings-review')location.replace(rehearsalHref);
+function cardLesson(path,label){
+  const href=path+'&company='+encodeURIComponent(id)+(query.get('from')==='following'?'&via=following':'');
+  return `
+  <!-- Lucide Lightbulb (filled) and ChevronRight, see icons/lucide/LICENSE. -->
+  <a class="card-lesson" href="${href}">
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="var(--boba-color-cream,#ffe39a)" d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+      <path d="M9 18h6"/>
+      <path d="M10 22h4"/>
+    </svg>
+    <span>${label}</span>
+    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </a>`;
+}
 document.querySelector('main').innerHTML=`
 <header><a id="home" href="${homePath}#learn" aria-label="${tr('返回首页|Back to home')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><h1 class="company-title${name.length>14?' long-name':''}"><span>${name}</span><small>${card.ticker}</small></h1></header>
 <section id="taste">
@@ -80,6 +94,7 @@ document.querySelector('main').innerHTML=`
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
   ${receiptLines}</div></div>
   <p class="receipt-note"></p>
+  ${cardLesson('earnings-knowledge.html?topic=profit&from=receipt'+(en?'&lang=en':''),tr('毛利和净利润有什么区别？|What’s the difference between gross and net profit?'))}
   ${!entry&&card.source?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
   </article>
   ${valuations[id]?historicalValuation(id,card.ticker,tr):`<article><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
@@ -90,6 +105,12 @@ document.querySelector('main').innerHTML=`
 </section>
 <footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
+const paybackArticle=document.querySelector('#price .valuation-summary');
+if(paybackArticle){
+  paybackArticle.id='payback';
+  paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
+    tr('<span class="pe-question zh"><span>市盈率 20 倍，要等 20 年回本吗？</span><span>20 倍要等 20 年回本吗？</span></span>|<span class="pe-question en"><span>Does 20× P/E mean 20 years to break even?</span><span>20× P/E = 20 years?</span></span>')));
+}
 bindPeTabs(id,card.ticker,tr);
 const receiptArticle=document.querySelector('#price .profit-receipt');
 receiptArticle.querySelector('.receipt-note').textContent=financials.per100Note;

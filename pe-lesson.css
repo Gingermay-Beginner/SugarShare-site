@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--lesson-font)}
+.tbar{position:sticky;top:0;background:var(--bg);padding-top:env(safe-area-inset-top,0px);z-index:2}
+.tbar>div{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;text-align:center}
+.tbar a{display:grid;place-items:center;width:40px;height:44px;color:var(--ink)}
+.tbar svg{width:22px;height:22px}
+main{max-width:520px;margin:auto;padding:12px max(16px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2,h3,p{margin:0}
+h2,h3{text-wrap:pretty}
+h3{font-size:16px;line-height:1.4}
+p{margin-top:8px}
+section{margin-top:26px}
+.demo,.kinds,.checks{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+label,.math,.visual,.kind{font-variant-numeric:tabular-nums}
+label{display:flex;align-items:center;justify-content:space-between;font-weight:600}
+output{font-size:20px}
+input{width:100%;accent-color:var(--ink);height:38px;margin:0;display:block;cursor:pointer}
+.visual{display:flex;align-items:center;gap:12px;margin:8px 0 16px}
+#cup{flex:0 0 39%;max-width:150px}
+.visual span,.math span,.kind span,.note,footer{display:block;color:var(--ink2);font-size:14px;line-height:1.5}
+#yrsV{display:block;font-size:clamp(24px,7.5vw,36px);line-height:1.25;letter-spacing:-.035em;margin:4px 0 8px}
+.visual .key{font-size:12px}
+.key::before{content:"";display:inline-block;border-radius:50%;width:10px;height:10px;background:var(--pearl);margin-right:5px}
+.math{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.math strong{display:block;font-size:clamp(16px,4.4vw,20px);margin-top:2px}
+.note{margin-top:12px}
+.kinds{padding-block:0}
+.kind{display:grid;grid-template-columns:15% 1fr auto;align-items:center;gap:10px;padding:15px 0}
+.kind+.kind{border-top:1px solid var(--line)}
+.kind strong{font-size:clamp(18px,5vw,24px);letter-spacing:-.025em}
+.kind span{font-size:13px}
+.kind h3{margin-bottom:3px}
+[data-cup] svg,#cup svg{display:block;width:100%;height:auto}
+.checks h3:not(:first-child){margin-top:18px}
+.checks p{margin-top:4px;font-size:15px;color:var(--ink2)}
+#case-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 18px;border-radius:28px;background:var(--ink);color:white;font-size:15px;text-decoration:none;font-weight:600}
+#case-link svg{width:18px;height:18px;flex:none}
+footer{text-align:center;margin-top:32px;font-size:11px}
+@media(max-width:365px){.kind{gap:6px}.demo,.checks,.kinds{padding-inline:12px}.kind strong{font-size:16px}.kind h3{font-size:15px}}
+main{container-type:inline-size}
+body main h1{white-space:nowrap;font-size:min(28px,6.3cqi);letter-spacing:-.025em}
+html:lang(en) main h1{font-size:min(24px,4.65cqi)}
+main .lesson-equation{margin-top:12px;padding:12px 8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;--milk:#c4aff7}
+.lesson-equation strong,.lesson-equation div span{display:block}
+.lesson-equation strong{font-size:clamp(16px,5cqi,21px);white-space:nowrap}
+.lesson-equation div span{font-size:13px;color:var(--ink2);line-height:1.35}
+.lesson-equation div:last-child{--rose:#a4cdf8}
