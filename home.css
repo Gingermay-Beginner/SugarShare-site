@@ -44,8 +44,8 @@ body:not(.in-card):has(#v-learn:not([hidden])){--bg:#fff}
   #v-compare .slot-bar #compareJump{padding-inline:12px}
 }
 #v-compare .company-slot.vacant{background:#fff;border:1px solid var(--line);opacity:1}
-#v-compare .company-slot.add{border-color:var(--ink)}
-#v-compare .company-slot.picked{background:#f8fbf5;border-color:var(--ink)}
+#v-compare .company-slot.add{background:var(--ink);border-color:var(--ink);color:#fff}
+#v-compare .company-slot.picked{background:#fff;border-color:var(--ink);color:var(--ink)}
 #v-compare .compare-map{margin-top:2px}
 #v-compare .tile{border-radius:10px;font-family:var(--f-body)}
 #v-compare #compareJump{background:var(--ink);color:white;border-radius:30px}
