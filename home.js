@@ -262,6 +262,9 @@ function animateCompareSelection(render){
 }
 
 let motionIntroSeen=false;
+const nativeMotion=window.location?.protocol==='capacitor:' || window.Capacitor?.isNativePlatform?.()===true;
+const motionIntroKey=nativeMotion?'sugarshare-motion-choice-v2':'sugarshare-motion-intro-v1';
+const motionRecoveryKey='sugarshare-motion-recovery-v1';
 function readMotionFlag(key){
   try{if(localStorage.getItem(key)==='1')return true}catch{}
   try{
@@ -282,37 +285,44 @@ function saveMotionFlag(key,value){
   }
   try{sessionStorage.removeItem(key)}catch{}
 }
-function offerMenuMotion(signal,en,onEnable){
-  const key='sugarshare-motion-intro-v1';
+function offerMenuMotion(signal,en,onEnable,key=motionIntroKey){
   if(motionIntroSeen || readMotionFlag(key))return false;
   const dialog=document.createElement('dialog');
   if(!dialog.showModal||document.querySelector('dialog[open]'))return;
+  const recovering=key===motionRecoveryKey;
   dialog.id='motion-intro';
   dialog.setAttribute('aria-labelledby','motion-title');
   dialog.setAttribute('aria-describedby','motion-copy');
   dialog.innerHTML=`<button type="button" class="dialog-close" aria-label="${en?'Close':'关闭'}"></button>
     <div class="motion-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g transform="rotate(24 12 12)"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g><path d="M3 10q0-5 5-7M21 14q0 5-5 7"/></svg></div>
-    <h2 id="motion-title" tabindex="-1" autofocus>${en?'Make your tea move?':'晃一晃，珍珠跳起来！'}</h2>
-    <p id="motion-copy">${en?'Allow motion access to see the tea and pearls sway when you tilt your phone.':'允许访问手机的动作与方向。'}</p>
+    <h2 id="motion-title" tabindex="-1" autofocus>${recovering?(en?'Resume tilt effects?':'恢复倾斜动效？'):(en?'Make your tea move?':'晃一晃，珍珠跳起来！')}</h2>
+    <p id="motion-copy">${recovering?(en?'No motion detected. Tap Enable motion to try again.':'暂未检测到手机动作，点「开启」重试。'):(en?'Allow motion access to see the tea and pearls sway when you tilt your phone.':'允许访问手机的动作与方向。')}</p>
     <div><button type="button">${en?'Not now':'暂不'}</button>
     <button type="button" class="enable">${en?'Enable motion':'开启'}</button></div>`;
   document.body.append(dialog);
-  const dismiss=()=>{
+  const dismiss=(enable=false)=>{
+    // On iOS the page may be replaced during launch. Only a choice counts.
+    if(nativeMotion){
+      motionIntroSeen=true;
+      saveMotionFlag(motionIntroKey,true);
+      if(recovering)saveMotionFlag(motionRecoveryKey,!enable);
+    }
     dialog.close();
     dialog.remove();
   };
   dialog.oncancel=event=>{event.preventDefault();dismiss()};
-  dialog.querySelectorAll('button:not(.enable)').forEach(item=>item.onclick=dismiss);
+  dialog.querySelectorAll('button:not(.enable)').forEach(item=>item.onclick=()=>dismiss());
   dialog.querySelector('.enable').onclick=()=>{
-    dismiss();
+    dismiss(true);
     // Keep the native request in this same tap, before any asynchronous work.
     return onEnable();
   };
   signal.addEventListener('abort',()=>dialog.remove(),{once:true});
   dialog.showModal();
-  // Record display now, even if the page reloads before the user responds.
-  motionIntroSeen=true;
-  saveMotionFlag(key,true);
+  if(!nativeMotion){
+    motionIntroSeen=true;
+    saveMotionFlag(key,true);
+  }
   return true;
 }
 
@@ -438,7 +448,8 @@ function setupPreferences(){
     const enable=!live;
     requesting=true;
     toggle.disabled=true;
-    saveMotionFlag('sugarshare-motion-intro-v1',true);
+    saveMotionFlag(motionIntroKey,true);
+    motionIntroSeen=true;
     if(enable && window.DeviceOrientationEvent.requestPermission && !await requestCupMotion()){
       requesting=false;
       window.dispatchEvent(new Event('cup-motion-change'));
@@ -446,6 +457,7 @@ function setupPreferences(){
       return;
     }
     requesting=false;
+    if(nativeMotion && enable)saveMotionFlag(motionRecoveryKey,false);
     saveMotionFlag(motionOffKey,!enable);
     window.dispatchEvent(new Event('cup-motion-change'));
   };
@@ -463,14 +475,44 @@ function enableMenuTilt(grid,signal,en){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const visible=new Set();
   let neutral=null,frame=0,x=0,z=0,liquid=0,velocity=0,lastTick=0,rollOffset=0,goalX=0,goalZ=0;
-  if(!motionEnabled() && !readMotionFlag(motionOffKey) && !reduced.matches){
-    offerMenuMotion(signal,en,async()=>{
-      const allowed=await requestCupMotion();
+  function prompt(key){
+    if(signal.aborted || document.hidden || reduced.matches || readMotionFlag(motionOffKey))return;
+    return offerMenuMotion(signal,en,async()=>{
+      const allowed=!sensor.requestPermission || await requestCupMotion();
       if(signal.aborted)return;
-      if(!allowed)return toast(en?'Allow motion access in browser settings.':'请在浏览器设置中允许动作感应。');
+      if(!allowed)return toast(en?'Allow motion access in settings.':'请在设置中允许动作感应。');
       window.dispatchEvent(new Event('cup-motion-change'));
       toast(en?'Tilt your phone to try it.':'试试倾斜手机。');
-    });
+    },key);
+  }
+  if(nativeMotion && !reduced.matches && !readMotionFlag(motionOffKey)){
+    // A previous WebView grant may not survive a cold launch. Check real samples first.
+    const recovery=hasMotionGrant();
+    const key=recovery?motionRecoveryKey:motionIntroKey;
+    if(!motionIntroSeen && !readMotionFlag(key)){
+      let pending;
+      function stop(){
+        clearTimeout(pending);
+        window.removeEventListener('deviceorientation',sample);
+        document.removeEventListener('visibilitychange',begin);
+      }
+      function sample(e){
+        if(!document.hidden && Number.isFinite(e.beta) && Number.isFinite(e.gamma))stop();
+      }
+      function begin(){
+        clearTimeout(pending);
+        if(document.hidden)return;
+        if(motionIntroSeen || readMotionFlag(motionOffKey)){stop();return}
+        if(!recovery && sensor.requestPermission){stop();prompt(key);return}
+        window.addEventListener('deviceorientation',sample);
+        pending=setTimeout(()=>{stop();prompt(key)},1800);
+      }
+      signal.addEventListener('abort',stop,{once:true});
+      document.addEventListener('visibilitychange',begin);
+      begin();
+    }
+  }else if(!nativeMotion && !motionEnabled()){
+    prompt(motionIntroKey);
   }
   // Both moving groups stay clipped inside the fixed outline and rim.
   const cups=Array.from(grid.querySelectorAll('.menu-cup'),body=>({

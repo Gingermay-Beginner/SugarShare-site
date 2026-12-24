@@ -92,7 +92,7 @@ function visit(en=false,permission='granted'){
 {
   const saved=new Map([['sugarshare-motion-granted','1']]);
   const events=new EventTarget(), frames=new Map(), transforms={};
-  const window=Object.assign(events,{isSecureContext:true,IntersectionObserver:true,DeviceOrientationEvent:{requestPermission:assert.fail}});
+  const window=Object.assign(events,{isSecureContext:true,IntersectionObserver:true,DeviceOrientationEvent:{requestPermission:async()=>{requests++;return 'granted'}}});
   const signal=new AbortController();
   let observer,frame=0;
   const ctx={window,document:new EventTarget(),screen:{},localStorage:{getItem:k=>saved.get(k)},
@@ -117,3 +117,60 @@ function visit(en=false,permission='granted'){
   assert.deepEqual(transforms,start);
   signal.abort();
 }
+
+// Capacitor upgrades may keep both old "seen" and old "granted" values.
+(async()=>{
+  const flags=new Map([['sugarshare-motion-intro-v1','1']]);
+  function launch(hidden=false){
+    const enable={};let requests=0;
+    const window=Object.assign(new EventTarget(),{location:{protocol:'capacitor:'},isSecureContext:true,
+      IntersectionObserver:true,DeviceOrientationEvent:{requestPermission:async()=>{requests++;return 'granted'}}});
+    const document=Object.assign(new EventTarget(),{hidden,body:{append(){}},querySelector:()=>null,
+      createElement:()=>({setAttribute(){},querySelectorAll:()=>[later],querySelector:()=>enable,
+        showModal(){open=true},close(){open=false},remove(){open=false}})});
+    const later={},controller=new AbortController();
+    let open=false,timer;
+    const ctx={window,document,Event,toast(){},localStorage:{getItem:k=>flags.get(k),setItem:(k,v)=>flags.set(k,v),removeItem:k=>flags.delete(k)},
+      sessionStorage:{getItem:()=>null,removeItem(){}},matchMedia:()=>({matches:false,addEventListener(){}}),
+      IntersectionObserver:class{disconnect(){}},setTimeout:f=>timer=f,clearTimeout:()=>timer=null,cancelAnimationFrame(){}};
+    vm.runInNewContext(source.slice(source.indexOf('let motionIntroSeen')),ctx);
+    ctx.enableMenuTilt({querySelectorAll:()=>[]},controller.signal,true);
+    return {open:()=>open,later,enable,requests:()=>requests,abort:()=>controller.abort(),timeout:()=>timer?.(),
+      show(){document.hidden=false;document.dispatchEvent(new Event('visibilitychange'))},
+      sample(){window.dispatchEvent(Object.assign(new Event('deviceorientation'),{beta:0,gamma:0}))}};
+  }
+  const interrupted=launch(true);
+  assert(!interrupted.open());
+  interrupted.show();
+  assert(interrupted.open());
+  interrupted.abort();
+  const retry=launch();
+  assert(retry.open());
+  retry.later.onclick();
+  assert(!launch().open());
+  flags.set('sugarshare-motion-granted','1');
+  const good=launch();
+  good.sample();good.timeout();
+  assert(!good.open());
+  // Accepting recovery cannot permanently suppress a later cold-start retry.
+  for(let i=0;i<2;i++){
+    const restart=launch();
+    restart.timeout();
+    assert(restart.open());
+    assert.equal(restart.requests(),0);
+    await restart.enable.onclick();
+    assert.equal(restart.requests(),1);
+    assert(!restart.open());
+    restart.abort();
+  }
+  const stale=launch();
+  assert(!stale.open());
+  stale.timeout();assert(stale.open());
+  stale.later.onclick();
+  const again=launch();
+  again.timeout();assert(!again.open());
+  flags.clear();flags.set('sugarshare-motion-off','1');
+  const off=launch();
+  off.timeout();assert(!off.open());
+  console.log('Capacitor upgrade, interrupted intro, stale grant and explicit opt-out passed');
+})().catch(error=>{console.error(error);process.exitCode=1});

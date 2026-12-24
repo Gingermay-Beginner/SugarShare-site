@@ -13,7 +13,7 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=shop262"><script src="../brews.js?v=json270"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=json270"></script><link rel="stylesheet" href="../toppings.css?v=pass280"><script src="../toppings.js?v=pass279"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=shop262">
+<link rel="stylesheet" href="../nvda.css"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=shop262"><script src="../brews.js?v=json270"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=motion281"></script><link rel="stylesheet" href="../toppings.css?v=tilt290"><script src="../toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=shop262">
 <script src="../valuation.js?v=shop262"></script><script src="../comparison.js?v=metrics271"></script>
 <link rel="stylesheet" href="../devbox.css?v=dev169"><script src="../devbox.js?v=local235"></script>
 <link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=flow240"><script src="../earnings-follow-data.js?v=shop262"></script><script src="../following.js?v=window220"></script>
@@ -410,6 +410,10 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
         <button type="button" role="switch" id="tilt-setting" aria-checked="false" aria-labelledby="tilt-label" aria-describedby="tilt-hint"></button>
       </div>
     </div>
+    <button id="more-pass" class="kc" type="button" aria-haspopup="dialog">
+      <span class="topic-name">Boba Pass</span>
+      <span class="topic-description">Preview benefits and pricing</span>
+    </button>
     <h2>Basics</h2>
     <div class="know">
       <a class="kc" href="./mcap.html">
@@ -4146,6 +4150,9 @@ $("#holds").addEventListener("click",e=>{const b=e.target.closest("[data-out]");
 $("#resetBtn").onclick=e=>{const b=e.currentTarget;if(b.dataset.confirm!=="1"){b.dataset.confirm="1";b.textContent="Tap again to clear everything";return}
   b.dataset.confirm="";b.textContent="Start over";S=fresh();save();updateQuotes();renderJar();drawMap();toast("Cleared")};
 
+const morePass=document.getElementById('more-pass');
+morePass.insertAdjacentHTML('afterbegin',bobaPassIcon);
+morePass.addEventListener('click',showToppingRequired);
 /* ---------------- routing ---------------- */
 const refreshPreferences=setupPreferences();
 const renderFollowing=SugarFollow.init({root:document.getElementById('v-following'),en:true,link:id=>brewLink(id,cupGrowth(compareCard(id)).count),renderCup:id=>CARDS[id]?cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true}):cupSVG(id,86,{uniformSize:true,full:true,hideRiskBadge:true,recipeOnly:{name:brews[id].name.split('|')[1],growth:cupGrowth(compareCard(id))}})});

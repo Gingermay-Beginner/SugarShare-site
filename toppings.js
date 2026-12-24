@@ -20,9 +20,9 @@ function showToppingRequired(){
   const dialog=document.createElement('dialog');
   dialog.id='topping-required';
   dialog.setAttribute('aria-labelledby','topping-title');
-  const icon=art=>`<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#262726" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${art}</svg>`;
+  const icon=art=>`<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#191a19" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${art}</svg>`;
   const benefits=[
-    [icon(`<g fill="#addecf">
+    [icon(`<g fill="#191a19">
       <circle cx="14" cy="8.5" r="5"/>
       <circle cx="8" cy="19" r="5"/>
       <circle cx="20" cy="19" r="5"/>
@@ -30,23 +30,23 @@ function showToppingRequired(){
      t('每杯都能加料','Company deep dives'),t('看懂业务风险、利润变化和估值假设','Explore risks, profit trends and valuation.')],
     [icon(`<g class="cheers-left">
         <path fill="#fff" d="M1.5 5h9L9.5 22q-.1 1.5-1.5 1.5H4q-1.4 0-1.5-1.5Z"/>
-        <path fill="#c4aff7" stroke="none" d="M2.65 10h6.7l-.68 12q0 .7-.67.7H4q-.67 0-.67-.7Z"/>
+        <path fill="#191a19" stroke="none" d="M2.65 10h6.7l-.68 12q0 .7-.67.7H4q-.67 0-.67-.7Z"/>
         <path d="M.6 5h10.8"/>
       </g><g class="cheers-right">
         <path fill="#fff" d="M17.5 9h9l-1 13q-.1 1.5-1.5 1.5h-4q-1.4 0-1.5-1.5Z"/>
-        <path fill="#c4aff7" stroke="none" d="M18.7 14h6.6l-.6 8q0 .7-.7.7h-4q-.7 0-.7-.7Z"/>
+        <path fill="#191a19" stroke="none" d="M18.7 14h6.6l-.6 8q0 .7-.7.7h-4q-.7 0-.7-.7Z"/>
         <path d="M16.5 9h11"/>
       </g>`),
      t('完整对比','Full comparisons'),t('并排看两家公司的营收、增速和净利润','Compare revenue, growth and net profit.')],
     [icon(`<g transform="translate(14 14) scale(.94 .87) translate(-12 -13.75)">
-      <path fill="#ffa6b7" d="M12 7C5 5 1 9 2.3 15.2C3.4 20.6 8.6 26 12 26s8.6-5.4 9.7-10.8C23 9 19 5 12 7Z"/>
-      <path fill="#a8dfc9" stroke-width="1.4" d="M8.8 6Q7 4 5.4 3.6Q8.6 3 10.8 4.7L12 1.5l1.6 3.2Q15.5 3.3 18 4l-2.8 2.6L18.6 9q-3 .8-5.1-.3L12 11l-1.8-2.4Q8 10 5.4 9Z"/>
-      <path stroke-width="1.5" d="M6.6 13v1m5.4 0v1m5.4-2v1m-8.2 3.5v1m5.6-1v1M12 21v.8"/>
+      <path fill="#191a19" d="M12 7C5 5 1 9 2.3 15.2C3.4 20.6 8.6 26 12 26s8.6-5.4 9.7-10.8C23 9 19 5 12 7Z"/>
+      <path fill="#fff" stroke-width="1.4" d="M8.8 6Q7 4 5.4 3.6Q8.6 3 10.8 4.7L12 1.5l1.6 3.2Q15.5 3.3 18 4l-2.8 2.6L18.6 9q-3 .8-5.1-.3L12 11l-1.8-2.4Q8 10 5.4 9Z"/>
+      <path stroke="#fff" stroke-width="1.5" d="M6.6 13v1m5.4 0v1m5.4-2v1m-8.2 3.5v1m5.6-1v1M12 21v.8"/>
     </g>`),
      t('财报上新提醒','Earnings alerts'),t('关注的公司发布财报时，及时收到提醒','Get alerts for companies you follow.')]
   ];
   dialog.innerHTML=`
-    <button class="dialog-close" type="button" autofocus aria-label="${t('关闭','Close')}"></button>
+    <button class="dialog-close" type="button" aria-label="${t('关闭','Close')}"></button>
     <div class="pass-glass">
       <div class="pass-brand" aria-hidden="true">
         <svg width="23" height="25" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -54,7 +54,7 @@ function showToppingRequired(){
           <g fill="currentColor" stroke="none"><circle cx="8" cy="15" r="1.5"/><circle cx="12" cy="15" r="1.5"/><circle cx="10" cy="11.5" r="1.5"/></g>
         </svg>
       </div>
-      <h2 id="topping-title">${t('畅饮卡','Boba Pass')}</h2>
+      <h2 id="topping-title" tabindex="-1" autofocus>${t('畅饮卡','Boba Pass')}</h2>
       <svg class="pass-infinity" aria-hidden="true" viewBox="0 0 34 18" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M17 9C13 4 11 2 8.5 2a7 7 0 0 0 0 14C15 16 19 2 25.5 2a7 7 0 0 1 0 14C23 16 21 14 17 9Z"/></svg>
     </div>
     <ul>${benefits.map(([graphic,title,copy])=>`<li>${graphic}<b>${title}</b><span>${copy}</span></li>`).join('')}</ul>
@@ -63,15 +63,18 @@ function showToppingRequired(){
         <label><input type="radio" name="period" value="month" checked><span>${t('月卡','Monthly')}</span><strong>US$3.99</strong></label>
         <label><input type="radio" name="period" value="year"><span>${t('年卡','Yearly')}</span><strong>US$29.99</strong></label>
       </div>
-      <output aria-live="polite"></output>
+      <output aria-live="polite" aria-atomic="true">
+        <span data-period="month">${t('每月 US$3.99，月卡和年卡权益相同','US$3.99 per month · Same benefits as yearly')}</span>
+        <span data-period="year" aria-hidden="true">${t('约 US$2.50/月，比连续买 12 个月省 US$17.89','About US$2.50/mo · Save US$17.89 over 12 monthly payments')}</span>
+      </output>
     </fieldset>
     <button class="pass-coming" type="button" disabled>${t('畅饮卡即将上线','Boba Pass · Coming Soon')}</button>
     <button class="pass-free" type="button">${t('继续免费试喝','Continue with Free Sip')}</button>`;
   function updatePeriod(){
-    const yearly=dialog.querySelector('input:checked').value==='year';
-    dialog.querySelector('output').textContent=yearly
-      ? t('约 US$2.50/月，比连续买 12 个月省 US$17.89','About US$2.50/mo · Save US$17.89 over 12 monthly payments')
-      : t('每月 US$3.99，月卡和年卡权益相同','US$3.99 per month · Same benefits as yearly');
+    const period=dialog.querySelector('input:checked').value;
+    for(const note of dialog.querySelectorAll('output [data-period]')){
+      note.setAttribute('aria-hidden',String(note.dataset.period!==period));
+    }
   }
   dialog.onchange=updatePeriod;
   updatePeriod();
@@ -84,6 +87,69 @@ function showToppingRequired(){
   dialog.onclose=()=>dialog.remove();
   document.body.append(dialog);
   dialog.showModal();
+  followPassTilt(dialog);
+}
+
+// Use the existing motion preference. Opening a pass never requests permission.
+function followPassTilt(dialog){
+  if(typeof motionEnabled!=='function' || !window.isSecureContext)return;
+  const card=dialog.querySelector('.pass-glass');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp=n=>Math.max(-1,Math.min(1,n));
+  let center,frame=0,last=0,x=0,y=0,roll=0,pitch=0,kick=0;
+  function tick(now){
+    frame=0;
+    const dt=last?Math.min(now-last,64):16;
+    last=now;
+    const blend=1-Math.exp(-dt/85);
+    x+=(clamp(roll+kick)-x)*blend;
+    y+=(pitch-y)*blend;
+    kick*=Math.exp(-dt/95);
+    card.style.transform='perspective(650px) rotateX('+(-y*7)+'deg) rotateY('+(x*10)+'deg) rotateZ('+(-3+x*3)+'deg)';
+    card.style.setProperty('--glint-x',(50-x*54)+'%');
+    card.style.setProperty('--glint-y',(45+y*45)+'%');
+    card.style.setProperty('--glint',Math.min(.35,Math.hypot(x,y)*.55));
+    if(Math.abs(x-roll)+Math.abs(y-pitch)+Math.abs(kick)>.002)frame=requestAnimationFrame(tick);
+    else last=0;
+  }
+  function orient(e){
+    if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
+    const angle=screen.orientation?.angle??window.orientation??0;
+    if(center?.angle!==angle)center={angle,beta:e.beta,gamma:e.gamma};
+    const a=angle*Math.PI/180,b=e.beta-center.beta,g=e.gamma-center.gamma;
+    const u=clamp((g*Math.cos(a)+b*Math.sin(a))/20);
+    const v=clamp((b*Math.cos(a)-g*Math.sin(a))/24);
+    if(Math.hypot(u-roll,v-pitch)<.025)return;
+    roll=u;pitch=v;
+    if(!frame)frame=requestAnimationFrame(tick);
+  }
+  function shake(e){
+    const a=(screen.orientation?.angle??window.orientation??0)*Math.PI/180;
+    const lateral=(e.acceleration?.x??0)*Math.cos(a)+(e.acceleration?.y??0)*Math.sin(a);
+    if(!Number.isFinite(lateral)||Math.abs(lateral)<1.2)return;
+    kick=-clamp(lateral/8)*.7;
+    if(!frame)frame=requestAnimationFrame(tick);
+  }
+  function stop(){
+    window.removeEventListener('deviceorientation',orient);
+    window.removeEventListener('devicemotion',shake);
+    cancelAnimationFrame(frame);
+    center=null;frame=last=x=y=roll=pitch=kick=0;
+    for(const key of ['transform','--glint-x','--glint-y','--glint'])card.style.removeProperty(key);
+  }
+  function sync(){
+    stop();
+    if(!dialog.open || document.hidden || reduced.matches || !motionEnabled())return;
+    window.addEventListener('deviceorientation',orient);
+    window.addEventListener('devicemotion',shake);
+  }
+  const controller=new AbortController();
+  const options={signal:controller.signal};
+  window.addEventListener('cup-motion-change',sync,options);
+  document.addEventListener('visibilitychange',sync,options);
+  reduced.addEventListener('change',sync,options);
+  dialog.addEventListener('close',()=>{controller.abort();stop()},{once:true});
+  sync();
 }
 
 // Capture before search closes or a legacy company sheet changes the route.
