@@ -18,19 +18,33 @@
 
 .profit-equation .receipt-illustration>g>path:first-child{fill:var(--boba-color-purple)}
 .profit-equation{margin-bottom:20px}
-.profit-equation+p{margin-bottom:20px}
-label[for="cost"]{display:block;margin-bottom:8px}
-#cost{margin:0 0 16px}
+#gross-equation .receipt-illustration>g>path:first-child{fill:var(--direct-cost)}
+.profit-lesson{--direct-cost:#e1ddd6}
+.profit-lesson .lesson-equation{margin-top:10px}
+main.profit-lesson{max-width:520px;padding:12px 16px 36px;line-height:1.6}
+.profit-lesson h1{margin:0 0 12px}
+.profit-lesson h2{margin:24px 0 10px;text-wrap:pretty}
+.profit-lesson .panel{padding:16px;margin:16px 0}
+.profit-lesson .panel h3{margin:16px 0 0;font-size:16px}
+#net-equation{margin-bottom:0}
+.profit-controls{display:flex;align-items:center;gap:12px;margin-top:4px}
+.profit-controls input{flex:1;min-width:0}
+#cost-amount{min-width:4em;text-align:right;font-size:18px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.profit-lesson .panel h2{margin:0}
+.profit-lesson .profit-equation strong{display:block;font-size:clamp(16px,4.6vw,20px);white-space:nowrap}
+.profit-lesson .profit-equation>span>span{display:block;line-height:1.3}
+.profit-lesson .bill.ss-receipt{margin-bottom:0;padding-bottom:0}
+#profit-reading{margin:8px 0 0;min-height:3.2em;font-size:14px}
+label[for="cost"]{display:block;font-size:14px;color:var(--ink2)}
+#cost{margin:0}
 
- .cost-dot{background:#e1ddd6}.expense-dot{background:var(--c4)}.profit-dot{background:var(--c2)}.loss-dot{background:var(--receipt-loss)}
+ .cost-dot{background:var(--direct-cost)}.expense-dot{background:var(--c4)}.profit-dot{background:var(--c2)}.loss-dot{background:var(--receipt-loss)}
 .receipt-matrix{width:33%;min-width:0;container-type:inline-size}
 .ss-receipt .receipt-matrix .dots{width:100%}
 .loss-dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-rows:calc((100cqw - 18px)/10);gap:2px}
 .loss-dots[hidden]{display:none}.loss-dots i{display:block;place-self:center;width:75%;aspect-ratio:1;border-radius:50%}
 
 .loss-dot-slot{height:calc((100cqw - 18px)/5 + 2px);margin-top:6px}
-.loss-note-slot{display:grid;margin-bottom:16px;font-variant-numeric:tabular-nums}
-.loss-note-slot>p{grid-area:1/1;margin:0}.loss-note-sizer{visibility:hidden}
 .receipt-matrix+.key .line:last-child b{white-space:nowrap}
 </style><link rel="stylesheet" href="./basics.css?v=spacing53"><link rel="stylesheet" href="./receipt.css?v=shared152"><script src="./lesson-illustrations.js?v=colors168"></script><link rel="stylesheet" href="./lesson-equation.css?v=pe153"><header class="tbar"><div><a id="back" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></a><b id="name"></b><span></span></div></header><main id="lesson"></main>
 <script>
@@ -58,13 +72,77 @@ const formulaIcon=name=>name==='receipt-text'?LessonIllustrations.expenseReceipt
 const root=document.querySelector('#lesson');
 if(!profit){root.innerHTML=`<h1>${t('夏天卖得多，就代表生意变好了吗？','More summer sales. A better business?')}</h1><p>${t('假设同一家奶茶店，下面是去年和今年四个季度的收入。今年夏天收入120元，和去年夏天的100元比，还是和今年春天的80元比？比较对象不同，增长率也不同。','These are two full years of fictional quarterly revenue for the same tea shop. Compare this summer’s $120 with last summer’s $100, or this spring’s $80? The comparison period changes the growth rate.')}</p><div class="panel comparison-panel"><p class="small">${t('虚构收入 · 每杯满杯代表150元','Illustrative revenue · Each full cup represents $150')}</p>${seasonChart()}<div class="controls"><button data-base="100" aria-pressed="true">${t('和去年夏天比','Compare last summer')}</button><button data-base="80" aria-pressed="false">${t('和今年春天比','Compare this spring')}</button></div><p id="result" aria-live="polite" style="margin:16px 0 0"><span class="result-formula"></span><strong class="result-conclusion"></strong></p></div><h2>${t('同比，让季节更接近','Match the season')}</h2><p>${t('同比是和去年同一时期比；环比是和紧接着的上一期比。奶茶夏天可能比春天卖得多。','Year-over-year compares the same period a year earlier; sequential compares the immediately preceding period. Tea shops may sell more in summer.')}</p><p class="small">${t('同比也不是万能的：涨价、产品组合、汇率和一次性事件都可能影响收入。收入涨了，不能直接说销量也涨了。','Matching the season is only a start: prices, product mix, currencies and one-off events can affect revenue. Revenue growth does not directly establish unit growth.')}</p>`;
 const update=base=>{const level=116-54*base/150,guide=document.querySelector('#comparison-guide');guide.setAttribute('y1',level);guide.setAttribute('y2',level);document.querySelectorAll('[data-column]').forEach(column=>column.classList.toggle('is-compared',+column.dataset.column===5||+column.dataset.column===(base===100?1:4)));const growth=base===100?20:50;document.querySelector('.result-formula').textContent=t(`（120 − ${base}）÷ ${base} = ${growth}%`,`(120 − ${base}) ÷ ${base} = ${growth}%`);document.querySelector('.result-conclusion').textContent=t(`${base===100?'同比':'环比'}增长 ${growth}%`,`${base===100?'Year-over-year':'Sequential'} growth: ${growth}%`);document.querySelectorAll('[data-base]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.base===base)))};document.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>update(+b.dataset.base));update(100);
-}else{root.innerHTML=`<h1>${t('扣完原料的钱，就算赚到了吗？','Is money left after ingredients all profit?')}</h1><p>${t('还是那家虚构奶茶店。每卖100元，先花40元买原料和包装，留下60元毛利。但房租、员工工资等开支还没付。这里用奶茶店帮助理解，真实公司的成本分类以报表为准。','At the same fictional tea shop, $100 of sales less $40 of ingredients and packaging leaves $60 of gross profit. Rent, wages and other bills still need paying. Actual accounting classifications depend on the company’s statements.')}</p><div class="panel"><p class="small">${t('虚构示例 · 每100元收入','Illustrative amounts per $100 of revenue')}</p><div class="profit-equation lesson-equation" role="group" aria-label="${t('毛利减去开支与税，等于净利润','Gross profit minus expenses and tax equals net profit')}"><span>${formulaIcon('coins')}<span>${t('毛利','Gross profit')}</span></span><i class="op" aria-hidden="true">−</i><span>${formulaIcon('receipt-text')}<span>${t('开支与税','Expenses & tax')}</span></span><i class="op" aria-hidden="true">=</i><span>${formulaIcon('banknote')}<span>${t('净利润','Net profit')}</span></span></div><p>${t('毛利固定是60元。接下来，减掉开支与税，才是净利润。','Gross profit stays at $60. Subtract other expenses and tax to get net profit.')}</p><label for="cost">${t('拖动调整开支与税','Adjust other expenses and tax')}: <strong id="cost-label"></strong></label><input id="cost" type="range" min="10" max="80" value="35" step="5"><p class="small">${t('100个圆点＝100元收入，每个点代表1元。','100 dots = $100 of revenue. Each dot represents $1.')}</p><div class="bill ss-receipt"><div class="receipt-matrix"><div class="dots" id="profit-dots" aria-hidden="true">${'<i></i>'.repeat(100)}</div><div class="loss-dot-slot"><div class="loss-dots" id="loss-dots" aria-hidden="true" hidden></div></div></div><div class="key"><div class="line"><b>${t('营收','Revenue')}</b><strong>${t('100 元','$100')}</strong></div><div class="line"><b><i class="cost-dot"></i>${t('直接成本','Direct costs')}</b><strong>${t('−40 元','−$40')}</strong></div><div class="line"><b><i class="expense-dot"></i>${t('开支与税','Expenses & tax')}</b><strong id="receipt-expenses"></strong></div><div class="line"><b><i class="profit-dot" id="result-dot"></i><span id="receipt-result-label">${t('净赚','Net profit')}</span></b><strong id="receipt-result"></strong></div></div></div><div class="loss-note-slot"><p class="small loss-note-sizer" aria-hidden="true">${t('100元收入已花完，下面20个粉色圆点是额外支出的20元，因此净亏损20元。','All $100 of revenue is spent. The 20 pink dots below show $20 of extra spending, so the net loss is $20.')}</p><p id="loss-note" class="small" aria-live="polite" hidden></p></div></div><h2>${t('毛利率高，不保证净利润率高','High gross margin does not guarantee high net margin')}</h2><p>${t('毛利率＝毛利÷收入。净利润还要考虑经营开支、其他收支和税。服务毛利率提高时，也要查全公司的开支是否增加。','Gross margin is gross profit divided by revenue. Net profit also reflects operating expenses, other items and tax. When Services gross margin rises, check company-wide expenses too.')}</p><p class="small">${t('服务毛利率的分母是服务收入，全公司净利润率的分母是全公司收入，不能把两者直接当成同一个指标。','Services gross margin uses Services revenue as its denominator; company-wide net margin uses total revenue. These are different measures.')}</p>`;
-const update=()=>{const cost=+document.querySelector('#cost').value,net=60-cost;
-const equation=document.querySelector('.profit-equation');
-equation.querySelector('circle').setAttribute('fill',net<0?'var(--boba-color-pink)':'var(--boba-color-gold)');
-equation.querySelector('span:last-child > span').textContent=net<0?t('净亏损','Net loss'):t('净利润','Net profit');
-equation.setAttribute('aria-label',net<0?t('开支与税超过毛利，产生净亏损','Expenses and tax exceed gross profit, resulting in a net loss'):t('毛利减去开支与税，等于净利润','Gross profit minus expenses and tax equals net profit'));
-document.querySelector('#cost-label').textContent=t(`${cost}元`,`$${cost}`);document.querySelectorAll('#profit-dots i').forEach((dot,i)=>{dot.className=i<40?'cost-dot':i<40+Math.min(cost,60)?'expense-dot':'profit-dot'});document.querySelector('#receipt-expenses').textContent=t(`−${cost} 元`,`−$${cost}`);document.querySelector('#receipt-result').textContent=(net<0?'−':'')+t(`${Math.abs(net)} 元`,`$${Math.abs(net)}`);document.querySelector('#receipt-result-label').textContent=t(net<0?'净亏损':'净赚',net<0?'Net loss':'Net profit');document.querySelector('#result-dot').className=net<0?'loss-dot':'profit-dot';const lossDots=document.querySelector('#loss-dots'),lossNote=document.querySelector('#loss-note');lossDots.hidden=lossNote.hidden=net>=0;lossDots.innerHTML=net<0?'<i class="loss-dot"></i>'.repeat(-net):'';lossNote.textContent=net<0?t(`100元收入已花完，下面${-net}个粉色圆点是额外支出的${-net}元，因此净亏损${-net}元。`,`All $100 of revenue is spent. The ${-net} pink dots below show $${-net} of extra spending, so the net loss is $${-net}.`):'';};document.querySelector('#cost').oninput=update;update();
+ }else{
+root.classList.add('profit-lesson');
+root.innerHTML=`
+<h1>${t('毛利和净利润有什么区别？','What’s the difference between gross and net profit?')}</h1>
+<p>${t('奶茶店每卖 100 元，茶叶、牛奶和包装要花 40 元，剩下的 60 元是毛利。扣掉房租、工资和税费等，最后留下的才是净利润。','For every $100 of tea the shop sells, it spends $40 on tea leaves, milk and packaging. That leaves $60 in gross profit. What’s left after rent, wages, taxes and other expenses is net profit.')}</p>
+<div class="panel">
+  <h2>${t('利润是怎么算出来的？','How is profit calculated?')}</h2>
+  <h3>${t('第一步，算毛利','Step 1 · Gross profit')}</h3>
+  <div class="profit-equation lesson-equation" id="gross-equation" role="group" aria-label="${t('营收 100 元减去营业成本 40 元，毛利是 60 元','$100 in revenue minus $40 in cost of sales leaves $60 in gross profit.')}">
+    <span>${LessonIllustrations.moneyStack('var(--boba-color-blue)','var(--boba-color-blue-paper)')}<strong>${t('100 元','$100')}</strong><span>${t('营收','Revenue')}</span></span>
+    <i class="op" aria-hidden="true">−</i>
+    <span>${formulaIcon('receipt-text')}<strong>${t('40 元','$40')}</strong><span>${t('营业成本','Cost of sales')}</span></span>
+    <i class="op" aria-hidden="true">=</i>
+    <span>${formulaIcon('coins')}<strong>${t('60 元','$60')}</strong><span>${t('毛利','Gross profit')}</span></span>
+  </div>
+  <h3>${t('第二步，算净利润','Step 2 · Net profit')}</h3>
+  <div class="profit-equation lesson-equation" id="net-equation" role="group">
+    <span>${formulaIcon('coins')}<strong>${t('60 元','$60')}</strong><span>${t('毛利','Gross profit')}</span></span>
+    <i class="op" aria-hidden="true">−</i>
+    <span>${formulaIcon('receipt-text')}<strong id="cost-label"></strong><span>${t('开支与税费','Expenses & tax')}</span></span>
+    <i class="op" aria-hidden="true">=</i>
+    <span>${formulaIcon('banknote')}<strong id="net-value"></strong><span id="net-label"></span></span>
+  </div>
+</div>
+<h2>${t('毛利率高，净利率就高吗？','Does a high gross margin mean a high net margin?')}</h2>
+<p>${t('两家店每卖 100 元，都有 60 元毛利。第一家开支和税费合计 35 元，净赚 25 元。第二家租金更贵，开支和税费合计 55 元，只净赚 5 元。','Two shops each earn $60 in gross profit on $100 in sales. The first spends $35 on other expenses and tax, leaving $25. Higher rent pushes the second shop’s expenses and tax to $55, leaving just $5.')}</p>
+<p>${t('两家的毛利率都是 60%，净利率却分别是 25% 和 5%。','Both have a 60% gross margin, but their net margins are 25% and 5%.')}</p>
+<div class="panel">
+  <label for="cost">${t('拖动滑杆，调整开支与税费','Adjust expenses and tax')}</label>
+  <div class="profit-controls">
+    <input id="cost" type="range" min="10" max="80" value="35" step="5">
+    <span id="cost-amount" aria-hidden="true"></span>
+  </div>
+  <p class="small">${t('每个圆点代表 1 元，100 个圆点代表全部营收。','Each dot represents $1 of the $100 in sales.')}</p>
+  <div class="bill ss-receipt"><div class="receipt-matrix"><div class="dots" id="profit-dots" aria-hidden="true">${'<i></i>'.repeat(100)}</div><div class="loss-dot-slot"><div class="loss-dots" id="loss-dots" aria-hidden="true" hidden></div></div></div><div class="key"><div class="line"><b>${t('营收','Revenue')}</b><strong>${t('100 元','$100')}</strong></div><div class="line"><b><i class="cost-dot"></i>${t('营业成本','Cost of sales')}</b><strong>${t('−40 元','−$40')}</strong></div><div class="line"><b><i class="expense-dot"></i>${t('开支与税费','Expenses & tax')}</b><strong id="receipt-expenses"></strong></div><div class="line"><b><i class="profit-dot" id="result-dot"></i><span id="receipt-result-label">${t('净赚','Net profit')}</span></b><strong id="receipt-result"></strong></div></div></div>
+  <p id="profit-reading" aria-live="polite"></p>
+</div>
+<h2>${t('回到公司的 100 元小票','Reading a company’s $100 receipt')}</h2>
+<p>${t('先看营业成本。每 100 元营收减去营业成本，剩多少元，毛利率就是百分之几。再看最后一行，每 100 元净赚多少元，净利率就是百分之几。','Start with cost of sales. Subtract it from $100 to find gross profit. Each dollar left represents one percentage point of gross margin. On the last line, $12 in net profit per $100 means a 12% net margin.')}</p>
+<p class="small">${t('奶茶店为简化示例。实际财报中，人工和租金可能计入营业成本，净利润还会受利息、投资损益等影响。','This example simplifies the accounts. Some companies include wages or rent in cost of sales. Interest and investment gains or losses can also affect net profit.')}</p>`;
+const slider=root.querySelector('#cost');
+const amount=value=>t(value+' 元','$'+value);
+const equation=root.querySelector('#net-equation');
+if(!en)equation.querySelector('svg text').textContent='¥';
+const dots=root.querySelectorAll('#profit-dots i');
+const lossDots=root.querySelector('#loss-dots');
+function update(){
+  const cost=Number(slider.value),net=60-cost;
+  const result=(net<0?'−':'')+amount(Math.abs(net));
+  const label=net<0?t('净亏损','Net loss'):net===0?t('保本','Break-even'):t('净利润','Net profit');
+  slider.setAttribute('aria-valuetext',amount(cost));
+  equation.querySelector('circle').setAttribute('fill',net<0?'var(--receipt-loss)':'var(--boba-color-gold)');
+  equation.setAttribute('aria-label',t(`毛利 60 元减去开支与税费 ${cost} 元，${label} ${Math.abs(net)} 元`,`$60 gross profit minus $${cost} in expenses and tax. ${label} $${Math.abs(net)}.`));
+  root.querySelector('#cost-amount').textContent=amount(cost);
+  root.querySelector('#cost-label').textContent=amount(cost);
+  root.querySelector('#net-label').textContent=label;
+  root.querySelector('#net-value').textContent=result;
+  dots.forEach((dot,i)=>{dot.className=i<40?'cost-dot':i<40+cost?'expense-dot':'profit-dot'});
+  root.querySelector('#receipt-expenses').textContent='−'+amount(cost);
+  root.querySelector('#receipt-result').textContent=result;
+  root.querySelector('#receipt-result-label').textContent=net>0?t('净赚','Net profit'):label;
+  root.querySelector('#result-dot').className=net<0?'loss-dot':'profit-dot';
+  lossDots.hidden=net>=0;
+  lossDots.innerHTML='<i class="loss-dot"></i>'.repeat(Math.max(0,-net));
+  root.querySelector('#profit-reading').textContent=net>0?
+    t(`每卖 100 元，净赚 ${net} 元。毛利率是 60%，净利率是 ${net}%。`,`The shop keeps $${net} per $100 in sales. Gross margin is 60% and net margin is ${net}%.`):
+    net===0?t('60 元毛利刚好抵掉 60 元开支与税费。毛利率仍是 60%，净利率为 0%。','The $60 gross profit exactly covers expenses and tax. Gross margin is still 60%, but net margin is 0%.'):
+    t(`开支与税费比毛利多 ${-net} 元。小票上 ${-net} 个粉色圆点代表这笔亏损，净利率为 −${-net}%。`,`Expenses and tax exceed gross profit by $${-net}. The ${-net} pink dots show that loss. Net margin is −${-net}%.`);
+}
+slider.addEventListener('input',update);
+update();
 }
 </script>
 <script src="./lesson-return.js?v=lesson285"></script></html>
