@@ -1,9 +1,15 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>小知识 · 奶茶看公司</title>
 <link rel="stylesheet" href="./palette.css?v=tx205">
 <style>
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--lesson-font)}.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}main{max-width:720px;margin:auto;padding:28px 20px 48px}h1{font-size:28px;line-height:1.4;margin:0 0 14px}h2{font-size:22px;margin:0 0 12px}p{margin:0 0 16px}.panel{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;margin:24px 0}.small{font-size:14px;color:var(--ink2)}.row{display:grid;grid-template-columns:88px minmax(0,1fr) 42px;gap:10px;align-items:center;margin:14px 0;font:14px/1.6 system-ui,sans-serif}.track{height:26px;background:var(--surface2);border-radius:6px;overflow:hidden}.bar{height:100%;background:var(--sugar2)}.row.current .bar{background:var(--sugar)}.row.summer .bar{background:var(--sugar)}.row.spring .bar{background:#94ddc5}.row b{text-align:right}.controls{display:flex;gap:8px;flex-wrap:wrap}.comparison-panel .controls{justify-content:center}.comparison-panel #result{text-align:center}.comparison-panel .result-formula{display:block;font-variant-numeric:tabular-nums}.comparison-panel .result-conclusion{display:block;margin-top:4px;font-weight:600}.comparison-guide{stroke:var(--ink2);stroke-width:.9;stroke-dasharray:3 3;pointer-events:none}button{font:inherit;font-size:15px;background:transparent;border:1px solid var(--line);border-radius:24px;padding:8px 14px;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}input{display:block;width:100%;accent-color:var(--accent);min-height:44px}a{color:inherit}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--lesson-font)}.tbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}.tbar>div{margin:0;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:52px;padding:0 8px}.tbar a{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:999px}.tbar a:focus-visible{outline:2px solid var(--accent)}.tbar svg{width:22px;height:22px}.tbar b{text-align:center;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}main{max-width:720px;margin:auto;padding:28px 20px 48px}h1{font-size:28px;line-height:1.4;margin:0 0 14px}h2{font-size:22px;margin:0 0 12px}p{margin:0 0 16px}.panel{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;margin:24px 0}.small{font-size:14px;color:var(--ink2)}button{font:inherit;font-size:15px;background:transparent;border:1px solid var(--line);border-radius:24px;padding:8px 14px;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}input{display:block;width:100%;accent-color:var(--accent);min-height:44px}a{color:inherit}
 
-.season-chart{display:block;width:100%;height:auto;margin:12px 0 20px;overflow:visible;font-family:var(--lesson-font)}
+main.yoy-lesson{max-width:520px;padding:12px 16px 36px;line-height:1.6}
+.yoy-lesson h2{margin:24px 0 10px;text-wrap:balance}
+.comparison-panel{padding:16px;margin:16px 0;text-align:center}
+.comparison-panel .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.comparison-panel button{min-height:44px;padding:6px;font-weight:600;background:var(--surface2);border:0}
+.comparison-panel button[aria-pressed=true]{background:var(--ink);color:white}
+.season-chart{display:block;width:100%;max-width:350px;height:auto;margin:14px auto 12px;overflow:visible;font-family:var(--lesson-font)}
 .season-chart .grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
 .season-chart .baseline{stroke:var(--ink2);stroke-width:1}
 .season-chart text{fill:var(--ink);font-size:12px}
@@ -16,6 +22,14 @@
 .season-chart .column.is-compared .amount{visibility:visible}
 @media(prefers-reduced-motion:reduce){.season-chart .column{transition:none}}
 
+.comparison-guide{stroke:var(--ink2);stroke-width:.9;stroke-dasharray:3 3;pointer-events:none}
+#base-cup{touch-action:pan-y pinch-zoom}
+.result-conclusion,.result-formula{display:block;font-variant-numeric:tabular-nums}
+.comparison-panel .small{margin:0}
+.comparison-panel #result{margin:16px 0 0;padding-top:12px}
+.result-conclusion{font-size:clamp(18px,5vw,22px);line-height:1.4}
+.result-formula{color:var(--ink2);font-size:15px;margin-top:4px}
+#period-note{margin:8px 0 0;font-size:15px;text-align:left}
 .profit-equation .receipt-illustration>g>path:first-child{fill:var(--boba-color-purple)}
 .profit-equation{margin-bottom:20px}
 #gross-equation .receipt-illustration>g>path:first-child{fill:var(--direct-cost)}
@@ -53,11 +67,10 @@ document.documentElement.lang=en?'en':'zh-CN';document.title=t('小知识 · 奶
 const fromMore=q.get('from')==='know';
 document.querySelector('#back').href=fromMore?`${en?'en/':''}index.html#know`:`brew.html?id=aapl&pearls=4${en?'&lang=en':''}#earnings-watch`;
 document.querySelector('#back').ariaLabel=fromMore?t('返回更多','Back to More'):t('返回苹果卡片','Back to Apple');document.querySelector('#name').textContent=profit?t('毛利与净利润','Gross and net profit'):t('同比','Year-over-year');
-const row=(label,value,current=false,season='')=>`<div class="row ${current?'current':''} ${season}"><span>${label}</span><div class="track"><div class="bar" style="width:${value/1.5}%"></div></div><b>${value}</b></div>`;
-// Fictional quarterly revenue, ordered chronologically across two full years.
-const quarters=[{value:70,season:0},{value:100,season:1},{value:85,season:2},{value:60,season:3},{value:80,season:0},{value:120,season:1},{value:95,season:2},{value:75,season:3}];
-const seasonNames=en?['Spring','Summer','Autumn','Winter']:['春','夏','秋','冬'];
-const seasonColors=['#94ddc5','var(--sugar)','#ffc28f','#a4cdf8'];
+// Spring and summer sales, last year then this year within each pair.
+const quarters=[70,80,100,120];
+const seasonNames=en?['Spring','Summer']:['春','夏'];
+const seasonColors=['var(--boba-color-mint)','var(--boba-color-gold)'];
 // Same tapered, rounded-bottom cup construction as the company menu; fixed capacity.
 const quarterCup=(x,value,season,i)=>{
  const top=62,bot=116,H=bot-top,tw=28,bw=21,r=3;
@@ -66,12 +79,70 @@ const quarterCup=(x,value,season,i)=>{
  const liquid=H*value/150;
  return `<g class="column" data-column="${i}"><defs><clipPath id="quarter-cup-${i}"><path d="${body}"/></clipPath></defs><path d="${body}" fill="var(--glass)"/><g clip-path="url(#quarter-cup-${i})"><rect x="${x-18}" y="${bot-liquid}" width="36" height="${liquid}" fill="${seasonColors[season]}"/></g><path d="${body}" fill="none" stroke="var(--ink2)" stroke-width="1.2" stroke-linejoin="round"/><path d="M${x-14} 60v-3q0-2 2-2h24q2 0 2 2v3" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="1.2"/><rect x="${x-16}" y="59" width="32" height="4" rx="2" fill="var(--surface)" stroke="var(--ink2)" stroke-width="1.2"/><text class="amount" x="${x}" y="44" text-anchor="middle">${value}</text></g>`;
 };
-const seasonChart=()=>`<svg class="season-chart" viewBox="0 0 360 196" role="img" aria-label="${t('虚构季度收入，春夏秋冬四组，每组左边去年，右边今年。八杯容量相同，茶液高度按收入比例绘制，选中的两杯显示金额。','Fictional quarterly revenue grouped by season: last year left, this year right. Eight equal-capacity cups use liquid height to show revenue. Only the selected pair shows amounts.')}">
-${[0,1,2,3].map(season=>{const center=60+season*84;return `<text class="season-label" x="${center}" y="16" text-anchor="middle">${seasonNames[season]}</text>`+[0,1].map(year=>{const i=season+year*4,x=center+(year?17:-17);return quarterCup(x,quarters[i].value,season,i)+`<text class="year-label" x="${x}" y="140" text-anchor="end" transform="rotate(-45 ${x} 140)">${t(year?'今年':'去年',year?'This year':'Last year')}</text>`}).join('')}).join('')}<line id="comparison-guide" class="comparison-guide" x1="22" x2="352" y1="80" y2="80" aria-hidden="true"/></svg>`;
+const seasonChart=()=>`<svg class="season-chart" viewBox="0 0 264 144" role="img" aria-label="${t('春季收入去年 70 元，今年 80 元。夏季收入去年 100 元，今年 120 元。','Spring sales rose from $70 last year to $80 this year. Summer sales rose from $100 to $120.')}">
+${seasonNames.map((name,season)=>{
+ const center=62+season*140;
+ return `<text class="season-label" x="${center}" y="16" text-anchor="middle">${name}</text>`+
+ [0,1].map(year=>{
+  const i=season*2+year,x=center+(year?30:-30);
+  return quarterCup(x,quarters[i],season,i)+`<text class="year-label" x="${x}" y="135" text-anchor="middle">${t(year?'今年':'去年',year?'This year':'Last year')}</text>`;
+ }).join('');
+}).join('')}
+<line id="comparison-guide" class="comparison-guide" x1="10" x2="254" y1="80" y2="80" aria-hidden="true"/></svg>`;
 const formulaIcon=name=>name==='receipt-text'?LessonIllustrations.expenseReceipt():name==='banknote'?LessonIllustrations.singleCoin('var(--boba-color-gold)'):LessonIllustrations.moneyStack('var(--boba-color-mint)','var(--boba-color-mint-paper)');
 const root=document.querySelector('#lesson');
-if(!profit){root.innerHTML=`<h1>${t('夏天卖得多，就代表生意变好了吗？','More summer sales. A better business?')}</h1><p>${t('假设同一家奶茶店，下面是去年和今年四个季度的收入。今年夏天收入120元，和去年夏天的100元比，还是和今年春天的80元比？比较对象不同，增长率也不同。','These are two full years of fictional quarterly revenue for the same tea shop. Compare this summer’s $120 with last summer’s $100, or this spring’s $80? The comparison period changes the growth rate.')}</p><div class="panel comparison-panel"><p class="small">${t('虚构收入 · 每杯满杯代表150元','Illustrative revenue · Each full cup represents $150')}</p>${seasonChart()}<div class="controls"><button data-base="100" aria-pressed="true">${t('和去年夏天比','Compare last summer')}</button><button data-base="80" aria-pressed="false">${t('和今年春天比','Compare this spring')}</button></div><p id="result" aria-live="polite" style="margin:16px 0 0"><span class="result-formula"></span><strong class="result-conclusion"></strong></p></div><h2>${t('同比，让季节更接近','Match the season')}</h2><p>${t('同比是和去年同一时期比；环比是和紧接着的上一期比。奶茶夏天可能比春天卖得多。','Year-over-year compares the same period a year earlier; sequential compares the immediately preceding period. Tea shops may sell more in summer.')}</p><p class="small">${t('同比也不是万能的：涨价、产品组合、汇率和一次性事件都可能影响收入。收入涨了，不能直接说销量也涨了。','Matching the season is only a start: prices, product mix, currencies and one-off events can affect revenue. Revenue growth does not directly establish unit growth.')}</p>`;
-const update=base=>{const level=116-54*base/150,guide=document.querySelector('#comparison-guide');guide.setAttribute('y1',level);guide.setAttribute('y2',level);document.querySelectorAll('[data-column]').forEach(column=>column.classList.toggle('is-compared',+column.dataset.column===5||+column.dataset.column===(base===100?1:4)));const growth=base===100?20:50;document.querySelector('.result-formula').textContent=t(`（120 − ${base}）÷ ${base} = ${growth}%`,`(120 − ${base}) ÷ ${base} = ${growth}%`);document.querySelector('.result-conclusion').textContent=t(`${base===100?'同比':'环比'}增长 ${growth}%`,`${base===100?'Year-over-year':'Sequential'} growth: ${growth}%`);document.querySelectorAll('[data-base]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.base===base)))};document.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>update(+b.dataset.base));update(100);
+if(!profit){
+ root.classList.add('yoy-lesson');
+ const summer=quarters[3];
+ const periods=[
+  {name:t('同比','Year over year'),value:quarters[2],index:2,
+   note:t('去年夏天收入 100 元，今年夏天收入 120 元。多出的 20 元相当于去年夏天收入的 20%。','Revenue rose from $100 last summer to $120 this summer. The $20 increase equals 20% of last summer’s revenue.')},
+  {name:t('环比','Quarter over quarter'),value:quarters[1],index:1,
+   note:t('今年春天收入 80 元，夏天收入 120 元。多出的 40 元相当于春天收入的 50%。','Revenue rose from $80 this spring to $120 this summer. The $40 increase equals 50% of spring revenue.')}
+ ];
+ root.innerHTML=`<h1>${t('涨了 20% 还是 50%？','Up 20% or 50%?')}</h1>
+ <p>${t('一家奶茶店今年夏天收入 120 元。跟去年夏天比，涨了 20%。跟今年春天比，涨了 50%。为什么同一笔收入，能算出两个增长率？','The tea shop took in $120 this summer. That’s up 20% from last summer and 50% from this spring. How can both be right?')}</p>
+ <div class="panel comparison-panel">
+  <div class="controls" role="group" aria-label="${t('选择比较方式','Compare sales')}">
+   <button data-base="100">${t('同比','YoY')}</button>
+   <button data-base="80">${t('环比','QoQ')}</button>
+  </div>
+  <div id="base-cup">${seasonChart()}</div>
+  <p class="small">${t('示例数据 · 满杯代表 150 元营收','Example · A full cup represents $150 in sales')}</p>
+  <div id="result" aria-live="polite" aria-atomic="true"><strong class="result-conclusion"></strong><span class="result-formula"></span><p id="period-note"></p></div>
+ </div>
+ <h2>${t('为什么要和去年同一季比？','Why compare two summers?')}</h2>
+ <p>${t('天一热，买冷饮的人就多了。去年这家店的收入也从春天的 70 元涨到了夏天的 100 元。今年环比增长 50%，其中一部分可能只是赶上了旺季。','Hot weather brings in more customers for cold drinks. Last year, sales also rose from $70 in spring to $100 in summer. The summer rush may explain part of this year’s 50% jump.')}</p>
+ <p>${t('把两个夏天放在一起比，能减少季节变化的影响。这家店今年夏天比去年同期多收了 20 元。','Comparing summer with summer helps reduce the effect of the seasons. This summer, the shop took in $20 more than last summer.')}</p>
+ <h2>${t('收入涨了，卖得也更多吗？','Did the shop sell more cups?')}</h2>
+ <p>${t('不一定。假设去年夏天卖了 10 杯，每杯 10 元。今年夏天还是卖了 10 杯，每杯涨到 12 元。销量没变，收入却从 100 元涨到了 120 元。','Not necessarily. Suppose the shop sold 10 cups at $10 each last summer and 10 cups at $12 each this summer. Sales rose from $100 to $120 without selling a single extra cup.')}</p>
+ <p><strong>${t('财报里说营收同比增长，靠的是卖得更多、卖得更贵，还是两者都有？','When a company reports higher revenue year over year, ask what changed. Did it sell more, charge more, or both?')}</strong></p>`;
+ const buttons=root.querySelectorAll('[data-base]');
+ const baseCup=root.querySelector('#base-cup');
+ const cups=baseCup.querySelectorAll('[data-column]');
+ const guide=baseCup.querySelector('#comparison-guide');
+ function update(period){
+  const growth=(summer-period.value)/period.value*100;
+  const level=116-54*period.value/150;
+  guide.setAttribute('y1',level);
+  guide.setAttribute('y2',level);
+  cups.forEach(cup=>cup.classList.toggle('is-compared',[3,period.index].includes(+cup.dataset.column)));
+  root.querySelector('.result-conclusion').textContent=t(`${period.name}增长 ${growth}%`,`Up ${growth}% ${period.name.toLowerCase()}`);
+  root.querySelector('.result-formula').textContent=`(${summer} − ${period.value}) ÷ ${period.value} = ${growth}%`;
+  root.querySelector('#period-note').textContent=period.note;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.base===period.value)));
+ }
+ buttons.forEach((button,i)=>button.onclick=()=>update(periods[i]));
+ let start;
+ baseCup.onpointerdown=e=>{if(e.isPrimary){start=e.clientX;baseCup.setPointerCapture(e.pointerId)}};
+ baseCup.onpointercancel=()=>{start=undefined};
+ baseCup.onpointerup=e=>{
+  if(!e.isPrimary||start===undefined)return;
+  const dx=e.clientX-start;
+  start=undefined;
+  if(Math.abs(dx)>28)update(periods[dx<0?1:0]);
+ };
+ update(periods[0]);
  }else{
 root.classList.add('profit-lesson');
 root.innerHTML=`
