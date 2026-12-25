@@ -343,8 +343,22 @@ function bindPeTabs(id,ticker,tr){
   if(!tabs)return;
   const output=document.querySelector('.pe-output');
   const ttm=output.innerHTML;
-  const show=html=>updatePePanel(output,html);
-  const {date}=screenSugar(id,ticker,tr);
+  const label=tabs.parentElement.querySelector('.card-lesson > span');
+  const defaultLabel=label?.textContent;
+  function syncLesson(value){
+    if(!label)return;
+    const n=Number(value?.toFixed(2));
+    if(!Number.isFinite(n) || n<=0){label.textContent=defaultLabel;return}
+    label.textContent=tr(`市盈率 ${n} 倍，要等 ${n} 年回本吗？|Does ${n}× P/E mean ${n} years to break even?`);
+    if(label.scrollWidth>label.clientWidth || label.offsetHeight>24)
+      label.textContent=tr(`${n} 倍，要等 ${n} 年回本吗？|${n}× P/E = ${n} years?`);
+  }
+  const show=(html,value)=>{
+    updatePePanel(output,html);
+    syncLesson(value);
+  };
+  const {date,now}=screenSugar(id,ticker,tr);
+  syncLesson(now);
   const stamp=tabs.parentElement.querySelector(".line small");
   function showDate(value,label){
     stamp.textContent=value;
@@ -377,12 +391,12 @@ function bindPeTabs(id,ticker,tr){
     output.style.minHeight=output.getBoundingClientRect().height+'px';
     for(const item of tabs.children)item.setAttribute('aria-pressed',String(item===button));
     stamp.textContent=button.dataset.pe==='0'?date:'';
-    if(button.dataset.pe==='0'){show(ttm);return}
+    if(button.dataset.pe==='0'){show(ttm,now);return}
     if(button.dataset.pe==='2'){
       const caption=peCaptions(tr)[2];
       const row=forecast;
       showDate(row.date,tr('动态市盈率|Forward P/E'));
-      show(pePanel(row.value,caption,tr));
+      show(pePanel(row.value,caption,tr),row.value);
       const note=output.querySelector('small');
       const source=document.createElement('a');
       source.href='https://www.gurufocus.com/term/forward-pe-ratio/'+(ticker==='00700'?'HKSE:00700':encodeURIComponent(ticker));
@@ -392,6 +406,7 @@ function bindPeTabs(id,ticker,tr){
       note.replaceChildren(source,tr(' · 预测可能变化，实际回本时间仅供参考| · Forecasts may change. Payback is an estimate.'));
       return;
     }
+    syncLesson(null);
     const [fy,profit]=annualProfitUSD[id]||[];
     const basis=peCaptions(tr)[1];
     const missing=pePanel(null,basis,tr,tr('暂无数据|No data'));
@@ -406,7 +421,8 @@ function bindPeTabs(id,ticker,tr){
         return;
       }
       showDate(row.date,tr('市值|Market cap'));
-      show(pePanel(row.marketCapUSD/profit,basis,tr));
+      const multiple=row.marketCapUSD/profit;
+      show(pePanel(multiple,basis,tr),multiple);
     }catch{
       caps=null;
       if(request===revision)show(missing);
@@ -457,6 +473,7 @@ function historicalValuation(id,ticker,tr){
     price:'目前只有收盘价，缺少可比的估值倍数。|Only closing prices are available. No comparable valuation multiple is available.'
   }[metric]);
   return `<article class="valuation-summary">
+  ${metric==='PE'?'<small class="metric-term">'+tr('市盈率（P/E）|Price-to-earnings ratio (P/E)')+'</small>':''}
   <div class="line"><h2>${tr('回本年数|Payback Years')}</h2><small>${date}</small></div>
   ${metric==='PE'?peTabs(now,tr):`
   <small class="pe-subtitle">${tr('当前指标无法折算成回本年数。|This measure cannot be converted into payback years.')}</small>
@@ -464,6 +481,7 @@ function historicalValuation(id,ticker,tr){
   <p>${meaning}</p>`}
   </article>
   <article class="own-history sweetness">
+  <small class="metric-term">${tr('相对估值|Relative valuation')}</small>
   <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></div>
   <small class="pe-subtitle">${tr('市场对这家公司的预期有多高？|How high are the market’s expectations?')}</small>
   <div popover id="method" aria-labelledby="method-title">

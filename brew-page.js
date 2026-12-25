@@ -88,7 +88,7 @@ document.querySelector('main').innerHTML=`
 </section>
 <section id="check">
   <div id="price">
-  <article class="profit-receipt"><div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
+  <article class="profit-receipt"><small class="metric-term">${tr(id==='tencent'?'经调整净利率|Adjusted net margin':'净利率|Net margin')}</small><div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
   ${!entry||entry.accounting_basis==='Non-IFRS'||loss?`<small>${[(!entry||entry.accounting_basis==='Non-IFRS')&&financials.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
   <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
@@ -97,7 +97,7 @@ document.querySelector('main').innerHTML=`
   ${cardLesson('earnings-knowledge.html?topic=profit&from=receipt'+(en?'&lang=en':''),tr('毛利和净利润有什么区别？|What’s the difference between gross and net profit?'))}
   ${!entry&&card.source?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
   </article>
-  ${valuations[id]?historicalValuation(id,card.ticker,tr):`<article><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
+  ${valuations[id]?historicalValuation(id,card.ticker,tr):`<article><small class="metric-term">${tr('相对估值|Relative valuation')}</small><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
   <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
   <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}</article>
   ${earningsPrep?`<article id="earnings-watch" tabindex="-1"><h2>${tr('财报看点|Earnings preview')}</h2>${SugarEarningsPrep.render(id,en)}</article>`:''}
@@ -109,7 +109,7 @@ const paybackArticle=document.querySelector('#price .valuation-summary');
 if(paybackArticle){
   paybackArticle.id='payback';
   paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
-    tr('<span class="pe-question zh"><span>市盈率 20 倍，要等 20 年回本吗？</span><span>20 倍要等 20 年回本吗？</span></span>|<span class="pe-question en"><span>Does 20× P/E mean 20 years to break even?</span><span>20× P/E = 20 years?</span></span>')));
+    tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
 }
 bindPeTabs(id,card.ticker,tr);
 const receiptArticle=document.querySelector('#price .profit-receipt');
