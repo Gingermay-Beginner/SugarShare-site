@@ -88,7 +88,7 @@ let originCard;
 try{
   const saved=JSON.parse(sessionStorage.getItem('brew-origin'));
   sessionStorage.removeItem('brew-origin');
-  if(homeView!=='following' && saved && Date.now()-saved.time<15000 && saved.target===location.href && new URL(saved.url).origin===location.origin){
+  if(homeView!=='following' && saved && Date.now()-saved.time<30000 && saved.target===location.href && new URL(saved.url).origin===location.origin){
     originCard=saved;
     home.href=saved.url;
     // Record only geometry, including when the browser's Back gesture is used.
@@ -135,14 +135,21 @@ if(returningFromLesson||detailAnchors.includes(location.hash))document.fonts?.re
 if(originCard && !detailAnchors.includes(location.hash) && !reduceMotion.matches && front.animate){
   const face=front.querySelector('article');
   const rect=face.getBoundingClientRect();
+  // Start the flip at the visible preview, even on a fast cached navigation.
+  let start=originCard;
+  if(pendingCup?.isConnected){
+    start=pendingCup.getBoundingClientRect();
+    pendingCup.getAnimations().forEach(animation=>animation.cancel());
+    pendingCup.style.transform='none';
+  }
   // Both layers follow the same path. Only their angle and opacity differ.
   const timing={duration:420,easing:'cubic-bezier(.26,.08,.24,1)'};
   function frames(box,outgoing){
     return [0,.36,.54,1].map((t,i)=>{
-      const width=originCard.width+(rect.width-originCard.width)*t;
-      const height=originCard.height+(rect.height-originCard.height)*t;
-      const x=originCard.left+(rect.left-originCard.left)*t-box.left+(width-box.width)/2;
-      const y=originCard.top+(rect.top-originCard.top)*t-box.top+(height-box.height)/2;
+      const width=start.width+(rect.width-start.width)*t;
+      const height=start.height+(rect.height-start.height)*t;
+      const x=start.left+(rect.left-start.left)*t-box.left+(width-box.width)/2;
+      const y=start.top+(rect.top-start.top)*t-box.top+(height-box.height)/2;
       const angle=outgoing?[0,-32,-44,-44][i]:[44,44,32,0][i];
       return {
         offset:t,opacity:outgoing?[1,1,0,0][i]:pendingCup?[0,1,1,1][i]:1,

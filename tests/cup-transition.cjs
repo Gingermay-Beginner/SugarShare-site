@@ -1,0 +1,45 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const source=fs.readFileSync('home.js','utf8');
+const preview=source.slice(source.indexOf('function showCupPreview'),source.indexOf('const drinkGroups'));
+for(const file of ['brew.html','nvda-b.html']){
+  const html=fs.readFileSync(file,'utf8');
+  assert.ok(html.indexOf('<body>')<html.indexOf('home.js?v=zoom335'));
+  assert.ok(html.indexOf('home.js?v=zoom335')<html.indexOf('card-data.js'));
+  for(const lang of ['zh','en']){
+    const target='https://example.org/'+file+'?pearls=2&lang='+lang+'#taste';
+    let now=1000,saved;
+    const storage={getItem:()=>saved,setItem:(_,value)=>{saved=value}};
+    function visit(detail,reduced=false){
+      const layers=[],events={};
+      const context={
+        Date:{now:()=>now},sessionStorage:storage,innerWidth:390,innerHeight:844,
+        window:{addEventListener:(name,fn)=>{events[name]=fn}},
+        document:{documentElement:{hasAttribute:()=>detail},body:{append:el=>layers.push(el)},
+          createElement:()=>({style:{},setAttribute(){},append(){},remove(){layers.pop()},animate(_,timing){this.timing=timing}})},
+        location:{href:detail?target:'https://example.org/'},matchMedia:()=>({matches:reduced}),
+        cupPreview:()=>'<svg/>',Image:class{style={}},setTimeout(){}
+      };
+      vm.runInNewContext(preview,context);
+      const card={href:target,animate(){},getBoundingClientRect:()=>({left:55,top:85,width:150,height:200})};
+      return {layers,events,click:()=>context.openCupCard({button:0,target:{closest:q=>q.startsWith('a.')?card:null}})};
+    }
+    const home=visit(false);
+    home.click();
+    assert.equal(home.layers[0].timing.duration,240);
+    home.events.pagehide();
+    assert.equal(home.layers.length,0);
+    now+=90;
+    assert.equal(visit(true).layers[0].timing.delay,-90);
+    now+=8000;
+    const slow=visit(true).layers[0];
+    assert.ok(slow.style.transform.includes('scale('));
+    assert.equal(slow.timing,undefined);
+    assert.equal(visit(true,true).layers.length,0);
+    const reduced=visit(false,true);
+    reduced.click();
+    assert.equal(reduced.layers.length,0);
+  }
+}
+console.log('Bilingual cup navigation, slow data, back cleanup and reduced motion passed');

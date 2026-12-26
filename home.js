@@ -50,12 +50,16 @@ function showCupPreview(){
      matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   let saved;
   try{saved=JSON.parse(sessionStorage.getItem('brew-origin'))}catch{return}
-  if(!saved?.preview || saved.target!==location.href || Date.now()-saved.time>15000)return;
+  if(!saved?.preview || saved.target!==location.href || Date.now()-saved.time>30000)return;
+  return animateCupPreview(saved);
+}
+// Share one clock across the navigation. Never delay following the link.
+function animateCupPreview(saved){
   const {left,top,width,height}=saved;
   const preview=document.createElement('div');
   preview.setAttribute('aria-hidden','true');
   Object.assign(preview.style,{
-    position:'fixed',pointerEvents:'none',zIndex:'20',display:'grid',placeItems:'center',
+    boxSizing:'border-box',position:'fixed',pointerEvents:'none',zIndex:'20',display:'grid',placeItems:'center',
     left:left+'px',top:top+'px',width:width+'px',height:height+'px',
     background:'#f8fbf5',border:'1px solid #e8ebe6',borderRadius:'12px'
   });
@@ -64,9 +68,18 @@ function showCupPreview(){
   image.style.cssText='width:80%;height:72%;object-fit:contain';
   preview.append(image);
   document.body.append(preview);
+  const scale=Math.min(1.55,(innerWidth-24)/width,(innerHeight-24)/height);
+  const dx=innerWidth/2-left-width/2,dy=innerHeight/2-top-height/2;
+  const end=`translate3d(${dx}px,${dy}px,0) scale(${scale})`;
+  preview.style.transform=end;
+  const elapsed=Math.max(0,Date.now()-saved.time);
+  if(elapsed<240 && preview.animate){
+    preview.animate([{transform:'none'},{transform:end}],
+      {duration:240,delay:-elapsed,easing:'cubic-bezier(.18,.68,.28,1)'});
+  }
   const clear=()=>preview.remove();
   window.addEventListener('pagehide',clear,{once:true});
-  setTimeout(clear,5000);
+  setTimeout(clear,30000);
   return preview;
 }
 const pendingCup=showCupPreview();
@@ -77,12 +90,10 @@ function openCupCard(event){
   const {left,top,width,height}=card.getBoundingClientRect();
   const target=card.href;
   const animate=card.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Navigate immediately. The detail page runs both faces on one timeline.
-  try{
-    sessionStorage.setItem('brew-origin',JSON.stringify({
-      left,top,width,height,preview:animate?cupPreview(card):null,url:location.href,target,time:Date.now()
-    }));
-  }catch{}
+  // Start before navigation, including when storage is unavailable.
+  const saved={left,top,width,height,preview:animate?cupPreview(card):null,url:location.href,target,time:Date.now()};
+  try{sessionStorage.setItem('brew-origin',JSON.stringify(saved))}catch{}
+  if(saved.preview)animateCupPreview(saved);
 }
 const drinkGroups=[
   ['日常口粮杯','Everyday Staples',['aapl','sbux','cola','mcd','cost','nke','wmt']],

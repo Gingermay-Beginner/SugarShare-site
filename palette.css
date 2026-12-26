@@ -50,7 +50,7 @@
 :is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin],[data-brew=spcx],[data-brew=mo]){
   --paper:var(--boba-color-purple-paper);--tea:var(--boba-color-purple);--foam:var(--boba-color-vanilla);--top:var(--boba-color-aqua);--extra:var(--boba-color-sky);--finish:var(--boba-color-coral);--boba:var(--boba-color-purple-pearl)
 }
-:is([data-brew=sbux],[data-brew=shop],[data-brew=nvda],[data-brew=byddy],[data-brew=spot],[data-brew=unh]){
+:is([data-brew=sbux],[data-brew=shop],[data-brew=nvda],[data-brew=byddy],[data-brew=spot],[data-brew=rivn],[data-brew=unh]){
   --paper:var(--boba-color-mint-paper);--tea:var(--boba-color-mint);--foam:var(--boba-color-cream);--top:var(--boba-color-blush);--extra:var(--boba-color-lilac);--finish:var(--boba-color-sky);--boba:var(--boba-color-mint-pearl)
 }
 :is([data-brew=nke],[data-brew=amzn],[data-brew=li],[data-brew=baba],[data-brew=brkb]){
@@ -59,13 +59,15 @@
 :is([data-brew=tencent],[data-brew=wmt],[data-brew=msft],[data-brew=nio],[data-brew=pypl]){
   --paper:var(--boba-color-blue-paper);--tea:var(--boba-color-blue);--foam:var(--boba-color-custard);--top:var(--boba-color-pink);--extra:var(--boba-color-mint);--finish:var(--boba-color-lilac);--boba:var(--boba-color-blue-pearl)
 }
-:is([data-brew=meta],[data-brew=rivn],[data-brew=nflx],[data-brew=pdd]){
+:is([data-brew=meta],[data-brew=nflx],[data-brew=pdd]){
   --paper:var(--boba-color-pink-paper);--tea:var(--boba-color-pink);--foam:var(--boba-color-vanilla);--top:var(--boba-color-mint);--extra:var(--boba-color-lilac);--finish:var(--boba-color-sky);--boba:var(--boba-color-pink-pearl)
 }
 :is([data-brew=cost],[data-brew=googl],[data-brew=mcd],[data-brew=tsm],[data-brew=visa]){
   --paper:var(--boba-color-gold-paper);--tea:var(--boba-color-gold);--foam:var(--boba-color-pink);--top:var(--boba-color-sky);--extra:var(--boba-color-lilac);--finish:var(--boba-color-mint);--boba:var(--boba-color-gold-pearl)
 }
 /* Company accents override only the layers that differ. */
+[data-brew=rivn]{--foam:var(--boba-color-blue)}
+[data-brew=nflx]{--tea:var(--boba-color-soft-red);--boba:var(--boba-color-soft-red-pearl)}
 [data-brew=mcd]{--tea:var(--boba-color-soft-red);--foam:var(--boba-color-gold);--boba:var(--boba-color-soft-red-pearl)}
 [data-brew=sbux]{--foam:var(--boba-color-caramel);--top:var(--boba-color-cream)}
 [data-brew=ant]{
