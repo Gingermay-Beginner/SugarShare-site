@@ -21,6 +21,17 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate('example',dict(row,**change))
 
+    def test_turnaround(self):
+        row=copy.deepcopy(snapshot['companies']['aapl'])
+        row['annual']=[row['fy'],-1]
+        with self.assertRaisesRegex(ValueError,'turnaround requires M2'):
+            validate('example',row)
+        row['mode']='M2'
+        validate('example',row)
+        row['ps']=None
+        with self.assertRaisesRegex(ValueError,'cross-check missing'):
+            validate('example',row)
+
     def test_coverage(self):
         audit(snapshot)
         for field in ('aapl','shop','rivn'):

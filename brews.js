@@ -2,7 +2,7 @@ const menu29 = Object.create(null);
 const brews = {
   "ant": {
     "name": "Anthropic|Anthropic",
-    "nickname": ["前沿算力杯", "Claude’s House Blend"],
+    "nickname": ["前沿算力杯", "Frontier Compute Brew"],
     "tags": ["云渠道 · 算力承诺", "Cloud Channels · Compute Commitments"],
     "takeaway": ["市场预期高，收入一旦放缓，长期合约就会成为负担。", "Expectations are high. Long-term contracts could weigh on profits if revenue growth slows."],
     "intro": "靠企业与开发者调用模型起量，再借订阅与云渠道变现，但高算力支出与渠道分成决定留存|Businesses and developers drive model usage. Subscriptions and cloud distribution bring in revenue, but heavy compute costs and partner fees determine how much Anthropic keeps.",

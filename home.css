@@ -155,12 +155,12 @@ html:lang(en) #cards .drink-rail span{
 #v-learn #cards .cupsvg{max-width:100%}
 #cards .flavor-tags{min-width:0}
 #cards .flavor-tag{max-width:100%}
-html:lang(en) #cards .lc-cola .flavor-tag{white-space:nowrap;overflow-wrap:normal;font-size:9px}
+html:lang(en) #cards :is(.lc-cola,.lc-ant) .flavor-tag{white-space:nowrap;overflow-wrap:normal;font-size:9px}
 @media(max-width:380px){
   #v-learn #cards .list-grid{gap:7px}
   #v-learn #cards .lc-top b{font-size:15px}
   #cards .flavor-tag{font-size:10px}
-  html:lang(en) #cards .lc-cola .flavor-tag{font-size:8.5px}
+  html:lang(en) #cards :is(.lc-cola,.lc-ant) .flavor-tag{font-size:8.5px}
 }
 
 body:has(#v-compare-results:not([hidden])) .app{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
@@ -185,6 +185,14 @@ html:lang(en) #cards .drink-name{
 #cards .flavor-tags{grid-area:3/1;margin-top:3px}
 #cards .home-follow-card .flavor-tags{margin-left:calc(46px - var(--card-side))}
 #cards .home-follow-card .flavor-tag{text-align:right;text-wrap:balance}
+html:lang(en) #cards .home-follow-card .lc-ant .flavor-tags{margin-left:calc(36px - var(--card-side))}
+html:lang(en) #cards .lc-ant .flavor-tag{padding-inline:2px;letter-spacing:-.015em}
+@container (width < 130px){
+  html:lang(en) #cards .lc-ant .flavor-tag{letter-spacing:-.035em;padding-inline:1px}
+}
+@container (width < 122px){
+  html:lang(en) #cards .lc-ant .flavor-tag{white-space:normal}
+}
 @container (width < 125px){
   #cards .drink-name,html:lang(en) #cards .drink-name{font-size:14px}
   #v-learn #cards .lc .cupsvg{transform:scale(1.32)}

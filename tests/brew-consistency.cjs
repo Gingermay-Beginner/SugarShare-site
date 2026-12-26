@@ -39,6 +39,19 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
   assert.equal(baba.rev[baba.years.indexOf('2025')],9963.47);
   assert.match(html,/\.rev-history\{background:transparent;/);
   const ids = Object.keys(lib.brews);
+  // These checks catch missing or swapped translations. Compare meaning in review.
+  for(const id of ids){
+    const card=lib.menu29[id]??lib.brews[id];
+    if(!card.nickname&&!card.tags)continue;
+    for(const key of ['nickname','tags']){
+      const pair=card[key];
+      assert.equal(pair?.length,2,id+' '+key);
+      assert.match(pair[0],/\p{Script=Han}/u,id+' '+key+' zh');
+      assert.doesNotMatch(pair[1],/\p{Script=Han}/u,id+' '+key+' en');
+      assert.match(pair[1],/[A-Za-z]/,id+' '+key+' en');
+    }
+    for(const labels of card.tags)assert.equal(labels.split(' · ').filter(label=>label.trim()).length,2,id);
+  }
   const listed=lib.drinkGroups.flatMap(group=>group[2]);
   assert.equal(listed.length,new Set(listed).size);
   for(const id of ['unh','brkb']){
@@ -70,7 +83,7 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
     assert.doesNotMatch(renderHome.homeTags(id),/undefined/,id);
   }
   const ant=renderHome.homeTags('ant');
-  assert.ok(ant.includes(lang?'Claude’s House Blend':'前沿算力杯'));
+  assert.ok(ant.includes(lang?'Frontier Compute Brew':'前沿算力杯'));
   const claude=lib.brews.ant, locale=lang?'en':'zh';
   assert.ok(claude.takeaway[lang] && claude.intro.split('|')[lang]);
   const badges=lang?['Cloud Channels','Compute Commitments']:['云渠道','算力承诺'];

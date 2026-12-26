@@ -48,12 +48,12 @@
     "en": "Volatile"
   },
   "rel.proxy": {
-    "zh": "仅供对照",
-    "en": "For context"
+    "zh": "替代参照",
+    "en": "Alternative measure"
   },
   "rel.insufficient": {
-    "zh": "数据不足",
-    "en": "Insufficient"
+    "zh": "待核对",
+    "en": "Pending review"
   },
   "mode.pb": {
     "zh": "市净率（P/B）",

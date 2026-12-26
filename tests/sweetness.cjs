@@ -46,6 +46,22 @@ for(const lang of [0,1]){
       assert.ok(order.every((pos,i)=>pos>=0&&(!i||pos>order[i-1])));
       assert.ok(html.includes(tr('新增算力成本|extra cost of computing')));
       assert.deepEqual(s.reliability,['rel.proxy']);
+      assert.equal(api.screenLabel(s,tr),tr('营收参照|Sales reference'));
+      const card=s.proxyCard;
+      assert.equal(card.ticker,r.ticker);
+      assert.equal(card.as_of_price_date,r.date);
+      assert.equal(card.close_price_usd,r.close);
+      assert.equal(card.valuation_mode,'mode_3_no_pe');
+      assert.equal(card.sweetness.status,'Pending');
+      assert.equal(card.valuation_detail_placement,'expandable_or_paid_tier');
+      assert.deepEqual(card.ps_reference.basis_options,['TTM','Run-Rate']);
+      assert.equal(card.ps_reference.default_basis,'TTM');
+      const [front,detail]=sweetness.split('<div class="sales-detail"><details class="sales-method">');
+      assert.ok(front.includes(tr(r.sweetness.headline))&&front.includes(tr(r.sweetness.anchor_note)));
+      assert.doesNotMatch(front,/sales-graphics|sales-cup|sales-scenario/);
+      assert.ok(detail.includes(tr(r.sweetness.disclaimer))&&detail.includes(r.date)&&detail.includes(card.ps_reference.period_end));
+      assert.ok(detail.includes(tr('净额入账|net sales')));
+      assert.ok(sweetness.split('class="sales-note">')[1].split('</small>')[0].includes(tr('2026-09-30|Sep 30, 2026')));
       assert.ok(html.includes('60.9×')&&html.includes('12.7×')&&html.includes('3.2×'));
       assert.ok(html.includes(tr('1 个方块 ≈ 1 倍营收|1 cube ≈ 1× revenue')));
       const dots=svg=>svg.match(/class="pe-dot" transform="[^"]+"/g);
@@ -79,6 +95,8 @@ for(const lang of [0,1]){
       assert.doesNotMatch(api.historicalValuation(id,r.ticker,tr),/CoreWeave|Nebius/);
       r.sales_reference={...ref,date:'2000-01-01'};
       assert.equal(api.screenSugar(id,r.ticker,tr).salesRef,null);
+      const salesFallback=api.historicalValuation(id,r.ticker,tr);
+      assert.ok(!salesFallback.includes(tr(r.sweetness.headline))&&!salesFallback.includes('sales-graphics'));
       r.sales_reference=ref;
       const signals=r.operating_signals;
       assert.ok(header.includes(lang?'+1,127% <small>YoY</small>':'<small>同比</small> +1,127%'));
@@ -113,7 +131,21 @@ for(const lang of [0,1]){
       for(const incomplete of [null,{...signals,compute:null},{...signals,source:'stale'}])
         assert.equal(api.operatingSignals({...r,operating_signals:incomplete},tr),'');
     }
+    assert.doesNotMatch(sweetness,/数据不足|Insufficient|偏暖溢价/);
+    if(r.mode==='M3'){
+      assert.equal(s.level,null);
+      assert.equal(api.screenLabel(s,tr),tr('替代参照|Alternative measure'));
+      assert.ok(sweetness.includes(tr('暂无有效 P/E · 暂不定档|No valid P/E · Unrated')));
+      assert.ok(sweetness.includes(r.ps.toFixed(2)+'×'));
+      assert.doesNotMatch(html,/pe-cup|sales-method|回本年数|Payback Years/);
+      if(id==='rivn'){
+        assert.equal(s.valid.length,4);
+        assert.ok(sweetness.includes(tr(r.peer_note))&&html.includes(tr(r.boundary)));
+        assert.ok(sweetness.includes('2.73× – 10.24×'));
+      }else if(!s.benchmark)assert.doesNotMatch(sweetness,/external-tube|同行参考|Peer comparison/);
+    }
     if(r.metric!=='price'){
+      assert.ok(sweetness.includes('class="sugar-summary"')&&sweetness.indexOf('class="sugar-summary"')<sweetness.indexOf('<figure class="timeline"'));
       assert.doesNotMatch(html,/渐隐为超出范围|beyond scale|range-tube over/);
       assert.match(html,/--slots:(3[0-9]|4[0-5]);/);
       if(!s.thin)assert.match(html,/history-high/);
@@ -136,6 +168,11 @@ for(const lang of [0,1]){
 const tr=s=>s.split('|')[1];
 const apple=data.companies.aapl,original={...apple};
 const screen=()=>api.screenSugar('aapl','AAPL',tr);
+apple.annual=[apple.fy,-1];
+assert.equal(screen().mode,'M2');
+assert.equal(screen().locked,false);
+assert.match(api.historicalValuation('aapl','AAPL',tr),/turned profitable/);
+Object.assign(apple,original);
 Object.assign(apple,{status:'Locked',now:10,past:[1,2,3,4,5]});
 assert.equal(screen().conflict,true);
 assert.equal(screen().level,null);

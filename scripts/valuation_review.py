@@ -53,7 +53,9 @@ def validate(key, row):
         check(number(val) and val>0, 'invalid multiple or price')
     if 'annual' in row:
         fy, net = row['annual']
-        check(fy==row['fy'] and number(net) and net>0, 'annual basis')
+        check(fy==row['fy'] and number(net), 'annual basis')
+        if net<0 and profit>0 and row['metric']=='PE':
+            check(mode=='M2', 'turnaround requires M2')
     if 'review' in row:
         rev = row['review']
         check(rev['ttm_end'] <= rev['financials_updated'] <= row['date'] < rev['review_by'], 'review dates')
@@ -87,6 +89,8 @@ def audit(data, today=None):
         if t in cards:
             p = cards[t]['recipe']
             require(re.fullmatch('FY[0-9]{4}',p['receipt_period']), k+' receipt period')
+            if p['receipt_period']==f"FY{r['fy']}" and p['receipt'][2]<0 and r['net_millions']>0 and r['metric']=='PE':
+                require(r['mode']=='M2', k+' turnaround requires M2')
             require(bool(p.get('ttm_loss'))==(r['net_millions']<0 and p['receipt'][2]>0), k+' receipt warning')
             if 'receipt_inputs_millions' in p:
                 a=p['receipt_inputs_millions']
