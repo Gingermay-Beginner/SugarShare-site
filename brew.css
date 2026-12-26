@@ -311,7 +311,7 @@ main.nv #price :is(.metric-term,.metric-date){display:block;font-size:13px;line-
 .operating-signals [data-level="high"]{--signal:var(--boba-color-blue)}
 .operating-signals [data-level="minimum"]{--signal:var(--boba-color-purple)}
 .operating-signals [data-level="margin"]{--signal:var(--boba-color-mint)}
-.operating-signals figure{display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);align-items:center;gap:clamp(14px,5vw,24px);margin:24px 0 0}
+.operating-signals figure{display:grid;grid-template-columns:minmax(0,61fr) minmax(0,39fr);align-items:center;column-gap:12px;margin:24px 0 0}
 .operating-signals figcaption{order:-1;display:grid;gap:4px;text-align:left}
 .operating-signals figcaption:only-child{grid-column:1/-1}
 .operating-signals figcaption small{font-size:12px;line-height:1.4;color:var(--ink-2);font-weight:500}
@@ -321,8 +321,8 @@ main.nv #signals-source p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 .operating-signals [data-level="margin"] b{font-size:clamp(15px,4.6vw,20px)}
 #signals-source a{display:inline-block;margin-top:8px;text-decoration:underline}
 
-.signal-pair{display:grid;grid-template-columns:repeat(2,1fr);width:min(100%,116px);margin:auto;align-items:end}
-.signal-pair>div{display:grid;justify-items:center;gap:6px}
+.signal-pair{display:grid;grid-template-columns:repeat(2,1fr);width:min(100%,132px);margin:auto;align-items:end}
+.signal-pair>div{display:grid;justify-items:center;gap:4px}
 .signal-pair b{font-size:clamp(11px,3.2vw,13px);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
 .signal-pair i{position:relative;width:24px;background:var(--signal);border-radius:2px 2px 3px 3px}
 .signal-pair i::before{content:"";position:absolute;top:0;left:-3px;right:-3px;height:3px;border-radius:2px;background:inherit}
@@ -333,8 +333,16 @@ main.nv #signals-source p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 .signal-dots i{display:block;width:75%;height:auto;aspect-ratio:1;margin:0;place-self:center;border-radius:50%;background:#e1ddd6}
 .signal-dots i.filled{background:var(--signal)}
 
-.margin-dots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(100%,116px);margin:auto;text-align:center}
+.margin-dots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(100%,132px);margin:auto;text-align:center}
 .margin-dots .signal-dots{gap:0;margin-bottom:6px}
 .margin-dots span{display:block;font-size:12px;line-height:1.4;color:var(--ink-2)}
 
 .operating-signals [data-level="minimum"] .signal-pair span{font-size:clamp(10px,2.8vw,12px);white-space:nowrap}
+
+:lang(zh) .operating-signals [data-level="minimum"] figcaption{container-type:inline-size}
+:lang(zh) .operating-signals [data-level="minimum"] figcaption b{font-size:clamp(17px,12cqi,20px);text-wrap:balance}
+
+.operating-signals:lang(en) figcaption :is(small,b){text-wrap:balance}
+.operating-signals figcaption b small{font-size:13px;line-height:1.35}
+.operating-signals:lang(en) [data-level="minimum"] figcaption b small{display:block;margin-top:2px}
+.operating-signals:lang(zh) figcaption strong{font-size:clamp(15px,4.65vw,16px)}

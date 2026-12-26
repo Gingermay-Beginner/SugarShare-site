@@ -401,7 +401,7 @@ function operatingSignals(row,tr){
     &&Math.round((amounts[1]/amounts[0]-1)*100)===growth;
   const zh=tr('zh|en')==='zh';
   const usd=n=>number(n/(zh?100:1000));
-  const pair=(values,labels)=>`<div class="signal-pair">${values.map((amount,i)=>`<div><b>${usd(amount)}</b><i style="height:${78*amount/Math.max(...values)}px"></i><span>${labels[i]}</span></div>`).join('')}</div>`;
+  const pair=(values,labels)=>`<div class="signal-pair">${values.map((amount,i)=>`<div><b>${usd(amount)}</b><i style="height:${60*amount/Math.max(...values)}px"></i><span>${labels[i]}</span></div>`).join('')}</div>`;
   const chart=comparable?pair(amounts,[year-1,year]):'';
   const total=compute.total_committed_usd_millions;
   const annual=revenue.prior_calendar_year_usd_millions;
@@ -434,15 +434,15 @@ function operatingSignals(row,tr){
   const current=grossPct(margin?.revenue_usd_millions,margin?.cost_of_revenue_usd_millions);
   const marginFigure=Number.isFinite(prior)&&Number.isFinite(current)?
     signal('margin',prior>=0&&current>=0?marginDots([prior,current]):'','扣掉直接成本剩多少？|What’s left after direct costs?',
-      `毛利率 · ${year} 年前 ${month} 个月|Gross margin · First ${month} months of ${year}`,
+      `毛利率 · ${year} 年前 ${month} 个月|Gross margin · First\u00a0${month}\u00a0months of ${year}`,
       `${prior.toFixed(1)}% → ${current.toFixed(1)}%`):'';
   const amountDue=tr(`${usd(due)} 亿美元|$${usd(due)}B`);
   return `<div class="operating-signals">
     <p>${tr(data.summary)}</p>
-    ${signal('high',chart,'收入增长有多快？|How fast are sales growing?',revenueTerm,tr(`同比 +${number(growth)}%|+${number(growth)}% YoY`))}
+    ${signal('high',chart,'收入增长有多快？|How fast are sales growing?',revenueTerm,tr(`<small>同比</small> +${number(growth)}%|+${number(growth)}% <small>YoY</small>`))}
     ${marginFigure}
     ${signal('minimum',contractsChart,'未来一年要付多少？|What’s due in the next 12 months?',hasRatio?'采购和租赁承诺（亿美元）|Purchase and lease commitments (USD billions)':'采购和租赁承诺|Purchase and lease commitments',
-      hasRatio?tr(`约为过去一年收入的 ${number(due/trailing)} 倍|≈ ${number(due/trailing)}× the past year’s revenue`):amountDue)}
+      hasRatio?tr(`<small>≈ 近一年收入的</small> ${number(due/trailing)} 倍|≈ ${number(due/trailing)}× <small>the past year’s revenue</small>`):amountDue)}
     <div id="signals-source" popover>
       <button type="button" class="dialog-close" popovertarget="signals-source" popovertargetaction="hide" aria-label="${tr('关闭|Close')}"></button>
       <strong>${tr('数据来源|Source')}</strong>

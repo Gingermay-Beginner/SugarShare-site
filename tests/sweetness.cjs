@@ -43,6 +43,7 @@ for(const lang of [0,1]){
     assert.equal(html.includes('class="operating-signals"'),id==='ant');
     if(id==='ant'){
       const signals=r.operating_signals;
+      assert.ok(header.includes(lang?'+1,127% <small>YoY</small>':'<small>同比</small> +1,127%'));
       assert.equal((html.match(/<figcaption><strong>[^<]+[？?]<\/strong><small>[^<]+<\/small>/g)||[]).length,3);
       assert.ok(html.includes('class="signal-pair"')&&html.includes(lang?'1.38':'13.82')&&html.includes(lang?'16.96':'169.56'));
       assert.equal((html.match(/class="signal-pair"/g)||[]).length,2);
@@ -50,7 +51,7 @@ for(const lang of [0,1]){
         [m[1].match(/<i[ >]/g).length,(m[1].match(/class="filled"/g)||[]).length]);
       assert.deepEqual(counts(html),[[100,29],[100,86]]);
       assert.ok(html.includes(lang?'$900.9B':'9,009 亿美元'));
-      assert.ok(html.includes(lang?'≈ 2× the past year’s revenue':'约为过去一年收入的 2 倍'));
+      assert.ok(html.includes(lang?'≈ 2× <small>the past year’s revenue</small>':'<small>≈ 近一年收入的</small> 2 倍'));
       assert.ok(html.includes(lang?'35.28':'352.82'));
       assert.ok(!html.split('id="signals-source"')[0].includes(lang?'900.9':'9,009'));
       assert.ok(html.includes('2025.10–2026.09')&&html.includes('2026.10–2027.09'));
@@ -63,7 +64,7 @@ for(const lang of [0,1]){
       delete partial.channel;
       const fallback=api.operatingSignals({...r,operating_signals:partial},tr);
       assert.deepEqual(counts(fallback),[[100,29],[100,86]]);
-      assert.doesNotMatch(fallback,/NaN|undefined|2× the past year’s revenue|约为过去一年收入的/);
+      assert.doesNotMatch(fallback,/NaN|undefined|the past year’s revenue|≈ 近一年收入的/);
       assert.doesNotMatch(html,/负担重|Heavy/);
       assert.equal((html.match(/data-level=/g)||[]).length,3);
       assert.ok(html.includes(signals.period_end)&&html.includes(signals.source));
