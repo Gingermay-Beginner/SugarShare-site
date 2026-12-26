@@ -226,8 +226,9 @@ function screenSugar(id,ticker,tr){
   const {metric,date,now,fy,excluded_fy:excluded=[]}=row;
   const turnaround=metric==='PE'&&row.net_millions>0&&row.annual?.[0]===fy&&row.annual[1]<0;
   const mode=turnaround?'M2':row.mode;
-  const points=[],valid=[];
+  const points=[],valid=[],lossYears=[];
   row.past.forEach((v,i)=>{
+    if(metric==='PE'&&v===null&&row.loss_fy?.includes(fy-i))lossYears.push(fy-i);
     if(Number.isFinite(v)&&v>0&&!excluded.includes(fy-i)){
       points.push('FY'+(fy-i)+' · '+v.toFixed(2)+'×');valid.push(v);
     }
@@ -253,9 +254,11 @@ function screenSugar(id,ticker,tr){
   const reliability=locked?['rel.locked']:mode==='M3'||mode==='PB'||salesRef?['rel.proxy']:
     thin||!benchmark?['rel.insufficient']:mode==='M2'?['rel.prelim','rel.volatile']:['rel.prelim'];
   const msg=sweetnessSnapshot.messages;
+  const thinReason=lossYears.length&&valid.length+lossYears.length===row.past.length&&msg.thin_losses
+    ?msg.thin_losses.replaceAll('{losses}',lossYears.length):msg.thin;
   const reason=tr(turnaround?'上一财年亏损，最近 12 个月刚转为盈利，还要看利润能否持续。|The company lost money last fiscal year but turned profitable over the past 12 months. Watch whether profits hold up.':locked?msg.locked:conflict?msg.conflict:mode==='PRICE'?row.reason:
-    thin?msg.thin:metric==='PE'&&!benchmark?msg.missing:row.reason).replace('{n}',valid.length).replace('{years}',row.past.length);
-  return {mode,metric,level,conflict,thin,valid,points,now,date,own,external,benchmark,locked,reason,reliability,excluded,salesRef,proxyCard,turnaround};
+    thin?thinReason:metric==='PE'&&!benchmark?msg.missing:row.reason).replace('{n}',valid.length).replace('{years}',row.past.length);
+  return {mode,metric,level,conflict,thin,valid,points,lossYears,now,date,own,external,benchmark,locked,reason,reliability,excluded,salesRef,proxyCard,turnaround};
 }
 function anchorSummary(s,tr,years){
   if(s.metric==='PS'){
@@ -644,7 +647,6 @@ function historicalValuation(id,ticker,tr){
   const name={M1:'read.pe',M2:'mode.2',M3:'mode.3',PB:'mode.pb',PRICE:'mode.price'}[mode];
   const w=(k,args)=>word(k,tr,args);
   const card=s.proxyCard;
-  const showScale=mode!=='M3'&&!card&&level!=null;
   const help=valuationHelp(row,s,tr);
   const labels=mode==='M3'?'<b>'+tr('暂无有效 P/E · 暂不定档|No valid P/E · Unrated')+'</b>':card?'<b>'+card.sweetness.headline+'</b>':level==null?'<b>'+sweetnessTitle(s,tr)+'</b>':
     '<div class="sugar-scale">'+sweetnessScale.map((k,i)=>'<span class="tag receipt-tag'+(i===level?s.locked?' locked':' candidate':'')+'">'+w(k)+'</span>').join('')+'</div>';
@@ -664,7 +666,7 @@ function historicalValuation(id,ticker,tr){
     pe?peTabs(now,tr,mode):
     '<div class="valuation-metric"><strong>'+(price?'USD '+value:metric==='PB'?'P/B '+value+'×':w('read.proxy',{proxy_metric:'P/S',proxy_val:value}))+'</strong></div>';
   const fmt=x=>pe&&mode==='M1'?Number(x.toFixed(2))+tr(' 年| yrs'):x.toFixed(2)+'×';
-  const missing=row.past.flatMap((v,i)=>v==null||s.excluded.includes(row.fy-i)?['FY'+(row.fy-i)]:[]);
+  const missing=row.past.flatMap((v,i)=>(v==null||s.excluded.includes(row.fy-i))&&!s.lossYears.includes(row.fy-i)?['FY'+(row.fy-i)]:[]);
   const delta=benchmark&&!benchmark.peer?(now/benchmark.value-1)*100:null;
   const method=pe?tr('股价除以过去 12 个月每股收益。|Share price divided by trailing 12-month earnings per share.'):
     metric==='PS'?tr('市值除以过去 12 个月收入。收入不等于利润。|Market cap divided by trailing sales. Sales are not profit.'):tr(row.boundary);
@@ -677,7 +679,7 @@ function historicalValuation(id,ticker,tr){
     <article class="own-history sweetness">
     ${metricHeader(w('read.relative'),date)}
     <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}"></button></div>
-    <div class="sugar-question"><small class="pe-subtitle">${w('read.question')}</small>${showScale?help:''}</div>
+    <div class="sugar-question"><small class="pe-subtitle">${w('read.question')}</small>${help}</div>
     <div popover id="method" aria-labelledby="method-title">
     <div id="method-title">${s.salesRef?tr('市销率怎么算？|How is P/S calculated?'):tr('如何理解估值|Understanding the valuation')}</div><div class="method-body">
     ${s.salesRef?`<strong>${tr('滚动市销率|Trailing P/S')} ≈ ${s.salesRef.multiple.toFixed(1)}×</strong>
@@ -686,13 +688,14 @@ function historicalValuation(id,ticker,tr){
     <p>${date} · ${price?'USD '+value:metric[0]+'/'+metric[1]+' '+value+'×'}</p>`}
     ${price?'':'<p>'+tr('可比较的年份|Years we can compare')+' · '+s.points.join(' / ')+'</p>'}
     ${valid.length>=3?'<p>'+tr('中位数 |Median ')+historyMedian(valid).toFixed(2)+'×</p>':''}
+    ${s.lossYears.length?'<p>'+tr('亏损年份 |Loss years ')+s.lossYears.map(y=>'FY'+y).join(', ')+'</p>':''}
     ${missing.length?'<p>'+tr('这些年份缺少可比数据 |No comparable figures for ')+missing.join(', ')+'</p>':''}
     ${benchmark?'<p>'+benchmark.title+' · '+benchmark.date+' · '+benchmark.value+'× '+(delta==null?proxy:(delta>0?'+':'')+delta.toFixed(1)+'%')+'</p>':''}
     ${metric==='PS'&&!benchmark?'<p>'+tr('暂无同口径的同业参照，仅对照公司自身。|No comparable peer multiple is available. Only the company’s own figures are shown.')+'</p>':''}
     ${pe?'<details class="rating-method"><summary>'+tr('计算方法与评级依据|How the rating works')+'</summary><p>'+tr('把现在的市盈率和往年比。如果比现在低的年份不超过四分之一，就算偏低。达到四分之三，就算偏高。再和市场比，不超过市场的 80% 算偏低，达到 125% 算偏高。其余情况算居中。两项一高一低时暂不定档。|Count how often the year-end P/E was below today’s. If it happened a quarter of the time or less, today’s P/E is low. If it happened at least three quarters of the time, it’s high. Compared with the market, 80% or less is low and 125% or more is high. Values in between are in the middle. If one comparison is high and the other low, we leave the company unrated.')+'</p></details>':''}
     <footer>${tr('来源|Sources')} · <a href="${row.filing}">${tr('公司披露|Filing')}</a> · <a href="${s.salesRef?.source??row.source}">Stock Analysis</a>
     ${benchmark?'<a href="'+benchmark.source+'">'+benchmark.title+'</a>':''}</footer></div></div>
-    <div class="receipt-badges sugar-levels">${labels}${showScale?'':help}</div>
+    <div class="receipt-badges sugar-levels">${labels}</div>
     ${card?`<div class="sugar-summary">${card.sweetness.anchor_note}</div>`:''}
     ${card?salesDetails(s.salesRef,card,tr):price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,row.past.length)}
     ${secondary}

@@ -15,12 +15,22 @@ for(const [key,entry] of Object.entries(words)){
 }
 for(const lang of [0,1]){
   const tr=s=>s.split('|')[lang];
+  const spot=api.historicalValuation('spot','SPOT',tr);
+  assert.ok(spot.includes(tr('过去 5 年中有 3 年亏损，只有 2 年的市盈率可供比较，暂不定档。|The company lost money in 3 of the past 5 years.')));
+  assert.ok(spot.includes(tr('亏损年份 |Loss years ')+'FY2023, FY2022, FY2021'));
+  assert.doesNotMatch(spot,/这些年份缺少可比数据|No comparable figures for/);
+  const verified=data.companies.spot.loss_fy;
+  data.companies.spot.loss_fy=verified.slice(1);
+  assert.equal(api.screenSugar('spot','SPOT',tr).reason,tr(data.messages.thin).replace('{years}',5).replace('{n}',2));
+  data.companies.spot.loss_fy=verified;
   for(const [id,r] of Object.entries(data.companies)){
     const s=api.screenSugar(id,r.ticker,tr);
     const html=api.historicalValuation(id,r.ticker,tr);
     assert.doesNotMatch(html,/Needs Audit|待复核|undefined|NaN|\{\w+\}/,id);
     assert.ok(html.includes(s.salesRef?s.salesRef.multiple.toFixed(1)+"×":r.now.toFixed(2))&&html.includes(r.date),id);
     assert.doesNotMatch(html,/这杯|基底|配料|连续历史分位|有效财年末|年度样本|代理口径|这档甜度|this cup|proxy basis|valid year-ends|annual samples?|(?:continuous|consecutive) historical percentiles?/i,id);
+    assert.match(html,/<div class="sugar-question"><small[^>]*>[^<]+<\/small><button[^>]*class="sugar-status"/,id);
+    assert.equal(html.match(/class="sugar-status"/g)?.length,1,id);
     assert.ok(html.includes(tr('现在的估值算高吗？|Is the current valuation high?')));
     assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.mode==='M1');
     assert.doesNotMatch(html,/市场对这家公司的预期|market’s expectations|估值预期说明/);
