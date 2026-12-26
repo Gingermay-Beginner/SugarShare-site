@@ -219,6 +219,20 @@ async function compare(lang){
   new Function('window','document','fetch','cards',source+'\ninstallCards(cards);')(window,document,fetch,require('../data/v1/companies.public.json'));
   const targets=Object.keys(data.companies).map(brew=>({isConnected:true,closest:()=>({dataset:{brew}})}));
   const cmp=window.SugarComparison;
+  const ids=['aapl','nvda','msft','amzn','googl','meta'];
+  const allowed=id=>ids.includes(id);
+  for(const mode of ['pass','free','launch']){
+    window.SugarDevbox={comparison:()=>mode};
+    for(let count=2;count<=6;count++){
+      const raw=['invalid','aapl',...ids.slice(0,count)].join(',');
+      assert.deepEqual(cmp.resultIds(raw,allowed),ids.slice(0,Math.min(count,mode==='pass'?5:2)));
+    }
+  }
+  const scroller=()=>({scrollLeft:0,addEventListener(type,fn){assert.equal(type,'scroll');this.fire=fn}});
+  const heading=scroller(),charts=scroller();
+  cmp.syncColumns(heading,charts);
+  charts.scrollLeft=640;charts.fire();assert.equal(heading.scrollLeft,640);
+  heading.scrollLeft=105;heading.fire();assert.equal(charts.scrollLeft,105);
   assert.match(cmp.metricBar(75,0,100,'cap'),/metric-track cap.*--size:75%.*<i><\/i>/);
   const notes=cmp.details(['msft','amzn'],(i,html)=>'<div>'+html+'</div>',String);
   const questions=[...notes.matchAll(/<h3 class="compare-question">(.*?)<\/h3>/g)].map(m=>m[1]);
@@ -226,6 +240,9 @@ async function compare(lang){
   assert.equal(new Set(questions).size,4);
   assert.doesNotMatch(notes,/No comparable data|暂无可比数据/);
   const pair=[{years:[2024,2025],rev:[100,125],prof:[1,-10]},{years:[2024,2025],rev:[100,150],prof:[2,30]}];
+  const fiveRows=cmp.financialRows([...pair,null,...pair],'2025',v=>v,String,(_,text)=>text);
+  assert.equal((fiveRows.match(/metric-track/g)||[]).length,8);
+  assert.equal((fiveRows.match(/>—</g)||[]).length,2);
   const differentYears=[pair[0],{years:[2023,2024],rev:[110,125]}];
   const defaults=cmp.financialFilters(differentYears,'','USD',false);
   assert.equal(defaults.year,'2024');

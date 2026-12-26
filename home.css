@@ -286,3 +286,16 @@ body:not(.in-card) .app:has(> :is(#v-learn,#v-compare,#v-following,#v-know):not(
 .compare-cell .margin-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;margin-bottom:10px}
 .margin-heading .src{margin:0 0 0 auto;white-space:nowrap}
 .margin-heading + .src{margin:0 0 8px}
+
+#v-compare .company-slots.multi-company,.compare-heading .compare-heading-scroll{
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none
+}
+#v-compare .company-slots.multi-company::-webkit-scrollbar,.compare-heading-scroll::-webkit-scrollbar{display:none}
+#v-compare .slot-bar .multi-company .company-slot.picked{flex:none;max-width:162px}
+#v-compare .slot-bar .multi-company .company-slot.add:not(:only-child){width:42px}
+.compare-scroll{overscroll-behavior-x:contain}
+.compare-scroll .compare-table :is(h2,.compare-question){
+  position:sticky;left:0;justify-self:start;width:fit-content;max-width:calc(100vw - 48px)
+}
+.compare-cell > .compare-mix{display:flex;flex-direction:column;height:100%;gap:8px}
+.compare-mix > .src{margin:auto 0 0}

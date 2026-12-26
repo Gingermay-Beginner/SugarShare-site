@@ -6,10 +6,24 @@ window.SugarComparison=(()=>{
   const feed=new URL('data/v1/valuation-snapshot.json',document.currentScript.src);
   let loading;
   const unavailable=t('暂无可比数据','No comparable data');
+  function mode(){
+    return typeof previewingPass==='function'&&previewingPass()?'pass':window.SugarDevbox.comparison();
+  }
+  function limit(){return mode()==='pass'?5:2}
+  function resultIds(raw,allowed){
+    return [...new Set(raw.split(','))].filter(allowed).slice(0,limit());
+  }
+  function syncColumns(heading,charts){
+    for(const [source,target] of [[heading,charts],[charts,heading]]){
+      source.addEventListener('scroll',()=>{
+        if(Math.abs(target.scrollLeft-source.scrollLeft)>.5)target.scrollLeft=source.scrollLeft;
+      },{passive:true});
+    }
+  }
   function preview(){
     return `<section class="compare-lock">
       <h2>${t('营收与同比增速','Revenue and year-over-year growth')}</h2>
-      <div class="compare-teaser">${t('逐年比较两家公司的营收和净利润','Compare annual revenue and net income side by side.')}</div>
+      <div class="compare-teaser">${t('逐年对比最多 5 家公司的营收和净利润','Compare annual revenue and net income for up to 5 companies.')}</div>
       <button class="topping-toggle" type="button" aria-haspopup="dialog">${bobaPassIcon}<strong>${t('畅饮卡 · 解锁完整对比','Boba Pass · Unlock full comparison')} →</strong></button>
       <p>${t('还可对比甜度、饮用须知、风味因子和历史趋势','Also compare sweetness, risks, flavor factors and historical trends.')}</p>
     </section>`;
@@ -224,12 +238,13 @@ window.SugarComparison=(()=>{
     const indices=cards.map(card=>card?.years?.map(String).indexOf(year)??-1);
     function row(title,kind,read,format){
       const values=cards.map((card,i)=>indices[i]<0?null:read(card,indices[i]));
-      const comparable=values.length>1&&values.every(Number.isFinite);
-      const low=comparable?Math.min(0,...values):0;
-      const high=comparable?Math.max(0,...values):0;
+      const available=values.filter(Number.isFinite);
+      const comparable=available.length>=2;
+      const low=Math.min(0,...available);
+      const high=Math.max(0,...available);
       return '<h2>'+title+'</h2>'+values.map((value,i)=>{
         const text=Number.isFinite(value)?format(value):'—';
-        const bar=comparable?metricBar(value,low,high,kind):'';
+        const bar=comparable&&Number.isFinite(value)?metricBar(value,low,high,kind):'';
         return cell(i,`<strong class="compare-value">${text}</strong>${bar}`, " compare-metric");
       }).join('');
     }
@@ -240,5 +255,5 @@ window.SugarComparison=(()=>{
     },v=>v.toFixed(1)+'%')+row(t('净利润','Net profit'),'profit',(card,i)=>
       Number.isFinite(card.prof?.[i])?profitInUnit(card.prof[i],card):null,formatProfit);
   }
-  return {preview,attach,details,loadValues,refreshCaps,company,draw,layout,metricBar,financialRows,financialFilters,convertMoney,marginForYear};
+  return {mode,limit,resultIds,syncColumns,preview,attach,details,loadValues,refreshCaps,company,draw,layout,metricBar,financialRows,financialFilters,convertMoney,marginForYear};
 })();
