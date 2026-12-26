@@ -95,22 +95,25 @@ function sugarRangeLabel(metric,periods,tr){
   if(metric==='price')return tr('近期股价区间|Recent price range');
   return tr(`过去 ${periods} 年区间|Past ${periods} years`);
 }
+// Choose one zero-based scale for every visible row. The payback cup is independent.
+function sweetnessScaleFor(maximum,current,years){
+  const target=years?45:40;
+  const magnitude=Math.floor(Math.log10(maximum/target));
+  const base=10**(years?Math.max(0,magnitude):magnitude);
+  const steps=years?[1,2,3,5,10]:[1,1.25,1.5,2,2.5,3,4,5,6,8,10];
+  const unit=steps.map(n=>Number((n*base).toPrecision(4))).find(n=>maximum<=target*n)??10*base;
+  const slots=Math.min(45,Math.max(30,Math.ceil(maximum/unit),Math.ceil(current/unit)+2));
+  return {unit,slots};
+}
 function sugarRulers(screen,metric,tr,format,periods){
   const {valid,now,benchmark}=screen;
   const low=valid[0]??now,high=valid.at(-1)??now;
   const isPE=metric==='PE'&&screen.mode==='M1';
   const ref=benchmark?.value;
-  const focus=Math.max(now,ref??0);
-  const origin=isPE&&focus>52?Math.floor(Math.min(low,now,ref??Infinity)/10)*10:0;
-  const ceiling=Math.max(focus,Math.min(high,Math.max(low*1.25,focus*1.8)));
-  const span=ceiling-origin;
-  const base=10**Math.floor(Math.log10(span/40));
-  const unit=isPE?([1,2,5,10,20,50,100].find(x=>span<=48*x)??Math.ceil(span/48)):
-    [1,1.25,1.5,2,2.5,3,4,5,6,8,10].map(x=>x*base).find(x=>x*40>=span);
-  const slots=Math.max(24,Math.ceil(span/unit),Math.ceil((now-origin)/unit)+2);
-  const end=origin+unit*slots;
-  const filledCount=value=>Math.min(slots,Math.max(0,Math.ceil((value-origin)/unit-1e-9)));
-  const belowCount=Math.min(filledCount(high)-1,Math.floor((low-origin)/unit+1e-9));
+  const maximum=Math.max(now,ref??0,screen.thin?0:high);
+  const {unit,slots}=sweetnessScaleFor(maximum,now,isPE);
+  const filledCount=value=>Math.min(slots,Math.max(1,Math.ceil(value/unit-1e-9)));
+  const belowCount=Math.min(filledCount(high)-1,Math.floor(low/unit+1e-9));
   const pearlCenter=index=>(index+.5)/slots;
   const ruler=(to,kind)=>{
     const filled=filledCount(to);
@@ -120,14 +123,37 @@ function sugarRulers(screen,metric,tr,format,periods){
       if(kind==='range-tube' && i<belowCount)return '<i class="below-range"></i>';
       return i<filled?'<i></i>':'<i class="after-end"></i>';
     }).join('');
-    return `<div class="sugar-rule ${kind}${to>end?' over':''}" aria-hidden="true"><div class="track"${tint}>${dots}</div></div>`;
+    return `<div class="sugar-rule ${kind}" aria-hidden="true"><div class="track"${tint}>${dots}</div></div>`;
   };
-  const guide=(value,kind)=>{
-    if(!Number.isFinite(value)||value<origin||value>end)return '';
-    const index=kind==='history-low'?belowCount:filledCount(value)-1;
-    if(index<0)return '';
-    return `<span aria-hidden="true" class="sugar-guide ${kind}" style="--at:${pearlCenter(index)}"></span>`;
-  };
+  // Merge coincident references at the pearl center. The benchmark spans all rows.
+  const currentIndex=filledCount(now)-1;
+  const refs=new Map();
+  function add(index,kind){
+    if(!refs.has(index))refs.set(index,[]);
+    refs.get(index).push(kind);
+  }
+  if(!screen.thin){
+    add(belowCount,'history-low');
+    add(filledCount(high)-1,'history-high');
+  }
+  if(benchmark)add(filledCount(ref)-1,'benchmark-guide');
+  let historyGuides='',marketGuide='';
+  const sharedNotes=[];
+  const labels={'history-low':tr('历史下限|historical low'),'history-high':tr('历史上限|historical high'),
+    'benchmark-guide':ref!=null?benchmark.title:'',current:tr('当前值|current value')};
+  for(const [index,kinds] of refs){
+    const market=kinds.includes('benchmark-guide');
+    const same=index===currentIndex;
+    const split=same||kinds.length>1;
+    const names=same?[...kinds,'current']:kinds;
+    if(split){
+      const group=names.map(k=>labels[k]).join(tr('、| + ')).replaceAll('&','&amp;').replaceAll('<','&lt;');
+      sharedNotes.push(tr('同一格内的数值：|Values sharing a two-tone mark: ')+group);
+    }
+    const marker=`<span aria-hidden="true" class="sugar-guide ${market?'benchmark-guide':kinds[0]}" style="--at:${pearlCenter(index)}"${split?' data-shared="'+names.join(' ')+'"':''}></span>`;
+    if(market)marketGuide=marker;
+    else historyGuides+=marker;
+  }
   const step=Number(unit.toPrecision(4));
   const measure=tr({PE:'当前值|Current',PS:'当前市销率|Current P/S',PB:'当前市净率|Current P/B'}[metric]);
   const summary=anchorSummary(screen,tr,periods);
@@ -139,13 +165,13 @@ function sugarRulers(screen,metric,tr,format,periods){
     ${screen.thin?`<div class="line sugar-heading"><h3>${tr('可比较的年份|Years we can compare')}</h3></div>${screen.points.map(point=>`<div class="line sugar-heading"><h3>${point}</h3></div>`).join('')}`:`
     <div class="line sugar-heading"><h3>${sugarRangeLabel(metric,periods,tr)}</h3><strong>${format(low)} – ${format(high)}</strong></div>
     ${ruler(high,'range-tube')}
-    ${guide(low,'history-low')}${guide(high,'history-high')}`}
+    ${historyGuides}`}
     </div>
     ${benchmark?`<div class="line sugar-heading"><h3>${benchmark.title}${benchmark.peer?tr(' · 同行参考| · Peer comparison'):''}</h3><strong>≈ ${format(ref)}</strong></div>
-    ${ruler(ref,'external')}${guide(ref,'benchmark-guide')}`:''}
+    ${ruler(ref,'external')}${marketGuide}`:''}
     </div>
     ${benchmark?'':`<div class="line sugar-heading"><h3>${tr('外部参照|Benchmark')}</h3><strong>${tr('暂无可比数据|No comparable data')}</strong></div>`}
-    <figcaption>${tr('1 颗珍珠 ≈ |1 pearl ≈ ')}${isPE?step+tr(' 年|'+(step===1?' year':' years')):step+'×'}${origin?' · '+tr('起点 |From ')+format(origin):''}${high>end?tr(' · 渐隐为超出范围| · Fade = beyond scale'):''}</figcaption>
+    <figcaption>${tr('1 颗珍珠 ≈ |1 pearl ≈ ')}${isPE?step+tr(' 年|'+(step===1?' year':' years')):step+'×'}${sharedNotes.map(note=>'<br>'+note).join('')}</figcaption>
     <div class="sugar-summary">${summary.replaceAll('&','&amp;').replaceAll('<','&lt;')}</div>
   </figure>`;
 }

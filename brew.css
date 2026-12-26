@@ -195,7 +195,6 @@ main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
 .sugar-rule.range-tube .track i.below-range{opacity:.32}
 .sugar-rule.current-tube .track i:not(.after-end){background:var(--boba)}
 .sugar-rule .track i.after-end{visibility:hidden}
-.sugar-rule.over .track{mask-image:linear-gradient(to right,#000 80%,transparent)}
 .sugar-rulers{position:relative;isolation:isolate}
 /* Each guide ends at its own source row, even when the labels wrap. */
 .sugar-history-span{position:relative}
@@ -209,6 +208,10 @@ main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
 .sugar-guide::before{
   content:"";position:absolute;top:-24px;left:50%;transform:translateX(-50%);
   width:2px;height:26px;border-radius:2px;background:currentColor;box-shadow:0 0 0 1px #fff
+}
+.sugar-guide[data-shared]::before{
+  width:4px;
+  background:linear-gradient(to right,var(--boba,#897ca6) 50%,var(--ink) 50%)
 }
 .sugar-rulers .sugar-heading{position:relative;z-index:2;width:fit-content;max-width:100%;background:var(--surface);box-shadow:0 0 0 3px var(--surface)}
 .sweetness .sugar-disclaimer{display:block;margin-top:6px;color:var(--ink-2);font-size:12px;line-height:1.5}
