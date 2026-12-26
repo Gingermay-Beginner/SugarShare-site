@@ -319,9 +319,7 @@ main.nv #price :is(.metric-term,.metric-date){display:block;font-size:13px;line-
 .operating-signals figcaption b{font-size:20px;line-height:1.25;font-variant-numeric:tabular-nums}
 main.nv #signals-source p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 .operating-signals [data-level="margin"] b{font-size:clamp(15px,4.6vw,20px)}
-.operating-signals footer{display:flex;align-items:center;gap:2px;margin:10px 0 -6px;padding:0;font-size:12px;color:var(--ink-2)}
 #signals-source a{display:inline-block;margin-top:8px;text-decoration:underline}
-.operating-signals footer button.info{flex:0 0 32px;width:32px;height:32px}
 
 .signal-pair{display:grid;grid-template-columns:repeat(2,1fr);width:min(100%,116px);margin:auto;align-items:end}
 .signal-pair>div{display:grid;justify-items:center;gap:6px}

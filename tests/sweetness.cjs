@@ -32,7 +32,11 @@ for(const lang of [0,1]){
       assert.ok(header.includes(`<small class="metric-term">${tr(expected[0])}</small>`),id);
       assert.ok(header.includes(`<h2>${tr(expected[1])}</h2>`),id);
     }
-    if(id==='ant')assert.ok(header.includes(`<small class="pe-subtitle">${tr('收盘价|Closing price')} USD ${r.now.toFixed(2)}</small>`));
+    if(id==='ant'){
+      assert.ok(header.includes(`<small class="metric-date">${r.operating_signals.period_end} <button class="info" type="button" popovertarget="signals-source"`));
+      assert.ok(!header.includes(r.date)&&!header.includes(r.now.toFixed(2)));
+      assert.doesNotMatch(header,/收盘价|Closing price|<footer>/);
+    }
     else assert.doesNotMatch(header,/赚钱进度|Path to Profitability/);
     const sweetness=html.split('<article class="own-history sweetness">')[1];
     assert.ok(sweetness.split('<h2>')[0].includes(`<small class="metric-date">${r.date}</small>`),id);

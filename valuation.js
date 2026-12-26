@@ -443,12 +443,10 @@ function operatingSignals(row,tr){
     ${marginFigure}
     ${signal('minimum',contractsChart,'未来一年要付多少？|What’s due in the next 12 months?',hasRatio?'采购和租赁承诺（亿美元）|Purchase and lease commitments (USD billions)':'采购和租赁承诺|Purchase and lease commitments',
       hasRatio?tr(`约为过去一年收入的 ${number(due/trailing)} 倍|≈ ${number(due/trailing)}× the past year’s revenue`):amountDue)}
-    <footer>${tr('披露期末|Period ended')} ${end}
-      <button class="info" type="button" popovertarget="signals-source" aria-label="${tr('数据来源|Source')}"></button>
-    </footer>
     <div id="signals-source" popover>
       <button type="button" class="dialog-close" popovertarget="signals-source" popovertargetaction="hide" aria-label="${tr('关闭|Close')}"></button>
       <strong>${tr('数据来源|Source')}</strong>
+      <p>${tr('财报数据截至 |Reporting period ended ')}${end}</p>
       <p>${tr(`毛利率对比两年同期的累计数据，按（营收 − 营业成本）÷ 营收计算，尚未扣除研发等费用。|Gross margin compares the same year-to-date periods. It equals revenue less cost of revenue, divided by revenue, before R&D and other operating expenses.`)}</p>
       <p>${totalNote} ${tr(`${periodRange(0)} 需付约 ${amountDue}。部分算力即使用不完也要付费。|Payments due in ${periodRange(0)} total about ${amountDue}. Some capacity must be paid for even if unused.`)}</p>
       ${hasRatio?`<p>${tr(`${periodRange(-12)} 的收入为 ${usd(trailing)} 亿美元。这里只比较金额大小，能否按时付款还要看手头的现金和现金流。|Revenue totaled $${usd(trailing)}B in ${periodRange(-12)}. This comparison shows scale only. The ability to pay also depends on cash on hand and cash flow.`)}</p>`:''}
@@ -474,7 +472,8 @@ function historicalValuation(id,ticker,tr){
     metric==='PS'?tr('收入值几倍|Price per Dollar of Sales'):
     pe?tr(mode==='M2'?'盈利波动较大|Volatile earnings':'回本年数|Payback Years'):
     tr(price?'收盘价|Closing price':'估值参照|Valuation reference');
-  const main=signals?`<small class="pe-subtitle">${tr('收盘价|Closing price')} ${row.quote_currency} ${value}</small>`:
+  const headerDate=signals?`${row.operating_signals.period_end} <button class="info" type="button" popovertarget="signals-source" aria-label="${tr('数据来源|Source')}"></button>`:date;
+  const main=signals?'':
     pe?peTabs(now,tr,mode):
     '<div class="valuation-metric"><strong>'+(price?'USD '+value:metric==='PB'?'P/B '+value+'×':w('read.proxy',{proxy_metric:'P/S',proxy_val:value}))+'</strong></div>';
   const fmt=x=>pe&&mode==='M1'?Number(x.toFixed(2))+tr(' 年| yrs'):x.toFixed(2)+'×';
@@ -483,7 +482,7 @@ function historicalValuation(id,ticker,tr){
   const method=pe?tr('股价除以过去 12 个月每股收益。|Share price divided by trailing 12-month earnings per share.'):
     metric==='PS'?tr('市值除以过去 12 个月收入。收入不等于利润。|Market cap divided by trailing sales. Sales are not profit.'):tr(row.boundary);
   return `<article class="valuation-summary"${mode==='M2'?' data-volatile':''}>
-    ${metricHeader(term,date)}
+    ${metricHeader(term,headerDate)}
     <div class="line"><h2>${title}</h2></div>
     ${mode==='M1'?'<small class="pe-subtitle">'+w('read.payback')+'</small>':''}
     ${main}${signals||(pe?'':'<p>'+proxy+' '+tr(row.boundary)+'</p>')}

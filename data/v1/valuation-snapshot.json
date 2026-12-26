@@ -129,7 +129,7 @@
       "operating_signals": {
         "period_end": "2026-09-30",
         "source": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
-        "summary": "营收增长很快，每卖 100 美元能留下的毛利也更多了。但即使增长放缓，已签的算力合同仍要按约付款。|Sales are growing fast, and each $100 in sales brings in more gross profit. Even if growth slows, Anthropic still has to pay for the computing capacity it booked.",
+        "summary": "营收增长很快，关键看扣掉渠道分成后，新增收入能否覆盖算力成本。|Revenue is growing fast. The key is whether additional revenue can cover computing costs after channel fees.",
         "revenue": {
           "level": "high",
           "quarter_yoy_pct": 1127,
