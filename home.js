@@ -53,7 +53,8 @@ function showCupPreview(){
   if(!saved?.preview || saved.target!==location.href || Date.now()-saved.time>30000)return;
   return animateCupPreview(saved);
 }
-// Share one clock across the navigation. Never delay following the link.
+const cupZoomMs=180;
+let openingCup=false;
 function animateCupPreview(saved){
   const {left,top,width,height}=saved;
   const preview=document.createElement('div');
@@ -73,9 +74,9 @@ function animateCupPreview(saved){
   const end=`translate3d(${dx}px,${dy}px,0) scale(${scale})`;
   preview.style.transform=end;
   const elapsed=Math.max(0,Date.now()-saved.time);
-  if(elapsed<240 && preview.animate){
+  if(elapsed<cupZoomMs && preview.animate){
     preview.animate([{transform:'none'},{transform:end}],
-      {duration:240,delay:-elapsed,easing:'cubic-bezier(.18,.68,.28,1)'});
+      {duration:cupZoomMs,delay:-elapsed,easing:'cubic-bezier(.18,.68,.28,1)'});
   }
   const clear=()=>preview.remove();
   window.addEventListener('pagehide',clear,{once:true});
@@ -90,10 +91,27 @@ function openCupCard(event){
   const {left,top,width,height}=card.getBoundingClientRect();
   const target=card.href;
   const animate=card.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Start before navigation, including when storage is unavailable.
+  if(openingCup){event.preventDefault();return}
   const saved={left,top,width,height,preview:animate?cupPreview(card):null,url:location.href,target,time:Date.now()};
   try{sessionStorage.setItem('brew-origin',JSON.stringify(saved))}catch{}
-  if(saved.preview)animateCupPreview(saved);
+  if(!saved.preview)return;
+  const preview=animateCupPreview(saved);
+  const zoom=preview.getAnimations()[0];
+  if(!zoom)return;
+  // A native link can discard the document before the first frame is painted.
+  event.preventDefault();
+  openingCup=true;
+  const from=location.href;
+  const reset=()=>{
+    openingCup=false;
+    preview.remove();
+  };
+  window.addEventListener('pagehide',reset,{once:true});
+  const navigate=()=>{
+    if(!openingCup || location.href!==from){reset();return}
+    location.assign(target);
+  };
+  zoom.finished.then(navigate,navigate);
 }
 const drinkGroups=[
   ['日常口粮杯','Everyday Staples',['aapl','sbux','cola','mcd','cost','nke','wmt']],

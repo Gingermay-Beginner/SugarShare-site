@@ -5,29 +5,35 @@ const source=fs.readFileSync('home.js','utf8');
 const preview=source.slice(source.indexOf('function showCupPreview'),source.indexOf('const drinkGroups'));
 for(const file of ['brew.html','nvda-b.html']){
   const html=fs.readFileSync(file,'utf8');
-  assert.ok(html.indexOf('<body>')<html.indexOf('home.js?v=zoom335'));
-  assert.ok(html.indexOf('home.js?v=zoom335')<html.indexOf('card-data.js'));
+  assert.ok(html.indexOf('<body>')<html.indexOf('home.js?v=zoom336'));
+  assert.ok(html.indexOf('home.js?v=zoom336')<html.indexOf('card-data.js'));
   for(const lang of ['zh','en']){
     const target='https://example.org/'+file+'?pearls=2&lang='+lang+'#taste';
     let now=1000,saved;
     const storage={getItem:()=>saved,setItem:(_,value)=>{saved=value}};
     function visit(detail,reduced=false){
-      const layers=[],events={};
+      const layers=[],events={},visited=[];
       const context={
         Date:{now:()=>now},sessionStorage:storage,innerWidth:390,innerHeight:844,
         window:{addEventListener:(name,fn)=>{events[name]=fn}},
         document:{documentElement:{hasAttribute:()=>detail},body:{append:el=>layers.push(el)},
-          createElement:()=>({style:{},setAttribute(){},append(){},remove(){layers.pop()},animate(_,timing){this.timing=timing}})},
-        location:{href:detail?target:'https://example.org/'},matchMedia:()=>({matches:reduced}),
+          createElement:()=>({style:{},setAttribute(){},append(){},remove(){layers.pop()},animate(_,timing){this.timing=timing},getAnimations(){return [{finished:{then:fn=>events.finish=fn}}]}})},
+        location:{assign:url=>visited.push(url),href:detail?target:'https://example.org/'},matchMedia:()=>({matches:reduced}),
         cupPreview:()=>'<svg/>',Image:class{style={}},setTimeout(){}
       };
       vm.runInNewContext(preview,context);
       const card={href:target,animate(){},getBoundingClientRect:()=>({left:55,top:85,width:150,height:200})};
-      return {layers,events,click:()=>context.openCupCard({button:0,target:{closest:q=>q.startsWith('a.')?card:null}})};
+      return {layers,events,visited,click:()=>context.openCupCard({preventDefault(){events.blocked=true},button:0,target:{closest:q=>q.startsWith('a.')?card:null}})};
     }
     const home=visit(false);
     home.click();
-    assert.equal(home.layers[0].timing.duration,240);
+    assert.equal(home.layers[0].timing.duration,180);
+    assert.equal(home.events.blocked,true);
+    assert.equal(home.visited.length,0);
+    home.click();
+    assert.equal(home.layers.length,1);
+    home.events.finish();
+    assert.deepEqual(home.visited,[target]);
     home.events.pagehide();
     assert.equal(home.layers.length,0);
     now+=90;
@@ -40,6 +46,7 @@ for(const file of ['brew.html','nvda-b.html']){
     const reduced=visit(false,true);
     reduced.click();
     assert.equal(reduced.layers.length,0);
+    assert.ok(!reduced.events.blocked);
   }
 }
 console.log('Bilingual cup navigation, slow data, back cleanup and reduced motion passed');
