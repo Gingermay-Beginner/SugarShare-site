@@ -15,10 +15,10 @@
     "ant": {
       "changePct": 2.71,
       "date": "2026-12-24",
+      "estimated": true,
       "marketCapUSD": 2150000000000,
-      "ticker": "ANT",
       "source": "https://stockanalysis.com/stocks/ant/market-cap/",
-      "estimated": true
+      "ticker": "ANT"
     },
     "baba": {
       "changePct": 0.2,
@@ -35,10 +35,10 @@
     "byddy": {
       "changePct": 1.96,
       "date": "2026-12-24",
+      "estimated": false,
       "marketCapUSD": 88290000000,
-      "ticker": "BYDDY",
       "source": "https://stockanalysis.com/quote/otc/BYDDY/financials/ratios/",
-      "estimated": false
+      "ticker": "BYDDY"
     },
     "coin": {
       "changePct": 3.55,
@@ -163,10 +163,10 @@
     "rivn": {
       "changePct": 0.54,
       "date": "2026-12-24",
+      "estimated": false,
       "marketCapUSD": 19194000000,
-      "ticker": "RIVN",
       "source": "https://stockanalysis.com/stocks/rivn/financials/ratios/",
-      "estimated": false
+      "ticker": "RIVN"
     },
     "sbux": {
       "changePct": 1.2,
@@ -193,16 +193,23 @@
       "ticker": "SPOT"
     },
     "tencent": {
-      "date": "2026-12-24",
-      "ticker": "00700",
       "changePct": -0.44,
       "closeHKD": 359,
-      "marketCapHKD": 3229742000000,
-      "hkdPerUSD": 7.838,
+      "date": "2026-12-24",
       "fxDate": "2026-12-24",
-      "marketCapUSD": 412062005614,
       "fxSource": "https://ycharts.com/indicators/us_dollar_to_hong_kong_dollar_exchange_rate",
-      "source": "https://stockanalysis.com/quote/hkg/0700/financials/ratios/"
+      "hkdPerUSD": 7.838,
+      "marketCapHKD": 3229742000000,
+      "marketCapUSD": 412062005614,
+      "source": "https://stockanalysis.com/quote/hkg/0700/financials/ratios/",
+      "ticker": "00700"
+    },
+    "trip": {
+      "changePct": 1.65,
+      "date": "2026-12-24",
+      "marketCapUSD": 870740000,
+      "source": "https://stockanalysis.com/stocks/trip/market-cap/",
+      "ticker": "TRIP"
     },
     "tsla": {
       "changePct": -0.13,
@@ -213,10 +220,10 @@
     "tsm": {
       "changePct": -0.5,
       "date": "2026-12-24",
+      "estimated": false,
       "marketCapUSD": 1665756000000,
-      "ticker": "TSM",
       "source": "https://stockanalysis.com/stocks/tsm/financials/ratios/",
-      "estimated": false
+      "ticker": "TSM"
     },
     "unh": {
       "changePct": 1.17,
@@ -227,23 +234,16 @@
     "visa": {
       "changePct": 1.51,
       "date": "2026-12-24",
+      "estimated": false,
       "marketCapUSD": 843279000000,
-      "ticker": "V",
       "source": "https://stockanalysis.com/stocks/v/financials/ratios/",
-      "estimated": false
+      "ticker": "V"
     },
     "wmt": {
       "changePct": 1.1,
       "date": "2026-12-24",
       "marketCapUSD": 987512381000,
       "ticker": "WMT"
-    },
-    "trip": {
-      "changePct": 1.65,
-      "date": "2026-12-24",
-      "marketCapUSD": 870740000,
-      "ticker": "TRIP",
-      "source": "https://stockanalysis.com/stocks/trip/market-cap/"
     }
   },
   "source": "https://qt.gtimg.cn/q="
