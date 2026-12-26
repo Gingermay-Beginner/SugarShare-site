@@ -361,12 +361,16 @@ for(const lang of [0,1]){
   },'PE',local,String,5);
   const msft=chart(24.36,20.72,37.69,20.59);
   assert.match(msft,/data-shared="history-low benchmark-guide"/);
-  assert.ok(msft.includes(local('同一格内的数值：历史下限、S&amp;P 500|Values sharing a two-tone mark: historical low + S&amp;P 500')));
+  assert.ok(msft.includes(local('同一格内的数值：历史下限、S&amp;P 500|Values in the same slot: historical low + S&amp;P 500')));
   assert.equal((msft.match(/class="sugar-guide /g)||[]).length,2);
-  assert.match(chart(20.02,21.76,32.32,20.59),/data-shared="benchmark-guide current"/);
-  assert.match(chart(10.87,10.44,53.15,20.59),/data-shared="history-low current"/);
+  assert.doesNotMatch(chart(20.02,21.76,32.32,20.59),/data-shared/);
+  assert.doesNotMatch(chart(10.87,10.44,53.15,20.59),/data-shared/);
+  const byd=chart(14.06,19.05,239.47,20.59);
+  assert.doesNotMatch(byd,/data-shared|two-tone/);
+  assert.ok(byd.includes(local('历史下限、当前值|historical low + current value')));
+  assert.doesNotMatch(chart(20.3,20.1,20.9,30),/data-shared/);
   const same=chart(20.3,20.1,20.9,20.6);
   assert.equal((same.match(/class="sugar-guide /g)||[]).length,1);
-  assert.match(same,/data-shared="history-low history-high benchmark-guide current"/);
+  assert.match(same,/data-shared="history-low history-high benchmark-guide"/);
   assert.doesNotMatch(chart(27.75,22.94,28.83,20.59),/data-shared/);
 }

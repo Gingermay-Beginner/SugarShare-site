@@ -329,13 +329,13 @@ function sugarRulers(screen,metric,tr,format,periods){
   for(const [index,kinds] of refs){
     const market=kinds.includes('benchmark-guide');
     const same=index===currentIndex;
-    const split=same||kinds.length>1;
+    const split=market&&kinds.length>1;
     const names=same?[...kinds,'current']:kinds;
-    if(split){
+    if(names.length>1){
       const group=names.map(k=>labels[k]).join(tr('、| + ')).replaceAll('&','&amp;').replaceAll('<','&lt;');
-      sharedNotes.push(tr('同一格内的数值：|Values sharing a two-tone mark: ')+group);
+      sharedNotes.push(tr('同一格内的数值：|Values in the same slot: ')+group);
     }
-    const marker=`<span aria-hidden="true" class="sugar-guide ${market?'benchmark-guide':kinds[0]}" style="--at:${pearlCenter(index)}"${split?' data-shared="'+names.join(' ')+'"':''}></span>`;
+    const marker=`<span aria-hidden="true" class="sugar-guide ${market?'benchmark-guide':kinds[0]}" style="--at:${pearlCenter(index)}"${split?' data-shared="'+kinds.join(' ')+'"':''}></span>`;
     if(market)marketGuide=marker;
     else historyGuides+=marker;
   }
