@@ -72,7 +72,10 @@ function salesReference(row,tr){
   const quarter=['03-31','06-30','09-30','12-31'].indexOf(ref.period_end.slice(5))+1;
   const run=quarter&&Number.isFinite(q)&&q>0&&q<=sales
     ?{sales:q*4,multiple:ref.marketCapUSD/1e6/(q*4),quarter,q}:null;
-  return {multiple,sales,cap,sector,run,periodEnd:ref.period_end,
+  const due=data.compute?.due_12m_usd_millions;
+  const billsRatio=data.compute?.minimum_purchase_required===true&&Number.isFinite(due)&&due>0
+    ?Number((due/sales).toFixed(2)):null;
+  return {multiple,sales,cap,sector,run,billsRatio,periodEnd:ref.period_end,
     basis:tr(`市销率 ≈ ${ref.date} 估算市值（${cap} 万亿美元）÷ 截至 ${ref.period_end} 的近 12 个月收入（${sales/100} 亿美元）。|P/S ≈ estimated market cap on ${ref.date} ($${cap}T) divided by revenue for the 12 months ended ${ref.period_end} ($${sales/1000}B).`),
     source:ref.source};
 }
@@ -140,8 +143,10 @@ function salesGraphics(ref,tr){
   const {multiple,sales,cap,sector,run}=ref;
   const amount=n=>tr(`${Number((n/100).toFixed(2))} 亿|$${(n/1000).toFixed(2)}B`);
   const bases=[{sales,multiple},...(run?[run]:[])];
-  const rows=[{name:'Anthropic',multiple},...sector];
-  const max=Math.max(...rows.map(x=>x.multiple));
+  const peers=sector.map(p=>p.name);
+  const bills=ref.billsRatio>0
+    ?tr(`截至 ${ref.periodEnd}，未来一年要付的采购和租赁款约为过去一年营收的 ${ref.billsRatio} 倍。|As of ${ref.periodEnd}, purchase and lease payments due over the next year were about ${ref.billsRatio}× the previous year’s revenue.`)
+    :tr('未来一年要付多少，以公司披露为准。|Check the company’s disclosures for payments due over the next year.');
   const sample=salesScenario(multiple,50);
   const heading=tr('收入要涨多少，市销率才会降？|How much must sales grow to lower the P/S ratio?');
   const runHeading=tr('单季收入要涨多少，年化倍数才会降？|How much must quarterly sales grow to lower the run-rate multiple?');
@@ -154,6 +159,7 @@ function salesGraphics(ref,tr){
       </div>`:''}
       <div class="sales-cup">${salesCup(multiple)}</div>
       <small class="sales-key">${tr('1 个方块 ≈ 1 倍营收|1 cube ≈ 1× revenue')}</small>
+      <small class="sales-hint">${tr('方块大小会自动调整，倍数看下方数字。|Cubes resize to fit. See the multiple below.')}</small>
       <div class="sales-readout" aria-live="polite">
       ${bases.map((basis,i)=>`<div class="sales-basis" data-multiple="${basis.multiple}" aria-hidden="${i!==0}">
         <div class="sales-equation">
@@ -172,14 +178,14 @@ function salesGraphics(ref,tr){
       <div class="sales-slider"><label for="sales-cut">${tr('倍数降低|Multiple reduction')} <b>50%</b></label><span><span class="sales-start">${multiple.toFixed(1)}×</span> → <b>${sample.target}×</b></span></div>
       <input id="sales-cut" type="range" min="0" max="80" step="5" value="50">
       <output for="sales-cut">${tr('所需收入增幅|Required sales growth')} <b>+${sample.growth}%</b></output>
+      <small>${tr('实际股价也会变。即使收入翻倍、市销率下降，公司仍可能亏损。|Share prices also move. Even if sales double and P/S falls, the company can still lose money.')}</small>
       <div class="sales-check"><strong>${tr('收入增长还要过哪两关？|What else needs to go right?')}</strong>
-        <div>${tr('算力承诺：客户用量增长能否覆盖新增算力成本？即使增长放缓，已签合同仍要按约付款。|Computing commitments. Will rising usage cover the extra cost of computing? Contract payments still fall due if growth slows.')}</div>
-        <div>${tr('渠道分成：先看收入有没有扣掉平台分成。按净额入账的部分不能再扣一次，具体条款以披露为准。|Partner fees. Check whether reported sales already exclude platform fees. Don’t subtract them again from net sales. See the filings for terms.')}</div>
+        <div>${tr('算力承诺：新增收入能覆盖新增算力成本吗？|Compute commitments. Can extra revenue cover the extra cost of computing? ')}${bills}${tr('即使增长放缓，也得按合同付款。| Payments still come due if growth slows.')}</div>
+        <div>${tr('渠道分成：如果公司公布的收入已经扣了平台分成，算利润时就别再扣一次。|Platform fees. If reported revenue already excludes the platform’s cut, don’t subtract it again when calculating profit.')}</div>
       </div>
     </section>
-    ${sector.length?`<section><h3>${tr('和其他 AI 公司比呢？|How do other AI companies compare?')}</h3>
-      ${rows.map(x=>`<div class="sales-bar"><span>${x.name}</span><i aria-hidden="true" style="width:${100*x.multiple/max}%"></i><b>${x.multiple.toFixed(1)}×</b></div>`).join('')}
-      <small>${tr('统一按过去 12 个月营收对照。Anthropic 卖模型服务，图中其他公司提供算力，不能直接据此判断贵不贵。|All comparisons use trailing 12-month sales. Anthropic sells model access. AI infrastructure firms sell computing capacity. Their multiples are for context only.')}</small>
+    ${peers.length?`<section class="sales-context"><h3>${tr('为什么不能直接比市销率？|Why can’t we compare P/S directly?')}</h3>
+      <small>${tr(`Anthropic 卖模型服务，${peers.join('、')} 主要出租算力。两类业务的成本结构不同，单看市销率难判断谁更贵。|Anthropic sells access to AI models. ${peers.join(' and ')} ${peers.length===1?'rents':'rent'} out computing capacity. The cost of earning a dollar of revenue differs, so P/S alone can’t tell you which stock is more expensive.`)}</small>
     </section>`:''}
     </div>`;
 }

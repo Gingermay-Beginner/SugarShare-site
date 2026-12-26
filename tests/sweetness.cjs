@@ -42,7 +42,7 @@ for(const lang of [0,1]){
     assert.ok(sweetness.split('<h2>')[0].includes(`<small class="metric-date">${r.date}</small>`),id);
     assert.equal(html.includes('class="operating-signals"'),id==='ant');
     if(id==='ant'){
-      const order=['sales-equation','sales-scenario','sales-check','sales-bar'].map(cls=>html.indexOf('class="'+cls+'"'));
+      const order=['sales-equation','sales-scenario','sales-check','sales-context'].map(cls=>html.indexOf('class="'+cls+'"'));
       assert.ok(order.every((pos,i)=>pos>=0&&(!i||pos>order[i-1])));
       assert.ok(html.includes(tr('新增算力成本|extra cost of computing')));
       assert.deepEqual(s.reliability,['rel.proxy']);
@@ -60,9 +60,18 @@ for(const lang of [0,1]){
       assert.ok(front.includes(tr(r.sweetness.headline))&&front.includes(tr(r.sweetness.anchor_note)));
       assert.doesNotMatch(front,/sales-graphics|sales-cup|sales-scenario/);
       assert.ok(detail.includes(tr(r.sweetness.disclaimer))&&detail.includes(r.date)&&detail.includes(card.ps_reference.period_end));
-      assert.ok(detail.includes(tr('净额入账|net sales')));
+      assert.ok(detail.includes(tr('别再扣一次|don’t subtract it again')));
       assert.ok(sweetness.split('class="sales-note">')[1].split('</small>')[0].includes(tr('2026-09-30|Sep 30, 2026')));
-      assert.ok(html.includes('60.9×')&&html.includes('12.7×')&&html.includes('3.2×'));
+      assert.ok(detail.includes('60.9×')&&detail.includes('Nebius')&&detail.includes('CoreWeave'));
+      assert.doesNotMatch(detail,/sales-bar|12\.7×|3\.2×/);
+      assert.ok(detail.includes(tr('仍可能亏损|still lose money')));
+      assert.ok(detail.includes(tr('方块大小会自动调整|Cubes resize to fit')));
+      assert.ok(detail.includes(tr('过去一年营收的 2 倍|2× the previous year’s revenue')));
+      const changed=structuredClone(r);
+      changed.operating_signals.compute.due_12m_usd_millions=35282;
+      assert.equal(api.salesReference(changed,tr).billsRatio,1);
+      delete changed.operating_signals.compute;
+      assert.equal(api.salesReference(changed,tr).billsRatio,null);
       assert.ok(html.includes(tr('1 个方块 ≈ 1 倍营收|1 cube ≈ 1× revenue')));
       const dots=svg=>svg.match(/class="pe-dot" transform="[^"]+"/g);
       const ttmCup=api.salesCup(s.salesRef.multiple),runCup=api.salesCup(s.salesRef.run.multiple);

@@ -371,10 +371,7 @@ main.nv .sales-graphics h3{font-size:16px;line-height:1.4;margin:0 0 8px}
 .sales-equation{display:grid;grid-template-columns:1fr auto 1.35fr auto .85fr;align-items:start;text-align:center;margin-top:14px;gap:3px;line-height:24px}
 .sales-equation b{font-size:clamp(14px,4vw,18px);white-space:nowrap}
 .sales-equation small{margin-top:3px;font-size:11px}
-.sales-bar{display:grid;grid-template-columns:80px 1fr 48px;gap:8px;align-items:center;font-size:13px;margin:10px 0}
-.sales-bar i{height:11px;border-radius:3px;background:var(--boba-color-blue)}
-.sales-bar:first-of-type i{background:var(--boba-color-peach)}
-.sales-bar b{text-align:right}
+.sales-hint{text-align:center;margin-top:3px}
 .sales-slider,.sales-scenario output{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:14px;margin:10px 0 4px}
 .sales-scenario output b{font-size:20px}
 .sales-basis-note,.sales-check{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink-2)}
