@@ -13,10 +13,10 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css?v=question287"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=info330"><script src="../brews.js?v=claude340"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=groups333"></script><link rel="stylesheet" href="../toppings.css?v=values307"><script src="../toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=terra334">
-<script src="../valuation.js?v=info330"></script><script src="../comparison.js?v=values307"></script>
+<link rel="stylesheet" href="../nvda.css?v=question287"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=info330"><script src="../brews.js?v=signals367"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=groups333"></script><link rel="stylesheet" href="../toppings.css?v=dialog353"><script src="../toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=receipt351">
+<script src="../valuation.js?v=signals383"></script><script src="../comparison.js?v=values307"></script>
 <link rel="stylesheet" href="../devbox.css?v=dev169"><script src="../devbox.js?v=local235"></script>
-<link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=info330"><script src="../earnings-follow-data.js?v=shop262"></script><script src="../following.js?v=info330"></script>
+<link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=dialog352"><script src="../earnings-follow-data.js?v=shop262"></script><script src="../following.js?v=dialog352"></script>
 </head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3837,8 +3837,8 @@ function profitGrid(k,unit=k.currency||"¥"){
   const loss=prof<0;
   const [costEnd,otherCount]=receiptCounts(k.per100);
   const expenseEnd=costEnd+otherCount;
-  return `<div class="coins-row"><div class="coins" role="img" aria-label="${loss?"What total net spending was made of: ":"How every "+m(100)+" of revenue splits: "}costs ${m(cost)}, other ${m(exp)}, ${loss?"net loss "+m(Math.abs(prof)):"net profit "+m(prof)}">${Array.from({length:100},(_,i)=>`<i class="${i<costEnd?"co":i<expenseEnd?"ex":"pr"}"></i>`).join("")}</div>
-        <div class="coin-k"><div class="ck co"><i></i><div><b>${m(cost)}</b><span>${esc(k.per100Labels?.[0] ?? "Cost of making things")}</span></div></div><div class="ck ex"><i></i><div><b>${m(exp)}</b><span>${esc(k.per100Labels?.[1] ?? "Stores, marketing, staff and taxes")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${m(Math.abs(prof))}</b><span>${loss?"Net loss per "+m(100)+" of revenue":"Left over as profit"}</span></div></div></div>${loss?'<small class="spending-note">Dots show shares of total spending.</small>':''}</div>`;
+  return `<div class="coins-row">${receiptMatrix(k.per100,`<div class="coins" role="img" aria-label="${"How every "+m(100)+" of revenue splits: "}costs ${m(cost)}, other ${m(exp)}, ${loss?"net loss "+m(Math.abs(prof)):"net profit "+m(prof)}">${Array.from({length:100},(_,i)=>`<i class="${i<costEnd?"co":i<expenseEnd?"ex":"pr"}"></i>`).join("")}</div>`,true)}
+        <div class="coin-k"><div class="ck co"><i></i><div><b>${m(cost)}</b><span>${esc(k.per100Labels?.[0] ?? "Cost of making things")}</span></div></div><div class="ck ex"><i></i><div><b>${m(exp)}</b><span>${esc(k.per100Labels?.[1] ?? "Stores, marketing, staff and taxes")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${m(Math.abs(prof))}</b><span>${loss?"Net loss per "+m(100)+" of revenue":"Left over as profit"}</span></div></div></div></div>`;
 }
 
 const COMPARE_LIMIT=2;

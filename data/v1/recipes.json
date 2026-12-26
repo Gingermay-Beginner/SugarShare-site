@@ -145,7 +145,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2026"
+      "receipt_period": "FY2026",
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+      }
     }
   },
   "SBUX": {
@@ -271,7 +275,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2026"
+      "receipt_period": "FY2026",
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm"
+      }
     }
   },
   "KO": {
@@ -384,7 +392,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2025"
+      "receipt_period": "FY2025",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
+      }
     }
   },
   "MCD": {
@@ -510,7 +522,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2025"
+      "receipt_period": "FY2025",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+      }
     }
   },
   "COST": {
@@ -624,7 +640,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2026"
+      "receipt_period": "FY2026",
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results/default.aspx"
+      }
     }
   },
   "NKE": {
@@ -749,7 +769,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2026"
+      "receipt_period": "FY2026",
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm"
+      }
     }
   },
   "WMT": {
@@ -882,6 +906,10 @@
         "revenue": 713163,
         "gross": 177768,
         "net": 21893
+      },
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm"
       }
     }
   },
@@ -1013,6 +1041,10 @@
         "revenue": 215938,
         "gross": 153463,
         "net": 120067
+      },
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
       }
     }
   },
@@ -1138,7 +1170,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2026"
+      "receipt_period": "FY2026",
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://www.microsoft.com/investor/reports/ar26/"
+      }
     }
   },
   "GOOGL": {
@@ -1287,7 +1323,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2025"
+      "receipt_period": "FY2025",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+      }
     }
   },
   "AMZN": {
@@ -1437,7 +1477,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2025"
+      "receipt_period": "FY2025",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+      }
     }
   },
   "META": {
@@ -1562,7 +1606,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2025"
+      "receipt_period": "FY2025",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+      }
     }
   },
   "TSM": {
@@ -1695,6 +1743,10 @@
         "revenue": 3809054,
         "gross": 2281294,
         "net": 1697604
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
       }
     }
   },
@@ -1828,6 +1880,10 @@
         "revenue": 4475,
         "gross": 3686,
         "net": 1625
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm"
       }
     }
   },
@@ -1953,7 +2009,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2025"
+      "receipt_period": "FY2025",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+      }
     }
   },
   "BYDDY": {
@@ -2086,6 +2146,10 @@
         "revenue": 803965,
         "gross": 141038,
         "net": 32327
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702970_c.pdf"
       }
     }
   },
@@ -2207,7 +2271,11 @@
         "gross": 20985,
         "net": 1124
       },
-      "ttm_loss": true
+      "ttm_loss": true,
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1791706/000110465926041705/li-20251231x20f.htm"
+      }
     }
   },
   "NIO": {
@@ -2327,6 +2395,10 @@
         "revenue": 87488,
         "gross": 11916,
         "net": -15571
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926041765/nio-20251231x20f.htm"
       }
     }
   },
@@ -2447,6 +2519,10 @@
         "revenue": 5387,
         "gross": 144,
         "net": -3646
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000008/rivn-20251231.htm"
       }
     }
   },
@@ -2567,6 +2643,10 @@
         "revenue": 45183,
         "gross": 21908,
         "net": 10981
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm"
       }
     }
   },
@@ -2693,7 +2773,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2026"
+      "receipt_period": "FY2026",
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm"
+      }
     }
   },
   "SPOT": {
@@ -2813,6 +2897,10 @@
         "revenue": 17186,
         "gross": 5496,
         "net": 2212
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm"
       }
     }
   },
@@ -2964,6 +3052,10 @@
         "revenue": 1023670,
         "gross": 407534,
         "net": 105904
+      },
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm"
       }
     }
   },
@@ -3084,6 +3176,10 @@
         "revenue": 431846,
         "gross": 243044,
         "net": 97843
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm"
       }
     }
   },
@@ -3218,7 +3314,11 @@
         "gross": 44837,
         "net": 23312
       },
-      "costLabel": "单列营业成本|Separately reported cost of sales"
+      "costLabel": "单列营业成本|Separately reported cost of sales",
+      "receipt_filing": {
+        "period": "FY2026",
+        "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+      }
     }
   },
   "PYPL": {
@@ -3338,6 +3438,10 @@
         "revenue": 33172,
         "gross": 13761,
         "net": 5233
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm"
       }
     }
   },
@@ -3459,7 +3563,11 @@
         "gross": 5863,
         "net": 1260
       },
-      "ttm_loss": true
+      "ttm_loss": true,
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm"
+      }
     }
   },
   "UNH": {
@@ -3514,7 +3622,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2025"
+      "receipt_period": "FY2025",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+      }
     }
   },
   "BRK.B": {
@@ -3664,7 +3776,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2025"
+      "receipt_period": "FY2025",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+      }
     }
   },
   "SHOP": {
@@ -3790,7 +3906,11 @@
           ]
         ]
       ],
-      "receipt_period": "FY2025"
+      "receipt_period": "FY2025",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm"
+      }
     }
   },
   "00700": {
@@ -3908,7 +4028,11 @@
         "gross": 422593,
         "net": 224842
       },
-      "receipt_basis": "IFRS"
+      "receipt_basis": "IFRS",
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://static.www.tencent.com/uploads/2026/03/18/f78591955e05a6db4e31e128bdaefefa.pdf#page=25"
+      }
     }
   }
 }

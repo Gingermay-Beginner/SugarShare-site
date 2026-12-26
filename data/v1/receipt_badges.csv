@@ -1,32 +1,32 @@
 ﻿ticker,company_name_zh,company_name_en,badge1_zh,badge2_zh,badge1_en,badge2_en
-AAPL,苹果,Apple,服务托底,印钞机,Services Cushion,Cash Machine
+AAPL,苹果,Apple,服务垫底,印钞机,Services Cushion,Cash Machine
 SBUX,星巴克,Starbucks,店租排班,钱包吃紧,Rent & Shifts,Squeezed Wallet
-KO,可口可乐,Coca-Cola,授权抽成,印钞机,Brand Licensing,Cash Machine
-MCD,麦当劳,McDonald's,加盟收租,钱包稳健,Franchise Rent,Steady Cash
-COST,开市客,Costco,会员续卡,薄利走量,Membership Base,Thin-Margin Volume
+KO,可口可乐,Coca-Cola,原料成本,印钞机,Ingredient Costs,Cash Machine
+MCD,麦当劳,McDonald's,特许权费,钱包稳健,Royalties,Steady Cash
+COST,开市客,Costco,商品进价,薄利走量,Wholesale Costs,Thin-Margin Volume
 NKE,耐克,Nike,折扣清仓,钱包吃紧,Markdowns,Squeezed Wallet
-WMT,沃尔玛,Walmart,单笔微利,薄利走量,Tiny Ticket,Thin-Margin Volume
+WMT,沃尔玛,Walmart,进货成本,薄利走量,Purchase Costs,Thin-Margin Volume
 NVDA,英伟达,Nvidia,算力周期,钱包波动,Order Cycle,Choppy Wallet
-MSFT,微软,Microsoft,机房投入,投入摊薄,Infra Spend,Spend Drag
-GOOGL,谷歌,Alphabet / Google,广告流量,钱包波动,Ad Reach,Choppy Wallet
+MSFT,微软,Microsoft,服务器折旧,投入摊薄,Server Depreciation,Spend Drag
+GOOGL,谷歌,Alphabet / Google,流量采购,钱包波动,Traffic Costs,Choppy Wallet
 AMZN,亚马逊,Amazon,履约开支,钱包吃紧,Fulfillment,Squeezed Wallet
-META,Meta,Meta,广告变现,钱包波动,Ad Slots,Choppy Wallet
-TSM,台积电,TSMC,建厂开支,投入摊薄,Chip Plants,Spend Drag
-PLTR,Palantir,Palantir,高预期定价,钱包波动,Rich Multiple,Choppy Wallet
+META,Meta,Meta,服务器折旧,钱包波动,Server Depreciation,Choppy Wallet
+TSM,台积电,TSMC,厂房折旧,投入摊薄,Fab Depreciation,Spend Drag
+PLTR,Palantir,Palantir,研发开支,钱包波动,R&D Costs,Choppy Wallet
 TSLA,特斯拉,Tesla,车价波动,钱包吃紧,Price Swings,Squeezed Wallet
-BYDDY,比亚迪,BYD,价格战,钱包吃紧,Price War,Squeezed Wallet
-LI,理想汽车,Li Auto,降价分流,钱包吃紧,Rival Cuts,Squeezed Wallet
-NIO,蔚来,NIO,换电研发,投入摊薄,Swap & R&D,Spend Drag
+BYDDY,比亚迪,BYD,促销折扣,钱包吃紧,Discounts,Squeezed Wallet
+LI,理想汽车,Li Auto,促销开支,钱包吃紧,Sales Incentives,Squeezed Wallet
+NIO,蔚来,NIO,研发费用,投入摊薄,R&D Costs,Spend Drag
 RIVN,Rivian,Rivian,产能爬坡,倒贴阶段,Ramp-Up,Cash Drain
 NFLX,奈飞,Netflix,内容投入,钱包稳健,Content Slate,Steady Cash
 DIS,迪士尼,Disney,双线拉扯,投入摊薄,Split Lines,Spend Drag
-SPOT,Spotify,Spotify,版权分成,钱包吃紧,Royalty Split,Squeezed Wallet
+SPOT,Spotify,Spotify,版税支出,钱包吃紧,Royalty Payments,Squeezed Wallet
 BABA,阿里巴巴,Alibaba,补贴多线,钱包吃紧,Subsidies,Squeezed Wallet
 PDD,拼多多,PDD Holdings,高周转,薄利走量,Fast Turns,Thin-Margin Volume
-V,Visa,Visa,刷卡通道,印钞机,Card Rails,Cash Machine
-PYPL,PayPal,PayPal,抽成让步,钱包吃紧,Fee Cuts,Squeezed Wallet
-COIN,Coinbase,Coinbase,成交冷清,钱包吃紧,Low Volume,Squeezed Wallet
+V,Visa,Visa,客户返点,印钞机,Client Incentives,Cash Machine
+PYPL,PayPal,PayPal,处理费用,钱包吃紧,Processing Costs,Squeezed Wallet
+COIN,Coinbase,Coinbase,交易量,钱包吃紧,Order Volume,Squeezed Wallet
 UNH,联合健康,UnitedHealth,理赔跳升,钱包吃紧,Claims Jump,Squeezed Wallet
 BRK.B,伯克希尔·哈撒韦,Berkshire Hathaway,多线对冲,钱包稳健,Multi-Line,Steady Cash
-SHOP,Shopify,Shopify,订阅打底,支付走量,Recurring Fees,Payment Volume
-00700,腾讯控股,Tencent,游戏与会员,经调整利润,Games & memberships,Adjusted earnings
+SHOP,Shopify,Shopify,通道费,薄利走量,Processing Costs,Thin-Margin Volume
+00700,腾讯控股,Tencent,投资损益,钱包稳健,Investment Gains & Losses,Steady Cash

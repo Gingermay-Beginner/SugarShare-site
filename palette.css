@@ -106,3 +106,14 @@ html:lang(en) #v-compare .scale .bar{background:linear-gradient(90deg,#ff92a7,#f
 #compareResults .layer-k span{min-width:0;overflow-wrap:anywhere}
 #compareResults .layer-k i{flex:none}
 #compareResults .layer-k em{padding-left:0}
+
+/* Keep the last row above the fade at the bottom of the scroll area. */
+.ss-receipt .receipt-stack,.coins-row .receipt-stack{--dot-gap:2px;width:33%;min-width:0}
+.coins-row .receipt-stack{--dot-gap:3px;width:150px;max-width:100%;flex:none}
+.ss-receipt .receipt-stack .dots,.coins-row .receipt-stack .coins{width:100%}
+.receipt-stack .loss-grid{margin-top:6px}
+.receipt-stack .loss-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--dot-gap)}
+.receipt-stack .loss-grid i{display:block;place-self:center;width:75%;height:auto;margin:0;min-width:0;aspect-ratio:1;border-radius:50%;background:var(--receipt-loss)}
+.receipt-stack.scrollable{aspect-ratio:2/3;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative;isolation:isolate}
+.receipt-stack.scrollable::-webkit-scrollbar{display:none}
+.receipt-stack.scrollable::after{content:"";display:block;position:sticky;bottom:0;aspect-ratio:5; background:linear-gradient(transparent,#fff);pointer-events:none}

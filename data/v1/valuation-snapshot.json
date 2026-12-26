@@ -125,7 +125,36 @@
       "ps": null,
       "review_by": "2027-01-05",
       "reason": "缺少连续可比的盈利数据，收盘价只作背景。|Comparable earnings history is incomplete. Price is shown for context.",
-      "boundary": "暂无可直接比较的年化经常性收入（ARR）。关注算力承诺、渠道分成和客户留存。|Comparable ARR is unavailable. Watch compute commitments, revenue sharing and retention.",
+      "boundary": "暂无可直接比较的年化经常性收入（ARR）。关注毛利率变化和算力承诺。|Comparable ARR is unavailable. Watch gross margin and compute commitments.",
+      "operating_signals": {
+        "period_end": "2026-09-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+        "summary": "营收增长很快，每卖 100 美元能留下的毛利也更多了。但即使增长放缓，已签的算力合同仍要按约付款。|Sales are growing fast, and each $100 in sales brings in more gross profit. Even if growth slows, Anthropic still has to pay for the computing capacity it booked.",
+        "revenue": {
+          "level": "high",
+          "quarter_yoy_pct": 1127,
+          "prior_calendar_year_usd_millions": 4585,
+          "prior_year_quarter_usd_millions": 1382,
+          "quarter_usd_millions": 16956
+        },
+        "gross_margin": {
+          "prior_year_revenue_usd_millions": 2545,
+          "prior_year_cost_of_revenue_usd_millions": 1796,
+          "revenue_usd_millions": 33242,
+          "cost_of_revenue_usd_millions": 4812
+        },
+        "compute": {
+          "minimum_purchase_required": true,
+          "total_committed_usd_millions": 900900,
+          "due_12m_usd_millions": 70700
+        },
+        "channel": {
+          "level": "watch",
+          "prior_year_ytd_marketplace_revenue_pct": 48,
+          "ytd_marketplace_revenue_pct": 44,
+          "commission_pct": null
+        }
+      },
       "benchmark": null,
       "show_nasdaq_subline": false,
       "status": "Needs Audit"

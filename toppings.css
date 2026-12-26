@@ -75,17 +75,24 @@ html:has(#topping-required[open]){overflow:hidden}
 #topping-required .pass-coming{background:#f0f2ef;color:#56646a;opacity:1;cursor:default;margin-top:14px}
 #topping-required .pass-free{background:#191a19;color:white;margin-top:10px}
 
-/* Keep the visible cross smaller than its touch target. */
-:is(dialog,#method,.valuation-help,#sugar-help,#sheet,#topping-required) button.dialog-close{
+/* Shared dialog chrome. Keep each panel's content layout and scrolling. */
+:is(dialog,[popover],#topping-required):has(button.dialog-close){
+  box-sizing:border-box;border:1px solid var(--line,#dfe4dd);border-radius:18px;
+  background:var(--surface,#fff);color:var(--ink,#191a19);font-family:var(--f-body,system-ui,sans-serif);
+  box-shadow:0 10px 36px #0002;
+}
+:is(dialog,[popover],#topping-required):has(button.dialog-close)::backdrop{
+  background:rgb(25 26 25 / 18%);backdrop-filter:none;
+}
+:is(dialog,[popover],[role="dialog"],#sheet) button.dialog-close{
   position:absolute;top:8px;right:8px;z-index:2;display:grid;place-items:center;
   box-sizing:border-box;width:44px;height:44px;margin:0;padding:0;border:0;
   border-radius:50%;background:transparent;color:#191a19;cursor:pointer;
 }
-.dialog-close::before,.dialog-close::after{
-  content:"";grid-area:1/1;width:16px;height:1.8px;border-radius:1px;
-  background:currentColor;transform:rotate(45deg);
+/* Lucide X, matching closeGlyph in home.js. */
+button.dialog-close::before{
+  content:"";width:24px;height:24px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23191a19' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
 }
-.dialog-close::after{transform:rotate(-45deg)}
 
 /* A single toast when the pass opens. Keep the rims touching at rest. */
 .cheers-left{transform-origin:6px 23px;--rest:15deg;--tap:19deg}

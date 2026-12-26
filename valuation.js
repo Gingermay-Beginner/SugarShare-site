@@ -384,6 +384,77 @@ function valuationHelp(row,s,tr,id='sugar-help'){
 function metricHeader(term,period){
   return `<div class="metric-meta"><small class="metric-term">${term}</small><small class="metric-date">${period??''}</small></div>`;
 }
+function operatingSignals(row,tr){
+  const data=row.operating_signals;
+  if(row.metric!=='price'||!data||data.source!==row.filing||!/^\d{4}-\d{2}-\d{2}$/.test(data.period_end)
+    ||typeof data.summary!=='string'||!data.summary.includes('|'))return '';
+  const {revenue,compute,gross_margin:margin,period_end:end}=data;
+  const year=end.slice(0,4),month=Number(end.slice(5,7));
+  const growth=revenue?.quarter_yoy_pct,due=compute?.due_12m_usd_millions;
+  if(![3,6,9,12].includes(month)||!end.endsWith(month===6||month===9?'30':'31')||
+     ![growth,due].every(Number.isFinite)||growth<=0||due<=0||
+     revenue.level!=='high'||compute.minimum_purchase_required!==true)return '';
+  const quarter=month/3;
+  const number=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+  const amounts=[revenue.prior_year_quarter_usd_millions,revenue.quarter_usd_millions];
+  const comparable=amounts.every(n=>Number.isFinite(n)&&n>0)
+    &&Math.round((amounts[1]/amounts[0]-1)*100)===growth;
+  const zh=tr('zh|en')==='zh';
+  const usd=n=>number(n/(zh?100:1000));
+  const pair=(values,labels)=>`<div class="signal-pair">${values.map((amount,i)=>`<div><b>${usd(amount)}</b><i style="height:${78*amount/Math.max(...values)}px"></i><span>${labels[i]}</span></div>`).join('')}</div>`;
+  const chart=comparable?pair(amounts,[year-1,year]):'';
+  const total=compute.total_committed_usd_millions;
+  const annual=revenue.prior_calendar_year_usd_millions;
+  const prevYtd=margin?.prior_year_revenue_usd_millions,ytd=margin?.revenue_usd_millions;
+  const trailing=[annual,prevYtd,ytd].every(n=>Number.isFinite(n)&&n>=0)&&annual>=prevYtd
+    ?annual-prevYtd+ytd:null;
+  const hasRatio=trailing>0&&Number.isFinite(due/trailing);
+  const periodRange=offset=>{
+    const stamp=index=>Math.floor(index/12)+'.'+String(index%12+1).padStart(2,'0');
+    const start=Number(year)*12+month+offset;
+    return `${stamp(start)}–${stamp(start+11)}`;
+  };
+  const contractsChart=hasRatio?pair([trailing,due],[
+    tr('收入|Revenue'),tr('账单|Bills')
+  ]):'';
+  const totalNote=Number.isFinite(total)&&total>=due?
+    tr(`采购和租赁承诺总额约 ${usd(total)} 亿美元，主要涉及算力和基础设施。|Purchase and lease commitments total about $${usd(total)}B, mainly for computing and infrastructure.`):'';
+  const dots=count=>`<div class="signal-dots" aria-hidden="true">${'<i></i>'.repeat(100-count)}${'<i class="filled"></i>'.repeat(count)}</div>`;
+  const marginDots=values=>`<div class="margin-dots" aria-hidden="true">${values.map((pct,i)=>
+    `<div>${dots(Math.round(pct))}<span>${year-1+i}</span></div>`).join('')}</div>`;
+  const signal=(level,visual,question,term,value)=>`<figure data-level="${level}">
+    ${visual}<figcaption><strong>${tr(question)}</strong><small>${tr(term)}</small>${value?`<b>${value}</b>`:''}</figcaption>
+  </figure>`;
+  const revenueTerm=comparable?
+    `${"一二三四"[quarter-1]}季度营收（亿美元）|Q${quarter} revenue (USD billions)`:
+    `营收增速 · ${year} 年${"一二三四"[quarter-1]}季度|Revenue growth · Q${quarter} ${year}`;
+  const grossPct=(sales,cost)=>Number.isFinite(sales)&&sales>0&&Number.isFinite(cost)&&cost>=0
+    ?100*(sales-cost)/sales:null;
+  const prior=grossPct(margin?.prior_year_revenue_usd_millions,margin?.prior_year_cost_of_revenue_usd_millions);
+  const current=grossPct(margin?.revenue_usd_millions,margin?.cost_of_revenue_usd_millions);
+  const marginFigure=Number.isFinite(prior)&&Number.isFinite(current)?
+    signal('margin',prior>=0&&current>=0?marginDots([prior,current]):'','扣掉直接成本剩多少？|What’s left after direct costs?',
+      `毛利率 · ${year} 年前 ${month} 个月|Gross margin · First ${month} months of ${year}`,
+      `${prior.toFixed(1)}% → ${current.toFixed(1)}%`):'';
+  const amountDue=tr(`${usd(due)} 亿美元|$${usd(due)}B`);
+  return `<div class="operating-signals">
+    <p>${tr(data.summary)}</p>
+    ${signal('high',chart,'收入增长有多快？|How fast are sales growing?',revenueTerm,tr(`同比 +${number(growth)}%|+${number(growth)}% YoY`))}
+    ${marginFigure}
+    ${signal('minimum',contractsChart,'未来一年要付多少？|What’s due in the next 12 months?',hasRatio?'采购和租赁承诺（亿美元）|Purchase and lease commitments (USD billions)':'采购和租赁承诺|Purchase and lease commitments',
+      hasRatio?tr(`约为过去一年收入的 ${number(due/trailing)} 倍|≈ ${number(due/trailing)}× the past year’s revenue`):amountDue)}
+    <footer>${tr('披露期末|Period ended')} ${end}
+      <button class="info" type="button" popovertarget="signals-source" aria-label="${tr('数据来源|Source')}"></button>
+    </footer>
+    <div id="signals-source" popover>
+      <button type="button" class="dialog-close" popovertarget="signals-source" popovertargetaction="hide" aria-label="${tr('关闭|Close')}"></button>
+      <strong>${tr('数据来源|Source')}</strong>
+      <p>${tr(`毛利率对比两年同期的累计数据，按（营收 − 营业成本）÷ 营收计算，尚未扣除研发等费用。|Gross margin compares the same year-to-date periods. It equals revenue less cost of revenue, divided by revenue, before R&D and other operating expenses.`)}</p>
+      <p>${totalNote} ${tr(`${periodRange(0)} 需付约 ${amountDue}。部分算力即使用不完也要付费。|Payments due in ${periodRange(0)} total about ${amountDue}. Some capacity must be paid for even if unused.`)}</p>
+      ${hasRatio?`<p>${tr(`${periodRange(-12)} 的收入为 ${usd(trailing)} 亿美元。这里只比较金额大小，能否按时付款还要看手头的现金和现金流。|Revenue totaled $${usd(trailing)}B in ${periodRange(-12)}. This comparison shows scale only. The ability to pay also depends on cash on hand and cash flow.`)}</p>`:''}
+      <a href="${row.filing}">${tr('查看招股书|View prospectus')}</a>
+    </div></div>`;
+}
 function historicalValuation(id,ticker,tr){
   const row=valuations[id],s=screenSugar(id,ticker,tr);
   const {mode,metric,now,date,valid,benchmark,level}=s;
@@ -397,7 +468,14 @@ function historicalValuation(id,ticker,tr){
   const secondary=row.show_nasdaq_subline===true&&row.secondary_benchmark?
     '<small>'+w('read.secondary',{secondary_benchmark:tr(row.secondary_benchmark),nasdaq_note:tr(row.nasdaq_note)})+'</small>':'';
   const proxy=row.peer_scope&&row.peer_range?w('read.peer',{peer_scope:tr(row.peer_scope),peer_range:tr(row.peer_range)}):tr(row.peer_note??'|');
-  const main=pe?peTabs(now,tr,mode):
+  const signals=operatingSignals(row,tr);
+  const term=signals?tr('经营指标|Operating Metrics'):metric==='PS'?tr('市销率（P/S）|Price-to-Sales Ratio (P/S)'):w(name);
+  const title=signals?tr('赚钱进度|Path to Profitability'):
+    metric==='PS'?tr('收入值几倍|Price per Dollar of Sales'):
+    pe?tr(mode==='M2'?'盈利波动较大|Volatile earnings':'回本年数|Payback Years'):
+    tr(price?'收盘价|Closing price':'估值参照|Valuation reference');
+  const main=signals?`<small class="pe-subtitle">${tr('收盘价|Closing price')} ${row.quote_currency} ${value}</small>`:
+    pe?peTabs(now,tr,mode):
     '<div class="valuation-metric"><strong>'+(price?'USD '+value:metric==='PB'?'P/B '+value+'×':w('read.proxy',{proxy_metric:'P/S',proxy_val:value}))+'</strong></div>';
   const fmt=x=>pe&&mode==='M1'?Number(x.toFixed(2))+tr(' 年| yrs'):x.toFixed(2)+'×';
   const missing=row.past.flatMap((v,i)=>v==null||s.excluded.includes(row.fy-i)?['FY'+(row.fy-i)]:[]);
@@ -405,10 +483,10 @@ function historicalValuation(id,ticker,tr){
   const method=pe?tr('股价除以过去 12 个月每股收益。|Share price divided by trailing 12-month earnings per share.'):
     metric==='PS'?tr('市值除以过去 12 个月收入。收入不等于利润。|Market cap divided by trailing sales. Sales are not profit.'):tr(row.boundary);
   return `<article class="valuation-summary"${mode==='M2'?' data-volatile':''}>
-    ${metricHeader(w(name),date)}
-    <div class="line"><h2>${pe?tr(mode==='M2'?'盈利波动较大|Volatile earnings':'回本年数|Payback Years'):tr(price?'收盘价|Closing price':'估值参照|Valuation reference')}</h2></div>
+    ${metricHeader(term,date)}
+    <div class="line"><h2>${title}</h2></div>
     ${mode==='M1'?'<small class="pe-subtitle">'+w('read.payback')+'</small>':''}
-    ${main}${pe?'':'<p>'+proxy+' '+tr(row.boundary)+'</p>'}
+    ${main}${signals||(pe?'':'<p>'+proxy+' '+tr(row.boundary)+'</p>')}
     ${cross?'<p>'+tr(row.reason)+'</p><small>'+cross+'</small>':''}</article>
     <article class="own-history sweetness">
     ${metricHeader(w('read.relative'),date)}

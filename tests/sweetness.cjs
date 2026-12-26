@@ -4,7 +4,7 @@ const data=require('../data/v1/valuation-snapshot.json');
 const words=require('../data/v1/valuation-i18n.json');
 const api=new Function('data','words',fs.readFileSync('valuation.js','utf8')+`
 installValuationData(data,words);
-return {sweetnessScaleFor,sugarRulers,screenSugar,historicalValuation,sweetnessIndex,valuationHelp,sweetnessTitle,screenLabel};
+return {operatingSignals,sweetnessScaleFor,sugarRulers,screenSugar,historicalValuation,sweetnessIndex,valuationHelp,sweetnessTitle,screenLabel};
 `)(data,words);
 const positions=['Low','Mid','High'];
 for(let a=0;a<3;a++)for(let b=0;b<3;b++)
@@ -24,8 +24,52 @@ for(const lang of [0,1]){
     assert.ok(html.includes(tr('现在的估值算高吗？|Is the current valuation high?')));
     assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.mode==='M1');
     assert.doesNotMatch(html,/市场对这家公司的预期|market’s expectations|估值预期说明/);
+    const header=html.split('</article>')[0];
+    const expected=id==='ant'?['经营指标|Operating Metrics','赚钱进度|Path to Profitability']:
+      r.metric==='PS'?['市销率（P/S）|Price-to-Sales Ratio (P/S)','收入值几倍|Price per Dollar of Sales']:
+      r.mode==='M1'?['市盈率（P/E）|Price-to-Earnings Ratio (P/E)','回本年数|Payback Years']:null;
+    if(expected){
+      assert.ok(header.includes(`<small class="metric-term">${tr(expected[0])}</small>`),id);
+      assert.ok(header.includes(`<h2>${tr(expected[1])}</h2>`),id);
+    }
+    if(id==='ant')assert.ok(header.includes(`<small class="pe-subtitle">${tr('收盘价|Closing price')} USD ${r.now.toFixed(2)}</small>`));
+    else assert.doesNotMatch(header,/赚钱进度|Path to Profitability/);
     const sweetness=html.split('<article class="own-history sweetness">')[1];
     assert.ok(sweetness.split('<h2>')[0].includes(`<small class="metric-date">${r.date}</small>`),id);
+    assert.equal(html.includes('class="operating-signals"'),id==='ant');
+    if(id==='ant'){
+      const signals=r.operating_signals;
+      assert.equal((html.match(/<figcaption><strong>[^<]+[？?]<\/strong><small>[^<]+<\/small>/g)||[]).length,3);
+      assert.ok(html.includes('class="signal-pair"')&&html.includes(lang?'1.38':'13.82')&&html.includes(lang?'16.96':'169.56'));
+      assert.equal((html.match(/class="signal-pair"/g)||[]).length,2);
+      const counts=output=>Array.from(output.matchAll(/<div class="signal-dots"[^>]*>(.*?)<\/div>/g),m=>
+        [m[1].match(/<i[ >]/g).length,(m[1].match(/class="filled"/g)||[]).length]);
+      assert.deepEqual(counts(html),[[100,29],[100,86]]);
+      assert.ok(html.includes(lang?'$900.9B':'9,009 亿美元'));
+      assert.ok(html.includes(lang?'≈ 2× the past year’s revenue':'约为过去一年收入的 2 倍'));
+      assert.ok(html.includes(lang?'35.28':'352.82'));
+      assert.ok(!html.split('id="signals-source"')[0].includes(lang?'900.9':'9,009'));
+      assert.ok(html.includes('2025.10–2026.09')&&html.includes('2026.10–2027.09'));
+      assert.doesNotMatch(html.split('id="signals-source"')[0],/2025.10–2026.09|2026.10–2027.09/);
+      const dec=api.operatingSignals({...r,operating_signals:{...signals,period_end:'2026-12-31'}},tr);
+      assert.ok(dec.includes('2026.01–2026.12')&&dec.includes('2027.01–2027.12'));
+      const partial=structuredClone(signals);
+      delete partial.revenue.prior_calendar_year_usd_millions;
+      delete partial.compute.total_committed_usd_millions;
+      delete partial.channel;
+      const fallback=api.operatingSignals({...r,operating_signals:partial},tr);
+      assert.deepEqual(counts(fallback),[[100,29],[100,86]]);
+      assert.doesNotMatch(fallback,/NaN|undefined|2× the past year’s revenue|约为过去一年收入的/);
+      assert.doesNotMatch(html,/负担重|Heavy/);
+      assert.equal((html.match(/data-level=/g)||[]).length,3);
+      assert.ok(html.includes(signals.period_end)&&html.includes(signals.source));
+      assert.ok(html.includes('1,127%')&&html.includes('29.4% → 85.5%')&&!html.includes('44%')&&html.includes(lang?'$70.7B':'707 亿美元'));
+      assert.doesNotMatch(html,/bar_pct|progressbar|44% commission/);
+      partial.gross_margin.cost_of_revenue_usd_millions=null;
+      assert.doesNotMatch(api.operatingSignals({...r,operating_signals:partial},tr),/data-level="margin"|NaN/);
+      for(const incomplete of [null,{...signals,compute:null},{...signals,source:'stale'}])
+        assert.equal(api.operatingSignals({...r,operating_signals:incomplete},tr),'');
+    }
     if(r.metric!=='price'){
       assert.doesNotMatch(html,/渐隐为超出范围|beyond scale|range-tube over/);
       assert.match(html,/--slots:(3[0-9]|4[0-5]);/);

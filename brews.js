@@ -3,30 +3,37 @@ const brews = {
   "ant": {
     "name": "Anthropic|Anthropic",
     "nickname": ["前沿算力杯", "Claude’s House Blend"],
-    "tags": ["算力承诺 · 投入摊薄", "Compute Commitments · Spend-Diluting"],
-    "takeaway": ["收入增长快，市场预期高，算力账单一旦涨得更快，容错空间就小了。", "Revenue is growing fast, but expectations are high. There’s little room for error if compute bills grow faster."],
+    "tags": ["云渠道 · 算力承诺", "Cloud Channels · Compute Commitments"],
+    "takeaway": ["市场预期高，收入一旦放缓，长期合约就会成为负担。", "Expectations are high. Long-term contracts could weigh on profits if revenue growth slows."],
     "intro": "靠企业与开发者调用模型起量，再借订阅与云渠道变现，但高算力支出与渠道分成决定留存|Businesses and developers drive model usage. Subscriptions and cloud distribution bring in revenue, but heavy compute costs and partner fees determine how much Anthropic keeps.",
     "recipe": "按量收费、订阅收费|Usage fees、Subscriptions",
     "shares": [82.8, 17.2],
     "roles": [["茶底", "Base"], ["奶盖", "Cream"]],
-    "lossLegend": "圆点表示各项费用和损益的占比，包含非现金损失。|Dots show the expense mix, including noncash losses.",
     "period": "FY2025",
     "revenue": 4.585,
     "receipt": [60.5, 954.8, -915.3],
     "labels": ["营业成本|Cost of revenue", "其他费用及损益|Other net expenses"],
-    "receiptBackdrop": {"badges":{"zh":["算力承诺","投入摊薄"],"en":["Compute Commitments","Spend-Diluting"]}},
+    "receiptBasis": "US GAAP",
+    "receiptBackdrop": {
+      "badges": {"zh":["机房账单","倒贴阶段"],"en":["Data Center Bills","Cash Drain"]},
+      "bucket": {"zh":"重投入桶","en":"Heavy-Spend"},
+      "short_tag": {"zh":"研发重投入型","en":"Heavy Research Spending"},
+      "receipt_line": {
+        "zh":"算力成本占了大头，收入增长一旦放缓，利润空间就更容易被挤压。",
+        "en":"Computing accounts for most of the cost of serving customers. Slower revenue growth could put more pressure on margins."
+      }
+    },
     "source": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
     "pearls": 5,
-    "note": "2025 年，光是训练和运行模型等算力与基础设施费用就超过了营收。账面净亏损还包括融资工具的重估损失。|In 2025, computing and infrastructure costs alone exceeded revenue. Changes in the value of financing agreements added to the reported loss.",
     readingNotes:{
       zh:{
-        risk:'如果客户转用更便宜的模型，Claude 的用量可能下降，但已经签约的算力费用很难马上降下来。',
+        risk:'如果云平台调整销售规则，Claude 可能更难吸引新客户，已签约的算力费用却很难马上降下来。',
         distortion:'2025 年约 82% 的净亏损来自可转换票据等融资工具的重新估价。这部分亏损不代表当年花掉了等额现金。',
         growth:'企业客户是否用得更多，付费订阅能否持续增加？',
         balance:'每收 100 元，为客户运行 Claude 的成本有没有下降？'
       },
       en:{
-        risk:'If customers switch to cheaper models, Claude usage could fall while Anthropic still has to pay for computing capacity it booked in advance.',
+        risk:'Changes to cloud marketplace rules could slow new sales of Claude while Anthropic still has to pay for computing capacity it booked in advance.',
         distortion:'Revaluing convertible notes and other financing agreements accounted for about 82% of the 2025 net loss. That portion was a noncash loss.',
         growth:'Are businesses using Claude more, and are paid subscriptions growing?',
         balance:'Is Anthropic spending less to serve customers for every $100 of revenue?'
@@ -47,6 +54,7 @@ const brews = {
     ],
     "period": "FY2025",
     "revenue": 18.674,
+    "receiptBackdrop": {"badges":{"zh":["制造开支","倒贴阶段"],"en":["Manufacturing Costs","Cash Drain"]}},
     "receipt": [
       50.6,
       75.8,
@@ -81,6 +89,7 @@ const brews = {
     ],
     "period": "FY2025",
     "revenue": 23.279,
+    "receiptBackdrop": {"badges":{"zh":["消费税","钱包稳健"],"en":["Excise Taxes","Steady Cash"]}},
     "receipt": [
       24,
       46.2,
@@ -164,18 +173,37 @@ function brewFinancials(id,en){
     const display=percent.startsWith('<')&&!en?'低于 '+percent.slice(1):percent;
     return [label,bands[i],display];
   });
+  const backdrop=menu29[id]?.receiptBackdrop ?? card.receiptBackdrop;
+  const locale=en?'en':'zh';
+  const receiptPeriod=entry?.receipt_period??card.receipt_period??period;
+  const filing=(entry??card).receipt_filing;
+  const url=filing?.period===receiptPeriod?filing.url:(!filing&&!entry&&card.period===receiptPeriod?card.source:null);
+  const receiptFiling=typeof url==='string' && /^https:\/\/[^\s"<>]+$/.test(url)?url:null;
   const per100Labels=entry?[translate(entry.costLabel||'营业成本|Cost of sales'),translate('开支与税费等|Other costs & tax')]:card.labels.map(translate);
   return {
     ...(entry?.years?{years:entry.years,rev:entry.rev,prof:entry.prof,reportingCurrency:entry.reportingCurrency}:{}),
-    pie,period,receiptPeriod:entry?.receipt_period??card.receipt_period??period,ttmLoss:entry?.ttm_loss??card.ttm_loss,per100Labels,per100:entry?.receipt??card.receipt,
+    pie,period,receiptPeriod,receiptFiling,receiptBasis:card.receiptBasis??entry?.accounting_basis,
+    receiptBadges:backdrop?.badges?.[locale] ?? [],
+    ttmLoss:entry?.ttm_loss??card.ttm_loss,per100Labels,per100:entry?.receipt??card.receipt,
     pieTitle:period?period+translate(' · 营收占比（约数）| · Revenue mix (rounded)'):translate('营收占比估算，层厚为示意|Estimated revenue mix. Layer sizes are approximate.'),
-    per100Note:(menu29[id]?.receiptBackdrop ?? card.receiptBackdrop)?.note?.[en?'en':'zh'] ?? (entry?entry.note[lang]:translate(card.note))
+    per100Note:backdrop?.receipt_line?.[locale] ?? backdrop?.note?.[locale] ?? (entry?entry.note[lang]:translate(card.note))
   };
 }
 
-// A loss is a separate result, not a third slice of total spending.
+// The first 100 dots always represent revenue. Losses extend below that grid.
 function receiptCounts([cost,expenses,profit]){
-  const first=Math.round(profit<0?100*cost/(cost+expenses):cost);
+  const first=Math.min(100,Math.round(cost));
   const second=profit<0?100:Math.round(cost+expenses);
   return [first,second-first,100-second];
+}
+
+function receiptMatrix(rows,grid,en){
+  if(rows[2]>=0)return grid;
+  const count=Math.max(1,Math.round(-rows[2]));
+  const scroll=count>100;
+  const label=en?'Revenue and loss dots':'营收与亏损点阵';
+  const attrs=scroll?` tabindex="0" role="region" aria-label="${label}"`:'';
+  return `<div class="receipt-stack${scroll?' scrollable':''}"${attrs}>${grid}
+    <div class="loss-grid" aria-hidden="true">${'<i></i>'.repeat(count)}</div>
+  </div>`;
 }

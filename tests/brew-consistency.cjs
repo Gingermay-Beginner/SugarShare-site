@@ -4,13 +4,35 @@ const {readFileSync} = require('node:fs');
 const read = file => readFileSync(file,'utf8');
 const data = (read('brews.js')+'\ninstallCards('+read('data/v1/companies.public.json')+');\n');
 const home = read('home.js');
+// Literal overlap is testable. Review meaning separately against the receipt and front copy.
+function phrases(text){
+  const value=text.normalize('NFKC').toLowerCase();
+  return [...Array.from(value.matchAll(/(?=([\p{Script=Han}]{2}))/gu),m=>m[1]),
+    ...(value.match(/[a-z]{2,}/g)??[])];
+}
+const walletLabels=new Map([
+  ['印钞机','Cash Machine'],['钱包稳健','Steady Cash'],['薄利走量','Thin-Margin Volume'],
+  ['钱包波动','Choppy Wallet'],['投入摊薄','Spend Drag'],['钱包吃紧','Squeezed Wallet'],['倒贴阶段','Cash Drain']
+]);
 for(const [lang,file] of ['index.html','en/index.html'].entries()){
   const html = read(file);
   const constants = html.match(/const CARDS = \{[\s\S]*?\n};/)[0];
   const compare = html.match(/function compareCard\(id\)\{[\s\S]*?\n}/)[0];
   const menu = home.slice(home.indexOf('const drinkGroups='),home.indexOf('function returnCupCard'));
   const lib = new Function(data+'\n'+constants+'\n'+compare+'\n'+menu+
-    '\nreturn {brews,menu29,brewFinancials,brewBands,receiptCounts,compareCard,drinkGroups,orderDrinkGroup}')();
+    '\nreturn {brews,menu29,brewFinancials,brewBands,receiptCounts,receiptMatrix,compareCard,drinkGroups,orderDrinkGroup}')();
+  for(const [rows,counts,red] of [
+    [[40,35,25],[40,35,25],0],[[40,60,0],[40,60,0],0],
+    [[40,80,-20],[40,60,0],20],[[105,12,-17],[100,0,0],17],
+    [[60.5,954.8,-915.3],[61,39,0],915]
+  ]){
+    assert.deepEqual(lib.receiptCounts(rows),counts);
+    const matrix=lib.receiptMatrix(rows,'grid',lang);
+    assert.equal(matrix.split('<i></i>').length-1,red);
+    assert.equal(matrix.includes('scrollable'),red>100);
+    assert.doesNotMatch(matrix,/loss-hint|上下滑动查看更多|Scroll to see more/);
+    if(red>100)assert.match(matrix,/^<div class="receipt-stack scrollable"[^>]*>grid\s*<div class="loss-grid"/);
+  }
   const baba=lib.compareCard('baba');
   assert.deepEqual(baba.years,lib.compareCard('shop').years);
   assert.equal(baba.reportingCurrency,'CNY');
@@ -42,7 +64,7 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
   assert.deepEqual(order('2026-12-25'),tech);
   assert.deepEqual(lib.drinkGroups.find(group=>group[1]==='Transaction Tolls')[2],['visa','shop','pypl','coin']);
   const renderHome=new Function('document','brews','menu29',home.slice(0,home.indexOf('function cupPreview'))+
-    '\nreturn {homeTags,brewLink}')({documentElement:{lang:lang?'en':'zh-CN'}},lib.brews,lib.menu29);
+    '\nreturn {homeTags,brewLink,companyLabels}')({documentElement:{lang:lang?'en':'zh-CN'}},lib.brews,lib.menu29);
   for(const id of listed){
     assert.ok(lib.brews[id],id);
     assert.doesNotMatch(renderHome.homeTags(id),/undefined/,id);
@@ -51,8 +73,16 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
   assert.ok(ant.includes(lang?'Claude’s House Blend':'前沿算力杯'));
   const claude=lib.brews.ant, locale=lang?'en':'zh';
   assert.ok(claude.takeaway[lang] && claude.intro.split('|')[lang]);
-  const badges=lang?['Compute Commitments','Spend-Diluting']:['算力承诺','投入摊薄'];
-  assert.deepEqual(claude.receiptBackdrop.badges[locale],badges);
+  const badges=lang?['Cloud Channels','Compute Commitments']:['云渠道','算力承诺'];
+  const receipt=lib.brewFinancials('ant',Boolean(lang));
+  assert.equal(receipt.receiptPeriod,'FY2025');
+  assert.equal(receipt.receiptBasis,'US GAAP');
+  assert.deepEqual(receipt.receiptBadges,lang?['Data Center Bills','Cash Drain']:['机房账单','倒贴阶段']);
+  assert.equal(receipt.per100Note,claude.receiptBackdrop.receipt_line[locale]);
+  const length=lang?receipt.per100Note.split(/\s+/).length:receipt.per100Note.replace(/\p{P}/gu,'').length;
+  assert.ok(lang?length>=14&&length<=26:length>=18&&length<=30);
+  assert.doesNotMatch(receipt.per100Note,/渠道分成|channel cuts|机房租赁|cloud leases/i);
+  assert.equal(receipt.per100.reduce((sum,value)=>sum+Math.round(value*10),0),1000);
   assert.deepEqual(claude.tags[lang].split(' · '),badges);
   for(const field of ['risk','distortion','growth','balance'])assert.ok(claude.readingNotes[locale][field]);
   assert.deepEqual(claude.shares,[3796,789].map(n=>Number((100*n/4585).toFixed(1))));
@@ -61,6 +91,21 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
   assert.equal(renderHome.brewLink('ant'),lang?'../brew.html?id=ant&pearls=0&lang=en#taste':'./brew.html?id=ant&pearls=0#taste');
   for(const id of ids){
     const detail=lib.brewFinancials(id,Boolean(lang));
+    assert.match(detail.receiptFiling,/^https:\/\//,id+' missing filing for '+detail.receiptPeriod);
+    assert.equal(detail.receiptFiling,lib.brewFinancials(id,!lang).receiptFiling,id);
+    const filingYear=detail.receiptFiling.match(/-(20\d{2})\d{4}(?:x20f)?\.htm$/);
+    if(filingYear)assert.equal(detail.receiptPeriod,'FY'+filingYear[1],id);
+    const badges=detail.receiptBadges;
+    assert.equal(badges.length,2,id);
+    assert.ok(badges.every(label=>label.trim()),id);
+    const front=lib.menu29[id]??lib.brews[id];
+    const nickname=front.nickname?.[lang]??front.title?.split('|')[lang]??'';
+    const frontTerms=new Set([nickname,...renderHome.companyLabels(id),front.takeaway?.[lang]??''].flatMap(phrases));
+    const overlap=badges.flatMap(phrases).filter(term=>frontTerms.has(term));
+    assert.deepEqual(overlap,[],id+' '+locale+' repeated receipt terms: '+overlap.join(', '));
+    const wallet=lib.brewFinancials(id,false).receiptBadges[1];
+    assert.ok(walletLabels.has(wallet),id);
+    assert.equal(badges[1],lang?walletLabels.get(wallet):wallet,id);
     const card=lib.compareCard(id);
     const bands=lib.brewBands(id);
     assert.deepEqual(card.pie,detail.pie,id);

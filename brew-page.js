@@ -27,6 +27,13 @@ const ingredients=financials.pie.map(([label,share],i)=>{
   return [en&&entry?entry.parts[i].short:label,share,recipeColors[i],flavor];
 });
 const rows=financials.per100;
+const receiptBasis=financials.receiptBasis;
+const basisInfo=receiptBasis==='US GAAP'?tr('这张小票按美国公认会计准则（US GAAP）编制的财报计算。|This receipt uses figures reported under U.S. generally accepted accounting principles (US GAAP).'):'';
+const receiptDate=en?financials.receiptPeriod:financials.receiptPeriod.replace(/^FY(\d{4})$/, '$1 财年');
+const filingLabel=tr('查看财报|View filing');
+const filingLink=financials.receiptFiling?`<a href="${financials.receiptFiling}">${filingLabel}</a>`:'';
+const receiptStamp=receiptDate+(basisInfo||filingLink
+  ? ` <button type="button" class="info" popovertarget="receipt-basis" aria-label="${filingLink?filingLabel:tr('查看会计准则|Accounting standard')}"></button>`:'');
 const profit=rows[2];
 const loss=profit<0;
 const metric=loss?tr('净亏损|Net loss'):tr('净赚|Net profit');
@@ -41,7 +48,13 @@ const receiptLines=rows.map((amount,i)=>
 ).join('');
 const notes=frontCopy.readingNotes?.[en?'en':'zh'];
 const readingRow=(key,label,style='')=>{
-  const text=notes[key].replaceAll('&','&amp;').replaceAll('<','&lt;');
+  const data=valuations[id]?.operating_signals;
+  const share=data?.channel?.ytd_marketplace_revenue_pct;
+  const period=data?.period_end;
+  const month=Number(period?.slice(5,7));
+  const exposure=key==='risk'&&Number.isFinite(share)&&share>=0&&share<=100&&data.source===valuations[id].filing&&/^\d{4}-\d{2}-\d{2}$/.test(period)&&month>=1&&month<=12?
+    tr(`${period.slice(0,4)} 年前 ${month} 个月，约 ${share}% 的营收来自云平台。|Cloud marketplaces accounted for about ${share}% of revenue in the first ${month} months of ${period.slice(0,4)}. `):'';
+  const text=(exposure+notes[key]).replaceAll('&','&amp;').replaceAll('<','&lt;');
   return `<div class="reading-row ${style}"><b>${label}</b><p>${text}</p></div>`;
 };
 const risks=notes?.risk&&notes.distortion?
@@ -88,16 +101,16 @@ document.querySelector('main').innerHTML=`
 </section>
 <section id="check">
   <div id="price">
-  <article class="profit-receipt">${metricHeader(tr('净利率|Net margin'),financials.receiptPeriod)}<div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
-  ${loss?'<small>'+tr(card.lossLegend ?? '点阵按总支出分配|Dots show shares of total spending')+'</small>':''}
+  <article class="profit-receipt">${metricHeader(tr('净利率|Net margin'),receiptStamp)}
+  ${basisInfo||filingLink?`<div popover id="receipt-basis" aria-label="${receiptDate}"><button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="receipt-basis" popovertargetaction="hide"></button><strong>${[receiptDate,basisInfo?'':receiptBasis].filter(Boolean).join(' · ')}</strong>${basisInfo?`<p>${basisInfo}</p>`:''}${filingLink}</div>`:''}
+  <div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
   ${profit>0&&(valuations[id]?valuations[id].net_millions<0:financials.ttmLoss)?'<small>'+tr('上个财年盈利，近 12 个月亏损。|Profitable last fiscal year, loss over the latest 12 months.')+'</small>':''}
   ${id==='mo'?'<small>'+tr('营收含消费税，净利润采用合并口径。|Sales include excise taxes. Profit is consolidated.')+'</small>':''}
-  <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
+  <div class="bill ss-receipt">${receiptMatrix(rows,`<div class="dots" aria-hidden="true">${dots}</div>`,en)}<div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
   ${receiptLines}</div></div>
   <p class="receipt-note"></p>
   ${cardLesson('earnings-knowledge.html?topic=profit&from=receipt'+(en?'&lang=en':''),tr('毛利和净利润有什么区别？|What’s the difference between gross and net profit?'))}
-  ${!entry&&card.source?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
   </article>
   ${valuations[id]?.ticker===card.ticker?historicalValuation(id,card.ticker,tr):`<article><small class="metric-term">${tr('相对估值|Relative valuation')}</small><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
   <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
@@ -115,8 +128,17 @@ if(paybackArticle){
 }
 bindPeTabs(id,card.ticker,tr);
 const receiptArticle=document.querySelector('#price .profit-receipt');
-receiptArticle.querySelector('.receipt-note').textContent=financials.per100Note;
-const receiptBadges=(menu29[id]?.receiptBackdrop??card.receiptBackdrop)?.badges?.[en?'en':'zh'] ?? [];
+const receiptNote=receiptArticle.querySelector('.receipt-note');
+receiptNote.textContent=financials.per100Note;
+const scrollingDots=receiptArticle.querySelector('.receipt-stack.scrollable');
+if(scrollingDots){
+  const summary=document.createElement('div');
+  summary.className='receipt-summary';
+  const key=receiptArticle.querySelector('.key');
+  key.before(summary);
+  summary.append(key,receiptNote);
+}
+const receiptBadges=financials.receiptBadges;
 if(receiptBadges.length){
   const row=document.createElement('div');
   row.className='receipt-badges';

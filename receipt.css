@@ -6,7 +6,15 @@ main.nv .profit-receipt h2{margin-bottom:7px;text-wrap:balance}
 .profit-receipt .receipt-badges + small{display:block;margin-top:8px}
 .profit-receipt .bill.ss-receipt{gap:clamp(9px,calc(10vw - 23px),18px);margin:18px 0 12px;padding-bottom:0}
 main.nv .profit-receipt > .receipt-note{margin:0;color:var(--ink-2,#505350);font-size:14px;line-height:1.6}
-.profit-receipt .card-lesson + a{display:inline-block;margin-top:8px}
+#receipt-basis p{margin:6px 0}
+#receipt-basis a{display:block;width:fit-content;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
+.profit-receipt .receipt-stack.scrollable{align-self:stretch;aspect-ratio:auto;contain:size}
+.profit-receipt .receipt-summary{flex:1;min-width:0;padding-inline:7px}
+.profit-receipt .receipt-summary .key{padding-inline:0;min-width:0;white-space:normal}
+.profit-receipt .receipt-summary .key .line{white-space:normal}
+.profit-receipt .receipt-summary .key strong{white-space:nowrap}
+main.nv .profit-receipt .receipt-summary .receipt-note{margin:12px 0 0;color:var(--ink-2);font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:360px){.profit-receipt .receipt-summary{padding-inline:4px}}
 .ss-receipt .dots{display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);width:33%;min-width:0;aspect-ratio:1;gap:2px}
 .ss-receipt .dots i{display:block;width:75%;height:auto;aspect-ratio:1;margin:0;border-radius:50%;place-self:center}
 .ss-receipt .key{flex:1;min-width:0;padding:0 7px 18px;background:var(--surface,#fff);font-size:clamp(12px,3.45vw,15px);font-variant-numeric:tabular-nums;position:relative}

@@ -13,10 +13,10 @@
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="./nvda.css?v=question287"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=info330"><script src="./brews.js?v=claude340"></script><script src="./card-data.js?v=fallback233"></script><script src="./home.js?v=groups333"></script><link rel="stylesheet" href="./toppings.css?v=values307"><script src="./toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=terra334">
-<script src="./valuation.js?v=info330"></script><script src="./comparison.js?v=values307"></script>
+<link rel="stylesheet" href="./nvda.css?v=question287"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=info330"><script src="./brews.js?v=signals367"></script><script src="./card-data.js?v=fallback233"></script><script src="./home.js?v=groups333"></script><link rel="stylesheet" href="./toppings.css?v=dialog353"><script src="./toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=receipt351">
+<script src="./valuation.js?v=signals383"></script><script src="./comparison.js?v=values307"></script>
 <link rel="stylesheet" href="./devbox.css?v=dev169"><script src="./devbox.js?v=local235"></script>
-<link rel="stylesheet" href="./earnings-prep.css?v=actions164"><script src="./earnings-prep.js?v=window220"></script><link rel="stylesheet" href="./following.css?v=info330"><script src="./earnings-follow-data.js?v=shop262"></script><script src="./following.js?v=info330"></script>
+<link rel="stylesheet" href="./earnings-prep.css?v=actions164"><script src="./earnings-prep.js?v=window220"></script><link rel="stylesheet" href="./following.css?v=dialog352"><script src="./earnings-follow-data.js?v=shop262"></script><script src="./following.js?v=dialog352"></script>
 </head><body>
 <title>奶茶看公司</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1963,8 +1963,8 @@ function profitGrid(k,unit=k.currency||"块"){
   const loss=prof<0;
   const [costEnd,otherCount]=receiptCounts(k.per100);
   const expenseEnd=costEnd+otherCount;
-  return `<div class="coins-row"><div class="coins" role="img" aria-label="${loss?"总净支出构成：":"每 100 "+unit+"收入的分配："}成本 ${cost} ${unit}，其余 ${exp} ${unit}，${loss?"净亏损 "+Math.abs(prof):"净利润 "+prof} ${unit}">${Array.from({length:100},(_,i)=>`<i class="${i<costEnd?"co":i<expenseEnd?"ex":"pr"}"></i>`).join("")}</div>
-        <div class="coin-k"><div class="ck co"><i></i><div><b>${cost}</b> ${unit}<span>${esc(k.per100Labels?.[0] ?? "做东西的成本")}</span></div></div><div class="ck ex"><i></i><div><b>${exp}</b> ${unit}<span>${esc(k.per100Labels?.[1] ?? "开店、营销、员工和交税")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${Math.abs(prof)}</b> ${unit}<span>${loss?"每 100 收入对应的净亏损":"留下来，变成利润"}</span></div></div></div>${loss?'<small class="spending-note">点阵按总支出分配。</small>':''}</div>`;
+  return `<div class="coins-row">${receiptMatrix(k.per100,`<div class="coins" role="img" aria-label="${"每 100 "+unit+"收入的分配："}成本 ${cost} ${unit}，其余 ${exp} ${unit}，${loss?"净亏损 "+Math.abs(prof):"净利润 "+prof} ${unit}">${Array.from({length:100},(_,i)=>`<i class="${i<costEnd?"co":i<expenseEnd?"ex":"pr"}"></i>`).join("")}</div>`,false)}
+        <div class="coin-k"><div class="ck co"><i></i><div><b>${cost}</b> ${unit}<span>${esc(k.per100Labels?.[0] ?? "做东西的成本")}</span></div></div><div class="ck ex"><i></i><div><b>${exp}</b> ${unit}<span>${esc(k.per100Labels?.[1] ?? "开店、营销、员工和交税")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${Math.abs(prof)}</b> ${unit}<span>${loss?"每 100 收入对应的净亏损":"留下来，变成利润"}</span></div></div></div></div>`;
 }
 
 const COMPARE_LIMIT=2;

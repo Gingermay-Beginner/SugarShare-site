@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026-12-26.1",
+  "dataVersion": "2026-12-26.3",
   "source": "recipes.json and bilingual card CSVs",
   "companies": {
     "AAPL": {
@@ -11,7 +11,7 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "服务托底",
+            "服务垫底",
             "印钞机"
           ],
           "en": [
@@ -37,7 +37,7 @@
         "drink_nickname": "生态霸主奶盖",
         "tags": [
           "订阅抽成",
-          "现金奶牛"
+          "设备生态"
         ],
         "micro_conclusion": "老客留存稳，但体量太大很难再猛冲",
         "business_logic": "先靠手机与电脑占住入口，再借应用商店抽成和云订阅持续收钱。"
@@ -47,7 +47,7 @@
         "drink_nickname": "Walled-Garden Cheese Foam",
         "tags": [
           "Sub & Cut",
-          "Cash Cow"
+          "Device Ecosystem"
         ],
         "micro_conclusion": "Loyal regulars hold up, though sheer size makes fast surges hard.",
         "business_logic": "It hooks buyers with iPhones and Macs, then collects recurring App Store cuts and cloud fees."
@@ -196,7 +196,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2026"
+        "receipt_period": "FY2026",
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -259,7 +263,7 @@
           "Store-Operated",
           "Loyalty App"
         ],
-        "micro_conclusion": "Profit jumps when traffic rises, but rent and wages weigh heavy.",
+        "micro_conclusion": "A busy store can earn much more, but a slow one still has fixed bills.",
         "business_logic": "It sells daily coffee and tea in company stores, where cup volume dictates what’s left after rent and wages."
       },
       "recipe": {
@@ -383,7 +387,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2026"
+        "receipt_period": "FY2026",
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/829224/000082922426000162/sbux-20260927.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -408,11 +416,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "授权抽成",
+            "原料成本",
             "印钞机"
           ],
           "en": [
-            "Brand Licensing",
+            "Ingredient Costs",
             "Cash Machine"
           ]
         },
@@ -446,7 +454,7 @@
           "Concentrate Licensing",
           "Global Bottling"
         ],
-        "micro_conclusion": "Strong downside cushion and steady cash, though giant scale slows growth.",
+        "micro_conclusion": "Demand holds up well, but growth is harder at this scale.",
         "business_logic": "It sells syrup concentrate to local bottlers who distribute drinks everywhere, trading speed for steady scale."
       },
       "recipe": {
@@ -557,7 +565,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2025"
+        "receipt_period": "FY2025",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -582,11 +594,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "加盟收租",
+            "特许权费",
             "钱包稳健"
           ],
           "en": [
-            "Franchise Rent",
+            "Royalties",
             "Steady Cash"
           ]
         },
@@ -744,7 +756,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2025"
+        "receipt_period": "FY2025",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/63908/000006390826000035/mcd-20251231.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -769,11 +785,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "会员续卡",
+            "商品进价",
             "薄利走量"
           ],
           "en": [
-            "Membership Base",
+            "Wholesale Costs",
             "Thin-Margin Volume"
           ]
         },
@@ -794,20 +810,20 @@
         "company_name": "开市客",
         "drink_nickname": "会员精算囤货桶",
         "tags": [
-          "会员费",
-          "薄利多销"
+          "会员制",
+          "大包装"
         ],
-        "micro_conclusion": "老会员愿意续卡，但卖货单件赚得薄",
+        "micro_conclusion": "老客常来囤货，但续卡率一降，利润就容易受影响",
         "business_logic": "卖货只赚微薄毛利，靠低价吸引高频囤货，让老会员年年掏钱续卡。"
       },
       "en": {
         "company_name": "Costco",
         "drink_nickname": "Bulk-Run Club Jug",
         "tags": [
-          "Membership Fee",
-          "Razor-Thin Margin"
+          "Membership",
+          "Bulk Packs"
         ],
-        "micro_conclusion": "Steady renewals give wide breathing room, but single items barely profit.",
+        "micro_conclusion": "Regulars stock up often, but fewer renewals would hurt profits.",
         "business_logic": "It sells staples near cost to pull shoppers back, earning real profit from annual membership renewals."
       },
       "recipe": {
@@ -919,7 +935,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2026"
+        "receipt_period": "FY2026",
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results/default.aspx"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -1105,7 +1125,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2026"
+        "receipt_period": "FY2026",
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000088/nke-20260531.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -1130,11 +1154,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "单笔微利",
+            "进货成本",
             "薄利走量"
           ],
           "en": [
-            "Tiny Ticket",
+            "Purchase Costs",
             "Thin-Margin Volume"
           ]
         },
@@ -1156,7 +1180,7 @@
         "drink_nickname": "低价量贩大桶茶",
         "tags": [
           "供应链压价",
-          "薄利多销"
+          "高频复购"
         ],
         "micro_conclusion": "靠规模和回头客扛得住，但单件利润极薄",
         "business_logic": "用超大采购量压低进价，靠便宜的食品日用品留住高频回头客走量。"
@@ -1166,9 +1190,9 @@
         "drink_nickname": "Everyday Value Mega Jug",
         "tags": [
           "Supply Chain",
-          "High Volume"
+          "Repeat Visits"
         ],
-        "micro_conclusion": "Scale and repeat trips hold the line, though each basket is razor-thin.",
+        "micro_conclusion": "Scale and frequent trips help, but each basket earns very little.",
         "business_logic": "Massive buying power keeps wholesale costs low, drawing repeat grocery shoppers to win on volume."
       },
       "recipe": {
@@ -1299,6 +1323,10 @@
           "revenue": 713163,
           "gross": 177768,
           "net": 21893
+        },
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm"
         }
       },
       "reading_notes": {
@@ -1347,20 +1375,20 @@
       },
       "zh": {
         "company_name": "英伟达",
-        "drink_nickname": "算力军火抹茶",
+        "drink_nickname": "芯片浓抹茶",
         "tags": [
-          "AI 算力",
-          "高波动"
+          "AI 芯片",
+          "大客户"
         ],
         "micro_conclusion": "顺风时爆发力极强，但预期一降温抖得也凶",
         "business_logic": "靠卖核心芯片与算力底座接大厂建机房订单，周期顺风时赚钱极快。"
       },
       "en": {
         "company_name": "Nvidia",
-        "drink_nickname": "AI-Compute Matcha Shot",
+        "drink_nickname": "AI Chip Matcha Shot",
         "tags": [
           "AI Chips",
-          "High Volatility"
+          "Big Buyers"
         ],
         "micro_conclusion": "Explosive upside in hot cycles, yet sharp swings when outlooks cool.",
         "business_logic": "It sells core AI chips and compute gear to cloud giants building data centers during hardware build-outs."
@@ -1491,6 +1519,10 @@
           "revenue": 215938,
           "gross": 153463,
           "net": 120067
+        },
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm"
         }
       },
       "reading_notes": {
@@ -1516,11 +1548,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "机房投入",
+            "服务器折旧",
             "投入摊薄"
           ],
           "en": [
-            "Infra Spend",
+            "Server Depreciation",
             "Spend Drag"
           ]
         },
@@ -1544,7 +1576,7 @@
           "软件订阅",
           "现金奶牛"
         ],
-        "micro_conclusion": "老客户难替换，但重金投入会拉扯利润节奏",
+        "micro_conclusion": "老客户不容易换平台，但扩建机房会拖慢利润增长",
         "business_logic": "靠企业长期订阅办公软件和租用云服务赚钱，用惯了很难替换。"
       },
       "en": {
@@ -1677,7 +1709,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2026"
+        "receipt_period": "FY2026",
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://www.microsoft.com/investor/reports/ar26/"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -1702,11 +1738,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "广告流量",
+            "流量采购",
             "钱包波动"
           ],
           "en": [
-            "Ad Reach",
+            "Traffic Costs",
             "Choppy Wallet"
           ]
         },
@@ -1887,7 +1923,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2025"
+        "receipt_period": "FY2025",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -1938,7 +1978,7 @@
         "drink_nickname": "算力广告双拼杯",
         "tags": [
           "云计算",
-          "重资产履约"
+          "自建物流"
         ],
         "micro_conclusion": "高利润业务能扛压，但物流投入大、拖慢赚钱速度",
         "business_logic": "线上卖货建立高频入口，真正赚厚利润靠出租云服务器和卖广告。"
@@ -1948,7 +1988,7 @@
         "drink_nickname": "Cloud & Ad Duo",
         "tags": [
           "AWS Cloud",
-          "Heavy Logistics"
+          "Delivery Network"
         ],
         "micro_conclusion": "High-margin lines carry weight, while heavy shipping slows speed.",
         "business_logic": "It runs a huge online store for reach, then makes its thickest margins renting servers and selling ads."
@@ -2098,7 +2138,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2025"
+        "receipt_period": "FY2025",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -2123,11 +2167,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "广告变现",
+            "服务器折旧",
             "钱包波动"
           ],
           "en": [
-            "Ad Slots",
+            "Server Depreciation",
             "Choppy Wallet"
           ]
         },
@@ -2284,7 +2328,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2025"
+        "receipt_period": "FY2025",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -2309,11 +2357,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "建厂开支",
+            "厂房折旧",
             "投入摊薄"
           ],
           "en": [
-            "Chip Plants",
+            "Fab Depreciation",
             "Spend Drag"
           ]
         },
@@ -2478,6 +2526,10 @@
           "revenue": 3809054,
           "gross": 2281294,
           "net": 1697604
+        },
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm"
         }
       },
       "reading_notes": {
@@ -2503,11 +2555,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "高预期定价",
+            "研发开支",
             "钱包波动"
           ],
           "en": [
-            "Rich Multiple",
+            "R&D Costs",
             "Choppy Wallet"
           ]
         },
@@ -2672,6 +2724,10 @@
           "revenue": 4475,
           "gross": 3686,
           "net": 1625
+        },
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/pltr-20251231.htm"
         }
       },
       "reading_notes": {
@@ -2858,7 +2914,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2025"
+        "receipt_period": "FY2025",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -2883,11 +2943,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "价格战",
+            "促销折扣",
             "钱包吃紧"
           ],
           "en": [
-            "Price War",
+            "Discounts",
             "Squeezed Wallet"
           ]
         },
@@ -3052,6 +3112,10 @@
           "revenue": 803965,
           "gross": 141038,
           "net": 32327
+        },
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702970_c.pdf"
         }
       },
       "reading_notes": {
@@ -3077,11 +3141,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "降价分流",
+            "促销开支",
             "钱包吃紧"
           ],
           "en": [
-            "Rival Cuts",
+            "Sales Incentives",
             "Squeezed Wallet"
           ]
         },
@@ -3234,7 +3298,11 @@
           "gross": 20985,
           "net": 1124
         },
-        "ttm_loss": true
+        "ttm_loss": true,
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1791706/000110465926041705/li-20251231x20f.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -3259,11 +3327,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "换电研发",
+            "研发费用",
             "投入摊薄"
           ],
           "en": [
-            "Swap & R&D",
+            "R&D Costs",
             "Spend Drag"
           ]
         },
@@ -3287,7 +3355,7 @@
           "高端电车",
           "换电网络"
         ],
-        "micro_conclusion": "差异化体验有辨识度，但重投入期还没跨过盈亏线",
+        "micro_conclusion": "补能方便是卖点，但卖车收入还撑不起整个服务网络",
         "business_logic": "卖高端电动车并提供几分钟换电服务，靠差异化补能体验留住车主。"
       },
       "en": {
@@ -3297,7 +3365,7 @@
           "Premium EV",
           "Swap Network"
         ],
-        "micro_conclusion": "Distinct swap experience, yet heavy spending still keeps it unprofitable.",
+        "micro_conclusion": "Convenient battery swaps attract buyers, but car sales cannot yet support the whole network.",
         "business_logic": "It sells premium EVs backed by quick battery-swap stations, trading upfront network costs for loyalty."
       },
       "recipe": {
@@ -3415,6 +3483,10 @@
           "revenue": 87488,
           "gross": 11916,
           "net": -15571
+        },
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1736541/000110465926041765/nio-20251231x20f.htm"
         }
       },
       "reading_notes": {
@@ -3466,9 +3538,9 @@
         "drink_nickname": "越野电车特饮",
         "tags": [
           "电动皮卡",
-          "现金消耗大"
+          "户外定位"
         ],
-        "micro_conclusion": "调性鲜明好记，但销量没爬起来前烧钱压力大",
+        "micro_conclusion": "越野特色鲜明，新车型能否吸引更多买家是关键",
         "business_logic": "靠卖户外定位的电动皮卡和 SUV 收钱，核心在于提量摊薄工厂开销。"
       },
       "en": {
@@ -3476,9 +3548,9 @@
         "drink_nickname": "Off-Road EV Special",
         "tags": [
           "Electric Trucks",
-          "Cash Burn"
+          "Outdoor Focus"
         ],
-        "micro_conclusion": "Memorable outdoor look, yet cash burn stays tough before volume scales.",
+        "micro_conclusion": "The off-road appeal is clear. Can new models reach more buyers?",
         "business_logic": "It sells adventure-focused electric trucks and SUVs, racing to lift volume and spread fixed plant costs."
       },
       "recipe": {
@@ -3596,6 +3668,10 @@
           "revenue": 5387,
           "gross": 144,
           "net": -3646
+        },
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417826000008/rivn-20251231.htm"
         }
       },
       "reading_notes": {
@@ -3659,7 +3735,7 @@
           "Member Retention",
           "Ad Tier"
         ],
-        "micro_conclusion": "Steady retention helps anchor it, but dry spells invite churn.",
+        "micro_conclusion": "Loyal viewers anchor the business, but a dry spell can cost subscribers.",
         "business_logic": "It collects monthly fees and ad dollars from viewers, constantly funding new shows to keep them watching."
       },
       "recipe": {
@@ -3777,6 +3853,10 @@
           "revenue": 45183,
           "gross": 21908,
           "net": 10981
+        },
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm"
         }
       },
       "reading_notes": {
@@ -3964,7 +4044,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2026"
+        "receipt_period": "FY2026",
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -3989,11 +4073,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "版权分成",
+            "版税支出",
             "钱包吃紧"
           ],
           "en": [
-            "Royalty Split",
+            "Royalty Payments",
             "Squeezed Wallet"
           ]
         },
@@ -4145,6 +4229,10 @@
           "revenue": 17186,
           "gross": 5496,
           "net": 2212
+        },
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/ck0001639920-20251231.htm"
         }
       },
       "reading_notes": {
@@ -4357,6 +4445,10 @@
           "revenue": 1023670,
           "gross": 407534,
           "net": 105904
+        },
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1577552/000119312526231755/baba-20260331.htm"
         }
       },
       "reading_notes": {
@@ -4538,6 +4630,10 @@
           "revenue": 431846,
           "gross": 243044,
           "net": 97843
+        },
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm"
         }
       },
       "reading_notes": {
@@ -4563,11 +4659,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "刷卡通道",
+            "客户返点",
             "印钞机"
           ],
           "en": [
-            "Card Rails",
+            "Client Incentives",
             "Cash Machine"
           ]
         },
@@ -4733,7 +4829,11 @@
           "gross": 44837,
           "net": 23312
         },
-        "costLabel": "单列营业成本|Separately reported cost of sales"
+        "costLabel": "单列营业成本|Separately reported cost of sales",
+        "receipt_filing": {
+          "period": "FY2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -4758,11 +4858,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "抽成让步",
+            "处理费用",
             "钱包吃紧"
           ],
           "en": [
-            "Fee Cuts",
+            "Processing Costs",
             "Squeezed Wallet"
           ]
         },
@@ -4781,22 +4881,22 @@
       },
       "zh": {
         "company_name": "PayPal",
-        "drink_nickname": "数字钱包搅动饮",
+        "drink_nickname": "快捷结账特调",
         "tags": [
           "交易抽成",
           "竞争激烈"
         ],
-        "micro_conclusion": "结账盘子成熟，但正被新钱包分流抢份额",
+        "micro_conclusion": "老用户习惯难改，但手机自带的支付工具正在分走订单",
         "business_logic": "在网上替商家完成结账收款，并从每笔交易中抽取一笔手续费。"
       },
       "en": {
         "company_name": "PayPal",
-        "drink_nickname": "Digital Wallet Shaker",
+        "drink_nickname": "Express Checkout Blend",
         "tags": [
           "Checkout Take Rate",
           "Fierce Rivals"
         ],
-        "micro_conclusion": "Mature checkout footprint, yet newer phone wallets chip away share.",
+        "micro_conclusion": "Checkout habits stick, but built-in phone payments are taking orders away.",
         "business_logic": "It processes online checkouts for merchants and takes a transaction fee on every payment it completes."
       },
       "recipe": {
@@ -4914,6 +5014,10 @@
           "revenue": 33172,
           "gross": 13761,
           "net": 5233
+        },
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1633917/000163391726000024/pypl-20251231.htm"
         }
       },
       "reading_notes": {
@@ -4939,11 +5043,11 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "成交冷清",
+            "交易量",
             "钱包吃紧"
           ],
           "en": [
-            "Low Volume",
+            "Order Volume",
             "Squeezed Wallet"
           ]
         },
@@ -5096,7 +5200,11 @@
           "gross": 5863,
           "net": 1260
         },
-        "ttm_loss": true
+        "ttm_loss": true,
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -5213,6 +5321,10 @@
           ]
         ],
         "receipt_period": "FY2025",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000062/unh-20251231.htm"
+        },
         "name": "联合健康|UnitedHealth",
         "ticker": "UNH",
         "nickname": [
@@ -5280,7 +5392,7 @@
           "多元实业",
           "长期投资"
         ],
-        "micro_conclusion": "多业务分散抗跌，适合做稳健对照但难暴涨",
+        "micro_conclusion": "多种生意能分散风险，但公司越大，维持高增速越难",
         "business_logic": "把收来暂未赔付的保费拿去投资，同时靠铁路、能源与制造实业赚钱。"
       },
       "en": {
@@ -5438,7 +5550,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2025"
+        "receipt_period": "FY2025",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526083899/brka-20251231.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -5463,12 +5579,12 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "订阅打底",
-            "支付走量"
+            "通道费",
+            "薄利走量"
           ],
           "en": [
-            "Recurring Fees",
-            "Payment Volume"
+            "Processing Costs",
+            "Thin-Margin Volume"
           ]
         },
         "bucket": {
@@ -5625,7 +5741,11 @@
             ]
           ]
         ],
-        "receipt_period": "FY2025"
+        "receipt_period": "FY2025",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm"
+        }
       },
       "reading_notes": {
         "zh": {
@@ -5650,12 +5770,12 @@
       "receipt_backdrop": {
         "badges": {
           "zh": [
-            "游戏与会员",
-            "经调整利润"
+            "投资损益",
+            "钱包稳健"
           ],
           "en": [
-            "Games & memberships",
-            "Adjusted earnings"
+            "Investment Gains & Losses",
+            "Steady Cash"
           ]
         },
         "bucket": {
@@ -5688,7 +5808,7 @@
           "Ecosystem Monetization",
           "Compute Spend"
         ],
-        "micro_conclusion": "Games and ads bring in revenue, but rapid growth in AI and computing costs can squeeze cash flow.",
+        "micro_conclusion": "Games and ads bring in revenue, but higher AI spending can leave less money for other projects.",
         "business_logic": "People use WeChat and QQ to stay in touch. Tencent earns money from in-game purchases, ads, payments and cloud services."
       },
       "recipe": {
@@ -5804,7 +5924,11 @@
           "gross": 422593,
           "net": 224842
         },
-        "receipt_basis": "IFRS"
+        "receipt_basis": "IFRS",
+        "receipt_filing": {
+          "period": "FY2025",
+          "url": "https://static.www.tencent.com/uploads/2026/03/18/f78591955e05a6db4e31e128bdaefefa.pdf#page=25"
+        }
       },
       "reading_notes": {
         "zh": {
