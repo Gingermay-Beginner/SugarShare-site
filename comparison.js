@@ -44,7 +44,7 @@ window.SugarComparison=(()=>{
         target.innerHTML='<b>'+esc(tier||t('暂不定档','Not rated'))+'</b>'+
           (tier&&!locked?'<small>'+t('初筛参考','Preliminary')+'</small>':'')+
           '<p><strong>'+metric+' '+format(now)+'</strong><br>'+esc(date)+'</p>'+
-          (valid.length?'<p>'+t('过去 '+valid.length+' 个财年末','Past '+valid.length+' fiscal year-ends')+'<br><strong>'+format(valid[0])+' – '+format(valid.at(-1))+'</strong></p>':'');
+          (valid.length?'<p>'+sugarRangeLabel(base.metric,base.past.length,tr)+'<br><strong>'+format(valid[0])+' – '+format(valid.at(-1))+'</strong></p>':'');
       }
     });
   }

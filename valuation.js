@@ -182,7 +182,11 @@ function sugarComparison({now,benchmark,own},tr){
 }
 
 // Show the current value once and mark it separately inside each comparison.
-function sugarRulers(screen,metric,tr,format){
+function sugarRangeLabel(metric,periods,tr){
+  if(metric==='price')return tr('近期股价区间|Recent price range');
+  return tr(`过去 ${periods} 年区间|Past ${periods} years`);
+}
+function sugarRulers(screen,metric,tr,format,periods){
   const {valid,now,benchmark}=screen;
   const low=valid[0],high=valid[valid.length-1];
   const isPE=metric==='PE';
@@ -210,7 +214,7 @@ function sugarRulers(screen,metric,tr,format){
     <div class="line sugar-heading"><h3>${measure}</h3><strong>${isPE?tr('约 |About '):''}${format(now)}</strong></div>
     <div class="sugar-rulers">
     ${ruler(origin,now,'current-tube')}
-    <div class="line sugar-heading"><h3>${tr(`过去 ${valid.length} 个财年末|Past ${valid.length} fiscal year-ends`)}</h3><strong>${format(isPE?Number(low.toFixed(1)):low)} – ${format(isPE?Number(high.toFixed(1)):high)}</strong></div>
+    <div class="line sugar-heading"><h3>${sugarRangeLabel(metric,periods,tr)}</h3><strong>${format(isPE?Number(low.toFixed(1)):low)} – ${format(isPE?Number(high.toFixed(1)):high)}</strong></div>
     ${ruler(low,high,'range-tube')}
     ${benchmark?`<div class="line sugar-heading"><h3>${benchmark.title}${benchmark.peer?tr(' · 同业代理| · Peer proxy'):''}</h3><strong>≈ ${format(ref)}</strong></div>
     ${ruler(origin,ref,'external')}`:''}
@@ -552,7 +556,7 @@ function historicalValuation(id,ticker,tr){
   </div>
   <div class="receipt-badges sugar-levels">${badges}${statusTag}</div>
   ${prices?`<p>${tr('缺少可比的财年末估值，近期股价不能代替估值。|Recent prices alone cannot establish a historical valuation range.')}</p>`:
-    sugarRulers(screen,metric,tr,display)}
+    sugarRulers(screen,metric,tr,display,past.length)}
   <small class="sugar-disclaimer">${tr('估值预期水位参考，非买卖建议。|Valuation context only. Not a recommendation to buy or sell.')}</small>
   </article>`;
 }
