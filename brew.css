@@ -216,6 +216,8 @@ main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
 .sugar-rulers .sugar-heading{position:relative;z-index:2;width:fit-content;max-width:100%;background:var(--surface);box-shadow:0 0 0 3px var(--surface)}
 .sweetness .sugar-disclaimer{display:block;margin-top:6px;color:var(--ink-2);font-size:12px;line-height:1.5}
 .sweetness figcaption{margin-top:10px;font-size:12px}
+.sugar-question{display:flex;align-items:center;gap:8px;margin-top:6px}
+.sweetness .sugar-question .pe-subtitle{margin:0;min-width:0}
 .sweetness .sugar-levels{align-items:center;margin:7px 0 18px}
 .sugar-status{margin-left:auto;padding:3px 7px;border:1px solid #a4aaa5;border-radius:2px;color:var(--ink-2);font-size:12px;line-height:1.4;white-space:nowrap}
 .sweetness .sugar-levels>b+.sugar-status{margin-left:0}
@@ -296,7 +298,8 @@ main.nv .pe-tabs button[aria-pressed=true],main.nv .sales-tabs button[aria-press
 
 .metric-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px}
 .metric-meta .metric-date{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
-.metric-meta .metric-date .info{height:1em;min-height:0;width:1.4em;vertical-align:middle}
+main.nv #price .metric-meta .metric-date{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.metric-meta .metric-date .info{display:grid;place-items:center;height:1em;min-height:0;width:1.4em}
 main.nv #price :is(.metric-term,.metric-date){display:block;font-size:13px;line-height:1.4;font-weight:500;color:var(--ink-2);margin-bottom:4px}
 
 .valuation-summary[data-volatile] .pe-result span{order:-1;font-size:clamp(24px,7vw,32px);font-weight:700;color:var(--ink);line-height:1.25}

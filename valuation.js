@@ -644,6 +644,8 @@ function historicalValuation(id,ticker,tr){
   const name={M1:'read.pe',M2:'mode.2',M3:'mode.3',PB:'mode.pb',PRICE:'mode.price'}[mode];
   const w=(k,args)=>word(k,tr,args);
   const card=s.proxyCard;
+  const showScale=mode!=='M3'&&!card&&level!=null;
+  const help=valuationHelp(row,s,tr);
   const labels=mode==='M3'?'<b>'+tr('暂无有效 P/E · 暂不定档|No valid P/E · Unrated')+'</b>':card?'<b>'+card.sweetness.headline+'</b>':level==null?'<b>'+sweetnessTitle(s,tr)+'</b>':
     '<div class="sugar-scale">'+sweetnessScale.map((k,i)=>'<span class="tag receipt-tag'+(i===level?s.locked?' locked':' candidate':'')+'">'+w(k)+'</span>').join('')+'</div>';
   const cross=mode==='M2'&&row.ps>0?w('read.cross',{ps:row.ps.toFixed(2)})+
@@ -675,7 +677,7 @@ function historicalValuation(id,ticker,tr){
     <article class="own-history sweetness">
     ${metricHeader(w('read.relative'),date)}
     <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}"></button></div>
-    <small class="pe-subtitle">${w('read.question')}</small>
+    <div class="sugar-question"><small class="pe-subtitle">${w('read.question')}</small>${showScale?help:''}</div>
     <div popover id="method" aria-labelledby="method-title">
     <div id="method-title">${s.salesRef?tr('市销率怎么算？|How is P/S calculated?'):tr('如何理解估值|Understanding the valuation')}</div><div class="method-body">
     ${s.salesRef?`<strong>${tr('滚动市销率|Trailing P/S')} ≈ ${s.salesRef.multiple.toFixed(1)}×</strong>
@@ -690,7 +692,7 @@ function historicalValuation(id,ticker,tr){
     ${pe?'<details class="rating-method"><summary>'+tr('计算方法与评级依据|How the rating works')+'</summary><p>'+tr('把现在的市盈率和往年比。如果比现在低的年份不超过四分之一，就算偏低。达到四分之三，就算偏高。再和市场比，不超过市场的 80% 算偏低，达到 125% 算偏高。其余情况算居中。两项一高一低时暂不定档。|Count how often the year-end P/E was below today’s. If it happened a quarter of the time or less, today’s P/E is low. If it happened at least three quarters of the time, it’s high. Compared with the market, 80% or less is low and 125% or more is high. Values in between are in the middle. If one comparison is high and the other low, we leave the company unrated.')+'</p></details>':''}
     <footer>${tr('来源|Sources')} · <a href="${row.filing}">${tr('公司披露|Filing')}</a> · <a href="${s.salesRef?.source??row.source}">Stock Analysis</a>
     ${benchmark?'<a href="'+benchmark.source+'">'+benchmark.title+'</a>':''}</footer></div></div>
-    <div class="receipt-badges sugar-levels">${labels}${valuationHelp(row,s,tr)}</div>
+    <div class="receipt-badges sugar-levels">${labels}${showScale?'':help}</div>
     ${card?`<div class="sugar-summary">${card.sweetness.anchor_note}</div>`:''}
     ${card?salesDetails(s.salesRef,card,tr):price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,row.past.length)}
     ${secondary}
