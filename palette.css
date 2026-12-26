@@ -66,7 +66,7 @@
   --paper:var(--boba-color-gold-paper);--tea:var(--boba-color-gold);--foam:var(--boba-color-pink);--top:var(--boba-color-sky);--extra:var(--boba-color-lilac);--finish:var(--boba-color-mint);--boba:var(--boba-color-gold-pearl)
 }
 /* Company accents override only the layers that differ. */
-[data-brew=rivn]{--foam:var(--boba-color-blue)}
+[data-brew=rivn],[data-brew=nflx]{--foam:var(--boba-color-blue)}
 [data-brew=nflx]{--tea:var(--boba-color-soft-red);--boba:var(--boba-color-soft-red-pearl)}
 [data-brew=mcd]{--tea:var(--boba-color-soft-red);--foam:var(--boba-color-gold);--boba:var(--boba-color-soft-red-pearl)}
 [data-brew=sbux]{--foam:var(--boba-color-caramel);--top:var(--boba-color-cream)}
