@@ -124,8 +124,8 @@
       "ocf_millions": 5956,
       "ps": null,
       "review_by": "2027-01-05",
-      "reason": "近 12 个月仍在亏损，市盈率不适用。上市时间短，也缺少可直接比较的同业数据，暂不定档。|The company lost money over the past 12 months, so P/E isn’t useful. Trading history is short and comparable peer data is limited.",
-      "boundary": "市销率只看收入。还要看收入能否持续增长，以及算力成本会不会涨得更快。|Price-to-sales looks only at revenue. Watch whether sales keep growing and whether computing costs rise even faster.",
+      "reason": "公司过去一年仍在亏损，市盈率不适用。上市时间短，可比的同行也少，缺少判断估值高低的依据。|Anthropic lost money over the past year, so P/E isn’t useful. Its short trading history and few comparable peers make it hard to judge the valuation.",
+      "boundary": "市销率只看收入，不看成本。关键是收入能否持续增长，涨得比算力成本更快。|P/S leaves out costs. Watch whether revenue can keep growing faster than computing costs.",
       "valuation_mode": "mode_3_no_pe",
       "valuation_detail_placement": "expandable_or_paid_tier",
       "sweetness": {
@@ -135,7 +135,7 @@
         "anchor_note": "还没实现持续盈利，上市时间也短。现在股价已经按“收入得飞快长起来”来定价了，后面能不能撑住，得看算力账单和客户留存跟不跟得上。|Profits aren’t consistent yet, and trading history is short. The stock price already assumes rapid revenue growth. Whether the company can live up to those expectations depends on keeping computing costs in check and holding on to customers.",
         "disclaimer": "仅供参考，不构成投资建议。数据以最新披露为准。|For reference only. Not investment advice. Based on the latest disclosures."
       },
-      "ps_caveat": "这些倍数不能说明当前估值在公司历史上排第几。用过去一年的实际收入或最近一季收入乘以 4 来算，结果可能相差很大。|These multiples don’t show how today’s valuation ranks against the company’s history. Using the past year’s sales or four times the latest quarter’s sales can give very different results.",
+      "ps_caveat": "年化收入按最近一季营收乘以 4 估算。两种倍数都不能说明当前估值在历史上算高还是低。|Annualized sales use the latest quarter’s revenue multiplied by four. Neither multiple shows how today’s valuation compares with the past.",
       "sales_reference": {
         "date": "2026-12-24",
         "marketCapUSD": 2150000000000,

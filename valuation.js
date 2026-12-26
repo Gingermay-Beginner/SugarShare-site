@@ -76,8 +76,14 @@ function salesReference(row,tr){
   const billsRatio=data.compute?.minimum_purchase_required===true&&Number.isFinite(due)&&due>0
     ?Number((due/sales).toFixed(2)):null;
   return {multiple,sales,cap,sector,run,billsRatio,periodEnd:ref.period_end,
-    basis:tr(`市销率 ≈ ${ref.date} 估算市值（${cap} 万亿美元）÷ 截至 ${ref.period_end} 的近 12 个月收入（${sales/100} 亿美元）。|P/S ≈ estimated market cap on ${ref.date} ($${cap}T) divided by revenue for the 12 months ended ${ref.period_end} ($${sales/1000}B).`),
+    basis:tr(`市销率 ≈ 估算市值 ÷ 近 12 个月营收|P/S ≈ estimated market cap ÷ 12-month sales`),
+    capDate:ref.date,
     source:ref.source};
+}
+function salesBasisLines(ref,tr){
+  const cap=tr(`${ref.cap} 万亿美元|$${ref.cap}T`);
+  const sales=tr(`${ref.sales/100} 亿美元|$${ref.sales/1000}B`);
+  return `<span class="ps-inputs"><span>${tr('估算市值|Est. market cap')}</span><span>${cap}</span><time>${ref.capDate}</time><span>${tr('近 12 个月营收|12-month sales')}</span><span>${sales}</span><time>${ref.periodEnd}</time></span>`;
 }
 // Keep the raw price series separate from the derived, localized Mode 3 card.
 function proxyValuationCard(row,ref,tr){
@@ -542,6 +548,7 @@ function bindPeTabs(id,ticker,tr){
 function valuationHelp(row,s,tr,id='sugar-help'){
   const w=k=>word(k,tr),label=screenLabel(s,tr),title=sweetnessTitle(s,tr);
   const method={PE:tr('近 12 个月市盈率|TTM P/E'),PS:tr('近 12 个月市销率|TTM P/S'),PB:tr('市净率|P/B'),price:tr('收盘价|Close')}[row.metric];
+  const salesStatus=s.salesRef&&id==='sugar-help';
   const count=s.valid.length;
   const period=row.metric==='price'?'':' · '+word('help.window',tr,{
     years:row.past.length,count,unit:tr(count===1?'份年报|annual':'份年报|annuals')
@@ -550,12 +557,15 @@ function valuationHelp(row,s,tr,id='sugar-help'){
     month:'short',day:'numeric',year:'numeric',timeZone:'UTC'
   });
   return `<button type="button" class="sugar-status" popovertarget="${id}">${label}</button>
-    <div popover class="valuation-help" id="${id}" aria-labelledby="${id}-title">
+    <div popover class="valuation-help${salesStatus?' sales-status':''}" id="${id}" aria-labelledby="${id}-title">
     <button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="${id}" popovertargetaction="hide"></button>
+    ${salesStatus?`<strong id="${id}-title">${tr('为什么暂不定档？|Why is this unrated?')}</strong>
+    <p>${s.reason}</p>
+    <h4>${tr('接下来看什么？|What to watch')}</h4><p>${tr(row.boundary)}</p>`:`
     <strong id="${id}-title">${s.proxyCard?s.proxyCard.sweetness.headline:label+' · '+title}</strong>
     <h4>${w(s.locked?'help.confirmed':'help.reason')}</h4><p>${s.reason}</p>
     <h4>${w('help.boundary')}</h4><p>${tr(row.boundary)}</p>
-    <h4>${w('help.basis')}</h4><p>${s.salesRef?.basis??(method+period+' · '+date)}</p>
+    <h4>${w('help.basis')}</h4><p>${s.salesRef?salesBasisLines(s.salesRef,tr):(method+period+' · '+date)}</p>`}
     <small>${w('help.footer')}</small></div>`;
 }
 function metricHeader(term,period){
@@ -667,9 +677,11 @@ function historicalValuation(id,ticker,tr){
     <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}"></button></div>
     <small class="pe-subtitle">${w('read.question')}</small>
     <div popover id="method" aria-labelledby="method-title">
-    <div id="method-title">${tr('如何理解估值|Understanding the valuation')}</div><div class="method-body">
-    <strong>${sweetnessTitle(s,tr)}</strong><p>${s.reason}</p><p>${method}</p>${s.salesRef?`<p>${s.salesRef.basis}</p>${card?'<p>'+card.ps_reference.caveat+'</p>':''}`:''}
-    <p>${date} · ${price?'USD '+value:metric[0]+'/'+metric[1]+' '+value+'×'}</p>
+    <div id="method-title">${s.salesRef?tr('市销率怎么算？|How is P/S calculated?'):tr('如何理解估值|Understanding the valuation')}</div><div class="method-body">
+    ${s.salesRef?`<strong>${tr('滚动市销率|Trailing P/S')} ≈ ${s.salesRef.multiple.toFixed(1)}×</strong>
+    <p>${s.salesRef.basis}</p><p>${salesBasisLines(s.salesRef,tr)}</p>
+    <p>${card.ps_reference.caveat}</p>`:`<strong>${sweetnessTitle(s,tr)}</strong><p>${s.reason}</p><p>${method}</p>
+    <p>${date} · ${price?'USD '+value:metric[0]+'/'+metric[1]+' '+value+'×'}</p>`}
     ${price?'':'<p>'+tr('可比较的年份|Years we can compare')+' · '+s.points.join(' / ')+'</p>'}
     ${valid.length>=3?'<p>'+tr('中位数 |Median ')+historyMedian(valid).toFixed(2)+'×</p>':''}
     ${missing.length?'<p>'+tr('这些年份缺少可比数据 |No comparable figures for ')+missing.join(', ')+'</p>':''}
@@ -677,7 +689,6 @@ function historicalValuation(id,ticker,tr){
     ${metric==='PS'&&!benchmark?'<p>'+tr('暂无同口径的同业参照，仅对照公司自身。|No comparable peer multiple is available. Only the company’s own figures are shown.')+'</p>':''}
     ${pe?'<details class="rating-method"><summary>'+tr('计算方法与评级依据|How the rating works')+'</summary><p>'+tr('把现在的市盈率和往年比。如果比现在低的年份不超过四分之一，就算偏低。达到四分之三，就算偏高。再和市场比，不超过市场的 80% 算偏低，达到 125% 算偏高。其余情况算居中。两项一高一低时暂不定档。|Count how often the year-end P/E was below today’s. If it happened a quarter of the time or less, today’s P/E is low. If it happened at least three quarters of the time, it’s high. Compared with the market, 80% or less is low and 125% or more is high. Values in between are in the middle. If one comparison is high and the other low, we leave the company unrated.')+'</p></details>':''}
     <footer>${tr('来源|Sources')} · <a href="${row.filing}">${tr('公司披露|Filing')}</a> · <a href="${s.salesRef?.source??row.source}">Stock Analysis</a>
-    ${s.salesRef?.sector.map(p=>`<div>${p.name} · <a href="${p.url}market-cap/">${tr('市值|Market cap')}</a> · <a href="${p.url}financials/">${tr('营收|Revenue')}</a></div>`).join('')||''}
     ${benchmark?'<a href="'+benchmark.source+'">'+benchmark.title+'</a>':''}</footer></div></div>
     <div class="receipt-badges sugar-levels">${labels}${valuationHelp(row,s,tr)}</div>
     ${card?`<div class="sugar-summary">${card.sweetness.anchor_note}</div>`:''}

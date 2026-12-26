@@ -323,7 +323,7 @@ main.nv #signals-source p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 
 .signal-pair{display:grid;grid-template-columns:repeat(2,1fr);width:min(100%,132px);margin:auto;align-items:end}
 .signal-pair>div{display:grid;justify-items:center;gap:4px}
-.signal-pair b{font-size:clamp(11px,3.2vw,13px);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.signal-pair b{font-size:clamp(11px,3.25vw,13px);line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
 .signal-pair i{position:relative;width:24px;background:var(--signal);border-radius:2px 2px 3px 3px}
 .signal-pair i::before{content:"";position:absolute;top:0;left:-3px;right:-3px;height:3px;border-radius:2px;background:inherit}
 .operating-signals [data-level="high"] .signal-pair>div:first-of-type i{opacity:.48}
@@ -377,3 +377,13 @@ main.nv .sales-graphics h3{font-size:16px;line-height:1.4;margin:0 0 8px}
 .sales-basis-note,.sales-check{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink-2)}
 .sales-check strong{display:block;color:var(--ink);margin-bottom:4px}
 .sales-scenario input{accent-color:var(--ink);width:100%;margin:0;height:32px;display:block}
+
+.ps-inputs{display:grid;grid-template-columns:auto auto auto;align-items:baseline;justify-content:space-between;gap:5px 4px;font-size:clamp(11px,3.25vw,13px);line-height:1.6}
+.ps-inputs>*{white-space:nowrap}
+.ps-inputs time{font-variant-numeric:tabular-nums}
+.valuation-help:has(.ps-inputs){width:min(370px,92vw);padding-inline:16px}
+.valuation-help:has(.ps-inputs)>strong{display:block;padding-right:28px}
+#sugar-help.sales-status{padding:20px}
+#sugar-help.sales-status>strong{display:block;padding-right:28px}
+#sugar-help.sales-status small{display:block;margin-top:14px}
+#method .ps-inputs{margin:12px 0}

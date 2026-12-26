@@ -19,7 +19,7 @@ for(const lang of [0,1]){
     const s=api.screenSugar(id,r.ticker,tr);
     const html=api.historicalValuation(id,r.ticker,tr);
     assert.doesNotMatch(html,/Needs Audit|待复核|undefined|NaN|\{\w+\}/,id);
-    assert.ok(html.includes(r.now.toFixed(2))&&html.includes(r.date),id);
+    assert.ok(html.includes(s.salesRef?s.salesRef.multiple.toFixed(1)+"×":r.now.toFixed(2))&&html.includes(r.date),id);
     assert.doesNotMatch(html,/这杯|基底|配料|连续历史分位|有效财年末|年度样本|代理口径|这档甜度|this cup|proxy basis|valid year-ends|annual samples?|(?:continuous|consecutive) historical percentiles?/i,id);
     assert.ok(html.includes(tr('现在的估值算高吗？|Is the current valuation high?')));
     assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.mode==='M1');
@@ -59,6 +59,17 @@ for(const lang of [0,1]){
       const [front,detail]=sweetness.split('<div class="sales-detail"><details class="sales-method">');
       const method=front.split('<div popover id="method"')[1].split('<footer>')[0];
       assert.ok(method.includes(tr(r.ps_caveat)));
+      const status=api.valuationHelp(r,s,tr);
+      assert.ok(status.includes(s.reason)&&status.includes(tr(r.boundary)));
+      assert.doesNotMatch(status,/ps-inputs/);
+      assert.ok(!method.includes(s.reason)&&!method.includes(tr(r.boundary)));
+      assert.ok(method.includes('60.9×')&&!method.includes('USD '+r.close));
+      for(const popup of [method,api.valuationHelp(r,s,tr,'sugar-help-ant')]){
+        const inputs=popup.split('class="ps-inputs">')[1].split('</time></span>')[0];
+        assert.equal(inputs.split('<time>').length,3);
+        assert.ok(inputs.includes(tr('2.15 万亿美元|$2.15T')+'</span><time>'+r.date));
+        assert.ok(inputs.includes(tr('352.82 亿美元|$35.282B')+'</span><time>'+card.ps_reference.period_end));
+      }
       assert.equal(sweetness.split(tr(r.ps_caveat)).length,2);
       assert.ok(detail.includes('<small class="sugar-disclaimer">'+tr('仅供参考，不构成投资建议。数据以最新披露为准。|For reference only. Not investment advice. Based on the latest disclosures.')+'</small>'));
       assert.ok(front.includes(tr(r.sweetness.headline))&&front.includes(tr(r.sweetness.anchor_note)));
@@ -102,7 +113,7 @@ for(const lang of [0,1]){
       assert.equal(api.salesScenario(s.salesRef.multiple,50).growth,100);
       assert.equal(api.salesScenario(s.salesRef.multiple,0).growth,0);
       assert.equal(api.salesScenario(s.salesRef.multiple,80).growth,400);
-      assert.ok(api.valuationHelp(r,s,tr).includes('2026-09-30'));
+      assert.equal(sweetness.split('class="ps-inputs"').length,2);
       const ref=r.sales_reference;
       r.sales_reference={...ref,sector:ref.sector.map(p=>({...p,date:'2000-01-01'}))};
       assert.doesNotMatch(api.historicalValuation(id,r.ticker,tr),/CoreWeave|Nebius/);
@@ -164,11 +175,12 @@ for(const lang of [0,1]){
       if(!s.thin)assert.match(html,/history-high/);
     }
     const headings=[...html.matchAll(/<h4>(.*?)<\/h4>/g)].map(m=>m[1]);
-    assert.deepEqual(headings,lang?['Why this read','How to read this tier','Which numbers this uses']:
+    if(id==='ant')assert.deepEqual(headings,[tr('接下来看什么？|What to watch')]);
+    else assert.deepEqual(headings,lang?['Why this read','How to read this tier','Which numbers this uses']:
       [s.locked?'为什么这样判断':'为什么先不拍板','怎么理解这档估值','用的是哪份数据']);
-    assert.equal((html.match(/<h4>/g)||[]).length,3);
+    assert.equal((html.match(/<h4>/g)||[]).length,id==='ant'?1:3);
     assert.ok(html.includes('popovertarget="sugar-help"'));
-    assert.ok(html.includes(api.screenLabel(s,tr))&&html.includes(api.sweetnessTitle(s,tr)));
+    assert.ok(html.includes(api.screenLabel(s,tr))&&(id==='ant'||html.includes(api.sweetnessTitle(s,tr))));
     assert.equal((html.match(/receipt-tag (candidate|locked)/g)||[]).length,Number(s.level!==null));
     assert.equal(html.includes('class="pe-tabs"'),r.metric==='PE');
     if(s.conflict||r.metric!=='PE'||s.thin)assert.equal(s.level,null);

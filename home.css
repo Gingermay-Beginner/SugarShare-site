@@ -250,3 +250,9 @@ body:not(.in-card) .app:has(> :is(#v-learn,#v-compare,#v-following,#v-know):not(
 .valuation-help::backdrop{background:#0002}
 .valuation-help h4{margin:14px 0 2px}
 .valuation-help p,.valuation-help small{margin:0 0 8px;font-size:14px;color:var(--ink-2)}
+
+.ps-inputs{display:grid;grid-template-columns:auto auto auto;align-items:baseline;justify-content:space-between;gap:5px 4px;font-size:clamp(11px,3.25vw,13px);line-height:1.6}
+.ps-inputs>*{white-space:nowrap}
+.ps-inputs time{font-variant-numeric:tabular-nums}
+.valuation-help:has(.ps-inputs){width:min(370px,92vw);padding-inline:16px}
+.valuation-help:has(.ps-inputs)>strong{display:block;padding-right:28px}
