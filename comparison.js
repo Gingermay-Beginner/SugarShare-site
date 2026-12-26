@@ -3,7 +3,7 @@ window.SugarComparison=(()=>{
   const en=document.documentElement.lang==='en';
   const t=(zh,english)=>en?english:zh;
   const tr=text=>text.split('|')[Number(en)];
-  const feed=new URL('data/v1/sweetness.v2.json',document.currentScript.src);
+  const feed=new URL('data/v1/valuation-snapshot.json',document.currentScript.src);
   let loading;
   const unavailable=t('暂无可比数据','No comparable data');
   function preview(){
@@ -20,7 +20,7 @@ window.SugarComparison=(()=>{
   function details(ids,cell,esc){
     const rows=(heading,render)=>'<h2>'+heading+'</h2>'+ids.map((id,i)=>cell(i,render(id)||unavailable,' compare-note')).join('');
     const note=(title,copy)=>'<b>'+esc(title)+'</b><p>'+esc(copy)+'</p>';
-    return rows(t('甜度','Sweetness'),id=>valuations[id]&&brews[id]?'<div data-compare-sugar>'+t('加载中…','Loading…')+'</div>':'')+
+    return rows(t('甜度','Sweetness'),id=>brews[id]?'<div data-compare-sugar>'+t('加载中…','Loading…')+'</div>':'')+
       rows(t('饮用须知','Before You Sip'),id=>{
         const notes=(menu29[id]??brews[id])?.readingNotes?.[en?'en':'zh'];
         if(notes?.risk&&notes.distortion)return note(t('最怕哪件事翻车','What could go wrong?'),notes.risk)+note(t('账面容易出现什么假象','What could skew the numbers?'),notes.distortion);
@@ -37,17 +37,16 @@ window.SugarComparison=(()=>{
         if(!target.isConnected)continue;
         const id=target.closest('[data-brew]').dataset.brew;
         const base=valuations[id];
+        if(!base||base.ticker!==brews[id]?.ticker){target.textContent=unavailable;continue}
         const screen=screenSugar(id,brews[id].ticker,tr);
-        const {now,date,valid,locked}=screen;
+        const {now,date,valid}=screen;
         const format=value=>base.metric==='price'?'$'+value.toFixed(2):value.toFixed(2)+'×';
         const tier=sweetnessTitle(screen,tr);
-        const note=screen.conflict?t('两项分歧','Mixed signals'):
-          screen.level!=null||screen.mode?screenLabel(screen,tr):'';
         const metric={PE:'P/E',PS:'P/S',PB:'P/B',price:t('股价','Price')}[base.metric];
         target.innerHTML='<b>'+esc(tier)+'</b>'+
-          (note&&!locked?'<small>'+esc(note)+'</small>':'')+
+          valuationHelp(base,screen,tr,'sugar-help-'+id)+
           '<p><strong>'+metric+' '+format(now)+'</strong><br>'+esc(date)+'</p>'+
-          (valid.length?'<p>'+sugarRangeLabel(base.metric,base.past.length,tr)+'<br><strong>'+format(valid[0])+' – '+format(valid.at(-1))+'</strong></p>':'');
+          (base.metric==='price'?'':screen.thin?'<p>'+screen.points.join('<br>')+'</p>':valid.length?'<p>'+sugarRangeLabel(base.metric,base.past.length,tr)+'<br><strong>'+format(valid[0])+' – '+format(valid.at(-1))+'</strong></p>':'');
       }
     });
   }

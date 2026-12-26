@@ -166,7 +166,7 @@ function brewFinancials(id,en){
   const per100Labels=entry?[translate(entry.costLabel||'营业成本|Cost of sales'),translate('开支与税费等|Other costs & tax')]:card.labels.map(translate);
   return {
     ...(entry?.years?{years:entry.years,rev:entry.rev,prof:entry.prof,reportingCurrency:entry.reportingCurrency}:{}),
-    pie,period,per100Labels,per100:entry?.receipt??card.receipt,
+    pie,period,receiptPeriod:entry?.receipt_period??card.receipt_period??period,ttmLoss:entry?.ttm_loss??card.ttm_loss,per100Labels,per100:entry?.receipt??card.receipt,
     pieTitle:period?period+translate(' · 营收占比（约数）| · Revenue mix (rounded)'):translate('营收占比估算，层厚为示意|Estimated revenue mix. Layer sizes are approximate.'),
     per100Note:(menu29[id]?.receiptBackdrop ?? card.receiptBackdrop)?.note?.[en?'en':'zh'] ?? (entry?entry.note[lang]:translate(card.note))
   };

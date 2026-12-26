@@ -29,7 +29,7 @@ const ingredients=financials.pie.map(([label,share],i)=>{
 const rows=financials.per100;
 const profit=rows[2];
 const loss=profit<0;
-const metric=id==='tencent'?tr('经调整净赚|Adjusted profit'):loss?tr('净亏损|Net loss'):tr('净赚|Net profit');
+const metric=loss?tr('净亏损|Net loss'):tr('净赚|Net profit');
 const labels=[...financials.per100Labels,metric];
 const colors=['#e1ddd6','var(--c4)',loss?'var(--receipt-loss)':'var(--c2)'];
 const money=x=>en?(id==='tencent'?'¥':'$')+Math.abs(x):Math.abs(x)+' 元';
@@ -88,8 +88,10 @@ document.querySelector('main').innerHTML=`
 </section>
 <section id="check">
   <div id="price">
-  <article class="profit-receipt"><small class="metric-term">${tr(id==='tencent'?'经调整净利率|Adjusted net margin':'净利率|Net margin')}</small><div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
-  ${!entry||entry.accounting_basis==='Non-IFRS'||loss?`<small>${[(!entry||entry.accounting_basis==='Non-IFRS')&&financials.period,loss&&tr('点阵按总支出分配|Dots show shares of total spending')].filter(Boolean).join(' · ')}</small>`:''}
+  <article class="profit-receipt"><small class="metric-term">${[tr('净利率|Net margin'),financials.receiptPeriod].filter(Boolean).join(' · ')}</small><div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
+  ${loss?'<small>'+tr('点阵按总支出分配|Dots show shares of total spending')+'</small>':''}
+  ${profit>0&&(valuations[id]?valuations[id].net_millions<0:financials.ttmLoss)?'<small>'+tr('上个财年盈利，近 12 个月亏损。|Profitable last fiscal year, loss over the latest 12 months.')+'</small>':''}
+  ${id==='mo'?'<small>'+tr('营收含消费税，净利润采用合并口径。|Sales include excise taxes. Profit is consolidated.')+'</small>':''}
   <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
   ${receiptLines}</div></div>
@@ -97,7 +99,7 @@ document.querySelector('main').innerHTML=`
   ${cardLesson('earnings-knowledge.html?topic=profit&from=receipt'+(en?'&lang=en':''),tr('毛利和净利润有什么区别？|What’s the difference between gross and net profit?'))}
   ${!entry&&card.source?`<a href="${card.source}">${tr('查看财报|View filing')}</a>`:''}
   </article>
-  ${valuations[id]?historicalValuation(id,card.ticker,tr):`<article><small class="metric-term">${tr('相对估值|Relative valuation')}</small><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
+  ${valuations[id]?.ticker===card.ticker?historicalValuation(id,card.ticker,tr):`<article><small class="metric-term">${tr('相对估值|Relative valuation')}</small><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
   <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
   <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}</article>
   ${earningsPrep?`<article id="earnings-watch" tabindex="-1"><h2>${tr('财报看点|Earnings preview')}</h2>${SugarEarningsPrep.render(id,en)}</article>`:''}
@@ -108,7 +110,7 @@ document.querySelector('main').innerHTML=`
 const paybackArticle=document.querySelector('#price .valuation-summary');
 if(paybackArticle){
   paybackArticle.id='payback';
-  if(screenSugar(id,card.ticker,tr).mode!=='M3')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
+  if(valuations[id]?.metric==='PE')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
     tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
 }
 bindPeTabs(id,card.ticker,tr);

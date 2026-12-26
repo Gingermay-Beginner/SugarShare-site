@@ -39,6 +39,7 @@
       "sweetness_audit_reason":"自身居中，但高于大盘，需核对长期溢价。|Near its historical middle, but above the market. Check its usual premium."
     },
     "TSM": {
+      "refresh_annual_screen":true,
       "rule_type":"cyclical",
       "metric_type":"PE","now":24.13,"sample_size":5,
       "anchor_self_hist":"High","anchor_benchmark":"Mid",

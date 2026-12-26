@@ -1,0 +1,110 @@
+{
+  "mode.1": {
+    "zh": "标准盈利（P/E）",
+    "en": "Standard P/E"
+  },
+  "mode.2": {
+    "zh": "盈利波动（P/E + P/S + 现金流）",
+    "en": "Choppy Earnings"
+  },
+  "mode.3": {
+    "zh": "代理口径（P/S / 估值倍数）",
+    "en": "Proxy Basis"
+  },
+  "sweet.mild": {
+    "zh": "微糖",
+    "en": "Mild"
+  },
+  "sweet.30": {
+    "zh": "三分糖",
+    "en": "30% Sweet"
+  },
+  "sweet.half": {
+    "zh": "半糖",
+    "en": "Half"
+  },
+  "sweet.70": {
+    "zh": "七分糖",
+    "en": "70% Sweet"
+  },
+  "sweet.full": {
+    "zh": "全糖",
+    "en": "Full"
+  },
+  "sweet.unrated": {
+    "zh": "暂不定档",
+    "en": "Unrated"
+  },
+  "rel.locked": {
+    "zh": "已锁定",
+    "en": "Locked"
+  },
+  "rel.prelim": {
+    "zh": "初筛参考",
+    "en": "Preliminary"
+  },
+  "rel.volatile": {
+    "zh": "盈利波动",
+    "en": "Volatile"
+  },
+  "rel.proxy": {
+    "zh": "代理参照",
+    "en": "Proxy Ref"
+  },
+  "rel.insufficient": {
+    "zh": "数据不足",
+    "en": "Insufficient"
+  },
+  "mode.pb": {
+    "zh": "市净率（P/B）",
+    "en": "Price to Book"
+  },
+  "mode.price": {
+    "zh": "仅有收盘价",
+    "en": "Closing price only"
+  },
+  "read.anchors": {
+    "zh": "和自己比{self_label}，和{primary_benchmark}比{ext_label}。",
+    "en": "{self_label} versus its history and {ext_label} versus the {primary_benchmark}."
+  },
+  "read.secondary": {
+    "zh": "补充对照：{secondary_benchmark}（{nasdaq_note}）",
+    "en": "Also compare with the {secondary_benchmark} ({nasdaq_note})."
+  },
+  "read.proxy": {
+    "zh": "暂无有效 P/E · 改看 {proxy_metric} {proxy_val}×",
+    "en": "No meaningful P/E · Use {proxy_metric} {proxy_val}×"
+  },
+  "read.peer": {
+    "zh": "同业参照：{peer_scope}（{peer_range}）。",
+    "en": "Peer comparison: {peer_scope} ({peer_range})."
+  },
+  "read.cross": {
+    "zh": "还要看市销率 {ps}× 和经营现金流。",
+    "en": "Also check P/S of {ps}× and operating cash flow."
+  },
+  "read.standard": {
+    "zh": "约 {payback_yrs} 年",
+    "en": "≈ {payback_yrs} years"
+  },
+  "read.volatile": {
+    "zh": "P/E {pe}×（TTM · 波动大）",
+    "en": "P/E {pe}× (TTM · Volatile)"
+  },
+  "help.reason": {
+    "zh": "为什么这样判断",
+    "en": "Why this rating"
+  },
+  "help.boundary": {
+    "zh": "怎么看这杯",
+    "en": "How to read it"
+  },
+  "help.basis": {
+    "zh": "对的是哪份账",
+    "en": "Data used"
+  },
+  "help.footer": {
+    "zh": "仅作估值预期说明，不构成买卖建议，口径以最新披露为准。",
+    "en": "For valuation context only. This is not investment advice. Refer to the latest filings."
+  }
+}

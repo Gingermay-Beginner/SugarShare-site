@@ -283,3 +283,5 @@ main.nv #price .metric-term{display:block;font-size:13px;line-height:1.4;font-we
 .sweetness .sugar-scale .receipt-tag{white-space:nowrap;padding-inline:clamp(3px,1.2vw,7px);font-size:clamp(11px,3.1vw,13px)}
 :lang(en).sugar-scale{width:100%;display:grid;grid-template-columns:.8fr repeat(4,1fr)}
 .sweetness .sugar-scale:lang(en) .receipt-tag{display:grid;place-items:center;width:100%;height:100%;padding:4px 2px;white-space:normal;text-align:center;text-wrap:balance;font-size:12px;line-height:1.25;overflow-wrap:normal}
+.valuation-help h4{margin:14px 0 0;font-size:15px}
+[data-volatile] .pe-result strong:only-child{font-size:clamp(17px,5vw,23px);white-space:normal}

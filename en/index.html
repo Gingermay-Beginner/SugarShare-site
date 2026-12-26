@@ -13,8 +13,8 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css?v=question287"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=compare289"><script src="../brews.js?v=json270"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=motion281"></script><link rel="stylesheet" href="../toppings.css?v=check291"><script src="../toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=shop262">
-<script src="../valuation.js?v=light304"></script><script src="../comparison.js?v=five303"></script>
+<link rel="stylesheet" href="../nvda.css?v=question287"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=values307"><script src="../brews.js?v=values307"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=motion281"></script><link rel="stylesheet" href="../toppings.css?v=values307"><script src="../toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=shop262">
+<script src="../valuation.js?v=values307"></script><script src="../comparison.js?v=values307"></script>
 <link rel="stylesheet" href="../devbox.css?v=dev169"><script src="../devbox.js?v=local235"></script>
 <link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=flow240"><script src="../earnings-follow-data.js?v=shop262"></script><script src="../following.js?v=window220"></script>
 </head><body>
@@ -3435,9 +3435,9 @@ const canCompare=id=>isGlobalCompany(id)||Object.hasOwn(brews,id);
 function compareCard(id){
   if(!Object.hasOwn(brews,id))return CARDS[id];
   const brew=brews[id];
-  if(id==="tencent")return {...CARDS[id],...brewFinancials(id,true),pieTitle:"FY2024 · Rounded revenue mix. Margin uses adjusted earnings.",mkt:"HK · "+brew.ticker,currency:"¥"};
+  if(id==="tencent")return {...CARDS[id],...brewFinancials(id,true),mkt:"HK · "+brew.ticker,currency:"¥"};
   return {
-    ...(CARDS[id]??brewFinancials(id,true)),
+    ...(CARDS[id]??{}),...brewFinancials(id,true),
     name:brew.name.split('|')[1],mkt:"US · "+brew.ticker,currency:"$"
   };
 }
@@ -3669,8 +3669,8 @@ const ALIAS={
   cost:["US · COST","haoshiduo kaishike costco cost 好市多"],
   nke:["US · NKE","naike nike nke 耐克"],
   unh:["US · UNH","lianhejiankang lhjk unitedhealth unh 联合健康"],
-  hermes:["Europe · RMS","aimashi ams hermes rms 爱马仕"],
-  loreal:["Europe · OR","ouleiya oly loreal lancome lankou 欧莱雅"],
+  hermes:["Europe · RMS","aimashi ams hermes rms hesay 爱马仕"],
+  loreal:["Europe · OR","ouleiya oly loreal lancome lankou lrlcy 欧莱雅"],
   dis:["US · DIS","dishini dsn disney dis 迪士尼"],
   ntdo:["Japan · 7974","rentiantang rtt nintendo ntdoy 7974 switch 任天堂"]
 };
@@ -3925,7 +3925,7 @@ function renderCompareResults(){
     '<div class="compare-scroll" tabindex="0" role="region" aria-label="Company comparison charts"><div class="compare-table">'+
     '<h2>Market value <small class="sub">· '+esc(capAsOf)+'</small></h2>'+caps.map((company,i)=>cell(i,!company?'<span class="sub">Market value unavailable</span>':'<strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+(caps.every(Boolean)?miniBars([capValue(company)],[""],"var(--tea,#c4aff7)","Market value",capRange,true):"")," compare-revenue")).join('')+
     '<h2>Where the money comes from</h2>'+financialRow(card=>incomeLayers(card,recipeColors)+'<p class="src">'+esc(card.pieTitle)+'</p>')+
-    '<h2>Profit margin</h2>'+financialRow(card=>'<strong class="compare-value">'+card.per100[2]+'%</strong>'+profitGrid(card,compareCurrency(card)))+
+    '<h2>Profit margin</h2>'+financialRow(card=>'<strong class="compare-value">'+card.per100[2]+'%</strong>'+'<p class="src">'+esc(card.receiptPeriod||'')+(card.ttmLoss?' · Loss over the latest 12 months':'')+'</p>'+profitGrid(card,compareCurrency(card)))+
     (limited?'':revenueComparison(selected,cards)+SugarComparison.details(selected,cell,esc))+
     '</div></div>'+(limited?SugarComparison.preview():'');
   if(limited)SugarComparison.attach(results);

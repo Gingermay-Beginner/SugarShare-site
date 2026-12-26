@@ -45,7 +45,13 @@ def refresh():
             print(ticker,exc)
             continue
         valid += 1
-        if row['date'] >= rows.get(key,{}).get('date',''):
+        previous = rows.get(key,{})
+        if previous.get('source') and row['date'] <= previous['date']:
+            continue
+        if previous.get('source') and abs(row['marketCapUSD']/previous['marketCapUSD']/(1+row['changePct']/100)-1)>0.02:
+            print('::warning::Check listing share count before replacing', ticker)
+            continue
+        if row['date'] >= previous.get('date',''):
             rows[key] = row
     if not valid or not set(symbols).issubset(rows):
         raise ValueError('Incomplete quote coverage: '+str(set(symbols)-set(rows)))

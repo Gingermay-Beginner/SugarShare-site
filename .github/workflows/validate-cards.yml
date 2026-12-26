@@ -2,6 +2,11 @@ name: Validate public cards
 on:
   pull_request:
     paths:
+      - 'valuation.js'
+      - 'comparison.js'
+      - 'scripts/*valuation*.py'
+      - 'tests/*valuation*'
+      - 'tests/sweetness.cjs'
       - 'brews.js'
       - 'card-data.js'
       - 'tests/brew-consistency.cjs'
@@ -13,6 +18,11 @@ on:
   push:
     branches: [main]
     paths:
+      - 'valuation.js'
+      - 'comparison.js'
+      - 'scripts/*valuation*.py'
+      - 'tests/*valuation*'
+      - 'tests/sweetness.cjs'
       - 'brews.js'
       - 'card-data.js'
       - 'tests/brew-consistency.cjs'
@@ -36,3 +46,6 @@ jobs:
       - run: python3 scripts/build-public-data.py --check
       - run: python3 scripts/validate-public-data.py
       - run: node tests/brew-consistency.cjs
+      - run: python3 scripts/valuation_review.py
+      - run: python3 tests/valuation_review.py
+      - run: node tests/sweetness.cjs

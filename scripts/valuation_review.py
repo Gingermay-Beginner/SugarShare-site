@@ -1,0 +1,99 @@
+"""Validate all listed cards against their dated financial evidence."""
+import datetime as dt
+import json
+import math
+from pathlib import Path
+import re
+import sys
+
+DATA = Path(__file__).resolve().parents[1] / 'data/v1'
+
+
+def read(name):
+    return json.loads((DATA / (name + '.json')).read_text())
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def number(x):
+    return type(x) in (int, float) and math.isfinite(x)
+
+
+def validate(key, row):
+    def check(ok, msg):
+        require(ok, key + ': ' + msg)
+    date = dt.date.fromisoformat(row['date'])
+    due = dt.date.fromisoformat(row['review_by'])
+    check(date < due and row['ttm_month'], 'missing or expired financial review')
+    for field in ('currency', 'quote_currency'):
+        check(re.fullmatch('[A-Z]{3}', row[field]), field)
+    check(row['quote_currency'] == ('HKD' if row['ticker']=='00700' else 'USD'), 'listing currency')
+    for field in ('source', 'filing'):
+        check(re.fullmatch(r'https://[^\s"<>]+', row[field]), field)
+    for field in ('reason','boundary') + (('secondary_benchmark','nasdaq_note') if row['show_nasdaq_subline'] else ()):
+        pair = row[field].split('|')
+        check(len(pair)==2 and all(s.strip() for s in pair), field)
+    mode = row['mode']
+    check(row['metric']=={'M1':'PE','M2':'PE','M3':'PS','PB':'PB','PRICE':'price'}.get(mode), 'wrong metric')
+    profit, eps = row['net_millions'], row['eps']
+    check(number(profit) and number(eps) and (profit>0)==(eps>0), 'inconsistent TTM')
+    if mode in ('M1','M2','M3'):
+        check((profit>0)==(mode!='M3'), 'wrong mode for TTM profit')
+    if mode=='M2':
+        check(number(row['ps']) and row['ps']>0 and number(row['ocf_millions']), 'cross-check missing')
+    if mode=='M3':
+        check(row['now']==row['ps'], 'proxy mismatch')
+    if mode=='PRICE':
+        check(row['now']==row['close'], 'price mismatch')
+    check(len(row['past'])==(0 if mode=='PRICE' else 5), 'window')
+    for val in [row['close'],row['now']]+[v for v in row['past'] if v is not None]:
+        check(number(val) and val>0, 'invalid multiple or price')
+    if 'annual' in row:
+        fy, net = row['annual']
+        check(fy==row['fy'] and number(net) and net>0, 'annual basis')
+    if 'review' in row:
+        rev = row['review']
+        check(rev['ttm_end'] <= rev['financials_updated'] <= row['date'] < rev['review_by'], 'review dates')
+        check(rev['security_unit'] and rev['basis'] and rev['history_metric']==row['metric'], 'review basis')
+        for field in ('net_millions','eps','currency','quote_currency','ticker','mode'):
+            check(rev[field]==row[field], 'review mismatch '+field)
+
+
+def audit(data, today=None):
+    cards = read('companies.public')['companies']
+    caps = read('market-caps')['companies']
+    expected = {c['id']:t for t,c in cards.items()}
+    expected.update(ant='ANT', spcx='SPCX', mo='MO')
+    rows = data['companies']
+    require(data['version']==3 and set(rows)==set(expected), 'review every card, including new listings')
+    require(set(caps)==set(expected)|{'hermes','ntdo','loreal'}, 'unclassified listing')
+    late = []
+    for k,r in rows.items():
+        validate(k,r)
+        t = r['ticker']
+        require(expected[k]==t==caps[k]['ticker'], k+' listing mismatch')
+        if today and r['review_by']<=today:
+            late.append(k)
+        ref = r['benchmark']
+        if r['metric']=='PE':
+            require(ref==('HSI' if k=='tencent' else 'SP500'), k+' benchmark')
+        if ref:
+            b = data['benchmarks'][ref]
+            require(b['metric']==r['metric'] and b['date']==r['date'] and number(b['value']) and b['value']>0 and
+                    b['peer']==(r['metric']=='PS') and b['source'].startswith('https://'), k+' incomparable benchmark')
+        if t in cards:
+            p = cards[t]['recipe']
+            require(re.fullmatch('FY[0-9]{4}',p['receipt_period']), k+' receipt period')
+            require(bool(p.get('ttm_loss'))==(r['net_millions']<0 and p['receipt'][2]>0), k+' receipt warning')
+            if 'receipt_inputs_millions' in p:
+                a=p['receipt_inputs_millions']
+                require(abs(100*a['net']/a['revenue']-p['receipt'][2])<0.11 and p['receipt_source'].startswith('https://'), k+' net margin')
+    require(not late,'TTM review due: '+', '.join(late))
+    print(len(rows),'cards reviewed,',len(caps),'listings checked')
+
+
+if __name__=='__main__':
+    audit(read('valuation-snapshot'), dt.date.today().isoformat() if '--daily' in sys.argv else None)

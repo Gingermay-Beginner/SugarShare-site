@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2026-12-22.2",
+  "dataVersion": "2026-12-26.1",
   "source": "recipes.json and bilingual card CSVs",
   "companies": {
     "AAPL": {
@@ -195,7 +195,8 @@
               "Are sales in Greater China and orders for new iPhones picking up?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026"
       },
       "reading_notes": {
         "zh": {
@@ -381,7 +382,8 @@
               "Is faster service cutting costs per order?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026"
       },
       "reading_notes": {
         "zh": {
@@ -554,7 +556,8 @@
               "Is operating margin stable after adjusting for exchange rates?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025"
       },
       "reading_notes": {
         "zh": {
@@ -740,7 +743,8 @@
               "Are franchisee profits and corporate operating margins improving together?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025"
       },
       "reading_notes": {
         "zh": {
@@ -914,7 +918,8 @@
               "How fast are sales and membership fees growing after adjusting for price increases?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026"
       },
       "reading_notes": {
         "zh": {
@@ -1099,7 +1104,8 @@
               "Are fewer discounts helping gross and operating margins recover?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026"
       },
       "reading_notes": {
         "zh": {
@@ -1249,9 +1255,9 @@
           }
         ],
         "receipt": [
-          75,
-          22,
-          3
+          75.1,
+          21.8,
+          3.1
         ],
         "note": [
           "每单赚得少，周转速度尤其关键。",
@@ -1286,7 +1292,14 @@
               "Is profit growing faster than sales?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026",
+        "receipt_source": "https://stockanalysis.com/stocks/wmt/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 713163,
+          "gross": 177768,
+          "net": 21893
+        }
       },
       "reading_notes": {
         "zh": {
@@ -1434,9 +1447,9 @@
           }
         ],
         "receipt": [
-          25,
-          19,
-          56
+          28.9,
+          15.5,
+          55.6
         ],
         "note": [
           "议价能力和数据中心业务占比让每笔销售留下更多利润。",
@@ -1471,7 +1484,14 @@
               "Can gross margin hold as shipments of new chips grow?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026",
+        "receipt_source": "https://stockanalysis.com/stocks/nvda/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 215938,
+          "gross": 153463,
+          "net": 120067
+        }
       },
       "reading_notes": {
         "zh": {
@@ -1656,7 +1676,8 @@
               "Are new enterprise contracts keeping pace with data center spending?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026"
       },
       "reading_notes": {
         "zh": {
@@ -1865,7 +1886,8 @@
               "Can growth in cloud revenue cover extra data center spending?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025"
       },
       "reading_notes": {
         "zh": {
@@ -2075,7 +2097,8 @@
               "How much cash remains after spending on equipment and warehouses?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025"
       },
       "reading_notes": {
         "zh": {
@@ -2260,7 +2283,8 @@
               "How fast are equipment and operating budgets growing?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025"
       },
       "reading_notes": {
         "zh": {
@@ -2410,9 +2434,9 @@
           }
         ],
         "receipt": [
-          44,
-          14,
-          42
+          40.1,
+          15.3,
+          44.6
         ],
         "note": [
           "先进工艺有定价优势，但设备折旧也很大。",
@@ -2447,7 +2471,14 @@
               "Can AI and smartphone orders fill the new factories?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/tsm/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 3809054,
+          "gross": 2281294,
+          "net": 1697604
+        }
       },
       "reading_notes": {
         "zh": {
@@ -2597,9 +2628,9 @@
           }
         ],
         "receipt": [
-          19,
-          59,
-          22
+          17.6,
+          46.1,
+          36.3
         ],
         "note": [
           "软件能重复销售，但部署与拓客仍需要人力。",
@@ -2634,7 +2665,14 @@
               "Are customers spending more as margins rise?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/pltr/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 4475,
+          "gross": 3686,
+          "net": 1625
+        }
       },
       "reading_notes": {
         "zh": {
@@ -2819,7 +2857,8 @@
               "How far have storage deliveries and paid self-driving services progressed?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025"
       },
       "reading_notes": {
         "zh": {
@@ -2969,9 +3008,9 @@
           }
         ],
         "receipt": [
-          81,
-          14,
-          5
+          82.5,
+          13.5,
+          4.0
         ],
         "note": [
           "自产能节约采购成本，降价则会让出部分收益。",
@@ -3006,7 +3045,14 @@
               "Are gross margin and profit per vehicle both improving?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/quote/otc/BYDDY/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 803965,
+          "gross": 141038,
+          "net": 32327
+        }
       },
       "reading_notes": {
         "zh": {
@@ -3143,9 +3189,9 @@
           }
         ],
         "receipt": [
-          80,
-          15,
-          5
+          81.3,
+          17.7,
+          1.0
         ],
         "note": [
           "车型组合和促销力度会影响每辆车能留下多少钱。",
@@ -3180,7 +3226,15 @@
               "How much profit remains after promotions and research costs?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/li/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 112313,
+          "gross": 20985,
+          "net": 1124
+        },
+        "ttm_loss": true
       },
       "reading_notes": {
         "zh": {
@@ -3317,9 +3371,9 @@
           }
         ],
         "receipt": [
-          90,
-          35,
-          -25
+          86.4,
+          31.4,
+          -17.8
         ],
         "note": [
           "制造、研发和换电投入合计超过收入，差额就是亏损。",
@@ -3354,7 +3408,14 @@
               "How long can cash reserves last at current spending levels?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/nio/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 87488,
+          "gross": 11916,
+          "net": -15571
+        }
       },
       "reading_notes": {
         "zh": {
@@ -3491,9 +3552,9 @@
           }
         ],
         "receipt": [
-          95,
-          50,
-          -45
+          97.3,
+          70.4,
+          -67.7
         ],
         "note": [
           "生产和运营支出超过销售收入，扩大产量还需控制成本。",
@@ -3528,7 +3589,14 @@
               "Are costs per vehicle and cash burn both falling?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/rivn/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 5387,
+          "gross": 144,
+          "net": -3646
+        }
       },
       "reading_notes": {
         "zh": {
@@ -3665,9 +3733,9 @@
           }
         ],
         "receipt": [
-          53,
-          22,
-          25
+          51.5,
+          24.2,
+          24.3
         ],
         "note": [
           "同一部作品覆盖的付费观众越多，成本越容易摊薄。",
@@ -3702,7 +3770,14 @@
               "Can operating margin hold as content budgets rise?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/nflx/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 45183,
+          "gross": 21908,
+          "net": 10981
+        }
       },
       "reading_notes": {
         "zh": {
@@ -3888,7 +3963,8 @@
               "Is streaming profitability translating into more free cash flow?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026"
       },
       "reading_notes": {
         "zh": {
@@ -4025,9 +4101,9 @@
           }
         ],
         "receipt": [
-          69,
-          21,
-          10
+          68.0,
+          19.1,
+          12.9
         ],
         "note": [
           "版权分成占去大笔收入，提价效果取决于用户留存。",
@@ -4062,7 +4138,14 @@
               "Is a higher gross margin lifting operating profit?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/spot/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 17186,
+          "gross": 5496,
+          "net": 2212
+        }
       },
       "reading_notes": {
         "zh": {
@@ -4230,9 +4313,9 @@
           }
         ],
         "receipt": [
-          60,
-          28,
-          12
+          60.2,
+          29.5,
+          10.3
         ],
         "note": [
           "核心电商的利润要覆盖物流和新业务投入。",
@@ -4267,7 +4350,14 @@
               "How are operating margin and share buybacks changing?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026",
+        "receipt_source": "https://stockanalysis.com/stocks/baba/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 1023670,
+          "gross": 407534,
+          "net": 105904
+        }
       },
       "reading_notes": {
         "zh": {
@@ -4404,9 +4494,9 @@
           }
         ],
         "receipt": [
-          38,
-          37,
-          25
+          43.7,
+          33.6,
+          22.7
         ],
         "note": [
           "平台服务能留下利润，促销和海外拓展也会消耗利润。",
@@ -4441,7 +4531,14 @@
               "How are higher subsidies affecting operating margin and cash reserves?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/pdd/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 431846,
+          "gross": 243044,
+          "net": 97843
+        }
       },
       "reading_notes": {
         "zh": {
@@ -4483,8 +4580,8 @@
           "en": "Asset-Light Cash Machine"
         },
         "note": {
-          "zh": "不用压货也不用扛大机器，刷卡通道稳就能顺手留住很厚的余粮",
-          "en": "No stock or heavy gear to carry, letting card rails keep a thick slice of $100."
+          "zh": "这里没有单列营业成本，相关支出计入其他开支。",
+          "en": "Costs are grouped with other expenses because cost of sales is not shown separately."
         }
       },
       "zh": {
@@ -4591,9 +4688,9 @@
           }
         ],
         "receipt": [
-          20,
-          30,
-          50
+          2.3,
+          46.9,
+          50.8
         ],
         "note": [
           "同一张网络能处理更多交易，新增一笔的成本较低。",
@@ -4628,7 +4725,15 @@
               "Is operating margin stable under the new rules?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2026",
+        "receipt_source": "https://stockanalysis.com/stocks/v/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 45903,
+          "gross": 44837,
+          "net": 23312
+        },
+        "costLabel": "单列营业成本|Separately reported cost of sales"
       },
       "reading_notes": {
         "zh": {
@@ -4765,9 +4870,9 @@
           }
         ],
         "receipt": [
-          58,
-          28,
-          14
+          58.5,
+          25.7,
+          15.8
         ],
         "note": [
           "处理付款要付通道费用，交易金额增长未必等于利润增长。",
@@ -4802,7 +4907,14 @@
               "Are transaction profit and free cash flow improving?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/pypl/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 33172,
+          "gross": 13761,
+          "net": 5233
+        }
       },
       "reading_notes": {
         "zh": {
@@ -4939,9 +5051,9 @@
           }
         ],
         "receipt": [
-          15,
-          65,
-          20
+          14.8,
+          66.9,
+          18.3
         ],
         "note": [
           "交易活跃时固定成本更容易摊薄，冷清时则相反。",
@@ -4976,7 +5088,15 @@
               "How have customer balances and trading activity changed since the new rules?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://stockanalysis.com/stocks/coin/financials/",
+        "receipt_inputs_millions": {
+          "revenue": 6883,
+          "gross": 5863,
+          "net": 1260
+        },
+        "ttm_loss": true
       },
       "reading_notes": {
         "zh": {
@@ -5092,6 +5212,7 @@
             ]
           ]
         ],
+        "receipt_period": "FY2025",
         "name": "联合健康|UnitedHealth",
         "ticker": "UNH",
         "nickname": [
@@ -5316,7 +5437,8 @@
               "Are operating profits improving in rail, energy and manufacturing?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025"
       },
       "reading_notes": {
         "zh": {
@@ -5502,7 +5624,8 @@
               "How much of every $100 in sales goes through Shopify Payments?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025"
       },
       "reading_notes": {
         "zh": {
@@ -5544,8 +5667,8 @@
           "en": "Games & memberships"
         },
         "note": {
-          "zh": "按 2024 年经调整利润粗算，每收 100 元，扣掉服务器、带宽、版权等成本和各项开支后，约留下 34 元。",
-          "en": "On an adjusted basis in 2024, Tencent kept about ¥34 of every ¥100 after server, bandwidth, licensing and other costs."
+          "zh": "小票按归属股东净利润计算，投资损益也会影响结果。",
+          "en": "This uses profit attributable to shareholders, including the effects of investment gains and losses."
         }
       },
       "zh": {
@@ -5644,13 +5767,13 @@
         ],
         "pearls": 3,
         "receipt": [
-          47,
-          19,
-          34
+          43.8,
+          26.3,
+          29.9
         ],
         "note": [
-          "按 2024 年经调整利润粗算，每收 100 元，扣掉服务器、带宽、版权等成本和各项开支后，约留下 34 元。",
-          "On an adjusted basis in 2024, Tencent kept about ¥34 of every ¥100 after server, bandwidth, licensing and other costs."
+          "小票按归属股东净利润计算，投资损益也会影响结果。",
+          "This uses profit attributable to shareholders, including the effects of investment gains and losses."
         ],
         "watch": [
           [
@@ -5673,7 +5796,15 @@
               "Is ad revenue keeping pace with advertiser demand?"
             ]
           ]
-        ]
+        ],
+        "receipt_period": "FY2025",
+        "receipt_source": "https://static.www.tencent.com/uploads/2026/03/18/f78591955e05a6db4e31e128bdaefefa.pdf#page=25",
+        "receipt_inputs_millions": {
+          "revenue": 751766,
+          "gross": 422593,
+          "net": 224842
+        },
+        "receipt_basis": "IFRS"
       },
       "reading_notes": {
         "zh": {
