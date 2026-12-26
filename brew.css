@@ -218,6 +218,7 @@ main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
 .sweetness figcaption{margin-top:10px;font-size:12px}
 .sweetness .sugar-levels{align-items:center;margin:7px 0 18px}
 .sugar-status{margin-left:auto;padding:3px 7px;border:1px solid #a4aaa5;border-radius:2px;color:var(--ink-2);font-size:12px;line-height:1.4;white-space:nowrap}
+.sweetness .sugar-levels>b+.sugar-status{margin-left:0}
 .sugar-summary{font-size:14px;line-height:1.6;margin-top:14px;text-wrap:pretty}
 main.nv .sweetness .sugar-heading h3{font-size:14px;font-weight:500}
 .sweetness .sugar-heading strong{white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
