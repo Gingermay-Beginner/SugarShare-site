@@ -202,7 +202,7 @@ main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
 .sugar-guide{
   position:absolute;top:22px;bottom:11px;left:calc(6px + (100% - 12px)*var(--at));
   transform:translateX(-50%);width:1px;z-index:1;pointer-events:none;
-  color:var(--boba,#897ca6);background:repeating-linear-gradient(to top,currentColor 0 2px,transparent 2px 4px);opacity:.9
+  color:var(--boba,#897ca6);background:repeating-linear-gradient(to top,currentColor 0 2px,transparent 2px 4px);opacity:1
 }
 .sugar-guide.benchmark-guide{color:var(--ink);opacity:1}
 .sugar-guide::before{
