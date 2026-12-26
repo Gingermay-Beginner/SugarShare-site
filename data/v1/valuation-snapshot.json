@@ -124,8 +124,34 @@
       "ocf_millions": 5956,
       "ps": null,
       "review_by": "2027-01-05",
-      "reason": "缺少连续可比的盈利数据，收盘价只作背景。|Comparable earnings history is incomplete. Price is shown for context.",
-      "boundary": "暂无可直接比较的年化经常性收入（ARR）。关注毛利率变化和算力承诺。|Comparable ARR is unavailable. Watch gross margin and compute commitments.",
+      "reason": "近 12 个月仍在亏损，市盈率不适用。上市时间短，也缺少可直接比较的同业数据，暂不定档。|The company lost money over the past 12 months, so P/E isn’t useful. Trading history is short and comparable peer data is limited.",
+      "boundary": "市销率只看收入。还要看收入能否持续增长，以及算力成本会不会涨得更快。|Price-to-sales looks only at revenue. Watch whether sales keep growing and whether computing costs rise even faster.",
+      "sales_reference": {
+        "date": "2026-12-24",
+        "marketCapUSD": 2150000000000,
+        "ticker": "ANT",
+        "source": "https://stockanalysis.com/stocks/ant/market-cap/",
+        "estimated": true,
+        "period_end": "2026-09-30",
+        "sector": [
+          {
+            "name": "Nebius",
+            "ticker": "NBIS",
+            "date": "2026-12-24",
+            "period_end": "2026-09-30",
+            "marketCapUSD": 27880000000,
+            "ttm_sales_usd_millions": 2190
+          },
+          {
+            "name": "CoreWeave",
+            "ticker": "CRWV",
+            "date": "2026-12-24",
+            "period_end": "2026-09-30",
+            "marketCapUSD": 31730000000,
+            "ttm_sales_usd_millions": 9886
+          }
+        ]
+      },
       "operating_signals": {
         "period_end": "2026-09-30",
         "source": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",

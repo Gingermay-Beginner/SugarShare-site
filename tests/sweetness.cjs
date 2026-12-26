@@ -4,7 +4,7 @@ const data=require('../data/v1/valuation-snapshot.json');
 const words=require('../data/v1/valuation-i18n.json');
 const api=new Function('data','words',fs.readFileSync('valuation.js','utf8')+`
 installValuationData(data,words);
-return {operatingSignals,sweetnessScaleFor,sugarRulers,screenSugar,historicalValuation,sweetnessIndex,valuationHelp,sweetnessTitle,screenLabel};
+return {salesCup,salesReference,salesScenario,operatingSignals,sweetnessScaleFor,sugarRulers,screenSugar,historicalValuation,sweetnessIndex,valuationHelp,sweetnessTitle,screenLabel};
 `)(data,words);
 const positions=['Low','Mid','High'];
 for(let a=0;a<3;a++)for(let b=0;b<3;b++)
@@ -42,6 +42,35 @@ for(const lang of [0,1]){
     assert.ok(sweetness.split('<h2>')[0].includes(`<small class="metric-date">${r.date}</small>`),id);
     assert.equal(html.includes('class="operating-signals"'),id==='ant');
     if(id==='ant'){
+      const order=['sales-equation','sales-scenario','sales-check','sales-bar'].map(cls=>html.indexOf('class="'+cls+'"'));
+      assert.ok(order.every((pos,i)=>pos>=0&&(!i||pos>order[i-1])));
+      assert.ok(html.includes(tr('新增算力成本|extra cost of computing')));
+      assert.deepEqual(s.reliability,['rel.proxy']);
+      assert.ok(html.includes('60.9×')&&html.includes('12.7×')&&html.includes('3.2×'));
+      assert.ok(html.includes(tr('1 个方块 ≈ 1 倍营收|1 cube ≈ 1× revenue')));
+      const dots=svg=>svg.match(/class="pe-dot" transform="[^"]+"/g);
+      const full=dots(html),run=dots(api.salesCup(s.salesRef.run.multiple,s.salesRef.multiple));
+      assert.equal(full.length,61);
+      assert.equal(run.length,32);
+      assert.deepEqual(full.slice(0,32),run);
+      assert.equal(s.salesRef.run.sales,16956*4);
+      assert.equal(s.salesRef.run.multiple.toFixed(1),'31.7');
+      assert.ok(html.includes('31.7×')&&html.includes(tr('Q3 营收|Q3 revenue')));
+      const revenue=r.operating_signals.revenue;
+      for(const q of [null,0,-1,Infinity,40000]){
+        const operating_signals={...r.operating_signals,revenue:{...revenue,quarter_usd_millions:q}};
+        assert.equal(api.salesReference({...r,operating_signals},tr).run,null);
+      }
+      assert.equal(api.salesScenario(s.salesRef.multiple,50).growth,100);
+      assert.equal(api.salesScenario(s.salesRef.multiple,0).growth,0);
+      assert.equal(api.salesScenario(s.salesRef.multiple,80).growth,400);
+      assert.ok(api.valuationHelp(r,s,tr).includes('2026-09-30'));
+      const ref=r.sales_reference;
+      r.sales_reference={...ref,sector:ref.sector.map(p=>({...p,date:'2000-01-01'}))};
+      assert.doesNotMatch(api.historicalValuation(id,r.ticker,tr),/CoreWeave|Nebius/);
+      r.sales_reference={...ref,date:'2000-01-01'};
+      assert.equal(api.screenSugar(id,r.ticker,tr).salesRef,null);
+      r.sales_reference=ref;
       const signals=r.operating_signals;
       assert.ok(header.includes(lang?'+1,127% <small>YoY</small>':'<small>同比</small> +1,127%'));
       assert.equal((html.match(/<figcaption><strong>[^<]+[？?]<\/strong><small>[^<]+<\/small>/g)||[]).length,3);

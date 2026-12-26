@@ -120,11 +120,18 @@ document.querySelector('main').innerHTML=`
 </section>
 <footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
+bindSalesScenario(document.querySelector('.sales-scenario'));
 const paybackArticle=document.querySelector('#price .valuation-summary');
 if(paybackArticle){
   paybackArticle.id='payback';
   if(valuations[id]?.metric==='PE')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
     tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
+}
+const salesPanel=document.querySelector('.sales-graphics');
+const salesTarget=salesPanel||(valuations[id]?.metric==='PS'?paybackArticle:null);
+if(salesTarget){
+  const lesson=(en?'en/ps.html':'ps.html')+'?from=sales'+(salesPanel?'&section=taste':'');
+  salesTarget.insertAdjacentHTML('beforeend',cardLesson(lesson,tr('市销率是怎么算的？|How does price-to-sales work?')));
 }
 bindPeTabs(id,card.ticker,tr);
 const receiptArticle=document.querySelector('#price .profit-receipt');

@@ -46,6 +46,126 @@ function sweetnessTitle(screen,tr){return word(sweetnessScale[screen.level]??'sw
 function screenLabel(s,tr){
   return s.reliability.map(key=>word(key,tr)).join(' · ');
 }
+function trailingSales({revenue={},gross_margin:margin}){
+  const annual=revenue?.prior_calendar_year_usd_millions;
+  const prevYtd=margin?.prior_year_revenue_usd_millions,ytd=margin?.revenue_usd_millions;
+  return [annual,prevYtd,ytd].every(n=>Number.isFinite(n)&&n>=0)&&annual>=prevYtd
+    ?annual-prevYtd+ytd:null;
+}
+function salesReference(row,tr){
+  const ref=row.sales_reference,data=row.operating_signals;
+  if(!ref||row.mode!=='PRICE'||row.currency!=='USD'||!(row.net_millions<0)||
+    ref.ticker!==row.ticker||ref.date!==row.date||!data||data.source!==row.filing||
+    !/^\d{4}-\d{2}-\d{2}$/.test(ref.period_end)||ref.period_end!==data.period_end||ref.period_end>ref.date||
+    !Number.isFinite(ref.marketCapUSD)||ref.marketCapUSD<=0||!/^https:\/\/[^\s"<>]+$/.test(ref.source))return null;
+  const sales=trailingSales(data);
+  if(!(sales>0))return null;
+  const multiple=ref.marketCapUSD/1e6/sales;
+  const cap=ref.marketCapUSD/1e12;
+  const sector=(Array.isArray(ref.sector)?ref.sector:[]).filter(p=>p&&p.date===row.date&&p.period_end===data.period_end&&
+    /^[A-Z]{1,6}$/.test(p.ticker)&&p.ticker!==row.ticker&&/^[A-Za-z0-9 .-]+$/.test(p.name)&&
+    [p.marketCapUSD,p.ttm_sales_usd_millions].every(x=>Number.isFinite(x)&&x>0))
+    .map(p=>({name:p.name,multiple:p.marketCapUSD/1e6/p.ttm_sales_usd_millions,
+      url:'https://stockanalysis.com/stocks/'+p.ticker.toLowerCase()+'/'}));
+  const q=data.revenue?.quarter_usd_millions;
+  const quarter=['03-31','06-30','09-30','12-31'].indexOf(ref.period_end.slice(5))+1;
+  const run=quarter&&Number.isFinite(q)&&q>0&&q<=sales
+    ?{sales:q*4,multiple:ref.marketCapUSD/1e6/(q*4),quarter,q}:null;
+  return {multiple,sales,cap,sector,run,
+    basis:tr(`市销率 ≈ ${ref.date} 估算市值（${cap} 万亿美元）÷ 截至 ${ref.period_end} 的近 12 个月收入（${sales/100} 亿美元）。|P/S ≈ estimated market cap on ${ref.date} ($${cap}T) divided by revenue for the 12 months ended ${ref.period_end} ($${sales/1000}B).`),
+    source:ref.source};
+}
+function salesScenario(multiple,cut){
+  const fraction=1-cut/100;
+  return {target:(multiple*fraction).toFixed(1),growth:Math.round(100*(1/fraction-1))};
+}
+function valuationCup(dots){
+  return `<svg class="pe-cup" viewBox="16 38 168 204" aria-hidden="true">
+      <g fill="currentColor">${dots}</g>
+      <path d="M24 46H176L161.35 220Q160 236 144 236H56Q40 236 38.65 220Z M21 46H179" stroke="var(--ink-2)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    </svg>`;
+}
+function salesCup(value,capacity){
+  const count=Number(value.toFixed(1));
+  const dots=valuationPearls(Math.ceil(capacity)).slice(0,Math.ceil(count)).map(({x,y,r:radius},i)=>{
+    const r=radius*.86;
+    const portion=Math.min(1,count-i);
+    const square=`<rect x="-${r}" y="-${r}" width="${2*r}" height="${2*r}" rx="${r*.32}"/>`;
+    const shape=portion===1?square:`<g fill="none" stroke="currentColor">${square}</g><svg x="-${r}" y="-${r}" viewBox="-${r} -${r} ${2*r*portion} ${2*r}" width="${2*r*portion}" height="${2*r}" overflow="hidden">${square}</svg>`;
+    return `<g class="pe-dot" transform="translate(${x} ${y})">${shape}</g>`;
+  }).join('');
+  return valuationCup(dots);
+}
+function salesGraphics(ref,tr){
+  const {multiple,sales,cap,sector,run}=ref;
+  const amount=n=>tr(`${Number((n/100).toFixed(2))} 亿|$${(n/1000).toFixed(2)}B`);
+  const bases=[{sales,multiple},...(run?[run]:[])];
+  const rows=[{name:'Anthropic',multiple},...sector];
+  const max=Math.max(...rows.map(x=>x.multiple));
+  const sample=salesScenario(multiple,50);
+  const heading=tr('收入要涨多少，市销率才会降？|How much must sales grow to lower the P/S ratio?');
+  const runHeading=tr('单季收入要涨多少，年化倍数才会降？|How much must quarterly sales grow to lower the run-rate multiple?');
+  return `<div class="sales-graphics">
+    <section><h3>${tr('市值是收入的多少倍？|How much per dollar of sales?')}</h3>
+      <small class="sales-term">${tr('市销率（P/S）|Price-to-Sales Ratio (P/S)')}</small>
+      ${run?`<div class="sales-tabs" role="group" aria-label="${tr('营收口径|Revenue basis')}">
+        <button type="button" aria-pressed="true">${tr('滚动 TTM|TTM')}</button>
+        <button type="button" aria-pressed="false">${tr('年化 Run-Rate|Run Rate')}</button>
+      </div>`:''}
+      <div class="sales-cup">${salesCup(multiple,Math.max(multiple,run?.multiple||0))}</div>
+      <small class="sales-key">${tr('1 个方块 ≈ 1 倍营收|1 cube ≈ 1× revenue')}</small>
+      ${bases.map((basis,i)=>`<div class="sales-basis" data-multiple="${basis.multiple}" ${i?'hidden':''}>
+        <div class="sales-equation">
+          <div><b>${tr(`${cap} 万亿|$${cap}T`)}</b><small>${tr('市值（美元）|Market cap')}</small></div>÷
+          <div><b>${amount(basis.sales)}</b><small>${i?tr('年化收入（美元）|Annualized sales'):tr('近一年收入（美元）|12-month sales')}</small></div>≈
+          <div><b>${basis.multiple.toFixed(1)}×</b><small>${i?tr('年化倍数|Run-rate multiple'):tr('市销率|P/S')}</small></div>
+        </div>
+        <small class="sales-note">${i?tr(`Q${run.quarter} 营收 ${amount(run.q)}美元 × 4，仅作年化演算，不代表预测。|Q${run.quarter} revenue (${amount(run.q)}) × 4. This is an illustration, not a forecast.`):tr('按过去 12 个月的实际营收计算。|Based on actual sales over the last 12 months.')}</small>
+      </div>`).join('')}
+    </section>
+    <section class="sales-scenario" data-multiple="${multiple}"><h3 data-ttm="${heading}" data-run="${runHeading}">${heading}</h3>
+      <small>${tr('假设市值不变，拖动滑杆试算。|Try a scenario with market cap held constant.')}</small>
+      <div class="sales-slider"><label for="sales-cut">${tr('倍数降低|Multiple reduction')} <b>50%</b></label><span><span class="sales-start">${multiple.toFixed(1)}×</span> → <b>${sample.target}×</b></span></div>
+      <input id="sales-cut" type="range" min="0" max="80" step="5" value="50">
+      <output for="sales-cut">${tr('所需收入增幅|Required sales growth')} <b>+${sample.growth}%</b></output>
+      <div class="sales-check"><strong>${tr('收入涨了，利润就会跟着涨吗？|Will higher sales lift profits?')}</strong>
+        <div>${tr('不一定。关键看扣掉渠道分成后，新增收入能否覆盖新增算力成本。如果收入增长放缓，已签的算力合同仍要按约付款。|Not necessarily. Can extra revenue after partner fees cover the extra cost of computing? Even if sales growth slows, payments on existing contracts are still due.')}</div>
+      </div>
+    </section>
+    ${sector.length?`<section><h3>${tr('和其他 AI 公司比呢？|How do other AI companies compare?')}</h3>
+      ${rows.map(x=>`<div class="sales-bar"><span>${x.name}</span><i aria-hidden="true" style="width:${100*x.multiple/max}%"></i><b>${x.multiple.toFixed(1)}×</b></div>`).join('')}
+      <small>${tr('统一按过去 12 个月营收对照。Anthropic 卖模型服务，图中其他公司提供算力，不能直接据此判断贵不贵。|All comparisons use trailing 12-month sales. Anthropic sells model access. AI infrastructure firms sell computing capacity. Their multiples are for context only.')}</small>
+    </section>`:''}
+    </div>`;
+}
+function bindSalesScenario(panel){
+  if(!panel)return;
+  const slider=panel.querySelector('input');
+  const [cut,target,growth]=panel.querySelectorAll('b');
+  function update(){
+    const result=salesScenario(Number(panel.dataset.multiple),slider.valueAsNumber);
+    cut.textContent=slider.value+'%';
+    target.textContent=result.target+'×';
+    growth.textContent='+'+result.growth+'%';
+  }
+  const root=panel.closest('.sales-graphics');
+  const buttons=root.querySelectorAll('.sales-tabs button');
+  const bases=root.querySelectorAll('.sales-basis');
+  const cup=root.querySelector('.sales-cup');
+  const capacity=Math.max(...Array.from(bases,basis=>Number(basis.dataset.multiple)));
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>{
+    buttons.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
+    bases.forEach((basis,j)=>basis.hidden=i!==j);
+    const title=panel.querySelector('h3');
+    title.textContent=i?title.dataset.run:title.dataset.ttm;
+    panel.dataset.multiple=bases[i].dataset.multiple;
+    updatePePanel(cup,salesCup(Number(panel.dataset.multiple),capacity));
+    panel.querySelector('.sales-start').textContent=Number(panel.dataset.multiple).toFixed(1)+'×';
+    update();
+  }));
+  slider.addEventListener('input',update);
+  update();
+}
 function screenSugar(id,ticker,tr){
   const row=valuations[id];
   if(row.ticker!==ticker)throw Error('Mismatched listing '+id);
@@ -71,12 +191,13 @@ function screenSugar(id,ticker,tr){
     row.history_sufficient===true&&row.basis_matched===true&&row.exceptions_cleared===true&&
     Number.isFinite(p)&&p>=0&&p<=1&&(p<.25?'Low':p>.75?'High':'Mid')===own&&
     ![.25,.75].includes(p)&&![.25,.75].includes(rank)&&![.8,1.25].includes(ratio)&&row.confirmed_level===level;
-  const reliability=locked?['rel.locked']:mode==='M3'||mode==='PB'?['rel.proxy']:
+  const salesRef=salesReference(row,tr);
+  const reliability=locked?['rel.locked']:mode==='M3'||mode==='PB'||salesRef?['rel.proxy']:
     thin||!benchmark?['rel.insufficient']:mode==='M2'?['rel.prelim','rel.volatile']:['rel.prelim'];
   const msg=sweetnessSnapshot.messages;
   const reason=tr(locked?msg.locked:conflict?msg.conflict:mode==='PRICE'?row.reason:
     thin?msg.thin:metric==='PE'&&!benchmark?msg.missing:row.reason).replace('{n}',valid.length).replace('{years}',row.past.length);
-  return {mode,metric,level,conflict,thin,valid,points,now,date,own,external,benchmark,locked,reason,reliability,excluded};
+  return {mode,metric,level,conflict,thin,valid,points,now,date,own,external,benchmark,locked,reason,reliability,excluded,salesRef};
 }
 function anchorSummary(s,tr,years){
   if(s.metric!=='PE'||s.thin||s.conflict||!s.benchmark||s.benchmark.peer)return s.reason;
@@ -204,10 +325,7 @@ function pePanel(value,caption,tr,status='',mode=null){
     return `<g class="pe-dot" transform="translate(${x} ${y})">${shape}</g>`;
   }).join('');
   return `<div class="pe-caption"><span>${caption}</span>${peCaptions(tr).map(text=>`<span aria-hidden="true">${text}</span>`).join('')}</div>
-    <svg class="pe-cup" viewBox="16 38 168 204" aria-hidden="true">
-      <g fill="currentColor">${dots}</g>
-      <path d="M24 46H176L161.35 220Q160 236 144 236H56Q40 236 38.65 220Z M21 46H179" stroke="var(--ink-2)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-    </svg>
+    ${valuationCup(dots)}
     <div class="pe-result">${status?'<strong>'+status+'</strong>':mode==='M2'?'<strong>'+word('read.volatile',tr,{pe:years})+'</strong>':'<strong>'+word('read.standard',tr,{payback_yrs:Math.round(value)})+'</strong><span>P/E '+years+'×'+(mode?' · TTM':'')+'</span>'}</div>
     ${status?'':`<div class="pe-legend"><span class="pe-key">${tr('杯子 = 市值|Cup = market cap')}</span>
       <span class="pe-key pearl">${tr('1 颗珍珠 ≈ '+unit+' 年净利润|1 pearl ≈ '+unit+(unit===1?' year':' years')+' of earnings')}</span></div>`}
@@ -236,7 +354,7 @@ function updatePePanel(output,html){
     const start=(before||after).transform.baseVal.getItem(0).matrix;
     const end=node.transform.baseVal.getItem(0).matrix;
     const radius=Number(node.firstElementChild.getAttribute('r'));
-    const ratio=before?Number(before.firstElementChild.getAttribute('r'))/radius:0;
+    const ratio=before?(radius?Number(before.firstElementChild.getAttribute('r'))/radius:1):0;
     const delay=75*(after?i:count-i)/count;
     if(!after){
       node.removeAttribute('class');
@@ -247,7 +365,7 @@ function updatePePanel(output,html){
       {transform:pose(end.e,end.f+(after?0:5),after?1:0),opacity:after?1:0}
     ],{duration:after?340:200,delay,easing:'cubic-bezier(.22,.72,.28,1)',fill:'backwards'});
     if(!after)motion.onfinish=()=>node.remove();
-    if(before&&after&&node.children.length>1){
+    if(radius&&before&&after&&node.children.length>1){
       const width=el=>Number(el.children[1]?.getAttribute('width')??2*el.firstElementChild.getAttribute('r'));
       node.children[1].animate([{width:width(before)/ratio+'px'},{width:width(node)+'px'}],{duration:340,easing:'ease-out'});
     }
@@ -378,7 +496,7 @@ function valuationHelp(row,s,tr,id='sugar-help'){
     <strong id="${id}-title">${label} · ${title}</strong>
     <h4>${w(s.locked?'help.confirmed':'help.reason')}</h4><p>${s.reason}</p>
     <h4>${w('help.boundary')}</h4><p>${tr(row.boundary)}</p>
-    <h4>${w('help.basis')}</h4><p>${method}${period} · ${date}</p>
+    <h4>${w('help.basis')}</h4><p>${s.salesRef?.basis??(method+period+' · '+date)}</p>
     <small>${w('help.footer')}</small></div>`;
 }
 function metricHeader(term,period){
@@ -404,10 +522,7 @@ function operatingSignals(row,tr){
   const pair=(values,labels)=>`<div class="signal-pair">${values.map((amount,i)=>`<div><b>${usd(amount)}</b><i style="height:${60*amount/Math.max(...values)}px"></i><span>${labels[i]}</span></div>`).join('')}</div>`;
   const chart=comparable?pair(amounts,[year-1,year]):'';
   const total=compute.total_committed_usd_millions;
-  const annual=revenue.prior_calendar_year_usd_millions;
-  const prevYtd=margin?.prior_year_revenue_usd_millions,ytd=margin?.revenue_usd_millions;
-  const trailing=[annual,prevYtd,ytd].every(n=>Number.isFinite(n)&&n>=0)&&annual>=prevYtd
-    ?annual-prevYtd+ytd:null;
+  const trailing=trailingSales(data);
   const hasRatio=trailing>0&&Number.isFinite(due/trailing);
   const periodRange=offset=>{
     const stamp=index=>Math.floor(index/12)+'.'+String(index%12+1).padStart(2,'0');
@@ -493,17 +608,18 @@ function historicalValuation(id,ticker,tr){
     <small class="pe-subtitle">${w('read.question')}</small>
     <div popover id="method" aria-labelledby="method-title">
     <div id="method-title">${tr('如何理解估值|Understanding the valuation')}</div><div class="method-body">
-    <strong>${sweetnessTitle(s,tr)}</strong><p>${s.reason}</p><p>${method}</p>
+    <strong>${sweetnessTitle(s,tr)}</strong><p>${s.reason}</p><p>${method}</p>${s.salesRef?`<p>${s.salesRef.basis}</p>`:''}
     <p>${date} · ${price?'USD '+value:metric[0]+'/'+metric[1]+' '+value+'×'}</p>
     ${price?'':'<p>'+tr('可比较的年份|Years we can compare')+' · '+s.points.join(' / ')+'</p>'}
     ${valid.length>=3?'<p>'+tr('中位数 |Median ')+historyMedian(valid).toFixed(2)+'×</p>':''}
     ${missing.length?'<p>'+tr('这些年份缺少可比数据 |No comparable figures for ')+missing.join(', ')+'</p>':''}
     ${benchmark?'<p>'+benchmark.title+' · '+benchmark.date+' · '+benchmark.value+'× '+(delta==null?proxy:(delta>0?'+':'')+delta.toFixed(1)+'%')+'</p>':''}
     ${pe?'<details class="rating-method"><summary>'+tr('计算方法与评级依据|How the rating works')+'</summary><p>'+tr('把现在的市盈率和往年比。如果比现在低的年份不超过四分之一，就算偏低。达到四分之三，就算偏高。再和市场比，不超过市场的 80% 算偏低，达到 125% 算偏高。其余情况算居中。两项一高一低时暂不定档。|Count how often the year-end P/E was below today’s. If it happened a quarter of the time or less, today’s P/E is low. If it happened at least three quarters of the time, it’s high. Compared with the market, 80% or less is low and 125% or more is high. Values in between are in the middle. If one comparison is high and the other low, we leave the company unrated.')+'</p></details>':''}
-    <footer>${tr('来源|Sources')} · <a href="${row.filing}">${tr('公司披露|Filing')}</a> · <a href="${row.source}">Stock Analysis</a>
+    <footer>${tr('来源|Sources')} · <a href="${row.filing}">${tr('公司披露|Filing')}</a> · <a href="${s.salesRef?.source??row.source}">Stock Analysis</a>
+    ${s.salesRef?.sector.map(p=>`<div>${p.name} · <a href="${p.url}market-cap/">${tr('市值|Market cap')}</a> · <a href="${p.url}financials/">${tr('营收|Revenue')}</a></div>`).join('')||''}
     ${benchmark?'<a href="'+benchmark.source+'">'+benchmark.title+'</a>':''}</footer></div></div>
     <div class="receipt-badges sugar-levels">${labels}${valuationHelp(row,s,tr)}</div>
-    ${price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,row.past.length)}
+    ${s.salesRef?salesGraphics(s.salesRef,tr):price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,row.past.length)}
     ${secondary}
     <small class="sugar-disclaimer">${w('help.footer')}</small></article>`;
 }

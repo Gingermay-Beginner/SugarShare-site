@@ -273,9 +273,9 @@ main.nv .valuation-summary h2{margin:0}
 .valuation-metric{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
 .valuation-metric strong{font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink)}
 main.nv .valuation-summary p{margin:8px 0 0;line-height:1.6}
-.pe-tabs{display:flex;gap:8px;margin:14px 0}
-main.nv .pe-tabs button{flex:1;min-width:0;background:var(--surface-2);border:0;border-radius:999px;padding:10px 3px;color:var(--ink-2);font:600 clamp(13px,3.6vw,15px)/1.4 var(--f-body);white-space:nowrap;cursor:pointer}
-main.nv .pe-tabs button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
+.pe-tabs,.sales-tabs{display:flex;gap:8px;margin:14px 0}
+main.nv .pe-tabs button,main.nv .sales-tabs button{flex:1;min-width:0;background:var(--surface-2);border:0;border-radius:999px;padding:10px 3px;color:var(--ink-2);font:600 clamp(13px,3.6vw,15px)/1.4 var(--f-body);white-space:nowrap;cursor:pointer}
+main.nv .pe-tabs button[aria-pressed=true],main.nv .sales-tabs button[aria-pressed=true]{background:var(--ink);color:var(--surface)}
 .pe-output{font-size:15px;line-height:1.55}
 /* Share the tallest wrapped caption across tabs, including while loading. */
 .pe-caption{display:grid;color:var(--ink-2);font-size:14px}
@@ -346,3 +346,25 @@ main.nv #signals-source p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 .operating-signals figcaption b small{font-size:13px;line-height:1.35}
 .operating-signals:lang(en) [data-level="minimum"] figcaption b small{display:block;margin-top:2px}
 .operating-signals:lang(zh) figcaption strong{font-size:clamp(15px,4.65vw,16px)}
+
+.sales-graphics section{margin:22px 0}
+main.nv .sales-graphics h3{font-size:16px;line-height:1.4;margin:0 0 8px}
+.sales-graphics small{display:block;color:var(--ink-2);font-size:12px;line-height:1.5}
+.sales-graphics{font-variant-numeric:tabular-nums}
+.sales-graphics .sales-term{margin-top:-4px;font-weight:500;line-height:1.4}
+.sales-cup .pe-cup{color:var(--boba-color-blue);margin-bottom:8px}
+.sales-graphics .sales-key{display:flex;align-items:center;justify-content:center;gap:6px}
+.sales-key::before{content:"";width:11px;height:11px;border-radius:2px;background:var(--boba-color-blue)}
+.sales-note{margin-top:10px;min-height:3em}
+.sales-equation{display:grid;grid-template-columns:1fr auto 1.35fr auto .85fr;align-items:start;text-align:center;margin-top:14px;gap:3px;line-height:24px}
+.sales-equation b{font-size:clamp(14px,4vw,18px);white-space:nowrap}
+.sales-equation small{margin-top:3px;font-size:11px}
+.sales-bar{display:grid;grid-template-columns:80px 1fr 48px;gap:8px;align-items:center;font-size:13px;margin:10px 0}
+.sales-bar i{height:11px;border-radius:3px;background:var(--boba-color-blue)}
+.sales-bar:first-of-type i{background:var(--boba-color-peach)}
+.sales-bar b{text-align:right}
+.sales-slider,.sales-scenario output{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:14px;margin:10px 0 4px}
+.sales-scenario output b{font-size:20px}
+.sales-check{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.sales-check strong{display:block;color:var(--ink);margin-bottom:4px}
+.sales-scenario input{accent-color:var(--ink);width:100%;margin:0;height:32px;display:block}
