@@ -256,3 +256,18 @@ body:not(.in-card) .app:has(> :is(#v-learn,#v-compare,#v-following,#v-know):not(
 .ps-inputs time{font-variant-numeric:tabular-nums}
 .valuation-help:has(.ps-inputs){width:min(370px,92vw);padding-inline:16px}
 .valuation-help:has(.ps-inputs)>strong{display:block;padding-right:28px}
+
+.compare-cell.compare-metric{display:flex;flex-direction:column;gap:14px;text-align:center}
+.metric-track{--fill:var(--tea);position:relative;height:86px;margin:auto 0 4px}
+.metric-track.negative{--fill:var(--boba-color-pink)}
+.metric-track i{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--start);height:var(--size);width:30px;border-radius:1px 1px 4px 4px;background:var(--fill)}
+.metric-track i::before{content:"";position:absolute;top:-2px;left:-4px;right:-4px;height:3px;border-radius:2px;background:inherit}
+.metric-track.negative i{transform:translateX(-50%) scaleY(-1)}
+
+.compare-table .compare-question{grid-column:1/-1;margin:4px 0 -2px;font:600 14px/1.45 var(--f-body,system-ui);color:var(--ink)}
+.compare-table .compare-answer{color:var(--ink-2)}
+
+.compare-heading .compare-company{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.compare-company>div{min-width:0;overflow-wrap:anywhere}
+.compare-cup{flex:0 0 32px;height:42px;overflow:hidden;pointer-events:none}
+.compare-cup .cupsvg{display:block;width:44px;height:64px;max-width:none;transform:translate(-6px,-20px)}

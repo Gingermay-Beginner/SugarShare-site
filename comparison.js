@@ -19,14 +19,26 @@ window.SugarComparison=(()=>{
   }
   function details(ids,cell,esc){
     const rows=(heading,render)=>'<h2>'+heading+'</h2>'+ids.map((id,i)=>cell(i,render(id)||unavailable,' compare-note')).join('');
-    const note=(title,copy)=>'<b>'+esc(title)+'</b><p>'+esc(copy)+'</p>';
+    const questions=(heading,items)=>{
+      const titles=[...new Set(items.flatMap(list=>list.map(([title])=>title)))];
+      const answers=title=>items.map((list,i)=>{
+        const text=list.find(([question])=>question===title)?.[1];
+        return cell(i,text?esc(text):unavailable,' compare-note compare-answer');
+      }).join('');
+      return '<h2>'+heading+'</h2>'+(titles.length?titles.map(title=>
+        '<h3 class="compare-question">'+esc(title)+'</h3>'+answers(title)
+      ).join(''):answers(''));
+    };
+    const risks=ids.map(id=>{
+      const notes=(menu29[id]??brews[id])?.readingNotes?.[en?'en':'zh'];
+      return [
+        [t('最怕哪件事翻车','What could go wrong?'),notes?.risk||tr(brews[id]?.risks||'')],
+        [t('账面容易出现什么假象','What could skew the numbers?'),notes?.distortion]
+      ];
+    });
     return rows(t('甜度','Sweetness'),id=>brews[id]?'<div data-compare-sugar>'+t('加载中…','Loading…')+'</div>':'')+
-      rows(t('饮用须知','Before You Sip'),id=>{
-        const notes=(menu29[id]??brews[id])?.readingNotes?.[en?'en':'zh'];
-        if(notes?.risk&&notes.distortion)return note(t('最怕哪件事翻车','What could go wrong?'),notes.risk)+note(t('账面容易出现什么假象','What could skew the numbers?'),notes.distortion);
-        return brews[id]?.risks?tr(brews[id].risks).split('/').map(r=>'<p>'+esc(r)+'</p>').join(''):'';
-      })+
-      rows(t('风味因子','Flavor Factor'),id=>brews[id]?flavorFactors(id,en).map(([title,text])=>note(title,text)).join(''):'');
+      questions(t('饮用须知','Before You Sip'),risks)+
+      questions(t('风味因子','Flavor Factor'),ids.map(id=>brews[id]?flavorFactors(id,en):[]));
   }
   function loadValues(root,esc){
     const targets=root.querySelectorAll('[data-compare-sugar]');
@@ -164,5 +176,28 @@ window.SugarComparison=(()=>{
     const dates=[...new Set(Object.values(caps).map(q=>q.date))].sort();
     document.getElementById('dayChip').textContent=dates.length?(dates.length===1?dates[0]:dates[0]+' – '+dates.at(-1)):t('示例市值','Sample market caps');
   }
-  return {preview,attach,details,loadValues,refreshCaps,company,draw,layout};
+  function financialRows(cards,year,profitInUnit,formatProfit,cell){
+    const indices=cards.map(card=>card?.years?.map(String).indexOf(year)??-1);
+    function row(title,kind,read,format){
+      const values=cards.map((card,i)=>indices[i]<0?null:read(card,indices[i]));
+      const comparable=values.length>1&&values.every(Number.isFinite);
+      const low=comparable?Math.min(0,...values):0;
+      const high=comparable?Math.max(0,...values):0;
+      const span=high-low;
+      const zero=span?-low/span*100:0;
+      return '<h2>'+title+'</h2>'+values.map((value,i)=>{
+        const text=Number.isFinite(value)?format(value):'—';
+        const end=span?(value-low)/span*100:0;
+        const bar=comparable?`<div class="metric-track ${value<0?'negative':kind}" aria-hidden="true" style="--zero:${zero}%;--start:${Math.min(zero,end)}%;--size:${Math.abs(end-zero)}%">${value===0?'':'<i></i>'}</div>`:'';
+        return cell(i,`<strong class="compare-value${text.length>11?' long':''}">${text}</strong>${bar}`, " compare-metric");
+      }).join('');
+    }
+    return row(t('营收同比增速','Revenue growth · YoY'),'growth',(card,i)=>{
+      const prior=card.years.map(Number).indexOf(Number(year)-1);
+      if(!(card.rev?.[prior]>0)||!Number.isFinite(card.rev[i]))return null;
+      return (card.rev[i]/card.rev[prior]-1)*100;
+    },v=>v.toFixed(1)+'%')+row(t('净利润','Net profit'),'profit',(card,i)=>
+      Number.isFinite(card.prof?.[i])?profitInUnit(card.prof[i],card):null,formatProfit);
+  }
+  return {preview,attach,details,loadValues,refreshCaps,company,draw,layout,financialRows};
 })();

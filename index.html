@@ -13,8 +13,8 @@
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="./nvda.css?v=question287"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=signals418"><script src="./brews.js?v=names410"></script><script src="./card-data.js?v=fallback233"></script><script src="./home.js?v=groups333"></script><link rel="stylesheet" href="./toppings.css?v=dialog353"><script src="./toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=receipt351">
-<script src="./valuation.js?v=signals419"></script><script src="./comparison.js?v=values307"></script>
+<link rel="stylesheet" href="./nvda.css?v=question287"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=metrics426"><script src="./brews.js?v=names410"></script><script src="./card-data.js?v=fallback233"></script><script src="./home.js?v=groups333"></script><link rel="stylesheet" href="./toppings.css?v=dialog353"><script src="./toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=receipt351">
+<script src="./valuation.js?v=signals419"></script><script src="./comparison.js?v=values311"></script>
 <link rel="stylesheet" href="./devbox.css?v=dev169"><script src="./devbox.js?v=local235"></script>
 <link rel="stylesheet" href="./earnings-prep.css?v=actions164"><script src="./earnings-prep.js?v=window220"></script><link rel="stylesheet" href="./following.css?v=dialog352"><script src="./earnings-follow-data.js?v=shop262"></script><script src="./following.js?v=dialog352"></script>
 </head><body>
@@ -312,6 +312,8 @@ section[hidden]{display:none}
 .compare-heading{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--compare-topbar,0px));z-index:4;background:var(--bg);padding:6px 0}
 .compare-heading-scroll{overflow-x:hidden}
 .compare-scroll{overflow-x:auto;padding-bottom:6px}
+#compareResults > .compare-scroll:focus{outline:none}
+#compareResults:has(> .compare-scroll:focus-visible) > .compare-heading{box-shadow:inset 0 -2px var(--ink)}
 .compare-growth{font-size:18px}
 .compare-revenue{display:flex;flex-direction:column}
 .compare-revenue .compare-value{margin-bottom:8px}
@@ -326,7 +328,7 @@ section[hidden]{display:none}
 .compare-cell .layer-k i{width:10px;height:10px;border-radius:3px}
 .compare-cell .layer-k em{white-space:nowrap;padding-left:0}
 .compare-cell .coins-row{flex-direction:column;align-items:flex-start;gap:10px}
-.compare-cell .coin-k{gap:5px}.compare-cell .ck b{font-size:15px}
+.compare-cell .coin-k{gap:5px}.compare-cell .ck b{font-size:15px}.compare-cell .ck.pr b{color:var(--ink)}
 .compare-cell .mb{margin-top:8px}
 [data-compare-sugar] p strong{color:var(--ink);font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums}[data-compare-sugar] p:first-of-type strong{font-size:16px}.compare-metric{container-type:inline-size}.compare-metric .compare-value{font-size:19px;line-height:1.35;font-variant-numeric:tabular-nums}.compare-metric .compare-value.long{font-size:clamp(15px,8.8cqi,19px)}.compare-value{font-family:var(--f-num);font-weight:700;display:block;margin-top:3px}
 .compare-empty{margin-top:12px}
@@ -1992,7 +1994,7 @@ function compareRange(cards,key){
 }
 function compareAmount(value){return value.toLocaleString("zh-CN",{maximumFractionDigits:2});}
 let revenueKey='', revenueYear='', revenueUnit='USD';
-function revenueComparison(ids,cards){
+function revenueComparison(ids,cards,cell){
   const series=cards.map(c=>new Map((c?.years||[]).flatMap((y,i)=>Number.isFinite(c.rev?.[i])?[[String(y),c.rev[i]]]:[])));
   const years=[...new Set(series.flatMap(m=>[...m.keys()]))].sort();
   if(revenueKey!==ids.join(',')){
@@ -2013,20 +2015,11 @@ function revenueComparison(ids,cards){
       const cup=v===undefined?'<text x="'+x+'" y="75">—</text>':'<g fill="var(--tea)" opacity="'+(y===revenueYear?1:.55)+'"><rect x="'+(x-8)+'" y="'+(78-h)+'" width="16" height="'+h+'" rx="2"/><rect x="'+(x-10)+'" y="'+(78-h-1)+'" width="20" height="2" rx="1"/></g>';
       return '<g><title>'+y+' · '+(v===undefined?'—':amount(converted(v,c),revenueUnit))+'</title>'+cup+'<text x="'+x+'" y="93" font-weight="'+(y===revenueYear?700:400)+'">'+y.slice(-2)+'</text></g>';
     }).join('');
-    return '<div data-brew="'+esc(ids[i])+'" class="compare-cell compare-revenue"><strong class="compare-value">'+(value===undefined?'—':amount(converted(value,c),revenueUnit))+'</strong><small class="sub rev-original">'+(value===undefined?"暂无数据":"财报原值 "+amount(value,origin(c)))+'</small>'+(width?'<svg class="rev-history" viewBox="0 0 '+width+' 100" role="img" aria-label="'+"历年营收"+'"><path d="M0 78H'+width+'" stroke="var(--line)"/>'+graphic+'</svg>':'')+'</div>';
+    const note=value===undefined?"暂无数据":origin(c)!==revenueUnit?"财报原值 "+amount(value,origin(c)):'';
+    const original=note?'<small class="sub rev-original">'+note+'</small>':'';
+    return '<div data-brew="'+esc(ids[i])+'" class="compare-cell compare-revenue"><strong class="compare-value">'+(value===undefined?'—':amount(converted(value,c),revenueUnit))+'</strong>'+original+(width?'<svg class="rev-history" viewBox="0 0 '+width+' 100" role="img" aria-label="'+"历年营收"+'"><path d="M0 78H'+width+'" stroke="var(--line)"/>'+graphic+'</svg>':'')+'</div>';
   }).join('');
-  const metricRow=(label,format)=>'<h2>'+label+'</h2>'+cards.map((card,i)=>{
-    const index=card?.years?.map(String).indexOf(revenueYear)??-1;
-    const value=index<0?null:format(card,index);
-    return '<div class="compare-cell compare-metric"><strong class="compare-value'+(value?.length>11?' long':'')+'">'+(value??'—')+'</strong></div>';
-  }).join('');
-  return revenue+metricRow("营收同比增速",(card,i)=>{
-    const prior=card.years.map(Number).indexOf(Number(revenueYear)-1);
-    if(!(card.rev?.[prior]>0) || !Number.isFinite(card.rev[i]))return null;
-    return ((card.rev[i]/card.rev[prior]-1)*100).toFixed(1)+'%';
-  })+metricRow("净利润",(card,i)=>
-    Number.isFinite(card.prof?.[i])?amount(converted(card.prof[i],card),revenueUnit):null);
-
+  return revenue+SugarComparison.financialRows(cards,revenueYear,converted,v=>amount(v,revenueUnit),cell);
 }
 $("#compareResults").addEventListener('change',e=>{
   if(e.target.id!=='revUnit'&&e.target.id!=='revYear')return;
@@ -2053,13 +2046,19 @@ function renderCompareResults(){
   const financialRow=render=>cards.map((card,i)=>cell(i,card?render(card):'<p class="sub">暂无财务数据</p>')).join('');
   results.style.setProperty("--companies",cards.length);
   results.innerHTML='<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
-    selected.map((id,i)=>'<div class="compare-company">'+(cards[i]?'<a href="#c-'+id+'">'+esc(cards[i].name)+'</a><div class="sub">'+esc(cards[i].mkt)+'</div>':esc(ALL[id].name))+'</div>').join('')+
+    selected.map((id,i)=>{
+      const card=cards[i];
+      const info=card?'<a href="#c-'+id+'">'+esc(card.name)+'</a><div class="sub">'+esc(card.mkt)+'</div>':esc(ALL[id].name);
+      const cup=card?cupSVG(id,44,{uniformSize:true,full:true,hideRiskBadge:true,
+        recipeOnly:CARDS[id]?null:{name:card.name,growth:cupGrowth(card)}}):'';
+      return '<div class="compare-company"><div>'+info+'</div>'+(cup?'<span class="compare-cup" aria-hidden="true">'+cup+'</span>':'')+'</div>';
+    }).join('')+
     '</div></div></div>'+
     '<div class="compare-scroll" tabindex="0" role="region" aria-label="公司对比图表"><div class="compare-table">'+
     '<h2>市值 <small class="sub">· '+esc(capAsOf)+'</small></h2>'+caps.map((company,i)=>cell(i,!company?'<span class="sub">暂无市值数据</span>':'<strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+(caps.every(Boolean)?miniBars([capValue(company)],[""],"var(--tea,#c4aff7)","市值",capRange,true):"")," compare-revenue")).join('')+
     '<h2>钱从哪来</h2>'+financialRow(card=>incomeLayers(card,recipeColors)+'<p class="src">'+esc(card.pieTitle)+'</p>')+
     '<h2>利润率</h2>'+financialRow(card=>'<strong class="compare-value">'+card.per100[2]+'%</strong>'+'<p class="src">'+esc(card.receiptPeriod||'')+(card.ttmLoss?' · 近 12 个月亏损':'')+'</p>'+profitGrid(card,compareCurrency(card)))+
-    (limited?'':revenueComparison(selected,cards)+SugarComparison.details(selected,cell,esc))+
+    (limited?'':revenueComparison(selected,cards,cell)+SugarComparison.details(selected,cell,esc))+
     '</div></div>'+(limited?SugarComparison.preview():'');
   if(limited)SugarComparison.attach(results);
   else SugarComparison.loadValues(results,esc);

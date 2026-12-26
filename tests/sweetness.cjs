@@ -219,6 +219,24 @@ async function compare(lang){
   new Function('window','document','fetch','cards',source+'\ninstallCards(cards);')(window,document,fetch,require('../data/v1/companies.public.json'));
   const targets=Object.keys(data.companies).map(brew=>({isConnected:true,closest:()=>({dataset:{brew}})}));
   const cmp=window.SugarComparison;
+  const notes=cmp.details(['msft','amzn'],(i,html)=>'<div>'+html+'</div>',String);
+  const questions=[...notes.matchAll(/<h3 class="compare-question">(.*?)<\/h3>/g)].map(m=>m[1]);
+  assert.equal(questions.length,4);
+  assert.equal(new Set(questions).size,4);
+  assert.doesNotMatch(notes,/No comparable data|暂无可比数据/);
+  const pair=[{years:[2024,2025],rev:[100,125],prof:[1,-10]},{years:[2024,2025],rev:[100,150],prof:[2,30]}];
+  const metrics=()=>cmp.financialRows(pair,'2025',v=>v*2,String,
+    (i,html,cls)=>`<div data-brew="${['msft','amzn'][i]}" class="compare-cell${cls}">${html}</div>`);
+  assert.deepEqual([...metrics().matchAll(/data-brew="(.*?)"/g)].map(m=>m[1]),['msft','amzn','msft','amzn']);
+  assert.match(metrics(),/metric-track growth.*?--size:50%/);
+  assert.match(metrics(),/metric-track negative.*?--zero:25%;--start:0%;--size:25%/);
+  assert.match(metrics(),/metric-track profit.*?--start:25%;--size:75%/);
+  assert.equal(metrics().split('<i></i>').length-1,4);
+  pair[0].prof[1]=0;
+  assert.equal(metrics().split('<i></i>').length-1,3);
+  pair[0].rev[0]=0;
+  pair[0].prof[1]=null;
+  assert.doesNotMatch(metrics(),/metric-track|NaN|Infinity/);
   assert.match(cmp.details(['aapl','shop'],(_,html)=>html,String),/data-compare-sugar/);
   cmp.loadValues({querySelectorAll:()=>targets},String);
   await new Promise(resolve=>setImmediate(resolve));
