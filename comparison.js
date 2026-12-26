@@ -176,6 +176,50 @@ window.SugarComparison=(()=>{
     const dates=[...new Set(Object.values(caps).map(q=>q.date))].sort();
     document.getElementById('dayChip').textContent=dates.length?(dates.length===1?dates[0]:dates[0]+' – '+dates.at(-1)):t('示例市值','Sample market caps');
   }
+  // Historical cost of revenue, USD millions. Match the FY revenue before using it.
+  // https://www.microsoft.com/investor/reports/ar24/index.html
+  // https://www.microsoft.com/investor/reports/ar25/index.html
+  // https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm
+  const annualCosts={
+    msft:{2022:[198270,62650],2023:[211915,65863],2024:[245122,74114],2025:[281724,87831]},
+    amzn:{2022:[513983,288831],2023:[574785,304739],2024:[637959,326288]}
+  };
+  function marginForYear(id,card,year){
+    const receipt=card.receiptPeriod||card.period;
+    if(!year||receipt==='FY'+year)return card;
+    const i=card.years?.map(String).indexOf(year)??-1;
+    const revenue=card.rev?.[i],profit=card.prof?.[i];
+    const result={...card,receiptPeriod:'FY'+year,ttmLoss:false,per100:null};
+    if(i<0||!Number.isFinite(revenue)||revenue<=0||!Number.isFinite(profit))return result;
+    const net=Math.round(profit/revenue*1000);
+    result.netMargin=net/10;
+    const costs=annualCosts[id]?.[year];
+    if(costs&&Math.abs(revenue*100-costs[0])<0.001){
+      const cost=Math.round(costs[1]/costs[0]*1000);
+      result.per100=[cost/10,(1000-net-cost)/10,net/10];
+    }
+    return result;
+  }
+  function financialFilters(cards,year,unit){
+    const series=cards.map(c=>new Map((c?.years||[]).flatMap((y,i)=>Number.isFinite(c.rev?.[i])?[[String(y),c.rev[i]]]:[])));
+    const years=[...new Set(series.flatMap(m=>[...m.keys()]))].sort((a,b)=>Number(a)-Number(b)).slice(-5);
+    if(!years.includes(year)){
+      year=years.filter(y=>series.every(m=>m.has(y))).at(-1)||years.at(-1)||'';
+    }
+    const select=(label,id,values,current)=>`<label>${label}<span class="native-select"><select id="${id}">${values.map(v=>`<option${v===current?' selected':''}>${v}</option>`).join('')}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>`;
+    const annual=years.length?select(t('财年','Fiscal year'),'revYear',years,year):'';
+    const currency=select(t('币种','Currency'),'revUnit',['USD','CNY'],unit);
+    return {series,years,year,controls:`<div class="rev-controls">${annual}${currency}</div>`};
+  }
+  function convertMoney(value,from,to,rate){
+    return from===to?value:to==='USD'?value/rate:value*rate;
+  }
+  function metricBar(value,low,high,kind){
+    const span=high-low;
+    const zero=span?-low/span*100:0;
+    const end=span?(value-low)/span*100:0;
+    return `<div class="metric-track ${value<0?'negative':kind}" aria-hidden="true" style="--zero:${zero}%;--start:${Math.min(zero,end)}%;--size:${Math.abs(end-zero)}%">${value===0?'':'<i></i>'}</div>`;
+  }
   function financialRows(cards,year,profitInUnit,formatProfit,cell){
     const indices=cards.map(card=>card?.years?.map(String).indexOf(year)??-1);
     function row(title,kind,read,format){
@@ -183,13 +227,10 @@ window.SugarComparison=(()=>{
       const comparable=values.length>1&&values.every(Number.isFinite);
       const low=comparable?Math.min(0,...values):0;
       const high=comparable?Math.max(0,...values):0;
-      const span=high-low;
-      const zero=span?-low/span*100:0;
       return '<h2>'+title+'</h2>'+values.map((value,i)=>{
         const text=Number.isFinite(value)?format(value):'—';
-        const end=span?(value-low)/span*100:0;
-        const bar=comparable?`<div class="metric-track ${value<0?'negative':kind}" aria-hidden="true" style="--zero:${zero}%;--start:${Math.min(zero,end)}%;--size:${Math.abs(end-zero)}%">${value===0?'':'<i></i>'}</div>`:'';
-        return cell(i,`<strong class="compare-value${text.length>11?' long':''}">${text}</strong>${bar}`, " compare-metric");
+        const bar=comparable?metricBar(value,low,high,kind):'';
+        return cell(i,`<strong class="compare-value">${text}</strong>${bar}`, " compare-metric");
       }).join('');
     }
     return row(t('营收同比增速','Revenue growth · YoY'),'growth',(card,i)=>{
@@ -199,5 +240,5 @@ window.SugarComparison=(()=>{
     },v=>v.toFixed(1)+'%')+row(t('净利润','Net profit'),'profit',(card,i)=>
       Number.isFinite(card.prof?.[i])?profitInUnit(card.prof[i],card):null,formatProfit);
   }
-  return {preview,attach,details,loadValues,refreshCaps,company,draw,layout,financialRows};
+  return {preview,attach,details,loadValues,refreshCaps,company,draw,layout,metricBar,financialRows,financialFilters,convertMoney,marginForYear};
 })();

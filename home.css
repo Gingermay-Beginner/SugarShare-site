@@ -258,6 +258,7 @@ body:not(.in-card) .app:has(> :is(#v-learn,#v-compare,#v-following,#v-know):not(
 .valuation-help:has(.ps-inputs)>strong{display:block;padding-right:28px}
 
 .compare-cell.compare-metric{display:flex;flex-direction:column;gap:14px;text-align:center}
+.compare-cell > .compare-value,.margin-heading > .compare-value{margin-top:3px;text-align:left;font-size:19px;font-weight:700;line-height:26px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .metric-track{--fill:var(--tea);position:relative;height:86px;margin:auto 0 4px}
 .metric-track.negative{--fill:var(--boba-color-pink)}
 .metric-track i{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--start);height:var(--size);width:30px;border-radius:1px 1px 4px 4px;background:var(--fill)}
@@ -271,3 +272,17 @@ body:not(.in-card) .app:has(> :is(#v-learn,#v-compare,#v-following,#v-know):not(
 .compare-company>div{min-width:0;overflow-wrap:anywhere}
 .compare-cup{flex:0 0 32px;height:42px;overflow:hidden;pointer-events:none}
 .compare-cup .cupsvg{display:block;width:44px;height:64px;max-width:none;transform:translate(-6px,-20px)}
+
+#compareResults .rev-controls{margin:10px 0 18px;align-items:center;gap:10px 16px}
+#compareResults .compare-cap-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.compare-cap-title .sub{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:390px){
+  #compareResults .rev-controls{gap:8px;font-size:14px}
+  #compareResults .rev-controls label{gap:4px}
+  #compareResults .native-select select{padding-inline:8px 26px}
+  #compareResults .native-select svg{right:6px}
+}
+.compare-cell .coins-row > :is(.coins,.receipt-stack){align-self:center}
+.compare-cell .margin-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 6px;margin-bottom:10px}
+.margin-heading .src{margin:0 0 0 auto;white-space:nowrap}
+.margin-heading + .src{margin:0 0 8px}

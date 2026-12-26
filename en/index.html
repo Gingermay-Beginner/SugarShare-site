@@ -13,8 +13,8 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css?v=question287"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=metrics426"><script src="../brews.js?v=names410"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=groups333"></script><link rel="stylesheet" href="../toppings.css?v=dialog353"><script src="../toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=receipt351">
-<script src="../valuation.js?v=signals419"></script><script src="../comparison.js?v=values311"></script>
+<link rel="stylesheet" href="../nvda.css?v=question287"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=metrics432"><script src="../brews.js?v=names410"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=groups333"></script><link rel="stylesheet" href="../toppings.css?v=dialog353"><script src="../toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=receipt351">
+<script src="../valuation.js?v=signals419"></script><script src="../comparison.js?v=values317"></script>
 <link rel="stylesheet" href="../devbox.css?v=dev169"><script src="../devbox.js?v=local235"></script>
 <link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=dialog352"><script src="../earnings-follow-data.js?v=shop262"></script><script src="../following.js?v=dialog352"></script>
 </head><body>
@@ -330,7 +330,7 @@ section[hidden]{display:none}
 .compare-cell .coins-row{flex-direction:column;align-items:flex-start;gap:10px}
 .compare-cell .coin-k{gap:5px}.compare-cell .ck b{font-size:15px}.compare-cell .ck.pr b{color:var(--ink)}
 .compare-cell .mb{margin-top:8px}
-[data-compare-sugar] p strong{color:var(--ink);font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums}[data-compare-sugar] p:first-of-type strong{font-size:16px}.compare-metric{container-type:inline-size}.compare-metric .compare-value{font-size:19px;line-height:1.35;font-variant-numeric:tabular-nums}.compare-metric .compare-value.long{font-size:clamp(15px,8.8cqi,19px)}.compare-value{font-family:var(--f-num);font-weight:700;display:block;margin-top:3px}
+[data-compare-sugar] p strong{color:var(--ink);font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums}[data-compare-sugar] p:first-of-type strong{font-size:16px}.compare-value{font-family:var(--f-num);font-weight:700;display:block;margin-top:3px}
 .compare-empty{margin-top:12px}
 
 /* ---------- search ---------- */
@@ -3868,24 +3868,17 @@ function compareRange(cards,key){
 }
 function compareAmount(value,currency){return fmtB(value,currency);}
 let revenueKey='', revenueYear='', revenueUnit='USD';
-function revenueComparison(ids,cards,cell){
-  const series=cards.map(c=>new Map((c?.years||[]).flatMap((y,i)=>Number.isFinite(c.rev?.[i])?[[String(y),c.rev[i]]]:[])));
-  const years=[...new Set(series.flatMap(m=>[...m.keys()]))].sort();
-  if(revenueKey!==ids.join(',')){
-    revenueKey=ids.join(',');revenueYear=years.filter(y=>series.every(m=>m.has(y))).pop()||years.at(-1)||'';revenueUnit='USD';
-  }
+function revenueComparison(ids,cards,cell,{series,years}){
   const origin=c=>c.reportingCurrency??(compareCurrency(c)==="$"?'USD':'CNY');
-  const converted=(v,c)=>origin(c)===revenueUnit?v:revenueUnit==='USD'?v/COMPARE_CNY_PER_USD:v*COMPARE_CNY_PER_USD;
+  const converted=(v,c)=>SugarComparison.convertMoney(v,origin(c),revenueUnit,COMPARE_CNY_PER_USD);
   const amount=(v,unit)=>unit+' '+(v/10).toLocaleString('en-US',{maximumFractionDigits:2})+'B';
-  const max=Math.max(0,...series.flatMap((m,i)=>[...m.values()].map(v=>converted(v,cards[i]))))||1;
-  const options=years.map(y=>'<option '+(y===revenueYear?'selected':'')+'>'+y+'</option>').join('');
+  const max=Math.max(0,...series.flatMap((m,i)=>years.filter(y=>m.has(y)).map(y=>converted(m.get(y),cards[i]))))||1;
   const heading='<h2>'+"Revenue"+'</h2>';
-  const controls='<div class="rev-controls"><label>'+"Fiscal year "+'<span class="native-select"><select id="revYear">'+(!revenueYear?'<option value="" selected>'+"No shared year"+'</option>':'')+options+'</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label><label>'+"Currency "+'<span class="native-select"><select id="revUnit"><option '+(revenueUnit==='USD'?'selected':'')+'>USD</option><option '+(revenueUnit==='CNY'?'selected':'')+'>CNY</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label></div>';
-  if(!years.length)return heading+'<p class="compare-missing">'+'Annual revenue, growth and net income data are unavailable for this pair.'+'</p>';
-  const revenue=heading+controls+series.map((m,i)=>{
-    const c=cards[i],value=m.get(revenueYear),width=28*years.length;
+  if(!years.length)return heading+'<p class="compare-missing" style="grid-column:1/-1">'+'Annual revenue is unavailable for both companies.'+'</p>';
+  const revenue=heading+series.map((m,i)=>{
+    const c=cards[i],value=m.get(revenueYear),width=28*Math.max(4,years.length);
     const graphic=years.map((y,j)=>{
-      const x=28*j+14,v=m.get(y),h=v===undefined?0:converted(v,c)/max*68;
+      const x=(width-28*years.length)/2+28*j+14,v=m.get(y),h=v===undefined?0:converted(v,c)/max*68;
       const cup=v===undefined?'<text x="'+x+'" y="75">—</text>':'<g fill="var(--tea)" opacity="'+(y===revenueYear?1:.55)+'"><rect x="'+(x-8)+'" y="'+(78-h)+'" width="16" height="'+h+'" rx="2"/><rect x="'+(x-10)+'" y="'+(78-h-1)+'" width="20" height="2" rx="1"/></g>';
       return '<g><title>'+y+' · '+(v===undefined?'—':amount(converted(v,c),revenueUnit))+'</title>'+cup+'<text x="'+x+'" y="93" font-weight="'+(y===revenueYear?700:400)+'">'+y.slice(-2)+'</text></g>';
     }).join('');
@@ -3899,7 +3892,7 @@ $("#compareResults").addEventListener('change',e=>{
   if(e.target.id!=='revUnit'&&e.target.id!=='revYear')return;
   const id=e.target.id;
   if(id==='revUnit')revenueUnit=e.target.value;else revenueYear=e.target.value;
-  const left=$(".compare-scroll").scrollLeft;renderCompareResults();$(".compare-scroll").scrollLeft=left;$("#"+id).focus({preventScroll:true});
+  const left=$(".compare-scroll").scrollLeft;renderCompareResults();$(".compare-scroll").scrollLeft=left;$(".compare-heading-scroll").scrollLeft=left;$("#"+id).focus({preventScroll:true});
 });
 document.addEventListener('pass-preview-change',()=>{
   if(!$('#v-compare-results').hidden)renderCompareResults();
@@ -3912,12 +3905,18 @@ function renderCompareResults(){
   if(cards.length<COMPARE_LIMIT){results.innerHTML="";return;}
   const cell=(i,content,extra="")=>'<div data-brew="'+esc(selected[i])+'" class="compare-cell'+extra+'">'+content+'</div>';
   const caps=selected.map(id=>SugarComparison.company(id,ALL));
-  const capValue=company=>compareInCNY(company.cap,company.region==="cn"?"¥":"$");
+  const limited=window.SugarDevbox.comparison()==="free";
+  if(revenueKey!==selected.join(',')){
+    revenueKey=selected.join(',');revenueYear='';revenueUnit='USD';
+  }
+  const filters=SugarComparison.financialFilters(cards,revenueYear,revenueUnit);
+  revenueYear=filters.year;
+  const capValue=company=>SugarComparison.convertMoney(company.cap,company.region==='cn'?'CNY':'USD',revenueUnit,COMPARE_CNY_PER_USD);
+  const capLabel=company=>fmtCap({cap:capValue(company),region:revenueUnit==='CNY'?'cn':'gl'});
   const capDates=[...new Set(caps.map(c=>c?.marketCapUSDDate).filter(Boolean))].sort();
   const capAsOf=caps.every(c=>c?.marketCapUSDDate)?capDates.join(' – '):'Sample estimate';
   const capRange=[0,Math.max(...caps.filter(Boolean).map(capValue),0)];
-  const limited=window.SugarDevbox.comparison()==="free";
-  const financialRow=render=>cards.map((card,i)=>cell(i,card?render(card):'<p class="sub">Financial data unavailable</p>')).join('');
+  const financialRow=render=>cards.map((card,i)=>cell(i,card?render(card,i):'<p class="sub">Financial data unavailable</p>')).join('');
   results.style.setProperty("--companies",cards.length);
   results.innerHTML='<div class="compare-heading"><div class="compare-heading-scroll"><div class="compare-table">'+
     selected.map((id,i)=>{
@@ -3928,11 +3927,21 @@ function renderCompareResults(){
       return '<div class="compare-company"><div>'+info+'</div>'+(cup?'<span class="compare-cup" aria-hidden="true">'+cup+'</span>':'')+'</div>';
     }).join('')+
     '</div></div></div>'+
+    filters.controls+
+    '<h2 class="compare-cap-title">Market value <small class="sub">'+esc(capAsOf)+'</small></h2>'+
     '<div class="compare-scroll" tabindex="0" role="region" aria-label="Company comparison charts"><div class="compare-table">'+
-    '<h2>Market value <small class="sub">· '+esc(capAsOf)+'</small></h2>'+caps.map((company,i)=>cell(i,!company?'<span class="sub">Market value unavailable</span>':'<strong class="compare-value">'+esc(fmtCap(company))+'</strong>'+(caps.every(Boolean)?miniBars([capValue(company)],[""],"var(--tea,#c4aff7)","Market value",capRange,true):"")," compare-revenue")).join('')+
+    caps.map((company,i)=>cell(i,!company?'<span class="sub">Market value unavailable</span>':'<strong class="compare-value">'+esc(capLabel(company))+'</strong>'+(caps.every(Boolean)?SugarComparison.metricBar(capValue(company),...capRange,"cap"):"")," compare-metric")).join('')+
     '<h2>Where the money comes from</h2>'+financialRow(card=>incomeLayers(card,recipeColors)+'<p class="src">'+esc(card.pieTitle)+'</p>')+
-    '<h2>Profit margin</h2>'+financialRow(card=>'<strong class="compare-value">'+card.per100[2]+'%</strong>'+'<p class="src">'+esc(card.receiptPeriod||'')+(card.ttmLoss?' · Loss over the latest 12 months':'')+'</p>'+profitGrid(card,compareCurrency(card)))+
-    (limited?'':revenueComparison(selected,cards,cell)+SugarComparison.details(selected,cell,esc))+
+    '<h2>Profit margin</h2>' +financialRow((card,i)=>{
+      const receipt=SugarComparison.marginForYear(selected[i],card,revenueYear);
+      const margin=receipt.per100?.[2]??receipt.netMargin;
+      const value=Number.isFinite(margin)?margin+'%':'—';
+      const period=!revenueYear&&receipt.receiptPeriod?'<span class="src">'+esc(receipt.receiptPeriod)+'</span>':'';
+      const note=receipt.ttmLoss?'<div class="src">Loss over the latest 12 months</div>':'';
+      const chart=receipt.per100?profitGrid(receipt,compareCurrency(card)):'<p class="sub">'+(Number.isFinite(margin)?'Cost breakdown unavailable':'Net margin unavailable')+'</p>';
+      return '<div class="margin-heading"><strong class="compare-value">'+value+'</strong>'+period+'</div>'+note+chart;
+    })+
+    (limited?'':revenueComparison(selected,cards,cell,filters)+SugarComparison.details(selected,cell,esc))+
     '</div></div>'+(limited?SugarComparison.preview():'');
   if(limited)SugarComparison.attach(results);
   else SugarComparison.loadValues(results,esc);
