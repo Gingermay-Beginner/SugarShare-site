@@ -184,17 +184,11 @@ function renderDrinkMenu(container,renderCard){
     return button;
   });
   let current=-1;
-  function reveal(button){
-    const top=button.offsetTop;
-    const bottom=top+button.offsetHeight;
-    if(top<rail.scrollTop-1)rail.scrollTop=top;
-    else if(bottom>rail.scrollTop+rail.clientHeight+1)rail.scrollTop=bottom-rail.clientHeight;
-  }
+  // Feed scrolling only updates the highlight. The category rail scrolls independently.
   function select(index){
     if(current===index)return;
     current=index;
     buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-    reveal(buttons[index]);
     try{sessionStorage.setItem('drink-group',String(index))}catch{}
   }
   function jump(index){
@@ -223,7 +217,6 @@ function renderDrinkMenu(container,renderCard){
     const count=Math.max(1,Math.min(buttons.length,Math.floor((rail.clientHeight+3)/(en?120:108))));
     rail.style.setProperty('--visible',count);
     sync();
-    if(current>=0)reveal(buttons[current]);
   });
   resize.observe(nav);
   resize.observe(rail);
