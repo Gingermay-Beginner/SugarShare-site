@@ -10,7 +10,7 @@ html:has(body:not(.in-card) #v-learn:not([hidden])){background:#fff}
 body:not(.in-card):has(#v-learn:not([hidden])){--bg:#fff}
 #learnHead .search{background:none;box-shadow:none;border:0}
 #v-learn .list-grid{gap:12px;margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr))}
-#v-learn .lc{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;background:#f8fbf5;border:1px solid #e8ebe6;border-radius:12px;gap:0;--card-side:13px;--card-bottom:8px;padding:10px var(--card-side) var(--card-bottom);align-items:stretch}
+#v-learn .lc{touch-action:manipulation;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;background:#f8fbf5;border:1px solid #e8ebe6;border-radius:12px;gap:0;--card-side:13px;--card-bottom:8px;padding:10px var(--card-side) var(--card-bottom);align-items:stretch}
 #v-learn .lc:hover,#v-learn .lc:focus-visible{border-color:var(--ink)}
 #v-learn .lc-top{min-height:48px;line-height:1.22}
 #v-learn .lc-top b{font:600 17px/1.2 var(--f-body)}

@@ -55,6 +55,12 @@ function showCupPreview(){
 }
 const cupZoomMs=180;
 let openingCup=false;
+function cupZoomTarget({left,top,width,height}){
+  const scale=Math.min(1.55,(innerWidth-24)/width,(innerHeight-24)/height);
+  const dx=innerWidth/2-left-width/2,dy=innerHeight/2-top-height/2;
+  const end=`translate3d(${dx}px,${dy}px,0) scale(${scale})`;
+  return end;
+}
 function animateCupPreview(saved){
   const {left,top,width,height}=saved;
   const preview=document.createElement('div');
@@ -69,46 +75,59 @@ function animateCupPreview(saved){
   image.style.cssText='width:80%;height:72%;object-fit:contain';
   preview.append(image);
   document.body.append(preview);
-  const scale=Math.min(1.55,(innerWidth-24)/width,(innerHeight-24)/height);
-  const dx=innerWidth/2-left-width/2,dy=innerHeight/2-top-height/2;
-  const end=`translate3d(${dx}px,${dy}px,0) scale(${scale})`;
-  preview.style.transform=end;
-  const elapsed=Math.max(0,Date.now()-saved.time);
-  if(elapsed<cupZoomMs && preview.animate){
-    preview.animate([{transform:'none'},{transform:end}],
-      {duration:cupZoomMs,delay:-elapsed,easing:'cubic-bezier(.18,.68,.28,1)'});
-  }
+  preview.style.transform=cupZoomTarget(saved);
   const clear=()=>preview.remove();
   window.addEventListener('pagehide',clear,{once:true});
   setTimeout(clear,30000);
   return preview;
 }
 const pendingCup=showCupPreview();
+const cupLinkSelector='a.lc[href*="nvda-b.html"],a.lc[href*="brew.html"]';
+let pressedCup;
+function releaseCup(){
+  pressedCup?.motion.cancel();
+  pressedCup=null;
+}
+function pressCup(event){
+  if(openingCup || !event.isPrimary || event.pointerType==='mouse' || event.button!==0 ||
+     event.target.closest('button,[data-home-follow]'))return;
+  const card=event.target.closest(cupLinkSelector);
+  if(!card?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  releaseCup();
+  const tile=card.closest('.home-follow-card')||card;
+  const motion=tile.animate([{transform:'scale(1)'},{transform:'scale(1.055)'}],
+    {duration:85,easing:'ease-out',fill:'forwards'});
+  pressedCup={card,motion};
+}
 function openCupCard(event){
-  const card=event.target.closest('a.lc[href*="nvda-b.html"],a.lc[href*="brew.html"]');
+  const card=event.target.closest(cupLinkSelector);
   if(!card || event.defaultPrevented || event.target.closest('button,[data-home-follow]') ||
      event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+  if(openingCup){event.preventDefault();return}
+  const start=pressedCup?.card===card?getComputedStyle(pressedCup.motion.effect.target).transform:'none';
+  releaseCup();
   const {left,top,width,height}=card.getBoundingClientRect();
   const target=card.href;
-  const animate=card.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(openingCup){event.preventDefault();return}
-  const saved={left,top,width,height,preview:animate?cupPreview(card):null,url:location.href,target,time:Date.now()};
-  try{sessionStorage.setItem('brew-origin',JSON.stringify(saved))}catch{}
-  if(!saved.preview)return;
-  const preview=animateCupPreview(saved);
-  const zoom=preview.getAnimations()[0];
-  if(!zoom)return;
-  // A native link can discard the document before the first frame is painted.
+  const saved={left,top,width,height,url:location.href,target,time:Date.now()};
+  function remember(){
+    try{sessionStorage.setItem('brew-origin',JSON.stringify(saved))}catch{}
+  }
+  if(!card.animate || matchMedia('(prefers-reduced-motion: reduce)').matches){remember();return}
+  // Animate the existing tile first. Serializing the SVG and writing storage can wait.
+  const tile=card.closest('.home-follow-card')||card;
+  const zoom=tile.animate([{transform:start,zIndex:7},{transform:cupZoomTarget(saved),zIndex:7}],
+    {duration:cupZoomMs,easing:'cubic-bezier(.18,.68,.28,1)',fill:'forwards'});
   event.preventDefault();
   openingCup=true;
-  const from=location.href;
   const reset=()=>{
     openingCup=false;
-    preview.remove();
+    zoom.cancel();
   };
   window.addEventListener('pagehide',reset,{once:true});
   const navigate=()=>{
-    if(!openingCup || location.href!==from){reset();return}
+    if(!openingCup || location.href!==saved.url){reset();return}
+    try{saved.preview=cupPreview(card)}catch{}
+    remember();
     location.assign(target);
   };
   zoom.finished.then(navigate,navigate);
@@ -173,6 +192,14 @@ function renderDrinkMenu(container,renderCard){
   menuEvents?.abort();
   menuEvents=new AbortController();
   const {signal}=menuEvents;
+  container.addEventListener('pointerdown',pressCup,{passive:true,signal});
+  window.addEventListener('pointercancel',releaseCup,{passive:true,signal});
+  window.addEventListener('pointerup',()=>{
+    const press=pressedCup;
+    if(press)setTimeout(()=>{if(pressedCup===press)releaseCup()},100);
+  },{passive:true,signal});
+  window.addEventListener('pagehide',releaseCup,{signal});
+  signal.addEventListener('abort',releaseCup);
   const menuTop=()=>sidebar.getBoundingClientRect().top;
   const en=document.documentElement.lang==='en';
   const rail=document.createElement('div');
