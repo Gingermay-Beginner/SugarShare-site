@@ -52,13 +52,48 @@ let sweetnessSnapshot;
 async function loadSweetness(url='./data/v1/sweetness.v2.json'){
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),3500);
+  const live=fetch(String(url).replace('sweetness.v2.json','valuation-live.json'),{cache:'no-cache',signal:controller.signal})
+    .then(r=>r.ok?r.json():null).catch(()=>null);
   try{
     const response=await fetch(url,{cache:'no-cache',signal:controller.signal});
     if(!response.ok)throw Error(response.status);
     const data=await response.json();
     if(data.version===2 && /^\d{4}-\d{2}-\d{2}$/.test(data.as_of_date))sweetnessSnapshot=data;
   }catch(error){console.warn('Sweetness snapshot unavailable',error)}
-  finally{clearTimeout(timeout)}
+  try{applyLiveValuations(await live)}catch(error){console.warn('Daily valuations unavailable',error)}
+  clearTimeout(timeout);
+}
+
+// Daily roll-forward from scripts/refresh-valuations.py. Each entry applies only while the
+// hand-entered value it was derived from is unchanged, so hand edits always win.
+let liveValuationsApplied=false;
+function applyLiveValuations(live){
+  if(liveValuationsApplied || live?.version!==1)return;
+  liveValuationsApplied=true;
+  const day=/^\d{4}-\d{2}-\d{2}$/;
+  for(const [id,v] of Object.entries(live.valuations??{})){
+    const base=valuations[id];
+    if(base && base.now===v.from?.now && (base.date??'2026-12-15')===v.from.date && Number.isFinite(v.now) && v.now>0 && day.test(v.date))
+      Object.assign(base,{now:v.now,date:v.date});
+  }
+  const hsi=live.benchmarks?.HSI,bench=valuations.tencent?.benchmark;
+  if(bench && hsi && bench.value===hsi.from?.value && bench.date===hsi.from.date && day.test(hsi.date))
+    Object.assign(bench,{value:hsi.value,date:hsi.date});
+  const s=live.sweetness,snap=sweetnessSnapshot;
+  if(!snap || !s || s.from_date!==snap.as_of_date || !day.test(s.as_of_date))return;
+  const rows=Object.entries(s.companies??{}).filter(([t,v])=>snap.companies?.[t]?.now===v.from?.now && v.date===s.as_of_date);
+  const refs=Object.entries(s.benchmarks??{}).filter(([m,v])=>snap.benchmarks?.[m]?.value===v.from?.value && v.date===s.as_of_date);
+  if(!rows.length)return;
+  // Companies not rolled forward keep their own snapshot date, so they don't mix dates.
+  for(const [t,c] of Object.entries(snap.companies??{}))
+    if(!rows.some(([r])=>r===t))c.as_of_date??=snap.as_of_date;
+  for(const [t,v] of rows)snap.companies[t].now=v.now;
+  for(const [m,v] of refs)snap.benchmarks[m].value=v.value;
+  for(const [m,b] of Object.entries(snap.benchmarks??{}))
+    if(!refs.some(([r])=>r===m))b.as_of_date??=snap.as_of_date;
+  // Editorial lines still show only if the new readings match the ones they were written for.
+  for(const copy of Object.values(snap.expectations??{}))if(copy.date===snap.as_of_date)copy.date=s.as_of_date;
+  snap.as_of_date=s.as_of_date;
 }
 const sugarLevels=['Mild','Balanced','Full'];
 function screenSugar(id,ticker,tr){

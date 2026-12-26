@@ -1,0 +1,27 @@
+name: Refresh daily valuations
+on:
+  schedule:
+    # After the US close (21:00 UTC) and after Hong Kong's close the next morning.
+    - cron: '41 22 * * 1-5'
+    - cron: '41 9 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: market-quotes
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Roll hand-entered multiples forward to today's close
+        run: python3 scripts/refresh-valuations.py
+      - name: Save snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/v1/valuation-live.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update daily valuations'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
