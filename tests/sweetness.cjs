@@ -4,7 +4,7 @@ const data=require('../data/v1/valuation-snapshot.json');
 const words=require('../data/v1/valuation-i18n.json');
 const api=new Function('data','words',fs.readFileSync('valuation.js','utf8')+`
 installValuationData(data,words);
-return {screenSugar,historicalValuation,sweetnessIndex,valuationHelp,sweetnessTitle,screenLabel};
+return {sugarRulers,screenSugar,historicalValuation,sweetnessIndex,valuationHelp,sweetnessTitle,screenLabel};
 `)(data,words);
 const positions=['Low','Mid','High'];
 for(let a=0;a<3;a++)for(let b=0;b<3;b++)
@@ -66,3 +66,9 @@ async function compare(lang){
   }
 }
 Promise.all(['zh','en'].map(compare)).then(()=>console.log('Both comparison views passed'));
+
+// The history ruler distinguishes the lower tail, the historical band and the upper tail.
+const cola=api.sugarRulers({valid:[22.94,25,28.83],now:28,mode:'M1',metric:'PE',reason:'test',points:[]},'PE',tr,String,5);
+const range=cola.split('sugar-rule range-tube')[1].split('</div>')[0];
+assert.match(range,/below-range.*<i><\/i>.*after-end/);
+assert.equal((cola.match(/below-range/g)||[]).length,(range.match(/below-range/g)||[]).length);

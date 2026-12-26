@@ -169,7 +169,7 @@ main.nv #taste .front-takeaway{margin:12px 0 0;font-size:clamp(14px,4vw,16px);fo
 .own-history .plot{padding-right:6px}
 .own-history .track.current-ratio i,.own-history .range-tube i{background:var(--boba,#897ca6)}
 .own-history .track.range-tube:after{background:var(--paper,#eeeaf5)}
-.own-history .range-tube i.before-low{background:transparent;box-shadow:inset 0 0 0 1px var(--boba,#897ca6)}
+.own-history .range-tube i.after-end{background:transparent;box-shadow:inset 0 0 0 1px var(--boba,#897ca6)}
 .own-history .trimmed-start{mask-image:linear-gradient(to right,transparent,#000 12%)}
 .own-history .trimmed-start.past{mask-image:linear-gradient(to right,transparent,#000 12%,#000 86%,#0001)}
 .own-history .past{margin-right:-6px;mask-image:linear-gradient(to right,#000 86%,#0001)}
@@ -184,9 +184,10 @@ main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
 .sugar-rule{position:relative;padding-right:6px;margin:0 0 9px}
 .sugar-rule .track i{border-radius:50%;background:var(--ink)}
 .sugar-rule.range-tube .track:after{background:var(--paper)}
-.sugar-rule.range-tube .track i:not(.before-low){background:var(--boba)}
-.sugar-rule.current-tube .track i:not(.before-low){background:var(--boba)}
-.sugar-rule:is(.external,.current-tube) .track .before-low{background:transparent;box-shadow:inset 0 0 0 1px #c3c5c3}
+.sugar-rule.range-tube .track i:not(.after-end){background:var(--boba)}
+.sugar-rule.range-tube .track i.below-range{opacity:.32}
+.sugar-rule.current-tube .track i:not(.after-end){background:var(--boba)}
+.sugar-rule:is(.external,.current-tube) .track .after-end{background:transparent;box-shadow:inset 0 0 0 1px #c3c5c3}
 .sugar-rule.over .track{mask-image:linear-gradient(to right,#000 80%,transparent)}
 .sugar-rulers{position:relative;isolation:isolate;--marker-x:calc(6px + (100% - 12px)*var(--position))}
 .sugar-rulers::after,.sugar-rule.current-tube::after{

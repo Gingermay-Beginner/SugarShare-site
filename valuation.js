@@ -109,7 +109,8 @@ function sugarRulers(screen,metric,tr,format,periods){
   const ruler=(from,to,kind)=>{
     const dots=Array.from({length:slots},(_,i)=>{
       const start=origin+i*unit;
-      return start+unit>from&&start<to?'<i></i>':'<i class="before-low"></i>';
+      if(kind==='range-tube' && start+unit<=from)return '<i class="below-range"></i>';
+      return start<to?'<i></i>':'<i class="after-end"></i>';
     }).join('');
     return `<div class="sugar-rule ${kind}${to>end?' over':''}" aria-hidden="true"><div class="track">${dots}</div></div>`;
   };
