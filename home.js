@@ -50,33 +50,12 @@ function showCupPreview(){
      matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   let saved;
   try{saved=JSON.parse(sessionStorage.getItem('brew-origin'))}catch{return}
-  if(!saved?.preview || saved.target!==location.href || Date.now()-saved.time>30000)return;
-  return animateCupPreview(saved);
-}
-const cupZoomMs=180;
-let openingCup=false;
-function cupZoomTarget({left,top,width,height},continued=false){
-  const scale=Math.min(continued?2.2:1.46,(innerWidth-48)/width,(innerHeight-32)/height);
-  const progress=continued?1:.9;
-  const dx=(innerWidth/2-left-width/2)*progress;
-  const dy=(innerHeight/2-top-height/2)*progress;
-  return `translate3d(${dx}px,${dy}px,0) scale(${scale})`;
-}
-// Keep moving during navigation. Both documents use the same handoff time.
-function continueCupZoom(element,saved){
-  // Leave room to keep growing on a cold navigation. The real face interrupts this immediately.
-  const duration=1500;
-  const elapsed=Math.max(0,Date.now()-saved.handoff);
-  if(!Number.isFinite(elapsed) || elapsed>=duration)return;
-  return element.animate([{transform:cupZoomTarget(saved)},{transform:cupZoomTarget(saved,true)}],
-    {duration,delay:-elapsed,easing:'cubic-bezier(.15,.83,.31,.87)',fill:'forwards'});
-}
-function animateCupPreview(saved){
+  if(!saved?.preview || saved.target!==location.href || Date.now()-saved.time>15000)return;
   const {left,top,width,height}=saved;
   const preview=document.createElement('div');
   preview.setAttribute('aria-hidden','true');
   Object.assign(preview.style,{
-    boxSizing:'border-box',position:'fixed',pointerEvents:'none',zIndex:'20',display:'grid',placeItems:'center',
+    position:'fixed',pointerEvents:'none',zIndex:'20',display:'grid',placeItems:'center',
     left:left+'px',top:top+'px',width:width+'px',height:height+'px',
     background:'#f8fbf5',border:'1px solid #e8ebe6',borderRadius:'12px'
   });
@@ -85,68 +64,25 @@ function animateCupPreview(saved){
   image.style.cssText='width:80%;height:72%;object-fit:contain';
   preview.append(image);
   document.body.append(preview);
-  preview.style.transform=cupZoomTarget(saved,true);
-  continueCupZoom(preview,saved);
   const clear=()=>preview.remove();
   window.addEventListener('pagehide',clear,{once:true});
-  setTimeout(clear,30000);
+  setTimeout(clear,5000);
   return preview;
 }
 const pendingCup=showCupPreview();
-const cupLinkSelector='a.lc[href*="nvda-b.html"],a.lc[href*="brew.html"]';
-let pressedCup;
-function releaseCup(){
-  pressedCup?.motion.cancel();
-  pressedCup=null;
-}
-function pressCup(event){
-  if(openingCup || !event.isPrimary || event.pointerType==='mouse' || event.button!==0 ||
-     event.target.closest('button,[data-home-follow]'))return;
-  const card=event.target.closest(cupLinkSelector);
-  if(!card?.animate || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  releaseCup();
-  const tile=card.closest('.home-follow-card')||card;
-  const motion=tile.animate([{transform:'scale(1)'},{transform:'scale(1.055)'}],
-    {duration:85,easing:'ease-out',fill:'forwards'});
-  pressedCup={card,motion};
-}
 function openCupCard(event){
-  const card=event.target.closest(cupLinkSelector);
+  const card=event.target.closest('a.lc[href*="nvda-b.html"],a.lc[href*="brew.html"]');
   if(!card || event.defaultPrevented || event.target.closest('button,[data-home-follow]') ||
      event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
-  if(openingCup){event.preventDefault();return}
-  warmCupDocument(card);
-  const start=pressedCup?.card===card?getComputedStyle(pressedCup.motion.effect.target).transform:'none';
-  releaseCup();
   const {left,top,width,height}=card.getBoundingClientRect();
   const target=card.href;
-  const saved={left,top,width,height,url:location.href,target,time:Date.now()};
-  function remember(){
-    try{sessionStorage.setItem('brew-origin',JSON.stringify(saved))}catch{}
-  }
-  if(!card.animate || matchMedia('(prefers-reduced-motion: reduce)').matches){remember();return}
-  // Animate the existing tile first. Serializing the SVG and writing storage can wait.
-  const tile=card.closest('.home-follow-card')||card;
-  const zoom=tile.animate([{transform:start,zIndex:7},{transform:cupZoomTarget(saved),zIndex:7}],
-    {duration:cupZoomMs,easing:'cubic-bezier(.25,.34,.62,.65)',fill:'forwards'});
-  let continuation;
-  event.preventDefault();
-  openingCup=true;
-  const reset=()=>{
-    openingCup=false;
-    continuation?.cancel();
-    zoom.cancel();
-  };
-  window.addEventListener('pagehide',reset,{once:true});
-  const navigate=()=>{
-    if(!openingCup || location.href!==saved.url){reset();return}
-    saved.handoff=Date.now();
-    continuation=continueCupZoom(tile,saved);
-    try{saved.preview=cupPreview(card)}catch{}
-    remember();
-    location.assign(target);
-  };
-  zoom.finished.then(navigate,navigate);
+  const animate=card.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Navigate immediately. The detail page runs both faces on one timeline.
+  try{
+    sessionStorage.setItem('brew-origin',JSON.stringify({
+      left,top,width,height,preview:animate?cupPreview(card):null,url:location.href,target,time:Date.now()
+    }));
+  }catch{}
 }
 const drinkGroups=[
   ['日常口粮杯','Everyday Staples',['aapl','sbux','cola','mcd','cost','nke','wmt']],
@@ -204,6 +140,7 @@ function returnCupCard(grid){
   return true;
 }
 // Warm only shared, versioned presentation assets. Financial data stays fresh.
+const cupLinkSelector='a.lc[href*="nvda-b.html"],a.lc[href*="brew.html"]';
 const warmedCups=new Set();
 function canWarmDetail(){
   return typeof navigator!=='undefined' && !navigator.connection?.saveData &&
@@ -248,7 +185,7 @@ function warmDetailAssets(){
   detailWarmed=true;
   const base=new URL(brewLink('aapl'),document.baseURI);
   for(const file of ['brew.css?v=signals420','earnings-type.css?v=thin170','receipt.css?v=receipt351',
-    'brew-page.js?v=fast399','brew-front.js?v=fast288','ingredient-notes.js?v=claude337','nvda-cup.js?v=turn260']){
+    'brew-page.js?v=fast399','brew-front.js?v=fast289','ingredient-notes.js?v=claude337','nvda-cup.js?v=turn260']){
     const link=document.createElement('link');
     link.rel='prefetch';
     link.href=new URL(file,base).href;
@@ -261,14 +198,6 @@ function renderDrinkMenu(container,renderCard){
   menuEvents?.abort();
   menuEvents=new AbortController();
   const {signal}=menuEvents;
-  container.addEventListener('pointerdown',pressCup,{passive:true,signal});
-  window.addEventListener('pointercancel',releaseCup,{passive:true,signal});
-  window.addEventListener('pointerup',()=>{
-    const press=pressedCup;
-    if(press)setTimeout(()=>{if(pressedCup===press)releaseCup()},100);
-  },{passive:true,signal});
-  window.addEventListener('pagehide',releaseCup,{signal});
-  signal.addEventListener('abort',releaseCup);
   const menuTop=()=>sidebar.getBoundingClientRect().top;
   const en=document.documentElement.lang==='en';
   const rail=document.createElement('div');
