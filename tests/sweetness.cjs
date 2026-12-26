@@ -49,10 +49,13 @@ for(const lang of [0,1]){
       assert.ok(html.includes('60.9×')&&html.includes('12.7×')&&html.includes('3.2×'));
       assert.ok(html.includes(tr('1 个方块 ≈ 1 倍营收|1 cube ≈ 1× revenue')));
       const dots=svg=>svg.match(/class="pe-dot" transform="[^"]+"/g);
-      const full=dots(html),run=dots(api.salesCup(s.salesRef.run.multiple,s.salesRef.multiple));
+      const ttmCup=api.salesCup(s.salesRef.multiple),runCup=api.salesCup(s.salesRef.run.multiple);
+      const full=dots(ttmCup),run=dots(runCup);
+      assert.ok(html.includes(ttmCup));
       assert.equal(full.length,61);
       assert.equal(run.length,32);
-      assert.deepEqual(full.slice(0,32),run);
+      const side=svg=>Number(svg.match(/<rect [^>]*width="([.0-9]+)"/)[1]);
+      assert.ok(side(runCup)>side(ttmCup));
       assert.equal(s.salesRef.run.sales,16956*4);
       assert.equal(s.salesRef.run.multiple.toFixed(1),'31.7');
       assert.ok(html.includes('31.7×')&&html.includes(tr('Q3 营收|Q3 revenue')));

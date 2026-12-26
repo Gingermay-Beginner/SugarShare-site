@@ -85,10 +85,18 @@ function valuationCup(dots){
       <path d="M24 46H176L161.35 220Q160 236 144 236H56Q40 236 38.65 220Z M21 46H179" stroke="var(--ink-2)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
     </svg>`;
 }
-function salesCup(value,capacity){
+function salesCup(value){
   const count=Number(value.toFixed(1));
-  const dots=valuationPearls(Math.ceil(capacity)).slice(0,Math.ceil(count)).map(({x,y,r:radius},i)=>{
-    const r=radius*.86;
+  const n=Math.ceil(count);
+  const columns=Math.max(1,Math.floor(Math.sqrt(n*116/180)));
+  const rows=Math.ceil(n/columns);
+  const pitch=Math.min(116/columns,180/rows);
+  const r=pitch*.456;
+  const dots=Array.from({length:n},(_,i)=>{
+    const row=Math.floor(i/columns);
+    const width=Math.min(columns,n-row*columns);
+    const x=100+(i%columns-(width-1)/2)*pitch;
+    const y=232-(row+.5)*pitch;
     const portion=Math.min(1,count-i);
     const square=`<rect x="-${r}" y="-${r}" width="${2*r}" height="${2*r}" rx="${r*.32}"/>`;
     const shape=portion===1?square:`<g fill="none" stroke="currentColor">${square}</g><svg x="-${r}" y="-${r}" viewBox="-${r} -${r} ${2*r*portion} ${2*r}" width="${2*r*portion}" height="${2*r}" overflow="hidden">${square}</svg>`;
@@ -112,7 +120,7 @@ function salesGraphics(ref,tr){
         <button type="button" aria-pressed="true">${tr('滚动 TTM|TTM')}</button>
         <button type="button" aria-pressed="false">${tr('年化 Run-Rate|Run Rate')}</button>
       </div>`:''}
-      <div class="sales-cup">${salesCup(multiple,Math.max(multiple,run?.multiple||0))}</div>
+      <div class="sales-cup">${salesCup(multiple)}</div>
       <small class="sales-key">${tr('1 个方块 ≈ 1 倍营收|1 cube ≈ 1× revenue')}</small>
       ${bases.map((basis,i)=>`<div class="sales-basis" data-multiple="${basis.multiple}" ${i?'hidden':''}>
         <div class="sales-equation">
@@ -152,14 +160,13 @@ function bindSalesScenario(panel){
   const buttons=root.querySelectorAll('.sales-tabs button');
   const bases=root.querySelectorAll('.sales-basis');
   const cup=root.querySelector('.sales-cup');
-  const capacity=Math.max(...Array.from(bases,basis=>Number(basis.dataset.multiple)));
   buttons.forEach((button,i)=>button.addEventListener('click',()=>{
     buttons.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
     bases.forEach((basis,j)=>basis.hidden=i!==j);
     const title=panel.querySelector('h3');
     title.textContent=i?title.dataset.run:title.dataset.ttm;
     panel.dataset.multiple=bases[i].dataset.multiple;
-    updatePePanel(cup,salesCup(Number(panel.dataset.multiple),capacity));
+    updatePePanel(cup,salesCup(Number(panel.dataset.multiple)));
     panel.querySelector('.sales-start').textContent=Number(panel.dataset.multiple).toFixed(1)+'×';
     update();
   }));
@@ -354,7 +361,8 @@ function updatePePanel(output,html){
     const start=(before||after).transform.baseVal.getItem(0).matrix;
     const end=node.transform.baseVal.getItem(0).matrix;
     const radius=Number(node.firstElementChild.getAttribute('r'));
-    const ratio=before?(radius?Number(before.firstElementChild.getAttribute('r'))/radius:1):0;
+    const size=dot=>radius?Number(dot.firstElementChild.getAttribute('r')):Number(dot.querySelector('rect').getAttribute('width'));
+    const ratio=before?size(before)/size(node):0;
     const delay=75*(after?i:count-i)/count;
     if(!after){
       node.removeAttribute('class');
