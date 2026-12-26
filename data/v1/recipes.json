@@ -2102,9 +2102,9 @@
         }
       ],
       "receipt": [
-        82.5,
-        13.5,
-        4.0
+        82.3,
+        13.6,
+        4.1
       ],
       "note": [
         "自产能节约采购成本，降价则会让出部分收益。",
@@ -2141,11 +2141,11 @@
         ]
       ],
       "receipt_period": "FY2025",
-      "receipt_source": "https://stockanalysis.com/quote/otc/BYDDY/financials/",
+      "receipt_source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0327/2026032702970_c.pdf",
       "receipt_inputs_millions": {
         "revenue": 803965,
-        "gross": 141038,
-        "net": 32327
+        "gross": 142660,
+        "net": 32619
       },
       "receipt_filing": {
         "period": "FY2025",
@@ -2907,24 +2907,8 @@
   "BABA": {
     "id": "baba",
     "recipe": {
-      "reportingCurrency": "CNY",
       "accounting_basis": "US GAAP",
       "source": "https://www.sec.gov/Archives/edgar/data/1577552/000095017025090161/R2.htm",
-      "years": [
-        "2023",
-        "2024",
-        "2025"
-      ],
-      "rev": [
-        8686.87,
-        9411.68,
-        9963.47
-      ],
-      "prof": [
-        655.73,
-        713.32,
-        1259.76
-      ],
       "parts": [
         {
           "label": [
@@ -3270,8 +3254,8 @@
       ],
       "receipt": [
         2.3,
-        46.9,
-        50.8
+        46.5,
+        51.2
       ],
       "note": [
         "同一张网络能处理更多交易，新增一笔的成本较低。",
@@ -3308,11 +3292,11 @@
         ]
       ],
       "receipt_period": "FY2026",
-      "receipt_source": "https://stockanalysis.com/stocks/v/financials/",
+      "receipt_source": "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
       "receipt_inputs_millions": {
         "revenue": 45903,
         "gross": 44837,
-        "net": 23312
+        "net": 23504
       },
       "costLabel": "单列营业成本|Separately reported cost of sales",
       "receipt_filing": {
@@ -3518,9 +3502,9 @@
         }
       ],
       "receipt": [
-        14.8,
-        66.9,
-        18.3
+        14.2,
+        68.2,
+        17.6
       ],
       "note": [
         "交易活跃时固定成本更容易摊薄，冷清时则相反。",
@@ -3557,10 +3541,10 @@
         ]
       ],
       "receipt_period": "FY2025",
-      "receipt_source": "https://stockanalysis.com/stocks/coin/financials/",
+      "receipt_source": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000015/coin-20251231.htm",
       "receipt_inputs_millions": {
-        "revenue": 6883,
-        "gross": 5863,
+        "revenue": 7181,
+        "gross": 6161,
         "net": 1260
       },
       "ttm_loss": true,
@@ -3789,21 +3773,6 @@
       "period": "FY2025",
       "accounting_basis": "US GAAP",
       "source": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm",
-      "years": [
-        "2023",
-        "2024",
-        "2025"
-      ],
-      "rev": [
-        70.6,
-        88.8,
-        115.56
-      ],
-      "prof": [
-        1.32,
-        20.19,
-        12.31
-      ],
       "pearls": 5,
       "parts": [
         {
@@ -4046,22 +4015,6 @@
         "viator"
       ],
       "pearls": 2,
-      "years": [
-        "2023",
-        "2024",
-        "2025"
-      ],
-      "rev": [
-        17.88,
-        18.35,
-        18.91
-      ],
-      "prof": [
-        0.1,
-        0.05,
-        0.4
-      ],
-      "reportingCurrency": "USD",
       "parts": [
         {
           "label": [

@@ -111,6 +111,12 @@ const brews = {
       en:{growth:'Can smoke-free sales growth offset lost cigarette revenue?',balance:'Does cash from operations cover dividend payments?'}
     },
     watchItems: [[["卷烟销量", "提价能弥补卷烟销量下滑带来的收入损失吗？"], ["Cigarette sales", "Can higher prices offset revenue lost to lower cigarette sales?"]], [["无烟产品", "无烟产品收入增长时，整体利润率能守住吗？"], ["Smoke-free products", "Can overall margins hold as smoke-free sales grow?"]]],
+    // From data/v1/annual-history.json
+    "reportingCurrency": "USD",
+    "years": ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+    "rev": [257.44, 255.76, 253.64, 251.1, 261.53, 260.13, 250.96, 244.83, 240.18, 232.79],
+    "prof": [142.39, 102.22, 69.63, -12.93, 44.67, 24.75, 57.64, 81.3, 112.64, 69.47],
+    "cost": [77.65, 75.31, 73.73, 70.85, 78.18, 71.19, 64.42, 62.18, 60.77, 55.97],
     "ticker": "MO"
   },
 
@@ -163,6 +169,7 @@ function brewBands(id){
 // A range describes the label. Its representative weight is only for drawing.
 function brewFinancials(id,en){
   const card=brews[id], entry=menu29[id]?.legacy ? null : menu29[id];
+  const history=entry??card;
   const lang=Number(en), translate=s=>s.split('|')[lang];
   const period=entry?.period||card.period;
   const labels=entry?entry.parts.map(p=>p.label[lang]):translate(card.recipe).split('、');
@@ -181,7 +188,7 @@ function brewFinancials(id,en){
   const receiptFiling=typeof url==='string' && /^https:\/\/[^\s"<>]+$/.test(url)?url:null;
   const per100Labels=entry?[translate(entry.costLabel||'营业成本|Cost of sales'),translate('开支与税费等|Other costs & tax')]:card.labels.map(translate);
   return {
-    ...(entry?.years?{years:entry.years,rev:entry.rev,prof:entry.prof,reportingCurrency:entry.reportingCurrency}:{}),
+    ...(history?.years?{years:history.years,rev:history.rev,prof:history.prof,cost:history.cost,reportingCurrency:history.reportingCurrency}:{}),
     pie,period,receiptPeriod,receiptFiling,receiptBasis:card.receiptBasis??entry?.accounting_basis,
     receiptBadges:backdrop?.badges?.[locale] ?? [],
     ttmLoss:entry?.ttm_loss??card.ttm_loss,per100Labels,per100:entry?.receipt??card.receipt,

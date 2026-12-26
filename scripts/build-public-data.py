@@ -68,6 +68,13 @@ for row in notes:
     if None in row or any(not (value or '').strip() for value in row.values()):
         raise ValueError('Incomplete reading notes: '+row['ticker'])
     reading_notes[row['ticker']]={lang:{key:row[key+'_'+lang].strip() for key in note_keys} for lang in ('zh','en')}
+# Ten years of revenue and profit, from scripts/refresh-annual-history.py.
+history=json.loads((ROOT/'data/v1/annual-history.json').read_text())['companies']
+if not set(zh)<=set(history): raise ValueError('Annual history is missing '+', '.join(sorted(set(zh)-set(history))))
+for ticker,row in history.items():
+    size=len(row['years'])
+    if size<3 or any(len(row[k])!=size for k in ('rev','prof','cost')) or [int(y) for y in row['years']]!=list(range(int(row['years'][0]),int(row['years'][0])+size)):
+        raise ValueError(f'{ticker}: annual history needs consecutive years and matching lists')
 companies={}
 for ticker in zh:
     id=recipes[ticker]['id']
@@ -77,12 +84,13 @@ for ticker in zh:
         pair=lambda key:[row[key] for row in (zh[ticker],en[ticker])]
         recipe=dict(recipe,name='|'.join(pair('company_name')),ticker=ticker,nickname=pair('drink_nickname'),
                     tags=pair('tags'),takeaway=pair('micro_conclusion'),intro='|'.join(pair('business_logic')))
+    recipe.update(history[ticker])
     tags=[x.strip() for x in re.split(r'\s*·\s*',zh[ticker]['tags'])]
     tags_en=[x.strip() for x in re.split(r'\s*·\s*',en[ticker]['tags'])]
     if len(tags)!=2 or len(tags_en)!=2: raise ValueError(f'{ticker}: expected exactly two tags per language')
     companies[ticker]={'id':id,'ticker':ticker,'status':'approved','vessel_type':vessel_by_ticker[ticker],'receipt_backdrop':{'badges':{lang:[badges[ticker]['badge1_'+lang],badges[ticker]['badge2_'+lang]] for lang in ('zh','en')},'bucket':{'zh':backdrops[ticker]['bucket_zh'],'en':backdrops[ticker]['bucket_en']},'short_tag':{'zh':backdrops[ticker]['short_tag_zh'],'en':backdrops[ticker]['short_tag_en']},'note':{'zh':backdrops[ticker]['receipt_line_zh'],'en':backdrops[ticker]['receipt_line_en']}},**{lang:{'company_name':row['company_name'],'drink_nickname':row['drink_nickname'],'tags':re.split(r'\s*·\s*',row['tags']),'micro_conclusion':row['micro_conclusion'],'business_logic':row['business_logic']} for lang,row in [('zh',zh[ticker]),('en',en[ticker])]},'recipe':recipe}
     companies[ticker]['reading_notes']=reading_notes[ticker]
-out={'schemaVersion':1,'dataVersion':'2026-12-26.4','source':'recipes.json and bilingual card CSVs','companies':companies}
+out={'schemaVersion':1,'dataVersion':'2026-12-26.5','source':'recipes.json and bilingual card CSVs','companies':companies}
 path=ROOT/'data/v1/companies.public.json'
 rendered=json.dumps(out,ensure_ascii=False,indent=2)+'\n'
 if '--check' in sys.argv:

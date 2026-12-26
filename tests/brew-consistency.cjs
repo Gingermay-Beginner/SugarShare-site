@@ -34,7 +34,7 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
     if(red>100)assert.match(matrix,/^<div class="receipt-stack scrollable"[^>]*>grid\s*<div class="loss-grid"/);
   }
   const baba=lib.compareCard('baba');
-  assert.deepEqual(baba.years,lib.compareCard('shop').years);
+  assert.ok(['2023','2024','2025'].every(y=>baba.years.includes(y)&&lib.compareCard('shop').years.includes(y)));
   assert.equal(baba.reportingCurrency,'CNY');
   assert.equal(baba.rev[baba.years.indexOf('2025')],9963.47);
   assert.match(html,/\.rev-history\{background:transparent;/);

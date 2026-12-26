@@ -13,8 +13,8 @@
 <style>@font-face{font-family:"SugarShare HanziPen";src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:700}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="./nvda.css?v=question287"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=metrics435"><script src="./brews.js?v=names410"></script><script src="./card-data.js?v=fast235"></script><script src="./home.js?v=zoom343"></script><link rel="stylesheet" href="./toppings.css?v=dialog353"><script src="./toppings.js?v=tilt291"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=cups353">
-<script src="./valuation.js?v=signals427"></script><script src="./comparison.js?v=values318"></script>
+<link rel="stylesheet" href="./nvda.css?v=question287"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=metrics435"><script src="./brews.js?v=years430"></script><script src="./card-data.js?v=fast235"></script><script src="./home.js?v=years430"></script><link rel="stylesheet" href="./toppings.css?v=dialog353"><script src="./toppings.js?v=tilt291"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=cups353">
+<script src="./valuation.js?v=signals427"></script><script src="./comparison.js?v=years430"></script>
 <link rel="stylesheet" href="./devbox.css?v=dev169"><script src="./devbox.js?v=local236"></script>
 <link rel="stylesheet" href="./earnings-prep.css?v=actions164"><script src="./earnings-prep.js?v=window220"></script><link rel="stylesheet" href="./following.css?v=dialog352"><script src="./earnings-follow-data.js?v=shop262"></script><script src="./following.js?v=dialog352"></script>
 </head><body>
@@ -1970,7 +1970,7 @@ function profitGrid(k,unit=k.currency||"块"){
   const [costEnd,otherCount]=receiptCounts(k.per100);
   const expenseEnd=costEnd+otherCount;
   return `<div class="coins-row">${receiptMatrix(k.per100,`<div class="coins" role="img" aria-label="${"每 100 "+unit+"收入的分配："}成本 ${cost} ${unit}，其余 ${exp} ${unit}，${loss?"净亏损 "+Math.abs(prof):"净利润 "+prof} ${unit}">${Array.from({length:100},(_,i)=>`<i class="${i<costEnd?"co":i<expenseEnd?"ex":"pr"}"></i>`).join("")}</div>`,false)}
-        <div class="coin-k"><div class="ck co"><i></i><div><b>${cost}</b> ${unit}<span>${esc(k.per100Labels?.[0] ?? "做东西的成本")}</span></div></div><div class="ck ex"><i></i><div><b>${exp}</b> ${unit}<span>${esc(k.per100Labels?.[1] ?? "开店、营销、员工和交税")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${Math.abs(prof)}</b> ${unit}<span>${loss?"每 100 收入对应的净亏损":"净利润"}</span></div></div></div></div>`;
+        <div class="coin-k">${k.per100Labels?.[0]===null?"":`<div class="ck co"><i></i><div><b>${cost}</b> ${unit}<span>${esc(k.per100Labels?.[0] ?? "做东西的成本")}</span></div></div>`}<div class="ck ex"><i></i><div><b>${exp}</b> ${unit}<span>${esc(k.per100Labels?.[1] ?? "开店、营销、员工和交税")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${Math.abs(prof)}</b> ${unit}<span>${loss?"每 100 收入对应的净亏损":"净利润"}</span></div></div></div></div>`;
 }
 
 const COMPARE_MIN=2;
@@ -1998,7 +1998,7 @@ let revenueKey='', revenueYear='', revenueUnit='USD';
 function revenueComparison(ids,cards,cell,{series,years}){
   const origin=c=>c.reportingCurrency??(compareCurrency(c)==="美元"?'USD':'CNY');
   const converted=(v,c)=>SugarComparison.convertMoney(v,origin(c),revenueUnit,COMPARE_CNY_PER_USD);
-  const amount=(v,unit)=>v.toLocaleString('zh-CN',{maximumFractionDigits:2})+(unit==='USD'?' 亿美元':' 亿元人民币');
+  const amount=(v,unit)=>v.toLocaleString('zh-CN',{maximumFractionDigits:2})+({USD:' 亿美元',CNY:' 亿元人民币',EUR:' 亿欧元',TWD:' 亿元新台币'}[unit]);
   const max=Math.max(0,...series.flatMap((m,i)=>years.filter(y=>m.has(y)).map(y=>converted(m.get(y),cards[i]))))||1;
   const heading='<h2>'+"营收"+'</h2>';
   if(!years.length)return heading+'<p class="compare-missing" style="grid-column:1/-1">'+'暂无年度营收数据。'+'</p>';
@@ -2070,7 +2070,7 @@ function renderCompareResults(){
       const value=Number.isFinite(margin)?margin+'%':'—';
       const period=!revenueYear&&receipt.receiptPeriod?'<span class="src">'+esc(receipt.receiptPeriod)+'</span>':'';
       const note=receipt.ttmLoss?'<div class="src">近 12 个月亏损</div>':'';
-      const chart=receipt.per100?profitGrid(receipt,compareCurrency(card)):'<p class="sub">'+(Number.isFinite(margin)?'暂无成本明细':'暂无净利率数据')+'</p>';
+      const chart=receipt.per100?profitGrid(receipt,compareCurrency(card)):Number.isFinite(margin)?profitGrid({...receipt,per100:[0,Math.round((100-margin)*10)/10,margin],per100Labels:[null,'全部成本、开支与税费']},compareCurrency(card)):'<p class="sub">暂无净利率数据</p>';
       return '<div class="margin-heading"><strong class="compare-value">'+value+'</strong>'+period+'</div>'+note+chart;
     })+
     (limited?'':revenueComparison(selected,cards,cell,filters)+SugarComparison.details(selected,cell,esc))+

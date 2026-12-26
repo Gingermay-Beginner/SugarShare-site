@@ -35,6 +35,8 @@ const filingLink=financials.receiptFiling?`<a href="${financials.receiptFiling}"
 const receiptStamp=receiptDate+(basisInfo||filingLink
   ? ` <button type="button" class="info" popovertarget="receipt-basis" aria-label="${filingLink?filingLabel:tr('查看会计准则|Accounting standard')}"></button>`:'');
 const profit=rows[2];
+const historyMarkup=annualHistory(financials,en);
+const historyPeriod=historyMarkup?tr(`${financials.years[0]}–${financials.years.at(-1)} 财年|FY${financials.years[0]}–${financials.years.at(-1)}`):'';
 const loss=profit<0;
 const metric=loss?tr('净亏损|Net loss'):tr('净赚|Net profit');
 const labels=[...financials.per100Labels,metric];
@@ -114,6 +116,13 @@ document.querySelector('main').innerHTML=`
   <p class="receipt-note"></p>
   ${cardLesson('earnings-knowledge.html?topic=profit&from=receipt'+(en?'&lang=en':''),tr('毛利和净利润有什么区别？|What’s the difference between gross and net profit?'))}
   </article>
+  ${historyMarkup?`<article class="annual-history">${metricHeader(tr('营收与净利润|Revenue & Net Profit'),historyPeriod+` <button type="button" class="info" popovertarget="years-basis" aria-label="${tr('查看数据口径|About this data')}"></button>`)}
+  <div popover id="years-basis" aria-labelledby="years-basis-title"><button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="years-basis" popovertargetaction="hide"></button><strong id="years-basis-title">${tr('数字从哪来|Where these numbers come from')}</strong>
+  <p>${tr('每年的数字取自最先披露该年业绩的年报，后来重列的不回改。|Each year uses the first annual report that covered it. Later restatements aren’t applied.')}</p>
+  <p>${tr('减值、投资重估、税改等一次性项目，可能让某一年的利润偏离平常。|One-off items such as write-downs, investment revaluations or tax changes can distort a single year.')}</p>
+  ${id==='byddy'?`<p>${tr('2020 年及以前按香港财报口径，2021 年起按内地会计准则，营收口径略有不同。|Figures through 2020 follow the Hong Kong report format. From 2021 they follow mainland China standards, so revenue differs slightly.')}</p>`:''}</div>
+  <div class="detail-card-title"><h2>${tr('这些年赚了多少|Over the Years')}</h2></div>
+  ${historyMarkup}</article>`:''}
   <template id="valuation-slot"></template>
   <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
   <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}</article>
@@ -122,6 +131,7 @@ document.querySelector('main').innerHTML=`
 </section>
 <footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
+bindAnnualHistory(document.querySelector('.annual-history'),financials,en);
 const receiptArticle=document.querySelector('#price .profit-receipt');
 const receiptNote=receiptArticle.querySelector('.receipt-note');
 receiptNote.textContent=financials.per100Note;

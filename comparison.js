@@ -207,10 +207,11 @@ window.SugarComparison=(()=>{
     if(i<0||!Number.isFinite(revenue)||revenue<=0||!Number.isFinite(profit))return result;
     const net=Math.round(profit/revenue*1000);
     result.netMargin=net/10;
-    const costs=annualCosts[id]?.[year];
+    const cost=card.cost?.[i];
+    const costs=Number.isFinite(cost)?[revenue*100,cost*100]:annualCosts[id]?.[year];
     if(costs&&Math.abs(revenue*100-costs[0])<0.001){
-      const cost=Math.round(costs[1]/costs[0]*1000);
-      result.per100=[cost/10,(1000-net-cost)/10,net/10];
+      const share=Math.round(costs[1]/costs[0]*1000);
+      result.per100=[share/10,(1000-net-share)/10,net/10];
     }
     return result;
   }
@@ -225,8 +226,12 @@ window.SugarComparison=(()=>{
     const currency=select(t('币种','Currency'),'revUnit',['USD','CNY'],unit);
     return {series,years,year,controls:`<div class="rev-controls">${annual}${currency}</div>`};
   }
+  // Units per US dollar. ECB euro reference rate and Taiwan dollar close, 2026-12-24.
+  const perUSD={EUR:1/1.0695,TWD:33.054};
   function convertMoney(value,from,to,rate){
-    return from===to?value:to==='USD'?value/rate:value*rate;
+    if(from===to)return value;
+    const units={...perUSD,USD:1,CNY:rate};
+    return value/units[from]*units[to];
   }
   function metricBar(value,low,high,kind){
     const span=high-low;
