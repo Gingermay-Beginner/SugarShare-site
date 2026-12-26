@@ -4034,5 +4034,147 @@
         "url": "https://static.www.tencent.com/uploads/2026/03/18/f78591955e05a6db4e31e128bdaefefa.pdf#page=25"
       }
     }
+  },
+  "TRIP": {
+    "id": "trip",
+    "recipe": {
+      "period": "FY2025",
+      "aliases": [
+        "tripadviser",
+        "maotuying",
+        "mty",
+        "viator"
+      ],
+      "pearls": 2,
+      "years": [
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "rev": [
+        17.88,
+        18.35,
+        18.91
+      ],
+      "prof": [
+        0.1,
+        0.05,
+        0.4
+      ],
+      "reportingCurrency": "USD",
+      "parts": [
+        {
+          "label": [
+            "旅游体验",
+            "Experiences"
+          ],
+          "short": "Experiences",
+          "percent": "48.9%",
+          "weight": 48.9,
+          "copy": [
+            "游客通过 Viator 或猫途鹰订一日游和景点门票，平台从完成的订单中收取佣金。",
+            "Viator and Tripadvisor earn commissions when travelers complete tours and visits booked through the platforms."
+          ]
+        },
+        {
+          "label": [
+            "酒店及其他",
+            "Hotels & Other"
+          ],
+          "short": "Hotels & Other",
+          "percent": "39.4%",
+          "weight": 39.4,
+          "copy": [
+            "游客点进酒店预订网站，合作方为点击付费。这一项也包括展示广告等收入。",
+            "Booking sites pay for clicks from hotel listings. This segment also includes display advertising."
+          ]
+        },
+        {
+          "label": [
+            "餐厅预订",
+            "TheFork"
+          ],
+          "short": "TheFork",
+          "percent": "11.7%",
+          "weight": 11.7,
+          "copy": [
+            "TheFork 帮餐厅接收订座，按到店人数等收费。图中保留 2025 财年收入，这项业务已于 2026 年 11 月出售。",
+            "TheFork charged restaurants for seated diners and other services. This chart includes its 2025 sales. Tripadvisor sold the business in November 2026."
+          ]
+        }
+      ],
+      "risks": [
+        {
+          "red": true,
+          "text": [
+            [
+              "搜索流量",
+              "游客在搜索页直接拿到答案，点进点评页的人可能减少。"
+            ],
+            [
+              "Search traffic",
+              "Answers on search pages can reduce visits to Tripadvisor."
+            ]
+          ]
+        },
+        {
+          "red": false,
+          "text": [
+            [
+              "推广费用",
+              "靠投广告吸引游客，订单增加也可能没多赚。"
+            ],
+            [
+              "Advertising",
+              "Higher ad costs can absorb the gains from more bookings."
+            ]
+          ]
+        }
+      ],
+      "receipt": [
+        7.7,
+        90.2,
+        2.1
+      ],
+      "note": [
+        "营销和人工占去大头，订单一少，剩下的利润就更薄了。",
+        "Marketing and payroll take a large share of sales, so fewer bookings can quickly squeeze profits."
+      ],
+      "watch": [
+        [
+          [
+            "体验预订",
+            "完成的订单量增长了吗？"
+          ],
+          [
+            "Experiences",
+            "Are completed bookings growing?"
+          ]
+        ],
+        [
+          [
+            "获客成本",
+            "营销费用占营收的比例降了吗？"
+          ],
+          [
+            "Marketing",
+            "Is marketing taking a smaller share of revenue?"
+          ]
+        ]
+      ],
+      "receipt_period": "FY2025",
+      "receipt_source": "https://www.sec.gov/Archives/edgar/data/1526520/000119312526051281/trip-20251231.htm",
+      "receipt_inputs_millions": {
+        "revenue": 1891,
+        "gross": 1746,
+        "net": 40
+      },
+      "receipt_filing": {
+        "period": "FY2025",
+        "url": "https://www.sec.gov/Archives/edgar/data/1526520/000119312526051281/trip-20251231.htm"
+      },
+      "accounting_basis": "US GAAP",
+      "ttm_loss": true
+    }
   }
 }

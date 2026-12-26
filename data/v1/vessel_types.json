@@ -178,6 +178,10 @@
     {
       "ticker": "00700",
       "vessel_type": "cheese_foam"
+    },
+    {
+      "ticker": "TRIP",
+      "vessel_type": "blend"
     }
   ]
 }

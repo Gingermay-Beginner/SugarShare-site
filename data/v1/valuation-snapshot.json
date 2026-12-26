@@ -1152,6 +1152,42 @@
       "show_nasdaq_subline": false,
       "status": "Needs Audit"
     },
+    "trip": {
+      "ticker": "TRIP",
+      "metric": "PS",
+      "now": 0.49,
+      "date": "2026-12-24",
+      "mode": "M3",
+      "fy": 2025,
+      "past": [
+        0.9,
+        1.12,
+        1.67,
+        1.69,
+        4.18
+      ],
+      "excluded_fy": [],
+      "source": "https://stockanalysis.com/stocks/trip/financials/ratios/",
+      "filing": "https://www.sec.gov/Archives/edgar/data/1526520/000119312526448538/trip-ex99_1.htm",
+      "currency": "USD",
+      "quote_currency": "USD",
+      "close": 7.39,
+      "ttm_month": "Sep '26",
+      "net_millions": -361.3,
+      "eps": -3.11,
+      "ocf_millions": 31.2,
+      "ps": 0.49,
+      "review_by": "2027-01-05",
+      "annual": [
+        2025,
+        40
+      ],
+      "reason": "近 12 个月亏损，市盈率不适用。三季度的亏损主要来自商誉减值。|The company lost money over the past 12 months, so P/E isn’t useful. A goodwill write-down drove most of the third-quarter loss.",
+      "boundary": "餐厅预订业务已出售，和往年比较时要留意收入构成的变化。|The sale of TheFork changed the revenue mix. Keep that in mind when comparing past sales multiples.",
+      "benchmark": null,
+      "show_nasdaq_subline": false,
+      "status": "Needs Audit"
+    },
     "tsla": {
       "ticker": "TSLA",
       "metric": "PE",

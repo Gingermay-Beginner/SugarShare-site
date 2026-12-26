@@ -54,10 +54,17 @@ for(const [lang,file] of ['index.html','en/index.html'].entries()){
   }
   const listed=lib.drinkGroups.flatMap(group=>group[2]);
   assert.equal(listed.length,new Set(listed).size);
-  for(const id of ['unh','brkb']){
+  for(const id of ['unh','brkb','trip']){
     assert.ok(!listed.includes(id));
     assert.ok(lib.brews[id] && lib.compareCard(id).name);
   }
+  // Preserve exact symbol priority even when another travel company uses "trip" as an alias.
+  const search=new Function('menu29','en',home.slice(home.indexOf('function addMenuSearch'),home.indexOf('const searchGlyph'))+
+    `const CARDS={ctrip:{}}, SEARCH_POOL=[{id:'ctrip',name:'Trip.com',keys:'ctrip trip tcom',mkt:'TCOM',does:'',seen:''}];
+    addMenuSearch(SEARCH_POOL,en);`+html.slice(html.indexOf('const normQ='),html.indexOf('let searchQ='))+
+    'return searchCompanies;')(lib.menu29,Boolean(lang));
+  for(const q of ['Trip Adviser','Tripadvisor','TRIP','猫途鹰','maotuying'])assert.equal(search(q)[0]?.id,'trip',q);
+  assert.equal(search('TCOM')[0]?.id,'ctrip');
   const env={};
   new Function('window',read('earnings-follow-data.js'))(env);
   const calendar=env.SugarEarnings;

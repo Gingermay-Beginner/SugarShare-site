@@ -237,6 +237,13 @@
       "date": "2026-12-24",
       "marketCapUSD": 987512381000,
       "ticker": "WMT"
+    },
+    "trip": {
+      "changePct": 1.65,
+      "date": "2026-12-24",
+      "marketCapUSD": 870740000,
+      "ticker": "TRIP",
+      "source": "https://stockanalysis.com/stocks/trip/market-cap/"
     }
   },
   "source": "https://qt.gtimg.cn/q="

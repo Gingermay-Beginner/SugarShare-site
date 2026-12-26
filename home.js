@@ -306,7 +306,7 @@ function addMenuSearch(pool,en){
       continue;
     }
     pool.push({id,name:entry.name[Number(en)],mkt:(en?'US':'美股')+' · '+entry.ticker,
-      keys:entry.name.join(' ')+' '+entry.ticker+' '+id,does:entry.pitch[Number(en)],seen:''});
+      keys:[...entry.name,entry.ticker,id,...(entry.aliases??[])].join(' '),does:entry.pitch[Number(en)],seen:''});
   }
 }
 // Lucide icons, see LICENSE-lucide.txt

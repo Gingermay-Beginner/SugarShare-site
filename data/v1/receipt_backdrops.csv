@@ -30,3 +30,4 @@ UNH,联合健康,承压桶,Margin-Squeeze,赔付跳升承压型,Claims-Jump Sque
 BRK.B,伯克希尔·哈撒韦,稳健桶,Steady-Core,分散抗跌稳健型,Diversified Steady Model,多种生意能分散风险，但公司越大，维持高增速越难,保险浮存金加上多个板块互相补位，100 块分完不容易出现大起大落,"Insurance float and mixed lines cushion each other, keeping $100 steadier across swings."
 SHOP,Shopify,走量桶,Volume,支付走量型,Payment Volume,老店续费让收入更稳，商家卖得越多，平台收的手续费通常也越多,支付业务带来更多收入，也要给银行和支付网络付费，所以每多收一元，能留下的比订阅业务少。,"Payments bring in more revenue, but fees to banks and card networks leave less gross profit per dollar than subscriptions do."
 00700,腾讯控股,稳健桶,Steady-Core,游戏与会员,Games & memberships,游戏和广告带来收入，但 AI 和算力投入增长过快会挤压现金流。,小票按归属股东净利润计算，投资损益也会影响结果。,"This uses profit attributable to shareholders, including the effects of investment gains and losses."
+TRIP,猫途鹰,承压桶,Margin-Squeeze,获客成本承压型,Customer Acquisition Pressure,看攻略的人再多，转头去别处下单，平台也难赚到钱。,营销和人工占去大头，订单一少，剩下的利润就更薄了。,"Marketing and payroll take a large share of sales, so fewer bookings can quickly squeeze profits."
