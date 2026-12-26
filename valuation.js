@@ -101,7 +101,6 @@ function salesDetails(ref,card,tr){
     <summary>${tr('估值依据 · 市销率|Valuation details · P/S')}</summary>
     <small>${stamps}</small>
     ${salesGraphics(ref,tr)}
-    ${card.ps_reference.caveat?`<small>${card.ps_reference.caveat}</small>`:''}
   </details></div>`;
 }
 function salesScenario(multiple,cut){
@@ -669,7 +668,7 @@ function historicalValuation(id,ticker,tr){
     <small class="pe-subtitle">${w('read.question')}</small>
     <div popover id="method" aria-labelledby="method-title">
     <div id="method-title">${tr('如何理解估值|Understanding the valuation')}</div><div class="method-body">
-    <strong>${sweetnessTitle(s,tr)}</strong><p>${s.reason}</p><p>${method}</p>${s.salesRef?`<p>${s.salesRef.basis}</p>`:''}
+    <strong>${sweetnessTitle(s,tr)}</strong><p>${s.reason}</p><p>${method}</p>${s.salesRef?`<p>${s.salesRef.basis}</p>${card?'<p>'+card.ps_reference.caveat+'</p>':''}`:''}
     <p>${date} · ${price?'USD '+value:metric[0]+'/'+metric[1]+' '+value+'×'}</p>
     ${price?'':'<p>'+tr('可比较的年份|Years we can compare')+' · '+s.points.join(' / ')+'</p>'}
     ${valid.length>=3?'<p>'+tr('中位数 |Median ')+historyMedian(valid).toFixed(2)+'×</p>':''}

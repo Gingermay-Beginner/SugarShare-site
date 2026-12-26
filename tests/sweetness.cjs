@@ -57,6 +57,10 @@ for(const lang of [0,1]){
       assert.deepEqual(card.ps_reference.basis_options,['TTM','Run-Rate']);
       assert.equal(card.ps_reference.default_basis,'TTM');
       const [front,detail]=sweetness.split('<div class="sales-detail"><details class="sales-method">');
+      const method=front.split('<div popover id="method"')[1].split('<footer>')[0];
+      assert.ok(method.includes(tr(r.ps_caveat)));
+      assert.equal(sweetness.split(tr(r.ps_caveat)).length,2);
+      assert.ok(detail.includes('<small class="sugar-disclaimer">'+tr('仅供参考，不构成投资建议。数据以最新披露为准。|For reference only. Not investment advice. Based on the latest disclosures.')+'</small>'));
       assert.ok(front.includes(tr(r.sweetness.headline))&&front.includes(tr(r.sweetness.anchor_note)));
       assert.doesNotMatch(front,/sales-graphics|sales-cup|sales-scenario/);
       assert.ok(detail.includes(tr(r.sweetness.disclaimer))&&detail.includes(r.date)&&detail.includes(card.ps_reference.period_end));

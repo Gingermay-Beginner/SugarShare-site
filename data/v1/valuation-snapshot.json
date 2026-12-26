@@ -133,9 +133,9 @@
         "badge": "营收参照|Sales reference",
         "headline": "暂不定档 · 先看营收倍数|Unrated · Start with sales multiples",
         "anchor_note": "还没实现持续盈利，上市时间也短。现在股价已经按“收入得飞快长起来”来定价了，后面能不能撑住，得看算力账单和客户留存跟不跟得上。|Profits aren’t consistent yet, and trading history is short. The stock price already assumes rapid revenue growth. Whether the company can live up to those expectations depends on keeping computing costs in check and holding on to customers.",
-        "disclaimer": "仅作预期水位参考，不构成投资建议 · 以最新披露期次为准|For context on market expectations only. This is not investment advice. Refer to the latest filings."
+        "disclaimer": "仅供参考，不构成投资建议。数据以最新披露为准。|For reference only. Not investment advice. Based on the latest disclosures."
       },
-      "ps_caveat": "仅作代理倍数对照，非历史分位；分母切换会显著改变倍数。|These multiples are for comparison only. They can change sharply with the sales period and do not show a historical percentile.",
+      "ps_caveat": "这些倍数不能说明当前估值在公司历史上排第几。用过去一年的实际收入或最近一季收入乘以 4 来算，结果可能相差很大。|These multiples don’t show how today’s valuation ranks against the company’s history. Using the past year’s sales or four times the latest quarter’s sales can give very different results.",
       "sales_reference": {
         "date": "2026-12-24",
         "marketCapUSD": 2150000000000,
