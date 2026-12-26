@@ -72,7 +72,7 @@ def hand_valuations():
 
 def roll(value, date, sym, q, base_price=None):
     p0 = base_price or close_on(sym, q[sym]['code'], date)
-    return dict(now=round(value * q[sym]['price'] / p0, 2), date=q[sym]['date'],
+    return dict(now=round(value * q[sym]['price'] / p0, 2), date=q[sym]['date'], price=q[sym]['price'],
                 **{'from': dict(now=value, date=date)})
 
 
@@ -108,7 +108,10 @@ def refresh():
             problems.append(f'sweetness {t}: no quote')
             continue
         try:
-            out['sweetness']['companies'][t] = roll(c['now'], sweet['as_of_date'], s, q, c.get('close_usd') if k not in PROXY else None)
+            r = roll(c['now'], sweet['as_of_date'], s, q, c.get('close_usd') if k not in PROXY else None)
+            if k in PROXY:
+                r.pop('price')
+            out['sweetness']['companies'][t] = r
         except Exception as e:
             problems.append(f'sweetness {t}: {e}')
     for metric, b in sweet['benchmarks'].items():

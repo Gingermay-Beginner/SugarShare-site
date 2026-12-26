@@ -87,7 +87,12 @@ function applyLiveValuations(live){
   // Companies not rolled forward keep their own snapshot date, so they don't mix dates.
   for(const [t,c] of Object.entries(snap.companies??{}))
     if(!rows.some(([r])=>r===t))c.as_of_date??=snap.as_of_date;
-  for(const [t,v] of rows)snap.companies[t].now=v.now;
+  for(const [t,v] of rows){
+    const c=snap.companies[t];
+    c.now=v.now;
+    // Keep the shown "close ÷ EPS" calculation in step with the rolled value.
+    if(c.close_usd!=null && Number.isFinite(v.price))c.close_usd=v.price;
+  }
   for(const [m,v] of refs)snap.benchmarks[m].value=v.value;
   for(const [m,b] of Object.entries(snap.benchmarks??{}))
     if(!refs.some(([r])=>r===m))b.as_of_date??=snap.as_of_date;
@@ -205,7 +210,7 @@ function sugarRulers(screen,metric,tr,format){
     <div class="line sugar-heading"><h3>${measure}</h3><strong>${isPE?tr('约 |About '):''}${format(now)}</strong></div>
     <div class="sugar-rulers">
     ${ruler(origin,now,'current-tube')}
-    <div class="line sugar-heading"><h3>${tr('自身历史区间|Historical range')}</h3><strong>${format(low)} – ${format(high)}</strong></div>
+    <div class="line sugar-heading"><h3>${tr(`过去 ${valid.length} 个财年末|Past ${valid.length} fiscal year-ends`)}</h3><strong>${format(isPE?Number(low.toFixed(1)):low)} – ${format(isPE?Number(high.toFixed(1)):high)}</strong></div>
     ${ruler(low,high,'range-tube')}
     ${benchmark?`<div class="line sugar-heading"><h3>${benchmark.title}${benchmark.peer?tr(' · 同业代理| · Peer proxy'):''}</h3><strong>≈ ${format(ref)}</strong></div>
     ${ruler(origin,ref,'external')}`:''}
