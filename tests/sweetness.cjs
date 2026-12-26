@@ -53,6 +53,12 @@ for(const lang of [0,1]){
       const full=dots(ttmCup),run=dots(runCup);
       assert.ok(html.includes(ttmCup));
       assert.equal(full.length,61);
+      const rowCounts=new Map();
+      for(const dot of full){
+        const y=dot.match(/translate\([^ ]+ ([^)]+)/)[1];
+        rowCounts.set(y,(rowCounts.get(y)||0)+1);
+      }
+      assert.deepEqual([...rowCounts.values()],[6,6,6,6,6,6,6,6,6,7]);
       assert.equal(run.length,32);
       const side=svg=>Number(svg.match(/<rect [^>]*width="([.0-9]+)"/)[1]);
       assert.ok(side(runCup)>side(ttmCup));

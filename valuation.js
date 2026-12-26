@@ -88,15 +88,21 @@ function valuationCup(dots){
 function salesCup(value){
   const count=Number(value.toFixed(1));
   const n=Math.ceil(count);
-  const columns=Math.max(1,Math.floor(Math.sqrt(n*116/180)));
-  const rows=Math.ceil(n/columns);
-  const pitch=Math.min(116/columns,180/rows);
-  const r=pitch*.456;
+  // Keep each row centered and place the extra cubes near the wider rim.
+  const rows=Math.max(1,Math.round(Math.sqrt(n*180/116)));
+  const columns=Math.floor(n/rows);
+  const lowerRows=rows-n%rows;
+  const lowerCount=columns*lowerRows;
+  const pitch=Math.min(180/rows,108/columns,
+    lowerRows===rows?Infinity:114/(columns+1-lowerRows*16/95));
+  const r=pitch*.46;
   const dots=Array.from({length:n},(_,i)=>{
-    const row=Math.floor(i/columns);
-    const width=Math.min(columns,n-row*columns);
-    const x=100+(i%columns-(width-1)/2)*pitch;
-    const y=232-(row+.5)*pitch;
+    const upper=i>=lowerCount;
+    const width=upper?columns+1:columns;
+    const index=upper?i-lowerCount:i;
+    const row=(upper?lowerRows:0)+Math.floor(index/width);
+    const x=100+(index%width-(width-1)/2)*pitch;
+    const y=231-(row+.5)*pitch;
     const portion=Math.min(1,count-i);
     const square=`<rect x="-${r}" y="-${r}" width="${2*r}" height="${2*r}" rx="${r*.32}"/>`;
     const shape=portion===1?square:`<g fill="none" stroke="currentColor">${square}</g><svg x="-${r}" y="-${r}" viewBox="-${r} -${r} ${2*r*portion} ${2*r}" width="${2*r*portion}" height="${2*r}" overflow="hidden">${square}</svg>`;
