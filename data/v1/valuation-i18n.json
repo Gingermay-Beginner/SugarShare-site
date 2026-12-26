@@ -8,8 +8,8 @@
     "en": "Choppy Earnings"
   },
   "mode.3": {
-    "zh": "代理口径（P/S / 估值倍数）",
-    "en": "Proxy Basis"
+    "zh": "市销率（P/S）",
+    "en": "Price to sales"
   },
   "sweet.mild": {
     "zh": "微糖",
@@ -48,8 +48,8 @@
     "en": "Volatile"
   },
   "rel.proxy": {
-    "zh": "代理参照",
-    "en": "Proxy Ref"
+    "zh": "仅供对照",
+    "en": "For context"
   },
   "rel.insufficient": {
     "zh": "数据不足",
@@ -64,16 +64,16 @@
     "en": "Closing price only"
   },
   "read.anchors": {
-    "zh": "和自己比{self_label}，和{primary_benchmark}比{ext_label}。",
-    "en": "{self_label} versus its history and {ext_label} versus the {primary_benchmark}."
+    "zh": "估值在过去 {years} 年中{self_label}，{comparison}。",
+    "en": "The P/E is {self_label} for the past {years} years and {comparison}."
   },
   "read.secondary": {
     "zh": "补充对照：{secondary_benchmark}（{nasdaq_note}）",
     "en": "Also compare with the {secondary_benchmark} ({nasdaq_note})."
   },
   "read.proxy": {
-    "zh": "暂无有效 P/E · 改看 {proxy_metric} {proxy_val}×",
-    "en": "No meaningful P/E · Use {proxy_metric} {proxy_val}×"
+    "zh": "暂无有效市盈率，先用市销率（{proxy_metric} {proxy_val}×）做对照。",
+    "en": "No valid P/E yet. Compare price to sales instead ({proxy_metric} {proxy_val}×)."
   },
   "read.peer": {
     "zh": "同业参照：{peer_scope}（{peer_range}）。",
@@ -92,19 +92,55 @@
     "en": "P/E {pe}× (TTM · Volatile)"
   },
   "help.reason": {
-    "zh": "为什么这样判断",
-    "en": "Why this rating"
+    "zh": "为什么先不拍板",
+    "en": "Why this read"
   },
   "help.boundary": {
-    "zh": "怎么看这杯",
-    "en": "How to read it"
+    "zh": "怎么理解这档估值",
+    "en": "How to read this tier"
   },
   "help.basis": {
-    "zh": "对的是哪份账",
-    "en": "Data used"
+    "zh": "用的是哪份数据",
+    "en": "Which numbers this uses"
   },
   "help.footer": {
-    "zh": "仅作估值预期说明，不构成买卖建议，口径以最新披露为准。",
-    "en": "For valuation context only. This is not investment advice. Refer to the latest filings."
+    "zh": "仅供学习，不构成投资建议。",
+    "en": "For educational purposes only. Not investment advice."
+  },
+  "help.window": {
+    "zh": "对比近 {years} 年（共 {count} {unit}）",
+    "en": "{years}Y window ({count} {unit})"
+  },
+  "help.confirmed": {
+    "zh": "为什么这样判断",
+    "en": "Why this read"
+  },
+  "read.pe": {
+    "zh": "市盈率（P/E）",
+    "en": "Price-to-Earnings Ratio (P/E)"
+  },
+  "read.payback": {
+    "zh": "按当前利润算，大概要等几年？",
+    "en": "How many years would it take at current earnings?"
+  },
+  "read.relative": {
+    "zh": "相对估值",
+    "en": "Relative Valuation"
+  },
+  "read.question": {
+    "zh": "现在的估值算高吗？",
+    "en": "Is the current valuation high?"
+  },
+  "read.above": {
+    "zh": "比{benchmark}高约 {pct}%",
+    "en": "about {pct}% above the {benchmark}"
+  },
+  "read.below": {
+    "zh": "比{benchmark}低约 {pct}%",
+    "en": "about {pct}% below the {benchmark}"
+  },
+  "read.near": {
+    "zh": "与{benchmark}接近",
+    "en": "close to the {benchmark}"
   }
 }

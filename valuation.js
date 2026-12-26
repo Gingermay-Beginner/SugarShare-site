@@ -75,14 +75,17 @@ function screenSugar(id,ticker,tr){
     thin||!benchmark?['rel.insufficient']:mode==='M2'?['rel.prelim','rel.volatile']:['rel.prelim'];
   const msg=sweetnessSnapshot.messages;
   const reason=tr(locked?msg.locked:conflict?msg.conflict:mode==='PRICE'?row.reason:
-    thin?msg.thin:metric==='PE'&&!benchmark?msg.missing:row.reason).replace('{n}',valid.length);
+    thin?msg.thin:metric==='PE'&&!benchmark?msg.missing:row.reason).replace('{n}',valid.length).replace('{years}',row.past.length);
   return {mode,metric,level,conflict,thin,valid,points,now,date,own,external,benchmark,locked,reason,reliability,excluded};
 }
-function anchorSummary(s,tr){
-  const pos=key=>tr({Low:'偏低|low',Mid:'居中|mid-range',High:'偏高|high'}[key]);
-  if(s.metric!=='PE'||s.thin||!s.benchmark)return s.reason;
-  const label=pos(s.own);
-  return word('read.anchors',tr,{self_label:label[0].toUpperCase()+label.slice(1),primary_benchmark:s.benchmark.title,ext_label:pos(s.external)});
+function anchorSummary(s,tr,years){
+  if(s.metric!=='PE'||s.thin||s.conflict||!s.benchmark||s.benchmark.peer)return s.reason;
+  const delta=(s.now/s.benchmark.value-1)*100;
+  const pct=Math.round(Math.abs(delta));
+  const benchmark=s.benchmark.title.replace(/(\d)$/, '$1 ');
+  const comparison=word(!pct?'read.near':delta>0?'read.above':'read.below',tr,{benchmark:tr('zh|en')==='zh'?benchmark:s.benchmark.title,pct});
+  const position=tr({Low:'偏低|low',Mid:'处于中间水平|mid-range',High:'偏高|high'}[s.own]);
+  return word('read.anchors',tr,{years,self_label:position,comparison});
 }
 function historyMedian(values){
   const middle=values.length/2;
@@ -106,26 +109,40 @@ function sugarRulers(screen,metric,tr,format,periods){
     [1,1.25,1.5,2,2.5,3,4,5,6,8,10].map(x=>x*base).find(x=>x*40>=span);
   const slots=Math.max(24,Math.ceil(span/unit),Math.ceil((now-origin)/unit)+2);
   const end=origin+unit*slots;
-  const ruler=(from,to,kind)=>{
+  const filledCount=value=>Math.min(slots,Math.max(0,Math.ceil((value-origin)/unit-1e-9)));
+  const belowCount=Math.min(filledCount(high)-1,Math.floor((low-origin)/unit+1e-9));
+  const pearlCenter=index=>(index+.5)/slots;
+  const ruler=(to,kind)=>{
+    const filled=filledCount(to);
+    const first=kind==='range-tube'?pearlCenter(Math.max(0,belowCount)):0;
+    const tint=` style="--first:${first};--last:${pearlCenter(filled-1)}"`;
     const dots=Array.from({length:slots},(_,i)=>{
-      const start=origin+i*unit;
-      if(kind==='range-tube' && start+unit<=from)return '<i class="below-range"></i>';
-      return start<to?'<i></i>':'<i class="after-end"></i>';
+      if(kind==='range-tube' && i<belowCount)return '<i class="below-range"></i>';
+      return i<filled?'<i></i>':'<i class="after-end"></i>';
     }).join('');
-    return `<div class="sugar-rule ${kind}${to>end?' over':''}" aria-hidden="true"><div class="track">${dots}</div></div>`;
+    return `<div class="sugar-rule ${kind}${to>end?' over':''}" aria-hidden="true"><div class="track"${tint}>${dots}</div></div>`;
+  };
+  const guide=(value,kind)=>{
+    if(!Number.isFinite(value)||value<origin||value>end)return '';
+    const index=kind==='history-low'?belowCount:filledCount(value)-1;
+    if(index<0)return '';
+    return `<span aria-hidden="true" class="sugar-guide ${kind}" style="--at:${pearlCenter(index)}"></span>`;
   };
   const step=Number(unit.toPrecision(4));
   const measure=tr({PE:'当前值|Current',PS:'当前市销率|Current P/S',PB:'当前市净率|Current P/B'}[metric]);
-  const summary=screen.conflict?screen.reason:screen.metric==='PE'?anchorSummary(screen,tr):screen.reason;
-  return `<figure class="timeline" style="--slots:${slots};--years:${slots};--position:${(now-origin)/(end-origin)}">
+  const summary=anchorSummary(screen,tr,periods);
+  return `<figure class="timeline" style="--slots:${slots};--years:${slots}">
     <div class="line sugar-heading"><h3>${measure}</h3><strong>${isPE?tr('约 |About '):''}${format(now)}</strong></div>
     <div class="sugar-rulers">
-    ${ruler(origin,now,'current-tube')}
-    ${screen.thin?`<div class="line sugar-heading"><h3>${tr('有效财年末|Valid year-ends')}</h3></div>${screen.points.map(point=>`<div class="line sugar-heading"><h3>${point}</h3></div>`).join('')}`:`
-    <div class="line sugar-heading"><h3>${sugarRangeLabel(metric,periods,tr)}</h3><strong>${format(low)} – ${format(isPE?Number(high.toFixed(1)):high)}</strong></div>
-    ${ruler(low,high,'range-tube')}`}
-    ${benchmark?`<div class="line sugar-heading"><h3>${benchmark.title}${benchmark.peer?tr(' · 同业代理| · Peer proxy'):''}</h3><strong>≈ ${format(ref)}</strong></div>
-    ${ruler(origin,ref,'external')}`:''}
+    <div class="sugar-history-span">
+    ${ruler(now,'current-tube')}
+    ${screen.thin?`<div class="line sugar-heading"><h3>${tr('可比较的年份|Years we can compare')}</h3></div>${screen.points.map(point=>`<div class="line sugar-heading"><h3>${point}</h3></div>`).join('')}`:`
+    <div class="line sugar-heading"><h3>${sugarRangeLabel(metric,periods,tr)}</h3><strong>${format(low)} – ${format(high)}</strong></div>
+    ${ruler(high,'range-tube')}
+    ${guide(low,'history-low')}${guide(high,'history-high')}`}
+    </div>
+    ${benchmark?`<div class="line sugar-heading"><h3>${benchmark.title}${benchmark.peer?tr(' · 同行参考| · Peer comparison'):''}</h3><strong>≈ ${format(ref)}</strong></div>
+    ${ruler(ref,'external')}${guide(ref,'benchmark-guide')}`:''}
     </div>
     ${benchmark?'':`<div class="line sugar-heading"><h3>${tr('外部参照|Benchmark')}</h3><strong>${tr('暂无可比数据|No comparable data')}</strong></div>`}
     <figcaption>${tr('1 颗珍珠 ≈ |1 pearl ≈ ')}${isPE?step+tr(' 年|'+(step===1?' year':' years')):step+'×'}${origin?' · '+tr('起点 |From ')+format(origin):''}${high>end?tr(' · 渐隐为超出范围| · Fade = beyond scale'):''}</figcaption>
@@ -322,24 +339,30 @@ function bindPeTabs(id,ticker,tr){
 
 function valuationHelp(row,s,tr,id='sugar-help'){
   const w=k=>word(k,tr),label=screenLabel(s,tr),title=sweetnessTitle(s,tr);
-  const method={PE:'P/E · TTM',PS:'P/S · TTM',PB:'P/B',price:tr('收盘价|Close')}[row.metric];
-  const period=row.metric==='price'?'':tr(' · 5 年窗口，'+s.valid.length+' 个有效财年末| · 5 years, '+s.valid.length+' valid year-ends');
+  const method={PE:tr('近 12 个月市盈率|TTM P/E'),PS:tr('近 12 个月市销率|TTM P/S'),PB:tr('市净率|P/B'),price:tr('收盘价|Close')}[row.metric];
+  const count=s.valid.length;
+  const period=row.metric==='price'?'':' · '+word('help.window',tr,{
+    years:row.past.length,count,unit:tr(count===1?'份年报|annual':'份年报|annuals')
+  });
+  const date=tr('zh|en')==='zh'?s.date:new Date(s.date+'T00:00:00Z').toLocaleDateString('en-US',{
+    month:'short',day:'numeric',year:'numeric',timeZone:'UTC'
+  });
   return `<button type="button" class="sugar-status" popovertarget="${id}">${label}
     <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg></button>
     <div popover class="valuation-help" id="${id}" aria-labelledby="${id}-title">
     <button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="${id}" popovertargetaction="hide"></button>
     <strong id="${id}-title">${label} · ${title}</strong>
-    <h4>${w('help.reason')}</h4><p>${s.reason}</p>
+    <h4>${w(s.locked?'help.confirmed':'help.reason')}</h4><p>${s.reason}</p>
     <h4>${w('help.boundary')}</h4><p>${tr(row.boundary)}</p>
-    <h4>${w('help.basis')}</h4><p>${method}${period} · ${s.date}</p>
+    <h4>${w('help.basis')}</h4><p>${method}${period} · ${date}</p>
     <small>${w('help.footer')}</small></div>`;
 }
 function historicalValuation(id,ticker,tr){
   const row=valuations[id],s=screenSugar(id,ticker,tr);
   const {mode,metric,now,date,valid,benchmark,level}=s;
   const value=now.toFixed(2),price=metric==='price',pe=metric==='PE';
-  const name={M1:'mode.1',M2:'mode.2',M3:'mode.3',PB:'mode.pb',PRICE:'mode.price'}[mode];
-  const w=(k,args)=>word(k,tr,args),summary=anchorSummary(s,tr);
+  const name={M1:'read.pe',M2:'mode.2',M3:'mode.3',PB:'mode.pb',PRICE:'mode.price'}[mode];
+  const w=(k,args)=>word(k,tr,args);
   const labels=level==null?'<b>'+sweetnessTitle(s,tr)+'</b>':
     '<div class="sugar-scale">'+sweetnessScale.map((k,i)=>'<span class="tag receipt-tag'+(i===level?s.locked?' locked':' candidate':'')+'">'+w(k)+'</span>').join('')+'</div>';
   const cross=mode==='M2'&&row.ps>0?w('read.cross',{ps:row.ps.toFixed(2)})+
@@ -357,24 +380,26 @@ function historicalValuation(id,ticker,tr){
   return `<article class="valuation-summary"${mode==='M2'?' data-volatile':''}>
     <small class="metric-term">${w(name)}</small>
     <div class="line"><h2>${pe?tr(mode==='M2'?'盈利波动较大|Volatile earnings':'回本年数|Payback Years'):tr(price?'收盘价|Closing price':'估值参照|Valuation reference')}</h2><small>${date}</small></div>
-    ${main}<p>${pe?summary:proxy+' '+tr(row.boundary)}</p>${secondary}
+    ${mode==='M1'?'<small class="pe-subtitle">'+w('read.payback')+'</small>':''}
+    ${main}${pe?'':'<p>'+proxy+' '+tr(row.boundary)+'</p>'}
     ${cross?'<p>'+tr(row.reason)+'</p><small>'+cross+'</small>':''}</article>
     <article class="own-history sweetness">
-    <small class="metric-term">${tr('相对估值|Relative valuation')}</small>
-    <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('计算口径与来源|Method and source')}">ⓘ</button></div>
-    <small class="pe-subtitle">${tr('市场对这家公司的预期有多高？|How high are the market’s expectations?')}</small>
+    <small class="metric-term">${w('read.relative')}</small>
+    <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}">ⓘ</button></div>
+    <small class="pe-subtitle">${w('read.question')}</small>
     <div popover id="method" aria-labelledby="method-title">
-    <div id="method-title">${tr('甜度解读|Understanding sweetness')}</div><div class="method-body">
+    <div id="method-title">${tr('如何理解估值|Understanding the valuation')}</div><div class="method-body">
     <strong>${sweetnessTitle(s,tr)}</strong><p>${s.reason}</p><p>${method}</p>
     <p>${date} · ${price?'USD '+value:metric[0]+'/'+metric[1]+' '+value+'×'}</p>
-    ${price?'':'<p>'+tr('过去 5 年有效样本|Valid year-ends in five years')+' · '+s.points.join(' / ')+'</p>'}
+    ${price?'':'<p>'+tr('可比较的年份|Years we can compare')+' · '+s.points.join(' / ')+'</p>'}
     ${valid.length>=3?'<p>'+tr('中位数 |Median ')+historyMedian(valid).toFixed(2)+'×</p>':''}
-    ${missing.length?'<p>'+tr('无有效倍数或不可比，已剔除 |Missing or incomparable, excluded ')+missing.join(', ')+'</p>':''}
+    ${missing.length?'<p>'+tr('这些年份缺少可比数据 |No comparable figures for ')+missing.join(', ')+'</p>':''}
     ${benchmark?'<p>'+benchmark.title+' · '+benchmark.date+' · '+benchmark.value+'× '+(delta==null?proxy:(delta>0?'+':'')+delta.toFixed(1)+'%')+'</p>':''}
-    ${pe?'<details class="rating-method"><summary>'+tr('计算方法与评级依据|How the rating works')+'</summary><p>'+tr('严格低于当前市盈率的年末样本占比不超过 25% 为偏低，至少 75% 为偏高。相对基准不超过 0.8 倍为偏低，至少 1.25 倍为偏高。两项相反时暂不定档。|The share of year-ends strictly below current P/E is low at ≤25% and high at ≥75%. Relative to the benchmark, ≤0.8 is low and ≥1.25 is high. Opposite signals are unrated.')+'</p></details>':''}
+    ${pe?'<details class="rating-method"><summary>'+tr('计算方法与评级依据|How the rating works')+'</summary><p>'+tr('把现在的市盈率和往年比。如果比现在低的年份不超过四分之一，就算偏低。达到四分之三，就算偏高。再和市场比，不超过市场的 80% 算偏低，达到 125% 算偏高。其余情况算居中。两项一高一低时暂不定档。|Count how often the year-end P/E was below today’s. If it happened a quarter of the time or less, today’s P/E is low. If it happened at least three quarters of the time, it’s high. Compared with the market, 80% or less is low and 125% or more is high. Values in between are in the middle. If one comparison is high and the other low, we leave the company unrated.')+'</p></details>':''}
     <footer>${tr('来源|Sources')} · <a href="${row.filing}">${tr('公司披露|Filing')}</a> · <a href="${row.source}">Stock Analysis</a>
     ${benchmark?'<a href="'+benchmark.source+'">'+benchmark.title+'</a>':''}</footer></div></div>
     <div class="receipt-badges sugar-levels">${labels}${valuationHelp(row,s,tr)}</div>
-    ${price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,5)}
+    ${price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,row.past.length)}
+    ${secondary}
     <small class="sugar-disclaimer">${w('help.footer')}</small></article>`;
 }

@@ -20,6 +20,13 @@ for(const lang of [0,1]){
     const html=api.historicalValuation(id,r.ticker,tr);
     assert.doesNotMatch(html,/Needs Audit|待复核|undefined|NaN|\{\w+\}/,id);
     assert.ok(html.includes(r.now.toFixed(2))&&html.includes(r.date),id);
+    assert.doesNotMatch(html,/这杯|基底|配料|连续历史分位|有效财年末|年度样本|代理口径|这档甜度|this cup|proxy basis|valid year-ends|annual samples?|(?:continuous|consecutive) historical percentiles?/i,id);
+    assert.ok(html.includes(tr('现在的估值算高吗？|Is the current valuation high?')));
+    assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.mode==='M1');
+    assert.doesNotMatch(html,/市场对这家公司的预期|market’s expectations|估值预期说明/);
+    const headings=[...html.matchAll(/<h4>(.*?)<\/h4>/g)].map(m=>m[1]);
+    assert.deepEqual(headings,lang?['Why this read','How to read this tier','Which numbers this uses']:
+      [s.locked?'为什么这样判断':'为什么先不拍板','怎么理解这档估值','用的是哪份数据']);
     assert.equal((html.match(/<h4>/g)||[]).length,3);
     assert.ok(html.includes('popovertarget="sugar-help"'));
     assert.ok(html.includes(api.screenLabel(s,tr))&&html.includes(api.sweetnessTitle(s,tr)));
@@ -72,3 +79,21 @@ const cola=api.sugarRulers({valid:[22.94,25,28.83],now:28,mode:'M1',metric:'PE',
 const range=cola.split('sugar-rule range-tube')[1].split('</div>')[0];
 assert.match(range,/below-range.*<i><\/i>.*after-end/);
 assert.equal((cola.match(/below-range/g)||[]).length,(range.match(/below-range/g)||[]).length);
+assert.match(fs.readFileSync('brew.css','utf8'),/\.sugar-rule\.external\{--tube-tint:#e8eae9\}/);
+assert.equal((range.match(/below-range/g)||[]).length,22);
+assert.equal((range.match(/after-end/g)||[]).length,1);
+
+const drawGuides=(valid,thin=false)=>api.sugarRulers({valid,thin,now:28,mode:'M1',metric:'PE',reason:'test',points:[],own:'High',external:'High',benchmark:{title:'Market',value:20}},'PE',tr,String,5);
+const guides=drawGuides([22.94,25,28.83]);
+assert.deepEqual([...guides.matchAll(/--first:([\d.]+);--last:([\d.]+)/g)].map(m=>[+m[1],+m[2]]),
+  [[0,27.5/30],[22.5/30,28.5/30],[0,19.5/30]]);
+assert.match(guides,/sugar-rule external".*?<div class="track" style="--first:0;--last:0.65"/);
+assert.deepEqual([...guides.matchAll(/class="sugar-guide ([\w-]+)" style="--at:([\d.]+)"/g)].map(m=>[m[1],Number(m[2])]),
+  [['history-low',22.5/30],['history-high',28.5/30],['benchmark-guide',19.5/30]]);
+assert.doesNotMatch(drawGuides([22,25,400]),/sugar-guide history-high/);
+assert.doesNotMatch(drawGuides([22],true),/sugar-guide history-/);
+
+const summaryFor=now=>api.sugarRulers({valid:[18,22,30],now,mode:'M1',metric:'PE',reason:'test',points:[],own:'High',benchmark:{title:'S&P 500',value:20.59}},'PE',tr,String,5);
+assert.match(summaryFor(27.75),/about 35% above the S&amp;P 500/);
+assert.match(summaryFor(18),/about 13% below the S&amp;P 500/);
+assert.match(summaryFor(20.59),/close to the S&amp;P 500/);

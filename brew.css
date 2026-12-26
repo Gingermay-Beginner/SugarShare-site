@@ -169,7 +169,6 @@ main.nv #taste .front-takeaway{margin:12px 0 0;font-size:clamp(14px,4vw,16px);fo
 .own-history .plot{padding-right:6px}
 .own-history .track.current-ratio i,.own-history .range-tube i{background:var(--boba,#897ca6)}
 .own-history .track.range-tube:after{background:var(--paper,#eeeaf5)}
-.own-history .range-tube i.after-end{background:transparent;box-shadow:inset 0 0 0 1px var(--boba,#897ca6)}
 .own-history .trimmed-start{mask-image:linear-gradient(to right,transparent,#000 12%)}
 .own-history .trimmed-start.past{mask-image:linear-gradient(to right,transparent,#000 12%,#000 86%,#0001)}
 .own-history .past{margin-right:-6px;mask-image:linear-gradient(to right,#000 86%,#0001)}
@@ -182,19 +181,35 @@ main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
 .sweetness .timeline{margin:0 0 4px}
 .sweetness .sugar-heading{justify-content:flex-start;align-items:baseline;margin:16px 0 7px;font-size:14px;gap:2px 10px}
 .sugar-rule{position:relative;padding-right:6px;margin:0 0 9px}
+.sugar-rule .track:after{
+  /* Match the pearl grid inside the padded, angled track. */
+  --grid-span:calc(100% - 9.7px);
+  --start:calc(5px + var(--grid-span)*var(--first));
+  --stop:calc(5px + var(--grid-span)*var(--last));
+  background:linear-gradient(to right,#fff var(--start),var(--tube-tint,var(--paper,#eeeaf5)) var(--start) var(--stop),#fff var(--stop))
+}
+.sugar-rule:is(.current-tube,.external) .track:after{--start:0px}
+.sugar-rule.external{--tube-tint:#e8eae9}
 .sugar-rule .track i{border-radius:50%;background:var(--ink)}
-.sugar-rule.range-tube .track:after{background:var(--paper)}
 .sugar-rule.range-tube .track i:not(.after-end){background:var(--boba)}
 .sugar-rule.range-tube .track i.below-range{opacity:.32}
 .sugar-rule.current-tube .track i:not(.after-end){background:var(--boba)}
-.sugar-rule:is(.external,.current-tube) .track .after-end{background:transparent;box-shadow:inset 0 0 0 1px #c3c5c3}
+.sugar-rule .track i.after-end{visibility:hidden}
 .sugar-rule.over .track{mask-image:linear-gradient(to right,#000 80%,transparent)}
-.sugar-rulers{position:relative;isolation:isolate;--marker-x:calc(6px + (100% - 12px)*var(--position))}
-.sugar-rulers::after,.sugar-rule.current-tube::after{
-  content:"";position:absolute;left:var(--marker-x);transform:translateX(-50%);pointer-events:none;z-index:1;
+.sugar-rulers{position:relative;isolation:isolate}
+/* Each guide ends at its own source row, even when the labels wrap. */
+.sugar-history-span{position:relative}
+.sugar-rulers .sugar-rule{margin-bottom:0}
+.sugar-guide{
+  position:absolute;top:22px;bottom:11px;left:calc(6px + (100% - 12px)*var(--at));
+  transform:translateX(-50%);width:1px;z-index:1;pointer-events:none;
+  color:var(--boba,#897ca6);background:repeating-linear-gradient(to top,currentColor 0 2px,transparent 2px 4px);opacity:.9
 }
-.sugar-rule.current-tube::after{inset-block:-2px;width:2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 1px white}
-.sugar-rulers::after{top:27px;bottom:-2px;width:1.5px;background:repeating-linear-gradient(var(--ink) 0 4px,transparent 4px 8px)}
+.sugar-guide.benchmark-guide{color:var(--ink);opacity:1}
+.sugar-guide::before{
+  content:"";position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+  width:2px;height:26px;border-radius:2px;background:currentColor;box-shadow:0 0 0 1px #fff
+}
 .sugar-rulers .sugar-heading{position:relative;z-index:2;width:fit-content;max-width:100%;background:var(--surface);box-shadow:0 0 0 3px var(--surface)}
 .sweetness .sugar-disclaimer{display:block;margin-top:6px;color:var(--ink-2);font-size:12px;line-height:1.5}
 .sweetness figcaption{margin-top:10px;font-size:12px}
