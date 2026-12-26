@@ -14,6 +14,22 @@ async function fetchCompanyData(url){
 }
 const companyDataReady=(async()=>{
   const key='boba-cards:'+companyDataURL.pathname;
+  // Reuse only the current tab's recent, validated homepage feed on a matching tap.
+  const detail=document.documentElement.hasAttribute('data-company-detail');
+  if(detail){
+    try{
+      const from=JSON.parse(sessionStorage.getItem('brew-origin'));
+      const stamp=JSON.parse(sessionStorage.getItem(key+':home'));
+      const age=Date.now()-stamp.time;
+      if(from?.target===location.href && age>=0 && age<60000 && from.time>=stamp.time){
+        const data=JSON.parse(localStorage.getItem(key));
+        if(data?.dataVersion===stamp.version){
+          installCards(data);
+          return data.dataVersion;
+        }
+      }
+    }catch{} // Missing storage or invalid data falls through to the network.
+  }
   try{
     let data;
     try{data=await fetchCompanyData(companyDataURL)}
@@ -21,7 +37,10 @@ const companyDataReady=(async()=>{
       console.warn('Trying public company data fallback',primaryError);
       data=await fetchCompanyData(companyDataFallback);
     }
-    try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+    try{
+      localStorage.setItem(key,JSON.stringify(data));
+      if(!detail)sessionStorage.setItem(key+':home',JSON.stringify({version:data.dataVersion,time:Date.now()}));
+    }catch{}
     return data.dataVersion;
   }catch(error){
     let saved;

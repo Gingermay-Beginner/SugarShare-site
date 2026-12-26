@@ -144,17 +144,19 @@ if(originCard && !detailAnchors.includes(location.hash) && !reduceMotion.matches
     pendingCup.style.transform='none';
   }
   // Both layers follow the same path. Only their angle and opacity differ.
-  const timing={duration:420,easing:'cubic-bezier(.26,.08,.24,1)'};
+  const timing={duration:320,easing:'cubic-bezier(.28,.34,.48,1)'};
   function frames(box,outgoing){
     return [0,.36,.54,1].map((t,i)=>{
       const width=start.width+(rect.width-start.width)*t;
       const height=start.height+(rect.height-start.height)*t;
       const x=start.left+(rect.left-start.left)*t-box.left+(width-box.width)/2;
       const y=start.top+(rect.top-start.top)*t-box.top+(height-box.height)/2;
-      const angle=outgoing?[0,-32,-44,-44][i]:[44,44,32,0][i];
+      const angle=outgoing?[0,-16,-22,-22][i]:[22,16,10,0][i];
+      // Keep the visible edges aligned as the two rotating faces overlap.
+      const faceWidth=width/Math.cos(angle*Math.PI/180);
       return {
         offset:t,opacity:outgoing?[1,1,0,0][i]:pendingCup?[0,1,1,1][i]:1,
-        transform:`translate3d(${x}px,${y}px,0) perspective(1200px) rotateY(${angle}deg) scale(${width/box.width},${height/box.height})`
+        transform:`translate3d(${x}px,${y}px,0) perspective(1200px) rotateY(${angle}deg) scale(${faceWidth/box.width},${height/box.height})`
       };
     });
   }

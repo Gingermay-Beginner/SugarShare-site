@@ -55,11 +55,21 @@ function showCupPreview(){
 }
 const cupZoomMs=180;
 let openingCup=false;
-function cupZoomTarget({left,top,width,height}){
-  const scale=Math.min(1.55,(innerWidth-24)/width,(innerHeight-24)/height);
-  const dx=innerWidth/2-left-width/2,dy=innerHeight/2-top-height/2;
-  const end=`translate3d(${dx}px,${dy}px,0) scale(${scale})`;
-  return end;
+function cupZoomTarget({left,top,width,height},continued=false){
+  const scale=Math.min(continued?2.2:1.46,(innerWidth-48)/width,(innerHeight-32)/height);
+  const progress=continued?1:.9;
+  const dx=(innerWidth/2-left-width/2)*progress;
+  const dy=(innerHeight/2-top-height/2)*progress;
+  return `translate3d(${dx}px,${dy}px,0) scale(${scale})`;
+}
+// Keep moving during navigation. Both documents use the same handoff time.
+function continueCupZoom(element,saved){
+  // Leave room to keep growing on a cold navigation. The real face interrupts this immediately.
+  const duration=1500;
+  const elapsed=Math.max(0,Date.now()-saved.handoff);
+  if(!Number.isFinite(elapsed) || elapsed>=duration)return;
+  return element.animate([{transform:cupZoomTarget(saved)},{transform:cupZoomTarget(saved,true)}],
+    {duration,delay:-elapsed,easing:'cubic-bezier(.15,.83,.31,.87)',fill:'forwards'});
 }
 function animateCupPreview(saved){
   const {left,top,width,height}=saved;
@@ -75,7 +85,8 @@ function animateCupPreview(saved){
   image.style.cssText='width:80%;height:72%;object-fit:contain';
   preview.append(image);
   document.body.append(preview);
-  preview.style.transform=cupZoomTarget(saved);
+  preview.style.transform=cupZoomTarget(saved,true);
+  continueCupZoom(preview,saved);
   const clear=()=>preview.remove();
   window.addEventListener('pagehide',clear,{once:true});
   setTimeout(clear,30000);
@@ -104,6 +115,7 @@ function openCupCard(event){
   if(!card || event.defaultPrevented || event.target.closest('button,[data-home-follow]') ||
      event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
   if(openingCup){event.preventDefault();return}
+  warmCupDocument(card);
   const start=pressedCup?.card===card?getComputedStyle(pressedCup.motion.effect.target).transform:'none';
   releaseCup();
   const {left,top,width,height}=card.getBoundingClientRect();
@@ -116,16 +128,20 @@ function openCupCard(event){
   // Animate the existing tile first. Serializing the SVG and writing storage can wait.
   const tile=card.closest('.home-follow-card')||card;
   const zoom=tile.animate([{transform:start,zIndex:7},{transform:cupZoomTarget(saved),zIndex:7}],
-    {duration:cupZoomMs,easing:'cubic-bezier(.18,.68,.28,1)',fill:'forwards'});
+    {duration:cupZoomMs,easing:'cubic-bezier(.25,.34,.62,.65)',fill:'forwards'});
+  let continuation;
   event.preventDefault();
   openingCup=true;
   const reset=()=>{
     openingCup=false;
+    continuation?.cancel();
     zoom.cancel();
   };
   window.addEventListener('pagehide',reset,{once:true});
   const navigate=()=>{
     if(!openingCup || location.href!==saved.url){reset();return}
+    saved.handoff=Date.now();
+    continuation=continueCupZoom(tile,saved);
     try{saved.preview=cupPreview(card)}catch{}
     remember();
     location.assign(target);
@@ -188,13 +204,51 @@ function returnCupCard(grid){
   return true;
 }
 // Warm only shared, versioned presentation assets. Financial data stays fresh.
+const warmedCups=new Set();
+function canWarmDetail(){
+  return typeof navigator!=='undefined' && !navigator.connection?.saveData &&
+    !/2g/.test(navigator.connection?.effectiveType) && /^https?:$/.test(location.protocol);
+}
+// Warm only HTML for tiles that settle in view. Never execute code or request valuations here.
+function warmCupDocument(card){
+  if(!canWarmDetail())return;
+  const url=new URL(card.href);
+  url.hash='';
+  if(url.origin!==location.origin || warmedCups.has(url.href))return;
+  warmedCups.add(url.href);
+  fetch(url,{mode:'same-origin',priority:'low'}).then(response=>{
+    if(!response.ok)throw Error('Detail unavailable');
+    return response.arrayBuffer();
+  }).catch(()=>warmedCups.delete(url.href));
+}
+function watchVisibleCups(grid,signal){
+  if(!canWarmDetail() || !window.IntersectionObserver)return;
+  const waiting=new Map();
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target,intersectionRatio} of entries){
+      clearTimeout(waiting.get(target));
+      waiting.delete(target);
+      if(intersectionRatio<.5)continue;
+      waiting.set(target,setTimeout(()=>{
+        waiting.delete(target);
+        if(!signal.aborted && !document.hidden)warmCupDocument(target);
+        observer.unobserve(target);
+      },250));
+    }
+  },{threshold:.5});
+  grid.querySelectorAll(cupLinkSelector).forEach(card=>observer.observe(card));
+  signal.addEventListener('abort',()=>{
+    observer.disconnect();
+    waiting.forEach(timer=>clearTimeout(timer));
+  },{once:true});
+}
 let detailWarmed=false;
 function warmDetailAssets(){
-  if(detailWarmed || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType))return;
+  if(detailWarmed || !canWarmDetail())return;
   detailWarmed=true;
   const base=new URL(brewLink('aapl'),document.baseURI);
   for(const file of ['brew.css?v=signals420','earnings-type.css?v=thin170','receipt.css?v=receipt351',
-    'brew-page.js?v=fast399','brew-front.js?v=fast287','ingredient-notes.js?v=claude337','nvda-cup.js?v=turn260']){
+    'brew-page.js?v=fast399','brew-front.js?v=fast288','ingredient-notes.js?v=claude337','nvda-cup.js?v=turn260']){
     const link=document.createElement('link');
     link.rel='prefetch';
     link.href=new URL(file,base).href;
@@ -281,8 +335,9 @@ function renderDrinkMenu(container,renderCard){
   sidebar.append(document.getElementById('toggleSearch'),rail);
   container.replaceChildren(sidebar,grid);
   enableMenuTilt(grid,signal,en);
-  if(document.readyState==='complete')warmDetailAssets();
-  else window.addEventListener('load',warmDetailAssets,{once:true,signal});
+  const warm=()=>{warmDetailAssets();watchVisibleCups(grid,signal)};
+  if(document.readyState==='complete')warm();
+  else window.addEventListener('load',warm,{once:true,signal});
   const nav=document.querySelector('.bottom');
   const resize=new ResizeObserver(()=>{
     sidebar.style.setProperty('--nav-height',nav.offsetHeight+'px');

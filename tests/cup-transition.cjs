@@ -5,19 +5,19 @@ const source=fs.readFileSync('home.js','utf8');
 const preview=source.slice(source.indexOf('function showCupPreview'),source.indexOf('const drinkGroups'));
 for(const file of ['brew.html','nvda-b.html']){
   const html=fs.readFileSync(file,'utf8');
-  assert.ok(html.indexOf('<body>')<html.indexOf('home.js?v=zoom338'));
-  assert.ok(html.indexOf('home.js?v=zoom338')<html.indexOf('card-data.js'));
+  assert.ok(html.indexOf('<body>')<html.indexOf('home.js?v=zoom341'));
+  assert.ok(html.indexOf('home.js?v=zoom341')<html.indexOf('card-data.js'));
   for(const lang of ['zh','en']){
     const target='https://example.org/'+file+'?pearls=2&lang='+lang+'#taste';
     let now=1000,saved;
     const storage={getItem:()=>saved,setItem:(_,value)=>{saved=value}};
     function visit(detail,reduced=false){
       const layers=[],events={},visited=[];
-      const context={
+      const context={warmCupDocument:()=>{},
         Date:{now:()=>now},sessionStorage:storage,innerWidth:390,innerHeight:844,
         window:{addEventListener:(name,fn)=>{events[name]=fn}},
         document:{documentElement:{hasAttribute:()=>detail},body:{append:el=>layers.push(el)},
-          createElement:()=>({style:{},setAttribute(){},append(){},remove(){layers.pop()},animate(_,timing){this.timing=timing},getAnimations(){return [{finished:{then:fn=>events.finish=fn}}]}})},
+          createElement:()=>({style:{},setAttribute(){},append(){},remove(){layers.pop()},animate(frames,timing){this.frames=frames;this.timing=timing},getAnimations(){return [{finished:{then:fn=>events.finish=fn}}]}})},
         location:{assign:url=>visited.push(url),href:detail?target:'https://example.org/'},matchMedia:()=>({matches:reduced}),
         getComputedStyle:()=>({transform:"scale(1.05)"}),cupPreview:()=>'<svg/>',Image:class{style={}},setTimeout(){}
       };
@@ -51,7 +51,14 @@ for(const file of ['brew.html','nvda-b.html']){
     home.events.pagehide();
     assert.equal(home.layers.length,0);
     now+=90;
-    assert.equal(visit(true).layers[0].style.transform,home.motions[2].frames[1].transform);
+    const handoff=visit(true).layers[0];
+    assert.equal(home.motions[3].frames[0].transform,home.motions[2].frames[1].transform);
+    assert.equal(handoff.frames[0].transform,home.motions[3].frames[0].transform);
+    assert.equal(handoff.frames[1].transform,home.motions[3].frames[1].transform);
+    assert.equal(handoff.timing.delay,-90);
+    now+=605;
+    const cold=visit(true).layers[0];
+    assert.ok(cold.timing.duration+cold.timing.delay>0,'cold navigation must still be moving at 695 ms');
     now+=8000;
     const slow=visit(true).layers[0];
     assert.ok(slow.style.transform.includes('scale('));
@@ -89,3 +96,31 @@ async function checkIndependentFront(){
   }
 }
 checkIndependentFront().catch(error=>{console.error(error);process.exitCode=1});
+
+async function checkFeedReuse(){
+  const loader=fs.readFileSync('card-data.js','utf8');
+  const store=new Map();
+  const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+  const href='https://example.org/brew.html?id=aapl#taste';
+  let now=10000,requests=0;
+  const visit=detail=>vm.runInNewContext(loader+'\ncompanyDataReady',{
+    URL,AbortController,setTimeout,clearTimeout,console,Date:{now:()=>now},
+    document:{currentScript:{src:'https://example.org/card-data.js'},documentElement:{hasAttribute:()=>detail}},
+    location:{href},sessionStorage:storage,localStorage:storage,
+    installCards:data=>{if(!data?.dataVersion)throw Error('bad data')},
+    fetch:async()=>({ok:true,json:async()=>({dataVersion:String(++requests)})})
+  });
+  assert.equal(await visit(false),'1');
+  store.set('brew-origin',JSON.stringify({target:href,time:now}));
+  assert.equal(await visit(true),'1','recent matching tap reuses home data');
+  store.set('boba-cards:/data/v1/companies.public.json','{"dataVersion":"other"}');
+  assert.equal(await visit(true),'2','different version must refresh');
+  await visit(false);
+  now+=60001;
+  store.set('brew-origin',JSON.stringify({target:href,time:now}));
+  assert.equal(await visit(true),'4','expired home data must refresh');
+  await visit(false);
+  store.delete('brew-origin');
+  assert.equal(await visit(true),'6','direct links must refresh');
+}
+checkFeedReuse().catch(error=>{console.error(error);process.exitCode=1});
