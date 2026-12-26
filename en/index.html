@@ -482,7 +482,7 @@ h1{font-family:Newsreader,"Noto Serif SC",serif;font-weight:600;letter-spacing:-
       <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div></dialog>
     <section class="compare-map" aria-label="Company selection map">
 
-      <p class="sub" id="compareHint" aria-live="polite">Tap + to add a company, or pick two below to compare.</p>
+      <p class="sub" id="compareHint" aria-live="polite">Compare 2 companies at a time for free. Tap + or choose below.</p>
     <div class="map" id="map" aria-label="Company map"></div>
     <div class="legend">
       <div class="scale"><span>Down 5%</span><div class="bar"></div><span>Up 5%</span></div>
@@ -4004,7 +4004,7 @@ function renderCompare(){
 function toggleCompareCompany(id){
   if(!canCompare(id))return;
   if(compareSelection.has(id))compareSelection.delete(id);
-  else if(compareSelection.size>=compareLimit()){toast(`Limit reached (${compareLimit()}). Tap × to replace a company.`,true);return;}
+  else if(compareSelection.size>=compareLimit()){toast(compareLimit()===2?"The free plan compares 2 companies at a time. Tap × to swap one.":`Limit reached (${compareLimit()}). Tap × to replace a company.`,true);return;}
   else compareSelection.add(id);
   animateCompareSelection(renderCompare);
 }

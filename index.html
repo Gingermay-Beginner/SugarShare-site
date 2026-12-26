@@ -481,7 +481,7 @@ body.in-card .bottom{border-top:0;background:none}
       <div class="s-res compare-matches" id="compareMatches" aria-live="polite"></div></dialog>
     <section class="compare-map" aria-label="公司选择地图">
 
-      <p class="sub" id="compareHint" aria-live="polite">点「＋」添加公司，或在下方选两家公司对比。</p>
+      <p class="sub" id="compareHint" aria-live="polite">免费版每次可对比 2 家公司。点「＋」或在下方选择。</p>
     <div class="map" id="map" aria-label="公司地图"></div>
     <div class="legend">
       <div class="scale"><span>跌 5%</span><div class="bar"></div><span>涨 5%</span></div>
@@ -2130,7 +2130,7 @@ function renderCompare(){
 function toggleCompareCompany(id){
   if(!canCompare(id))return;
   if(compareSelection.has(id))compareSelection.delete(id);
-  else if(compareSelection.size>=compareLimit()){toast(`已选 ${compareLimit()} 家，点 × 可更换`,true);return;}
+  else if(compareSelection.size>=compareLimit()){toast(compareLimit()===2?"免费版每次可对比 2 家，点「×」就能换一家。":`已选 ${compareLimit()} 家，点 × 可更换`,true);return;}
   else compareSelection.add(id);
   animateCompareSelection(renderCompare);
 }
