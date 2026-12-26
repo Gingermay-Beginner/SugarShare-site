@@ -24,6 +24,8 @@ for(const lang of [0,1]){
     assert.ok(html.includes(tr('现在的估值算高吗？|Is the current valuation high?')));
     assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.mode==='M1');
     assert.doesNotMatch(html,/市场对这家公司的预期|market’s expectations|估值预期说明/);
+    const sweetness=html.split('<article class="own-history sweetness">')[1];
+    assert.ok(sweetness.split('<h2>')[0].includes(`<small class="metric-date">${r.date}</small>`),id);
     const headings=[...html.matchAll(/<h4>(.*?)<\/h4>/g)].map(m=>m[1]);
     assert.deepEqual(headings,lang?['Why this read','How to read this tier','Which numbers this uses']:
       [s.locked?'为什么这样判断':'为什么先不拍板','怎么理解这档估值','用的是哪份数据']);

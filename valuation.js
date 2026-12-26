@@ -266,7 +266,7 @@ function bindPeTabs(id,ticker,tr){
   };
   const {date,now}=screenSugar(id,ticker,tr);
   syncLesson(now);
-  const stamp=tabs.parentElement.querySelector(".line small");
+  const stamp=tabs.parentElement.querySelector(".metric-date");
   function showDate(value,label){
     stamp.textContent=value;
     if(!date || value===date)return;
@@ -357,6 +357,9 @@ function valuationHelp(row,s,tr,id='sugar-help'){
     <h4>${w('help.basis')}</h4><p>${method}${period} · ${date}</p>
     <small>${w('help.footer')}</small></div>`;
 }
+function metricHeader(term,period){
+  return `<div class="metric-meta"><small class="metric-term">${term}</small><small class="metric-date">${period??''}</small></div>`;
+}
 function historicalValuation(id,ticker,tr){
   const row=valuations[id],s=screenSugar(id,ticker,tr);
   const {mode,metric,now,date,valid,benchmark,level}=s;
@@ -378,13 +381,13 @@ function historicalValuation(id,ticker,tr){
   const method=pe?tr('股价除以过去 12 个月每股收益。|Share price divided by trailing 12-month earnings per share.'):
     metric==='PS'?tr('市值除以过去 12 个月收入。收入不等于利润。|Market cap divided by trailing sales. Sales are not profit.'):tr(row.boundary);
   return `<article class="valuation-summary"${mode==='M2'?' data-volatile':''}>
-    <small class="metric-term">${w(name)}</small>
-    <div class="line"><h2>${pe?tr(mode==='M2'?'盈利波动较大|Volatile earnings':'回本年数|Payback Years'):tr(price?'收盘价|Closing price':'估值参照|Valuation reference')}</h2><small>${date}</small></div>
+    ${metricHeader(w(name),date)}
+    <div class="line"><h2>${pe?tr(mode==='M2'?'盈利波动较大|Volatile earnings':'回本年数|Payback Years'):tr(price?'收盘价|Closing price':'估值参照|Valuation reference')}</h2></div>
     ${mode==='M1'?'<small class="pe-subtitle">'+w('read.payback')+'</small>':''}
     ${main}${pe?'':'<p>'+proxy+' '+tr(row.boundary)+'</p>'}
     ${cross?'<p>'+tr(row.reason)+'</p><small>'+cross+'</small>':''}</article>
     <article class="own-history sweetness">
-    <small class="metric-term">${w('read.relative')}</small>
+    ${metricHeader(w('read.relative'),date)}
     <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}">ⓘ</button></div>
     <small class="pe-subtitle">${w('read.question')}</small>
     <div popover id="method" aria-labelledby="method-title">

@@ -88,7 +88,7 @@ document.querySelector('main').innerHTML=`
 </section>
 <section id="check">
   <div id="price">
-  <article class="profit-receipt"><small class="metric-term">${[tr('净利率|Net margin'),financials.receiptPeriod].filter(Boolean).join(' · ')}</small><div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
+  <article class="profit-receipt">${metricHeader(tr('净利率|Net margin'),financials.receiptPeriod)}<div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
   ${loss?'<small>'+tr('点阵按总支出分配|Dots show shares of total spending')+'</small>':''}
   ${profit>0&&(valuations[id]?valuations[id].net_millions<0:financials.ttmLoss)?'<small>'+tr('上个财年盈利，近 12 个月亏损。|Profitable last fiscal year, loss over the latest 12 months.')+'</small>':''}
   ${id==='mo'?'<small>'+tr('营收含消费税，净利润采用合并口径。|Sales include excise taxes. Profit is consolidated.')+'</small>':''}

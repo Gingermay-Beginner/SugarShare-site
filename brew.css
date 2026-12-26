@@ -218,9 +218,9 @@ main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
 .sugar-summary{font-size:14px;line-height:1.6;margin-top:14px;text-wrap:pretty}
 main.nv .sweetness .sugar-heading h3{font-size:14px;font-weight:500}
 .sweetness .sugar-heading strong{white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
-.sweetness > .metric-term + .line h2{flex:none}
-.sweetness > .metric-term + .line{justify-content:flex-start;gap:0}
-.sweetness > .metric-term + .line > .info{margin:0;flex:0 0 36px}
+.sweetness > .metric-meta + .line h2{flex:none}
+.sweetness > .metric-meta + .line{justify-content:flex-start;gap:0}
+.sweetness > .metric-meta + .line > .info{margin:0;flex:0 0 36px}
 .sweetness #method{width:min(370px,92vw);padding:0;overflow:hidden;background:#fff;color:var(--ink);border-radius:18px}
 #method-title{padding:18px 54px 14px 20px;font-size:18px;line-height:26px;font-weight:700}
 #method .method-body{max-height:calc(82dvh - 60px);overflow:auto;overscroll-behavior:contain;padding:0 20px 18px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
@@ -290,7 +290,10 @@ main.nv .pe-tabs button[aria-pressed=true]{background:var(--ink);color:var(--sur
 
 .valuation-summary .pe-subtitle,.sweetness .pe-subtitle{display:block;margin-top:6px;line-height:1.5;text-wrap:balance}
 
-main.nv #price .metric-term{display:block;font-size:13px;line-height:1.4;font-weight:500;color:var(--ink-2);margin-bottom:4px}
+.metric-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px}
+.metric-meta .metric-date{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.metric-meta .metric-date .info{height:1em;min-height:0;width:1.4em;vertical-align:middle}
+main.nv #price :is(.metric-term,.metric-date){display:block;font-size:13px;line-height:1.4;font-weight:500;color:var(--ink-2);margin-bottom:4px}
 
 .valuation-summary[data-volatile] .pe-result span{order:-1;font-size:clamp(24px,7vw,32px);font-weight:700;color:var(--ink);line-height:1.25}
 .valuation-summary[data-volatile] .pe-result strong:not(:only-child){font-size:15px;font-weight:500;color:var(--ink-2)}
