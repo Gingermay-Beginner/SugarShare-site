@@ -187,6 +187,21 @@ function returnCupCard(grid){
     {duration:280,easing:'cubic-bezier(.24,.06,.26,1)'});
   return true;
 }
+// Warm only shared, versioned presentation assets. Financial data stays fresh.
+let detailWarmed=false;
+function warmDetailAssets(){
+  if(detailWarmed || navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType))return;
+  detailWarmed=true;
+  const base=new URL(brewLink('aapl'),document.baseURI);
+  for(const file of ['brew.css?v=signals420','earnings-type.css?v=thin170','receipt.css?v=receipt351',
+    'brew-page.js?v=fast399','brew-front.js?v=fast287','ingredient-notes.js?v=claude337','nvda-cup.js?v=turn260']){
+    const link=document.createElement('link');
+    link.rel='prefetch';
+    link.href=new URL(file,base).href;
+    link.as=file.includes('.css?')?'style':'script';
+    document.head.append(link);
+  }
+}
 let menuEvents;
 function renderDrinkMenu(container,renderCard){
   menuEvents?.abort();
@@ -266,6 +281,8 @@ function renderDrinkMenu(container,renderCard){
   sidebar.append(document.getElementById('toggleSearch'),rail);
   container.replaceChildren(sidebar,grid);
   enableMenuTilt(grid,signal,en);
+  if(document.readyState==='complete')warmDetailAssets();
+  else window.addEventListener('load',warmDetailAssets,{once:true,signal});
   const nav=document.querySelector('.bottom');
   const resize=new ResizeObserver(()=>{
     sidebar.style.setProperty('--nav-height',nav.offsetHeight+'px');

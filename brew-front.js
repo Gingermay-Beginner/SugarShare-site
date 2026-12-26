@@ -122,10 +122,11 @@ document.querySelector('[data-earnings-link]')?.addEventListener('click',event=>
   positionScreen();
   document.querySelector('#earnings-watch')?.focus({preventScroll:true});
 });
-document.querySelectorAll('.card-lesson').forEach(link=>link.addEventListener('click',event=>{
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.card-lesson'))return;
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   history.replaceState({...history.state,lessonScroll:window.scrollY},'');
-}));
+});
 window.addEventListener('hashchange',positionScreen);
 const lessonScroll=history.state?.lessonScroll;
 const returningFromLesson=Number.isFinite(lessonScroll) && performance.getEntriesByType('navigation')[0]?.type==='back_forward';
@@ -166,3 +167,8 @@ if(originCard && !detailAnchors.includes(location.hash) && !reduceMotion.matches
 }else{
   pendingCup?.remove();
 }
+
+detailValuationReady.then(()=>{
+  renderDetailValuation();
+  if(returningFromLesson || ['#payback','#earnings-watch'].includes(location.hash))positionInitialScreen();
+}).catch(error=>console.error('Could not render valuation',error));

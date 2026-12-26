@@ -47,14 +47,16 @@ const receiptLines=rows.map((amount,i)=>
   `<div class="line"><b><i style="background:${colors[i]}"></i>${labels[i]}</b><strong>${i===2&&!loss?'':'−'}${money(amount)}</strong></div>`
 ).join('');
 const notes=frontCopy.readingNotes?.[en?'en':'zh'];
-const readingRow=(key,label,style='')=>{
+function channelExposure(){
   const data=valuations[id]?.operating_signals;
   const share=data?.channel?.ytd_marketplace_revenue_pct;
   const period=data?.period_end;
   const month=Number(period?.slice(5,7));
-  const exposure=key==='risk'&&Number.isFinite(share)&&share>=0&&share<=100&&data.source===valuations[id].filing&&/^\d{4}-\d{2}-\d{2}$/.test(period)&&month>=1&&month<=12?
+  return Number.isFinite(share)&&share>=0&&share<=100&&data.source===valuations[id].filing&&/^\d{4}-\d{2}-\d{2}$/.test(period)&&month>=1&&month<=12?
     tr(`${period.slice(0,4)} 年前 ${month} 个月，约 ${share}% 的营收来自云平台。|Cloud marketplaces accounted for about ${share}% of revenue in the first ${month} months of ${period.slice(0,4)}. `):'';
-  const text=(exposure+notes[key]).replaceAll('&','&amp;').replaceAll('<','&lt;');
+}
+const readingRow=(key,label,style='')=>{
+  const text=notes[key].replaceAll('&','&amp;').replaceAll('<','&lt;');
   return `<div class="reading-row ${style}"><b>${label}</b><p>${text}</p></div>`;
 };
 const risks=notes?.risk&&notes.distortion?
@@ -104,7 +106,7 @@ document.querySelector('main').innerHTML=`
   <article class="profit-receipt">${metricHeader(tr('净利率|Net margin'),receiptStamp)}
   ${basisInfo||filingLink?`<div popover id="receipt-basis" aria-label="${receiptDate}"><button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="receipt-basis" popovertargetaction="hide"></button><strong>${[receiptDate,basisInfo?'':receiptBasis].filter(Boolean).join(' · ')}</strong>${basisInfo?`<p>${basisInfo}</p>`:''}${filingLink}</div>`:''}
   <div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
-  ${profit>0&&(valuations[id]?valuations[id].net_millions<0:financials.ttmLoss)?'<small>'+tr('上个财年盈利，近 12 个月亏损。|Profitable last fiscal year, loss over the latest 12 months.')+'</small>':''}
+  <template id="loss-note"></template>
   ${id==='mo'?'<small>'+tr('营收含消费税，净利润采用合并口径。|Sales include excise taxes. Profit is consolidated.')+'</small>':''}
   <div class="bill ss-receipt">${receiptMatrix(rows,`<div class="dots" aria-hidden="true">${dots}</div>`,en)}<div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
@@ -112,7 +114,7 @@ document.querySelector('main').innerHTML=`
   <p class="receipt-note"></p>
   ${cardLesson('earnings-knowledge.html?topic=profit&from=receipt'+(en?'&lang=en':''),tr('毛利和净利润有什么区别？|What’s the difference between gross and net profit?'))}
   </article>
-  ${valuations[id]?.ticker===card.ticker?historicalValuation(id,card.ticker,tr):`<article><small class="metric-term">${tr('相对估值|Relative valuation')}</small><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`}
+  <template id="valuation-slot"></template>
   <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
   <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}</article>
   ${earningsPrep?`<article id="earnings-watch" tabindex="-1"><h2>${tr('财报看点|Earnings preview')}</h2>${SugarEarningsPrep.render(id,en)}</article>`:''}
@@ -120,20 +122,6 @@ document.querySelector('main').innerHTML=`
 </section>
 <footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
-bindSalesScenario(document.querySelector('.sales-scenario'));
-const paybackArticle=document.querySelector('#price .valuation-summary');
-if(paybackArticle){
-  paybackArticle.id='payback';
-  if(valuations[id]?.metric==='PE')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
-    tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
-}
-const salesPanel=document.querySelector('.sales-graphics');
-const salesTarget=salesPanel||(valuations[id]?.metric==='PS'?paybackArticle:null);
-if(salesTarget){
-  const lesson=(en?'en/ps.html':'ps.html')+'?from=sales'+(salesPanel?'&section=taste':'');
-  salesTarget.insertAdjacentHTML('beforeend',cardLesson(lesson,tr('市销率是怎么算的？|How does price-to-sales work?')));
-}
-bindPeTabs(id,card.ticker,tr);
 const receiptArticle=document.querySelector('#price .profit-receipt');
 const receiptNote=receiptArticle.querySelector('.receipt-note');
 receiptNote.textContent=financials.per100Note;
@@ -158,5 +146,33 @@ if(receiptBadges.length){
   receiptArticle.querySelector('.detail-card-title').after(row);
 }
 
-document.querySelector('#method')?.insertAdjacentHTML('afterbegin',
-  `<button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="method" popovertargetaction="hide"></button>`);
+// Only these parts depend on the dated valuation feed. Never rebuild the front.
+function renderDetailValuation(){
+  const risk=document.querySelector('.sip-notes .reading-row.risk p');
+  const exposure=channelExposure();
+  if(risk && exposure)risk.prepend(exposure);
+  const note=document.getElementById('loss-note');
+  const lossText=profit>0&&(valuations[id]?valuations[id].net_millions<0:financials.ttmLoss)?'<small>'+tr('上个财年盈利，近 12 个月亏损。|Profitable last fiscal year, loss over the latest 12 months.')+'</small>':'';
+  if(lossText)note.insertAdjacentHTML('beforebegin',lossText);
+  note.remove();
+  const slot=document.getElementById('valuation-slot');
+  const markup=valuations[id]?.ticker===card.ticker?historicalValuation(id,card.ticker,tr):`<article><small class="metric-term">${tr('相对估值|Relative valuation')}</small><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`;
+  slot.insertAdjacentHTML('beforebegin',markup);
+  slot.remove();
+  bindSalesScenario(document.querySelector('.sales-scenario'));
+  const paybackArticle=document.querySelector('#price .valuation-summary');
+  if(paybackArticle){
+    paybackArticle.id='payback';
+    if(valuations[id]?.metric==='PE')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
+      tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
+  }
+  const salesPanel=document.querySelector('.sales-graphics');
+  const salesTarget=salesPanel||(valuations[id]?.metric==='PS'?paybackArticle:null);
+  if(salesTarget){
+    const lesson=(en?'en/ps.html':'ps.html')+'?from=sales'+(salesPanel?'&section=taste':'');
+    salesTarget.insertAdjacentHTML('beforeend',cardLesson(lesson,tr('市销率是怎么算的？|How does price-to-sales work?')));
+  }
+  bindPeTabs(id,card.ticker,tr);
+  document.querySelector('#method')?.insertAdjacentHTML('afterbegin',
+    `<button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="method" popovertargetaction="hide"></button>`);
+}

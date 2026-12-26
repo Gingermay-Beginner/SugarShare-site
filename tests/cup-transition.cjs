@@ -5,8 +5,8 @@ const source=fs.readFileSync('home.js','utf8');
 const preview=source.slice(source.indexOf('function showCupPreview'),source.indexOf('const drinkGroups'));
 for(const file of ['brew.html','nvda-b.html']){
   const html=fs.readFileSync(file,'utf8');
-  assert.ok(html.indexOf('<body>')<html.indexOf('home.js?v=zoom337'));
-  assert.ok(html.indexOf('home.js?v=zoom337')<html.indexOf('card-data.js'));
+  assert.ok(html.indexOf('<body>')<html.indexOf('home.js?v=zoom338'));
+  assert.ok(html.indexOf('home.js?v=zoom338')<html.indexOf('card-data.js'));
   for(const lang of ['zh','en']){
     const target='https://example.org/'+file+'?pearls=2&lang='+lang+'#taste';
     let now=1000,saved;
@@ -66,3 +66,26 @@ for(const file of ['brew.html','nvda-b.html']){
   }
 }
 console.log('Bilingual cup navigation, slow data, back cleanup and reduced motion passed');
+
+// A stalled valuation feed must not block either company's front.
+async function checkIndependentFront(){
+  const loader=fs.readFileSync('card-data.js','utf8');
+  const context={
+    companyDataReady:Promise.resolve(),detailValuationReady:new Promise(()=>{}),
+    Event,showCardError:error=>{throw error},
+    document:{createElement:()=>({}),head:{append:script=>script.onload()},
+      querySelector:selector=>selector==='#taste .mix svg',
+      dispatchEvent:event=>{context.rendered=event.type}}
+  };
+  vm.runInNewContext(loader.slice(loader.indexOf('async function loadCardDetail')),context);
+  for(const file of ['brew.html','nvda-b.html']){
+    context.rendered=null;
+    const html=fs.readFileSync(file,'utf8');
+    const call=html.match(/<script>(loadCardDetail\(.*?\);)<\/script>/)[1];
+    const pending=vm.runInNewContext(call,context);
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(context.rendered,'company-rendered',file);
+    await pending;
+  }
+}
+checkIndependentFront().catch(error=>{console.error(error);process.exitCode=1});

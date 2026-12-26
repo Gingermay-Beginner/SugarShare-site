@@ -52,9 +52,9 @@ function showCardError(error){
   box.append(retry);
   document.body.append(box);
 }
-async function loadCardDetail(files,extraData){
+async function loadCardDetail(files){
   try{
-    await Promise.all([companyDataReady,extraData]);
+    await companyDataReady;
     // Classic scripts share bindings and must execute in their original order.
     await Promise.all(files.map(src=>new Promise((resolve,reject)=>{
       const script=document.createElement('script');
