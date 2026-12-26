@@ -108,7 +108,7 @@ document.querySelector('main').innerHTML=`
 const paybackArticle=document.querySelector('#price .valuation-summary');
 if(paybackArticle){
   paybackArticle.id='payback';
-  paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
+  if(screenSugar(id,card.ticker,tr).mode!=='M3')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
     tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
 }
 bindPeTabs(id,card.ticker,tr);

@@ -16,9 +16,9 @@
     "PYPL": {"date":"2026-12-18","own":"Low","external":"Low","candidates":["Mild"],"line":"市场对 PayPal 的期待不高，但还得看结账时选择它的用户占比能否止跌。|Expectations for PayPal are modest, but the key question is whether its share of online checkouts can stabilize."}
   },
   "companies": {
-    "SHOP": {"rule_type": "annual", "metric_type": "PE", "now": 101.66, "close_usd": 165.71, "ttm_eps_usd": 1.63, "sample_size": 4, "anchor_self_hist": "Mid", "anchor_benchmark": "High", "sweetness_status": "Needs Audit", "sweetness_tier": "Pending", "sweetness_candidate_tiers": ["Balanced", "Full"], "sweetness_audit_reason": "2022 财年亏损，投资损益也会影响其他年份的市盈率。|FY2022 was loss-making. Investment gains and losses also affect P/E in other years."},
+    "SHOP": {"valuation_mode":"M2", "rule_type": "annual", "metric_type": "PE", "now": 101.66, "close_usd": 165.71, "ttm_eps_usd": 1.63, "sample_size": 4, "anchor_self_hist": "Mid", "anchor_benchmark": "High", "sweetness_status": "Needs Audit", "sweetness_tier": "Pending", "sweetness_candidate_tiers": ["Balanced", "Full"], "sweetness_audit_reason": "2022 财年亏损，投资损益也会影响其他年份的市盈率。|FY2022 was loss-making. Investment gains and losses also affect P/E in other years."},
     "AAPL": {
-      "rule_type":"annual",
+      "valuation_mode":"M1", "rule_type":"annual",
       "metric_type":"PE","now":37.61,"sample_size":5,
       "anchor_self_hist":"High","anchor_benchmark":"High",
       "sweetness_status":"Needs Audit","sweetness_tier":"Pending","sweetness_candidate_tiers":["Full"],
@@ -46,7 +46,7 @@
       "sweetness_audit_reason":"自身偏高，对大盘的溢价接近分档边界。|High against its history, but near the market premium cutoff."
     },
     "RIVN": {
-      "rule_type":"proxy",
+      "valuation_mode":"M3", "rule_type":"proxy",
       "metric_type":"PS","now":2.83,"sample_size":4,"excluded_fy":[2021],
       "anchor_self_hist":"Low","anchor_benchmark":"NA",
       "sweetness_status":"Needs Audit","sweetness_tier":"Pending","sweetness_candidate_tiers":[],

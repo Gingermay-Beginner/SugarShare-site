@@ -8,8 +8,8 @@ for(const lang of [0,1]){
   const tx=render('tencent','00700',tr);
   assert.doesNotMatch(tx,/标普|S&P 500|streetstats|stocks\/00700/);
   for(const value of ['11.38','9.88','14.9','21.6',tr('过去 5 年区间|Past 5 years'),'18.44','15%','quote/hkg/0700/',tr('恒生指数|Hang Seng Index')])assert.ok(tx.includes(value),value);
-  assert.deepEqual([...tx.matchAll(/receipt-tag candidate">([^<]+)/g)].map(m=>m[1]),[tr('微糖|Mild'),tr('标准糖|Balanced')]);
-  for(const [ticker,id,count] of [['AAPL','aapl',1],['NVDA','nvda',1],['COST','cost',2],['TSM','tsm',2],['RIVN','rivn',0],['AMZN','amzn',2],['MSFT','msft',2],['KO','cola',1],['TSLA','tsla',1]]){
+  assert.deepEqual([...tx.matchAll(/receipt-tag candidate">([^<]+)/g)].map(m=>m[1]),[tr('三分糖|30% Sweet')]);
+  for(const [ticker,id,count] of [['AAPL','aapl',1],['NVDA','nvda',1],['COST','cost',1],['TSM','tsm',1],['RIVN','rivn',0],['AMZN','amzn',1],['MSFT','msft',1],['KO','cola',1],['TSLA','tsla',1]]){
     const html=render(id,ticker,tr);
     assert.doesNotMatch(html,/待复核|[Pp]ending|receipt-tag locked|undefined|NaN/);
     assert.equal((html.match(/receipt-tag candidate/g)||[]).length,count);
@@ -17,7 +17,7 @@ for(const lang of [0,1]){
     assert.match(html,/sugar-rule current-tube/);
     if(id==='msft'||id==='cola'){
       const selected=[...html.matchAll(/receipt-tag candidate">([^<]+)/g)].map(m=>m[1]);
-      assert.deepEqual(selected,[['微糖','标准糖','全糖'],['Mild','Balanced','Full']][lang].slice(id==='msft'?0:2,id==='msft'?2:3));
+      assert.deepEqual(selected,[tr(id==='msft'?'三分糖|30% Sweet':'全糖|Full (100%)')]);
     }
     if(id==='tsla')assert.ok(html.includes(tr(data.expectations.TSLA.line)));
     if(data.companies[ticker])assert.match(html,/Needs Audit/);
@@ -25,7 +25,7 @@ for(const lang of [0,1]){
   }
 }
 const all=new Function('snapshot',fs.readFileSync('valuation.js','utf8')+
-  '\nsweetnessSnapshot=snapshot;return {screenSugar,valuations,sugarComparison};')(data);
+  '\nsweetnessSnapshot=snapshot;return {screenSugar,valuations,sugarComparison,sweetnessIndex,sweetnessTitle};')(data);
 const cards=require('../data/v1/companies.public.json').companies;
 const zh=s=>s.split('|')[0];
 for(const [id,base] of Object.entries(all.valuations)){
@@ -71,3 +71,18 @@ assert.match(card(),/receipt-tag locked/);
 apple.history_percentile=0.1;
 assert.doesNotMatch(card(),/receipt-tag locked/);
 console.log('Sweetness tiers, audit states and comparisons passed');
+
+const bands=['Low','Mid','High','NA'];
+for(const [i,row] of [[0,1,null],[1,2,3],[null,3,4],[]].entries()){
+  for(const [j,other] of bands.entries()){
+    const level=all.sweetnessIndex(bands[i],other);
+    assert.equal(level,row[j]??null);
+    for(const lang of [0,1]){
+      const names=[['微糖','三分糖','半糖','七分糖','全糖','暂不定档'],['Light','30% Sweet','Half (50%)','70% Sweet','Full (100%)','Unrated']];
+      assert.equal(all.sweetnessTitle({level},s=>s.split('|')[lang]),names[lang][level??5]);
+    }
+  }
+}
+assert.match(render('shop','SHOP',zh),/candidate">七分糖/);
+assert.match(render('rivn','RIVN',zh),/暂不定档/);
+assert.equal(all.sweetnessTitle({level:null,conflict:true},s=>s.split('|')[1]),'Unrated (Split)');

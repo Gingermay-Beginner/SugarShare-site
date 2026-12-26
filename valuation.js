@@ -100,6 +100,24 @@ function applyLiveValuations(live){
   for(const copy of Object.values(snap.expectations??{}))if(copy.date===snap.as_of_date)copy.date=s.as_of_date;
   snap.as_of_date=s.as_of_date;
 }
+// Legacy feed keys validate the two inputs. Only the matrix determines the displayed level.
+const sweetnessNames=Object.freeze({
+  LIGHT:'微糖|Light', THIRTY:'三分糖|30% Sweet', HALF:'半糖|Half (50%)',
+  SEVENTY:'七分糖|70% Sweet', FULL:'全糖|Full (100%)',
+  UNRATED_SPLIT:'暂不定档|Unrated (Split)', UNRATED:'暂不定档|Unrated'
+});
+const sweetnessScale=['LIGHT','THIRTY','HALF','SEVENTY','FULL'];
+const sweetnessMatrix={
+  Low: {Low:0,Mid:1,High:null},
+  Mid: {Low:1,Mid:2,High:3},
+  High:{Low:null,Mid:3,High:4}
+};
+function sweetnessIndex(own,external){
+  return sweetnessMatrix[own]?.[external]??null;
+}
+function sweetnessTitle(screen,tr){
+  return tr(sweetnessNames[sweetnessScale[screen.level]??(screen.conflict?'UNRATED_SPLIT':'UNRATED')]);
+}
 const sugarLevels=['Mild','Balanced','Full'];
 function screenSugar(id,ticker,tr){
   const base=valuations[id],metric=base.metric;
@@ -128,7 +146,10 @@ function screenSugar(id,ticker,tr){
   const matching=['Low','Mid','High'].flatMap((v,i)=>[own,external].includes(v)?[sugarLevels[i]]:[]);
   const rule=current?.rule_type??'annual';
   // Annual observations can never grant a lock, even with matching anchors.
-  const locked=!!(approved && aligned && benchmark?.date===date && !benchmark?.note && rule==='continuous' && metric==='PE' &&
+  const mode=sample?.valuation_mode;
+  const eligible=((!mode || mode==='M1') && ![.25,.75].includes(rank) &&
+    ![.25,.75].includes(current?.history_percentile) && ![.8,1.25].includes(ratio));
+  const locked=!!(eligible && approved && aligned && benchmark?.date===date && !benchmark?.note && rule==='continuous' && metric==='PE' &&
     sweetnessSnapshot.basis==='Continuous history' && current.history_sufficient===true &&
     current.basis_matched===true && current.exceptions_cleared===true &&
     Number.isFinite(current.history_percentile) && current.history_percentile>=0 && current.history_percentile<=1 &&
@@ -141,7 +162,9 @@ function screenSugar(id,ticker,tr){
   const recorded=locked||screened?matching:[];
   const missingCandidates=!sample || (auditing && aligned && (proposed==null || (Array.isArray(proposed)&&!proposed.length)));
   const derived=missingCandidates && rule!=='proxy' && own!=='NA' && external!=='NA';
-  const candidates=derived?matching:recorded;
+  const conflict=matching.includes('Mild') && matching.includes('Full');
+  const candidates=mode && (mode==='M3' || !aligned)?[]:derived?matching:recorded;
+  const level=candidates.length && rule!=='proxy' && metric==='PE'?sweetnessIndex(own,external):null;
   const reason=locked?tr('连续历史与同期大盘的判断一致。|Continuous history and the same-date benchmark agree.'):
     aligned && typeof current.sweetness_audit_reason==='string'?tr(current.sweetness_audit_reason):
     tr('仅有年度样本，无法确认连续历史分位。|Annual samples alone cannot establish a continuous historical percentile.');
@@ -150,7 +173,7 @@ function screenSugar(id,ticker,tr){
   const expectation=copy?.date===date && copy.own===own && copy.external===external &&
     Array.isArray(copy.candidates) && copy.candidates.join()===recorded.join() &&
     typeof copy.line==='string' ? tr(copy.line) : null;
-  return {now,valid,date,own,external,benchmark,candidates,reason,expectation,excluded:current?.excluded_fy,
+  return {mode,level,conflict,now,valid,date,own,external,benchmark,candidates,reason,expectation,excluded:current?.excluded_fy,
     rule,locked,derived,audit:!!current && !locked};
 }
 
@@ -182,6 +205,31 @@ function sugarComparison({now,benchmark,own},tr){
 }
 
 // Show the current value once and mark it separately inside each comparison.
+function screenLabel({mode,locked},tr){
+  if(locked)return tr('双锚一致|Both measures agree');
+  if(mode==='M3')return tr('代理参照|Peer proxy');
+  if(mode==='M2')return tr('初筛参考 · 盈利波动|Preliminary · Volatile earnings');
+  return tr('初筛参考|Preliminary');
+}
+function pilotSummary(screen,periods,tr){
+  const {mode,benchmark,valid,now,own}=screen;
+  if(!mode)return null;
+  if(!valid.length)return tr("缺少可比样本。|No comparable samples.");
+  const position=tr({High:'偏高|high',Mid:'居中|mid-range',Low:'偏低|low'}[own]);
+  if(mode==='M3')return tr(`市销率在过去 ${periods} 年的有效样本中${position}。${benchmark?'通用汽车与 Rivian 处于不同发展阶段，仅作参照。':''}|P/S is ${position} among the available year-ends over the past ${periods} years.${benchmark?' GM is at a different stage of development and is shown for context only.':''}`);
+  const history=valid.length===periods && now>valid.at(-1)?
+    tr(`当前市盈率高于过去 ${periods} 个财年末的最高值|P/E exceeds all ${periods} previous fiscal year-end readings`):
+    tr(`当前市盈率在过去 ${periods} 年的 ${valid.length} 个有效样本中${position}|P/E is ${position} relative to ${valid.length} valid year-ends over the past ${periods} years`);
+  if(!benchmark)return history+tr('。|.');
+  if(mode==='M2'){
+    const relative=tr({Low:'偏低|low',Mid:'居中|mid-range',High:'偏高|high'}[screen.external]);
+    return history+tr(`，与${benchmark.title} 相比${relative}。| and ${relative} compared with the ${benchmark.title}.`);
+  }
+  const pct=Math.round((now/benchmark.value-1)*100);
+  const name=benchmark.title;
+  if(!pct)return history+tr(`，与${name}接近。| and close to the ${name}.`);
+  return history+tr(`，比${name} ${pct>0?'高':'低'}约 ${Math.abs(pct)}%。| and is about ${Math.abs(pct)}% ${pct>0?'above':'below'} the ${name}.`);
+}
 function sugarRangeLabel(metric,periods,tr){
   if(metric==='price')return tr('近期股价区间|Recent price range');
   return tr(`过去 ${periods} 年区间|Past ${periods} years`);
@@ -209,7 +257,7 @@ function sugarRulers(screen,metric,tr,format,periods){
   };
   const step=Number(unit.toPrecision(4));
   const measure=tr({PE:'当前值|Current',PS:'当前市销率|Current P/S',PB:'当前市净率|Current P/B'}[metric]);
-  const summary=screen.expectation || sugarExplanation(screen,tr);
+  const summary=pilotSummary(screen,periods,tr) || screen.expectation || sugarExplanation(screen,tr);
   return `<figure class="timeline" style="--slots:${slots};--years:${slots};--position:${(now-origin)/(end-origin)}">
     <div class="line sugar-heading"><h3>${measure}</h3><strong>${isPE?tr('约 |About '):''}${format(now)}</strong></div>
     <div class="sugar-rulers">
@@ -477,7 +525,7 @@ function bindPeTabs(id,ticker,tr){
 function historicalValuation(id,ticker,tr){
   const {metric,past,fy,start,end}=valuations[id];
   const screen=screenSugar(id,ticker,tr);
-  const {now,valid,date,benchmark,candidates,reason,excluded}=screen;
+  const {now,valid,date,benchmark,reason,excluded}=screen;
   const prices=metric==='price';
   const format=x=>prices?'$'+x.toFixed(2):x.toFixed(2)+'×';
   const metricName=tr({PE:'滚动市盈率|Trailing P/E',PS:'市销率|Price to sales',PB:'市净率|Price to book',price:'收盘价（美元）|Closing price (USD)'}[metric]);
@@ -490,23 +538,29 @@ function historicalValuation(id,ticker,tr){
   const basis=tr({PE:'股价除以过去十二个月每股收益，按利润不变折算成年数，珍珠取整。实际回本时间会有差异。|Price divided by trailing twelve-month earnings per share, expressed as years at flat earnings. Pearls are rounded. Actual payback may differ.',PS:'盈利波动或可比年份较少，用市值除以过去十二个月的收入。收入不等于利润。|With uneven earnings history, compare market cap to trailing sales. Sales are not profit.',PB:'市值除以股东权益。|Market cap divided by shareholders’ equity.',price:'仅比较美元收盘价。|USD closing prices only.'}[metric]);
   const dates=prices?start+' – '+end:'FY'+(fy-4)+' – FY'+fy;
   const missing=prices?'':past.map((v,i)=>v===null?'FY'+(fy-i):'').filter(Boolean).join(', ');
-  const levels=['微糖|Mild','标准糖|Balanced','全糖|Full'];
 
-  const candidateLabel=candidates.map(t=>tr(levels[sugarLevels.indexOf(t)])).join(tr('至| to '));
+
+  const candidateLabel=sweetnessTitle(screen,tr);
   const ruleName=tr({premium:'结构性溢价|Structural premium',cyclical:'周期性盈利|Cyclical earnings',proxy:'代理估值|Proxy valuation',continuous:'连续历史分位|Continuous history'}[screen.rule]??'年度初筛|Annual screen');
-  const status=prices?tr('历史估值数据不足|Insufficient valuation history'):
+  const volatile=screen.mode==='M2',proxy=screen.mode==='M3';
+  const status=screen.conflict?tr('两项分歧|Mixed signals'):screen.mode?screenLabel(screen,tr):prices?tr('历史估值数据不足|Insufficient valuation history'):
     screen.locked?tr('双锚一致|Both measures agree'):
     tr({premium:'常驻溢价|Persistent premium',cyclical:'盈利周期波动|Cyclical earnings',proxy:'代理参照|Peer proxy'}[screen.rule]??
       (benchmark?'初筛参考|Preliminary': '仅供历史对照|History only'));
-  const statusTag=status===tr('初筛参考|Preliminary')?`
+  const statusTag=(screen.mode&&!screen.locked)||status===tr('初筛参考|Preliminary')?`
     <button type="button" class="sugar-status" popovertarget="sugar-help">${status}<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="7"/><path d="M8 4.5v4M8 11.4v.1"/></svg></button>
     <div popover id="sugar-help" aria-labelledby="sugar-help-title">
       <button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="sugar-help" popovertargetaction="hide"></button>
-      <strong id="sugar-help-title">${tr('什么是初筛参考？|What does preliminary mean?')}</strong>
+${screen.mode?`      <strong id="sugar-help-title">${status}</strong>
+      <p>${proxy||volatile?reason:tr('财年末的数据看不到年内的起伏，甜度只作初筛参考。|Year-end readings miss changes during the year. This rating is preliminary.')}</p>
+      <p>${proxy?tr('市销率只反映每元营收对应的估值，无法推算回本时间。|P/S measures valuation per dollar of sales. It cannot estimate payback.'):tr('正式定档还需要连续的历史数据和同口径的外部参照。|Confirmation requires continuous history and a comparable benchmark.')}</p>
+      <small>${metricName} · ${date}<br>${dates} · ${valid.length}${tr(' 个有效财年末| valid year-ends')}</small>
+`:`      <strong id="sugar-help-title">${tr('什么是初筛参考？|What does preliminary mean?')}</strong>
       <p>${tr('我们把当前估值和过去几个财年末的估值、'+benchmark.title+'做了对比。年末数据看不到年内的起伏，所以甜度只能作参考，还没正式定档。|We compare today’s valuation with past fiscal year-ends and the '+benchmark.title+'. Year-end snapshots miss swings during the year, so the sweetness rating isn’t final.')}</p>
-    </div>`:`<span class="sugar-status">${status}</span>`;
-  const badges=candidates.length?levels.map((level,i)=>
-    `<span class="tag receipt-tag${candidates.includes(sugarLevels[i])?screen.locked?' locked':' candidate':''}">${tr(level)}</span>`).join(''):'';
+`}    </div>`:`<span class="sugar-status">${status}</span>`;
+  const badges=screen.level==null?`<b>${candidateLabel}</b>`:
+    `<div class="sugar-scale">${sweetnessScale.map((label,i)=>
+      `<span class="tag receipt-tag${screen.level===i?screen.locked?' locked':' candidate':''}">${tr(sweetnessNames[label])}</span>`).join('')}</div>`;
   const auditLabel=screen.locked?'Locked':screen.audit?'Needs Audit':screen.derived?tr('双标尺初筛|Preliminary comparison'):tr('无评级记录|Unrated');
   const display=x=>metric==='PE'?Number(x.toFixed(2))+tr(' 年| yrs'):format(x);
   const multiple=now.toFixed(2);
@@ -516,13 +570,18 @@ function historicalValuation(id,ticker,tr){
     PB:`公司每有 1 元账面净资产，市场就给它约 ${multiple} 元的估值。|The market valued each $1 of net assets on the books at about $${multiple}.`,
     price:'目前只有收盘价，缺少可比的估值倍数。|Only closing prices are available. No comparable valuation multiple is available.'
   }[metric]);
-  return `<article class="valuation-summary">
+  return `<article class="valuation-summary"${volatile?' data-volatile':''}>
+  ${proxy?`<small class="metric-term">${tr('市销率（P/S）|Price-to-sales ratio (P/S)')}</small>
+  <div class="line"><h2>${tr('暂无有效市盈率|No meaningful P/E')}</h2><small>${date}</small></div>
+  <div class="valuation-metric"><strong>${format(now)}</strong> ${metricName}</div>
+  <p>${meaning}</p><small>${tr('公司仍在亏损。先看每辆车的生产成本有没有降，以及手里的现金还能支撑多久。|Rivian is still losing money. Watch production cost per vehicle and how long its cash could last.')}</small>`:`
   ${metric==='PE'?'<small class="metric-term">'+tr('市盈率（P/E）|Price-to-earnings ratio (P/E)')+'</small>':''}
-  <div class="line"><h2>${tr('回本年数|Payback Years')}</h2><small>${date}</small></div>
+  <div class="line"><h2>${volatile?tr('盈利波动较大|Volatile earnings'):tr('回本年数|Payback Years')}</h2><small>${date}</small></div>
   ${metric==='PE'?peTabs(now,tr):`
   <small class="pe-subtitle">${tr('当前指标无法折算成回本年数。|This measure cannot be converted into payback years.')}</small>
   ${prices?'':`<div class="valuation-metric"><strong>${format(now)}</strong> ${metricName}</div>`}
   <p>${meaning}</p>`}
+  ${volatile?`<p>${tr('投资损益会影响净利润。还要看市销率，以及经营活动带来了多少现金。|Investment gains and losses can distort earnings. Check price-to-sales and operating cash flow too.')}</p>`:''}` }
   </article>
   <article class="own-history sweetness">
   <small class="metric-term">${tr('相对估值|Relative valuation')}</small>
@@ -531,7 +590,9 @@ function historicalValuation(id,ticker,tr){
   <div popover id="method" aria-labelledby="method-title">
     <div id="method-title">${tr('甜度解读|Understanding sweetness')}</div>
     <div class="method-body">
-      <strong>${candidateLabel||status}</strong>
+      <strong>${candidateLabel}</strong>
+      ${screen.conflict?`<p>${tr('自身历史和外部基准的判断相反，暂不定档。|The two readings point in opposite directions, so no level is assigned.')}</p>`:''}
+      ${screen.level===1||screen.level===3?`<p>${tr('三分糖和七分糖表示两把标尺相差一档，百分比只表示甜度。|30% and 70% mean the two readings are one level apart. The percentages describe sweetness only.')}</p>`:''}
       <p>${benchmark&&!benchmark.peer?sugarComparison(screen,tr):prices?basis:reason.replaceAll('&','&amp;').replaceAll('<','&lt;')}</p>
       <dl>
         <dt>${metricName}<span>${date}</span></dt><dd>${format(now)}</dd>

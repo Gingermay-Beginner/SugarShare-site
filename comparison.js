@@ -37,12 +37,15 @@ window.SugarComparison=(()=>{
         if(!target.isConnected)continue;
         const id=target.closest('[data-brew]').dataset.brew;
         const base=valuations[id];
-        const {now,date,valid,candidates,locked}=screenSugar(id,brews[id].ticker,tr);
+        const screen=screenSugar(id,brews[id].ticker,tr);
+        const {now,date,valid,locked}=screen;
         const format=value=>base.metric==='price'?'$'+value.toFixed(2):value.toFixed(2)+'×';
-        const tier=candidates.map(level=>t(['微糖','标准糖','全糖'][sugarLevels.indexOf(level)],level)).join(' – ');
+        const tier=sweetnessTitle(screen,tr);
+        const note=screen.conflict?t('两项分歧','Mixed signals'):
+          screen.level!=null||screen.mode?screenLabel(screen,tr):'';
         const metric={PE:'P/E',PS:'P/S',PB:'P/B',price:t('股价','Price')}[base.metric];
-        target.innerHTML='<b>'+esc(tier||t('暂不定档','Not rated'))+'</b>'+
-          (tier&&!locked?'<small>'+t('初筛参考','Preliminary')+'</small>':'')+
+        target.innerHTML='<b>'+esc(tier)+'</b>'+
+          (note&&!locked?'<small>'+esc(note)+'</small>':'')+
           '<p><strong>'+metric+' '+format(now)+'</strong><br>'+esc(date)+'</p>'+
           (valid.length?'<p>'+sugarRangeLabel(base.metric,base.past.length,tr)+'<br><strong>'+format(valid[0])+' – '+format(valid.at(-1))+'</strong></p>':'');
       }
