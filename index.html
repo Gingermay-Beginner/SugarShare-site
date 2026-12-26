@@ -1970,7 +1970,7 @@ function profitGrid(k,unit=k.currency||"块"){
   const [costEnd,otherCount]=receiptCounts(k.per100);
   const expenseEnd=costEnd+otherCount;
   return `<div class="coins-row">${receiptMatrix(k.per100,`<div class="coins" role="img" aria-label="${"每 100 "+unit+"收入的分配："}成本 ${cost} ${unit}，其余 ${exp} ${unit}，${loss?"净亏损 "+Math.abs(prof):"净利润 "+prof} ${unit}">${Array.from({length:100},(_,i)=>`<i class="${i<costEnd?"co":i<expenseEnd?"ex":"pr"}"></i>`).join("")}</div>`,false)}
-        <div class="coin-k"><div class="ck co"><i></i><div><b>${cost}</b> ${unit}<span>${esc(k.per100Labels?.[0] ?? "做东西的成本")}</span></div></div><div class="ck ex"><i></i><div><b>${exp}</b> ${unit}<span>${esc(k.per100Labels?.[1] ?? "开店、营销、员工和交税")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${Math.abs(prof)}</b> ${unit}<span>${loss?"每 100 收入对应的净亏损":"留下来，变成利润"}</span></div></div></div></div>`;
+        <div class="coin-k"><div class="ck co"><i></i><div><b>${cost}</b> ${unit}<span>${esc(k.per100Labels?.[0] ?? "做东西的成本")}</span></div></div><div class="ck ex"><i></i><div><b>${exp}</b> ${unit}<span>${esc(k.per100Labels?.[1] ?? "开店、营销、员工和交税")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${Math.abs(prof)}</b> ${unit}<span>${loss?"每 100 收入对应的净亏损":"净利润"}</span></div></div></div></div>`;
 }
 
 const COMPARE_LIMIT=2;

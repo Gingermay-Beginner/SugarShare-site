@@ -3844,7 +3844,7 @@ function profitGrid(k,unit=k.currency||"¥"){
   const [costEnd,otherCount]=receiptCounts(k.per100);
   const expenseEnd=costEnd+otherCount;
   return `<div class="coins-row">${receiptMatrix(k.per100,`<div class="coins" role="img" aria-label="${"How every "+m(100)+" of revenue splits: "}costs ${m(cost)}, other ${m(exp)}, ${loss?"net loss "+m(Math.abs(prof)):"net profit "+m(prof)}">${Array.from({length:100},(_,i)=>`<i class="${i<costEnd?"co":i<expenseEnd?"ex":"pr"}"></i>`).join("")}</div>`,true)}
-        <div class="coin-k"><div class="ck co"><i></i><div><b>${m(cost)}</b><span>${esc(k.per100Labels?.[0] ?? "Cost of making things")}</span></div></div><div class="ck ex"><i></i><div><b>${m(exp)}</b><span>${esc(k.per100Labels?.[1] ?? "Stores, marketing, staff and taxes")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${m(Math.abs(prof))}</b><span>${loss?"Net loss per "+m(100)+" of revenue":"Left over as profit"}</span></div></div></div></div>`;
+        <div class="coin-k"><div class="ck co"><i></i><div><b>${m(cost)}</b><span>${esc(k.per100Labels?.[0] ?? "Cost of making things")}</span></div></div><div class="ck ex"><i></i><div><b>${m(exp)}</b><span>${esc(k.per100Labels?.[1] ?? "Stores, marketing, staff and taxes")}</span></div></div><div class="ck ${loss?"loss":"pr"}"><i></i><div><b>${m(Math.abs(prof))}</b><span>${loss?"Net loss per "+m(100)+" of revenue":"Net profit"}</span></div></div></div></div>`;
 }
 
 const COMPARE_LIMIT=2;
