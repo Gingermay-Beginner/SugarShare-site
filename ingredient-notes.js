@@ -1,8 +1,8 @@
 // Additional companies outside the 28-drink menu.
 const ingredientNotes={
  ant:[
- '这一层按客户地区划分。美国企业和开发者为 Claude 订阅或按调用量付费，是主要收入来源。|This is a geographic split. US customers account for most revenue through Claude subscriptions and usage fees.',
- '美国以外的客户也能订阅 Claude 或把模型接入自己的应用。海外收入增长能降低对单一市场的依赖。|Customers outside the US subscribe to Claude or integrate it into apps. International growth spreads demand across markets.'],
+ '茶底是按量收费。企业可以直接接入 Claude API，也可以通过云平台使用。比如用它做客服，处理的文字越多，通常费用越高。|Usage fees form the base. Companies can access Claude directly through its API or through a cloud platform. For a support chatbot, longer exchanges generally cost more.',
+ '奶盖是订阅费。个人或团队按期付费，在套餐额度内使用 Claude。订阅者愿不愿意续费，决定了这部分收入能否持续。|Subscriptions are the cream on top. People and teams pay a recurring fee to use Claude within plan limits. Renewals keep that revenue coming in.'],
  spcx:[
  '家庭和企业购买星链终端，再按月支付上网费。设备卖一次，网络服务可以持续收费。|Households and businesses buy Starlink terminals and pay monthly for internet access. Service fees can recur for years.',
  '政府和企业付费把卫星或货物送入太空。发射安排和任务交付进度会影响这一层收入。|Governments and companies pay to launch satellites and cargo. Mission schedules affect when sales arrive.',

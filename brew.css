@@ -150,7 +150,7 @@ main.nv .company-title{display:flex;align-items:baseline;justify-content:center;
 main.nv #taste article{padding-top:16px}
 main.nv #taste .detail-card-title{margin-bottom:8px}
 main.nv #taste .detail-card-title .drink-name{margin:0;text-wrap:balance}
-main.nv #taste .front-takeaway{margin:12px 0 0;font-size:clamp(14px,4vw,16px);font-weight:500;line-height:1.6;text-wrap:balance}
+main.nv #taste .front-takeaway{margin:12px 0 0;font-size:clamp(14px,4vw,16px);font-weight:500;line-height:1.6;text-wrap:pretty}
 .front-takeaway+.mix{margin-top:16px}
 #layerNote.recipe-overview{overflow-y:auto;overscroll-behavior:contain}
 #layerNote.recipe-overview header{position:sticky;top:-20px;background:var(--surface);padding-top:12px;margin-top:-12px}

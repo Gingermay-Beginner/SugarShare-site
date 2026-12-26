@@ -301,7 +301,6 @@ function bindPeTabs(id,ticker,tr){
     info.className='info';
     info.setAttribute('popovertarget','pe-dates');
     info.setAttribute('aria-label',tr('查看数据日期|See data dates'));
-    info.textContent='ⓘ';
     stamp.append(info);
     document.querySelector('#pe-dates p').textContent=label+' '+value+' · '+tr('滚动市盈率|TTM P/E')+' '+date;
   }
@@ -373,8 +372,7 @@ function valuationHelp(row,s,tr,id='sugar-help'){
   const date=tr('zh|en')==='zh'?s.date:new Date(s.date+'T00:00:00Z').toLocaleDateString('en-US',{
     month:'short',day:'numeric',year:'numeric',timeZone:'UTC'
   });
-  return `<button type="button" class="sugar-status" popovertarget="${id}">${label}
-    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg></button>
+  return `<button type="button" class="sugar-status" popovertarget="${id}">${label}</button>
     <div popover class="valuation-help" id="${id}" aria-labelledby="${id}-title">
     <button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="${id}" popovertargetaction="hide"></button>
     <strong id="${id}-title">${label} · ${title}</strong>
@@ -414,7 +412,7 @@ function historicalValuation(id,ticker,tr){
     ${cross?'<p>'+tr(row.reason)+'</p><small>'+cross+'</small>':''}</article>
     <article class="own-history sweetness">
     ${metricHeader(w('read.relative'),date)}
-    <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}">ⓘ</button></div>
+    <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}"></button></div>
     <small class="pe-subtitle">${w('read.question')}</small>
     <div popover id="method" aria-labelledby="method-title">
     <div id="method-title">${tr('如何理解估值|Understanding the valuation')}</div><div class="method-body">

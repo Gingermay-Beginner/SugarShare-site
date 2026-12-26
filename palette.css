@@ -30,6 +30,9 @@
   --boba-color-rose: #f7a6c0;
   --boba-color-lilac: #bb9cf1;
   /* Shared specialty tones for individual recipe overrides. */
+  --boba-color-terracotta: #e99b79;
+  --boba-color-terracotta-pearl: #ae5638;
+  --boba-color-terracotta-paper: #fff0e9;
   --boba-color-caramel: #bb7961;
   --boba-color-caramel-pearl: #794335;
   --boba-color-caramel-paper: #faede3;
@@ -44,7 +47,7 @@
 /* Five distinct hues per recipe, shared by menu, following, detail and comparison.
    Use the same defaults for comparison-only companies without a palette. */
 [data-brew]{--cup-ink:#262726;--glass:#fff;--boba:var(--boba-color-purple-pearl);--tea:var(--boba-color-purple);--foam:var(--boba-color-vanilla);--top:var(--boba-color-aqua);--extra:var(--boba-color-sky);--finish:var(--boba-color-coral)}
-:is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin],[data-brew=ant],[data-brew=spcx],[data-brew=mo]){
+:is([data-brew=aapl],[data-brew=pltr],[data-brew=tsla],[data-brew=dis],[data-brew=coin],[data-brew=spcx],[data-brew=mo]){
   --paper:var(--boba-color-purple-paper);--tea:var(--boba-color-purple);--foam:var(--boba-color-vanilla);--top:var(--boba-color-aqua);--extra:var(--boba-color-sky);--finish:var(--boba-color-coral);--boba:var(--boba-color-purple-pearl)
 }
 :is([data-brew=sbux],[data-brew=shop],[data-brew=nvda],[data-brew=byddy],[data-brew=spot],[data-brew=unh]){
@@ -65,6 +68,9 @@
 /* Company accents override only the layers that differ. */
 [data-brew=mcd]{--tea:var(--boba-color-soft-red);--foam:var(--boba-color-gold);--boba:var(--boba-color-soft-red-pearl)}
 [data-brew=sbux]{--foam:var(--boba-color-caramel);--top:var(--boba-color-cream)}
+[data-brew=ant]{
+  --paper:var(--boba-color-terracotta-paper);--tea:var(--boba-color-terracotta);--boba:var(--boba-color-terracotta-pearl)
+}
 [data-brew=cola]{
   --paper:var(--boba-color-caramel-paper);--tea:var(--boba-color-caramel);--foam:var(--boba-color-soft-red);--top:var(--boba-color-mint);--extra:var(--boba-color-lilac);--finish:var(--boba-color-sky);--boba:var(--boba-color-caramel-pearl)
 }

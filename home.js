@@ -8,7 +8,6 @@ const companyTags = {
   mt: ['高端白酒|品牌溢价|宴请消费','Premium spirits|Brand power|Banquet demand'],
   dfe: ['智能电表|电网设备|招标驱动','Smart meters|Grid hardware|Tender-driven'],
   guomai: ['民办高校|学费收入|物联网','Private college|Tuition income|IoT services'],
-  ant: ['大模型|企业服务|算力投入','AI models|Enterprise AI|Compute costs'],
   spcx: ['火箭发射|卫星上网|重资产','Rocket launches|Satellite internet|Asset-heavy'],
   mo: ['烟草巨头|品牌定价|监管敏感','Tobacco giant|Pricing power|Regulated'],
 };
@@ -87,13 +86,33 @@ function openCupCard(event){
 }
 const drinkGroups=[
   ['日常口粮杯','Everyday Staples',['aapl','sbux','cola','mcd','cost','nke','wmt']],
-  ['高能算力杯','AI & Core Tech',['nvda','msft','googl','amzn','meta','tsm','pltr']],
+  ['高能算力杯','AI & Core Tech',['nvda','msft','googl','meta','amzn','tsm','pltr','ant']],
   ['跨界特调杯','Mobility & Clean Energy',['tsla','byddy','li','nio','rivn']],
   ['多巴胺气泡杯','Social & Streaming',['nflx','dis','spot','baba','pdd']],
-  ['笔笔抽成杯','Transaction Tolls',['visa','pypl','shop','coin']],
-  ['养生草本杯','Care & Herbal',['unh']],
-  ['其他','Other',['brkb']]
+  ['笔笔抽成杯','Transaction Tolls',['visa','shop','pypl','coin']]
 ];
+// Editorial homepage debuts, in Beijing calendar days. Only featured additions go here.
+const featuredDebuts={ant:'2026-12-26'};
+function orderDrinkGroup(ids,calendar,today=calendar?.todayISO()){
+  if(!today)return ids;
+  const age=date=>(Date.parse(today)-Date.parse(date))/86400000;
+  const candidates=[];
+  for(const id of ids){
+    const debut=age(featuredDebuts[id]);
+    const event=calendar.companies[id];
+    const review=event?.review;
+    // An estimate alone never implies that a report or its write-up is live.
+    const published=age(review?.publishedOn);
+    if(debut>=0 && debut<7)candidates.push({id,priority:0,days:debut});
+    else if(review?.published && review.url?.startsWith('./') && published>=0 && published<3)
+      candidates.push({id,priority:1,days:published});
+    else if(calendar.isPreheat(id,today))
+      candidates.push({id,priority:2,days:Math.max(0,-age(event.start))});
+  }
+  const first=candidates.sort((a,b)=>a.priority-b.priority || a.days-b.days)
+    .slice(0,2).map(item=>item.id);
+  return first.concat(ids.filter(id=>!first.includes(id)));
+}
 function returnCupCard(grid){
   let saved;
   try{
@@ -135,6 +154,7 @@ function renderDrinkMenu(container,renderCard){
   const sections=[];
   grid.id='drink-list';
   grid.setAttribute('role','region');
+  const today=window.SugarEarnings?.todayISO();
   const buttons=drinkGroups.map((group,index)=>{
     const button=document.createElement('button');
     button.type='button';
@@ -152,7 +172,7 @@ function renderDrinkMenu(container,renderCard){
     }
     const cards=document.createElement('div');
     cards.className='list-grid';
-    cards.innerHTML=group[2].filter(id=>brews[id]).map(id=>window.SugarFollow?SugarFollow.homeCard(id,renderCard(id),en):renderCard(id)).join('');
+    cards.innerHTML=orderDrinkGroup(group[2].filter(id=>brews[id]),window.SugarEarnings,today).map(id=>window.SugarFollow?SugarFollow.homeCard(id,renderCard(id),en):renderCard(id)).join('');
     section.append(cards);
     sections.push(section);
     grid.append(section);

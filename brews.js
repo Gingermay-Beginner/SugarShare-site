@@ -2,34 +2,35 @@ const menu29 = Object.create(null);
 const brews = {
   "ant": {
     "name": "Anthropic|Anthropic",
-    "title": "前沿 AI 杯 · 高增速高烧钱|Frontier AI",
-    "intro": "主打 Claude 系列大模型与企业/开发者 AI 服务的头部 AI 公司，营收暴增但目前仍处于高投入、尚未实现稳定盈利的阶段。|AI model services. Only the full years in the prospectus are compared. The 2025 GAAP net loss was about $41.97B, of which about $34.31B came from changes in the fair value of convertible notes and similar instruments.",
-    "recipe": "美国、海外|US、International",
-    "shares": [
-      73.3,
-      26.7
-    ],
+    "nickname": ["前沿算力杯", "Claude’s House Blend"],
+    "tags": ["算力承诺 · 投入摊薄", "Compute Commitments · Spend-Diluting"],
+    "takeaway": ["收入增长快，市场预期高，算力账单一旦涨得更快，容错空间就小了。", "Revenue is growing fast, but expectations are high. There’s little room for error if compute bills grow faster."],
+    "intro": "靠企业与开发者调用模型起量，再借订阅与云渠道变现，但高算力支出与渠道分成决定留存|Businesses and developers drive model usage. Subscriptions and cloud distribution bring in revenue, but heavy compute costs and partner fees determine how much Anthropic keeps.",
+    "recipe": "按量收费、订阅收费|Usage fees、Subscriptions",
+    "shares": [82.8, 17.2],
+    "roles": [["茶底", "Base"], ["奶盖", "Cream"]],
+    "lossLegend": "圆点表示各项费用和损益的占比，包含非现金损失。|Dots show the expense mix, including noncash losses.",
     "period": "FY2025",
     "revenue": 4.585,
-    "receipt": [
-      60.5,
-      954.8,
-      -915.3
-    ],
-    "labels": [
-      "服务客户的营收成本|Cost of serving customers",
-      "其余支出及调整|Other net costs"
-    ],
+    "receipt": [60.5, 954.8, -915.3],
+    "labels": ["营业成本|Cost of revenue", "其他费用及损益|Other net expenses"],
+    "receiptBackdrop": {"badges":{"zh":["算力承诺","投入摊薄"],"en":["Compute Commitments","Spend-Diluting"]}},
     "source": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
     "pearls": 5,
-    "note": "每 100 美元收入对应约 915.3 美元 GAAP 净亏损。点阵显示总净支出的构成。亏损包含金融工具公允价值变动。|Every $100 of revenue came with about $915.3 of GAAP net loss. The 100-dot grid shows what the total net spending was made of. The loss includes changes in the fair value of financial instruments.",
-    "red": 2,
-    "risks": "尚未实现稳定盈利，且背负长期巨额算力承诺，商业化变现速度必须跟上支出/大模型技术迭代极快、竞争惨烈，护城河仍在动态验证中/刚上市不久，高成长预期下的股价波动会非常剧烈|Long compute contracts consume cash./New models can displace Claude./Growth expectations amplify price swings.",
-    "price": "前沿 AI · 收入能追上算力支出吗？|Frontier AI · Can sales catch up with compute bills?",
-    "view": "市场对增长的预期很高，不能用传统成熟公司“多少年回本”去硬套，更多是市场在给未来几年营收爆发与 AI 格局定调。|With negative earnings, compare recurring sales with compute commitments and the cost of each model request.",
+    "note": "2025 年，光是训练和运行模型等算力与基础设施费用就超过了营收。账面净亏损还包括融资工具的重估损失。|In 2025, computing and infrastructure costs alone exceeded revenue. Changes in the value of financing agreements added to the reported loss.",
     readingNotes:{
-      zh:{growth:'付费客户和收入有没有一起增长',balance:'每收一元，花在算力上的钱有没有变少'},
-      en:{growth:'Are paying customer numbers and revenue growing together?',balance:'Is compute spending falling per dollar of revenue?'}
+      zh:{
+        risk:'如果客户转用更便宜的模型，Claude 的用量可能下降，但已经签约的算力费用很难马上降下来。',
+        distortion:'2025 年约 82% 的净亏损来自可转换票据等融资工具的重新估价。这部分亏损不代表当年花掉了等额现金。',
+        growth:'企业客户是否用得更多，付费订阅能否持续增加？',
+        balance:'每收 100 元，为客户运行 Claude 的成本有没有下降？'
+      },
+      en:{
+        risk:'If customers switch to cheaper models, Claude usage could fall while Anthropic still has to pay for computing capacity it booked in advance.',
+        distortion:'Revaluing convertible notes and other financing agreements accounted for about 82% of the 2025 net loss. That portion was a noncash loss.',
+        growth:'Are businesses using Claude more, and are paid subscriptions growing?',
+        balance:'Is Anthropic spending less to serve customers for every $100 of revenue?'
+      }
     },
     watchItems: [[["营收增长", "付费客户和收入还能继续快速增长吗？"], ["Revenue growth", "Can paying customers and revenue keep growing quickly?"]], [["算力成本", "每收入一元，花在算力上的钱有没有变少？"], ["Compute costs", "Is Anthropic spending less on computing per dollar of revenue?"]]],
     "ticker": "ANT"

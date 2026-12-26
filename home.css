@@ -238,7 +238,6 @@ body:not(.in-card) .app:has(> :is(#v-learn,#v-compare,#v-following,#v-know):not(
 #v-following .follow-list > :last-child,#v-compare .legend{margin-bottom:0}
 #v-know .more-brand{padding-bottom:0}
 [data-compare-sugar] .sugar-status{display:flex;align-items:center;gap:4px;background:none;border:1px solid var(--ink-2);border-radius:3px;font-size:12px;padding:3px 5px;margin-top:6px;text-align:left}
-[data-compare-sugar] .sugar-status svg{flex:none}
 .valuation-help{width:min(330px,85vw);max-height:80dvh;padding:22px 40px 22px 20px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--ink);font-size:15px;text-align:left;line-height:1.5}
 .valuation-help::backdrop{background:#0002}
 .valuation-help h4{margin:14px 0 2px}

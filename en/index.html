@@ -13,10 +13,10 @@
 <style>@font-face{font-family:"SugarShare Noteworthy";src:local("Noteworthy-Bold"),local("Noteworthy Bold");font-weight:700}</style>
 <style>.topbar .brand b{font-size:23px}#learnHead > h1{font-size:1.3125rem;margin-block:12px}#learnHead > h1 + *{margin-block-start:0}</style>
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
-<link rel="stylesheet" href="../nvda.css?v=question287"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=values307"><script src="../brews.js?v=values307"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=motion281"></script><link rel="stylesheet" href="../toppings.css?v=values307"><script src="../toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=shop262">
-<script src="../valuation.js?v=values329"></script><script src="../comparison.js?v=values307"></script>
+<link rel="stylesheet" href="../nvda.css?v=question287"><script src="../nvda.js?v=valuation29"></script><link rel="stylesheet" href="../home.css?v=info330"><script src="../brews.js?v=claude340"></script><script src="../card-data.js?v=fallback233"></script><script src="../home.js?v=groups333"></script><link rel="stylesheet" href="../toppings.css?v=values307"><script src="../toppings.js?v=tilt290"></script><link id="light-palette" rel="stylesheet" href="../palette.css?v=terra334">
+<script src="../valuation.js?v=info330"></script><script src="../comparison.js?v=values307"></script>
 <link rel="stylesheet" href="../devbox.css?v=dev169"><script src="../devbox.js?v=local235"></script>
-<link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=flow240"><script src="../earnings-follow-data.js?v=shop262"></script><script src="../following.js?v=window220"></script>
+<link rel="stylesheet" href="../earnings-prep.css?v=actions164"><script src="../earnings-prep.js?v=window220"></script><link rel="stylesheet" href="../following.css?v=info330"><script src="../earnings-follow-data.js?v=shop262"></script><script src="../following.js?v=info330"></script>
 </head><body>
 <title>Boba Shares</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -320,8 +320,11 @@ section[hidden]{display:none}
 .compare-table h2{grid-column:1/-1;margin:10px 0 0}
 .compare-company,.compare-cell{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
 .compare-company a{color:var(--accent);font-weight:700;text-decoration:none}
-.compare-cell .layers{width:48px}.compare-cell .layers-row{gap:8px}
-.compare-cell .layer-k{font-size:12px}.compare-cell .layer-k em{white-space:nowrap}
+.compare-cell .layers{width:24px;border-radius:0 0 10px 10px}.compare-cell .layers-row{gap:6px}
+.compare-cell .layer-k{font-size:12px}
+.compare-cell .layer-k div{gap:4px}
+.compare-cell .layer-k i{width:10px;height:10px;border-radius:3px}
+.compare-cell .layer-k em{white-space:nowrap;padding-left:0}
 .compare-cell .coins-row{flex-direction:column;align-items:flex-start;gap:10px}
 .compare-cell .coin-k{gap:5px}.compare-cell .ck b{font-size:15px}
 .compare-cell .mb{margin-top:8px}
@@ -1228,7 +1231,7 @@ const CARDS = {
     "name": "Anthropic",
     "mkt": "US · ANT",
     "currency": "$",
-    "one": "AI model services. Only the full years in the prospectus are compared. The 2025 GAAP net loss was about $41.97B, of which about $34.31B came from changes in the fair value of convertible notes and similar instruments.",
+    "one": "Businesses and developers drive model usage. Subscriptions and cloud distribution bring in revenue, but heavy compute costs and partner fees determine how much Anthropic keeps.",
     "scene": [
       [
         "Who pays",
@@ -1275,14 +1278,14 @@ const CARDS = {
     "moat": "Once a business builds a model into its workflows, switching models can mean retesting quality, safety and cost.",
     "quiz": [
       [
-        "Which part brings in the most revenue?",
+        "Which billing model brought in more revenue in 2025?",
         [
-          "United States",
-          "Other regions not listed separately",
-          "International"
+          "Usage fees",
+          "Subscriptions",
+          "An equal split"
         ],
         0,
-        "Right. The United States is about 73.3%."
+        "Usage fees accounted for 82.8% of revenue."
       ],
       [
         "About how much GAAP net loss came with every $100 of revenue?",
@@ -1295,20 +1298,20 @@ const CARDS = {
         "Right. Every $100 of revenue came with about $915.3 of net loss."
       ],
       [
-        "Why are the revenue layers split by region?",
+        "Why was the net loss so much larger than the operating loss?",
         [
-          "The prospectus gives a regional split we can check",
-          "Subscriptions and API each make up half of revenue",
-          "Each region uses a different way of measuring profit"
+          "Financing agreements were revalued",
+          "All subscriptions were free",
+          "Revenue was left out"
         ],
         0,
-        "Right. This chart uses the reported US and international revenue to show which markets the money comes from."
+        "Revaluation added a noncash loss."
       ]
     ],
     "three": [
-      "It sells AI model services, and its biggest source of revenue is the United States.",
-      "Every $100 of revenue came with about $915.3 of GAAP net loss. The 100-dot grid shows what the total net spending was made of. The loss includes changes in the fair value of financial instruments.",
-      "Only the full years in the prospectus are compared. The 2025 GAAP net loss was about $41.97B, of which about $34.31B came from changes in the fair value of convertible notes and similar instruments."
+      "Businesses and developers drive model usage. Subscriptions and cloud distribution bring in revenue, but heavy compute costs and partner fees determine how much Anthropic keeps.",
+      "In 2025, computing and infrastructure costs alone exceeded revenue. Changes in the value of financing agreements added to the reported loss.",
+      "Revaluation added a noncash loss."
     ],
     "sources": [
       [
@@ -3659,7 +3662,7 @@ const ALIAS={
   amzn:["US · AMZN","yamaxun ymx amazon amzn 亚马逊"],
   meta:["US · META","meta facebook lianshu 脸书 fb instagram ins whatsapp Meta"],
   tsla:["US · TSLA","tesila tsl tesla tsla 特斯拉"],
-  ant:["US · ANT","anthropic claude ant Anthropic"],
+  ant:["US · ANT","anthropic antropic claude ant Anthropic"],
   spcx:["US · SPCX","spacex spcx starlink SpaceX"],
   brkb:["US · BRK.B","bokexier berkshire hathaway brk brkb babeifeite buffett 伯克希尔·哈撒韦"],
   mo:["US · MO","aochiya acy altria mo marlboro wanbaolu 奥驰亚（MO）"],

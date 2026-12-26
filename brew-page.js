@@ -22,7 +22,7 @@ function percent(i){
   return entry && /^[\d.]+%$/.test(value)?(en?'~':'约 ')+value:value;
 }
 const ingredients=financials.pie.map(([label,share],i)=>{
-  const role=entry?.parts[i].role;
+  const role=entry?.parts[i].role ?? card.roles?.[i];
   const flavor=role?local(role):share===Math.max(...financials.pie.map(p=>p[1]))?tr('茶底|Base'):share>=15?tr('配料|Blend'):tr('小料|Extras');
   return [en&&entry?entry.parts[i].short:label,share,recipeColors[i],flavor];
 });
@@ -89,7 +89,7 @@ document.querySelector('main').innerHTML=`
 <section id="check">
   <div id="price">
   <article class="profit-receipt">${metricHeader(tr('净利率|Net margin'),financials.receiptPeriod)}<div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
-  ${loss?'<small>'+tr('点阵按总支出分配|Dots show shares of total spending')+'</small>':''}
+  ${loss?'<small>'+tr(card.lossLegend ?? '点阵按总支出分配|Dots show shares of total spending')+'</small>':''}
   ${profit>0&&(valuations[id]?valuations[id].net_millions<0:financials.ttmLoss)?'<small>'+tr('上个财年盈利，近 12 个月亏损。|Profitable last fiscal year, loss over the latest 12 months.')+'</small>':''}
   ${id==='mo'?'<small>'+tr('营收含消费税，净利润采用合并口径。|Sales include excise taxes. Profit is consolidated.')+'</small>':''}
   <div class="bill ss-receipt"><div class="dots" aria-hidden="true">${dots}</div><div class="key">

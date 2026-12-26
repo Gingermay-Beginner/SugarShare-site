@@ -1,7 +1,7 @@
 // Editorial schedule, Beijing time. Estimates are windows, not announced release dates.
 // Source: content/2027-01-earnings/data.json; reviewed 2026-12-16.
 // All public cards use the same 14-day window. Dates alone never imply publication.
-// Add review only after an actual article is published: {published:true,url:"./..."}.
+// Add review only after an actual article is published: {published:true,url:"./...",publishedOn:"YYYY-MM-DD"}.
 window.SugarEarnings = {
   "checked": "2026-12-16",
   "companies": {
