@@ -46,12 +46,12 @@ for(const lang of [0,1]){
     assert.match(html,/<div class="sugar-question"><small[^>]*>[^<]+<\/small><button[^>]*class="sugar-status"/,id);
     assert.equal(html.match(/class="sugar-status"/g)?.length,1,id);
     assert.ok(html.includes(tr('现在的估值算高吗？|Is the current valuation high?')));
-    assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.mode==='M1');
+    assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.metric==='PE');
     assert.doesNotMatch(html,/市场对这家公司的预期|market’s expectations|估值预期说明/);
     const header=html.split('</article>')[0];
     const expected=id==='ant'?['经营指标|Operating Metrics','赚钱进度|Path to Profitability']:
       r.metric==='PS'?['市销率（P/S）|Price-to-Sales Ratio (P/S)','市值是收入的几倍|Price per Dollar of Sales']:
-      r.mode==='M1'?['市盈率（P/E）|Price-to-Earnings Ratio (P/E)','回本年数|Payback Years']:null;
+      r.metric==='PE'?['市盈率（P/E）|Price-to-Earnings Ratio (P/E)','回本年数|Payback Years']:null;
     if(expected){
       assert.ok(header.includes(`<small class="metric-term">${tr(expected[0])}</small>`),id);
       assert.ok(header.includes(`<h2>${tr(expected[1])}</h2>`),id);
@@ -224,7 +224,16 @@ for(const lang of [0,1]){
     assert.equal((html.match(/receipt-tag (candidate|locked)/g)||[]).length,Number(s.level!==null));
     assert.equal(html.includes('class="pe-tabs"'),r.metric==='PE');
     if(s.conflict||r.metric!=='PE'||s.thin)assert.equal(s.level,null);
-    if(r.mode==='M2')assert.ok(html.includes(r.ps.toFixed(2))&&html.includes(tr(r.reason)));
+    if(r.metric==='PE'){
+      assert.ok(header.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),id);
+      assert.ok(header.includes('<strong>'+tr('约 '+Math.round(r.now)+' 年|≈ '+Math.round(r.now)+' years')+'</strong><span>P/E '+r.now.toFixed(2)+'× · TTM'),id);
+      assert.equal(header.includes('class="pe-risk"'),s.mode==='M2',id);
+    }
+    if(r.mode==='M2'){
+      assert.ok(header.includes(r.ps.toFixed(2))&&header.includes(tr(r.reason)),id);
+      assert.ok(header.includes(tr('经营现金流|operating cash flow')),id);
+      assert.equal(header.split(tr('盈利波动较大|Volatile earnings')).length,2,id);
+    }
     if(r.show_nasdaq_subline)assert.ok(html.includes(tr(r.secondary_benchmark)));
     if(id==='tencent')assert.doesNotMatch(html,/标普|S&P 500|streetstats/);
     if(id==='aapl')assert.ok(html.includes(String(Math.round(r.now))));

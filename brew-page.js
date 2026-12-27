@@ -116,15 +116,15 @@ document.querySelector('main').innerHTML=`
   <p class="receipt-note"></p>
   ${cardLesson('earnings-knowledge.html?topic=profit&from=receipt'+(en?'&lang=en':''),tr('毛利和净利润有什么区别？|What’s the difference between gross and net profit?'))}
   </article>
-  <template id="valuation-slot"></template>
   ${historyMarkup?`<article class="annual-history">${metricHeader(tr('营收与净利润|Revenue & Net Profit'),historyPeriod+` <button type="button" class="info" popovertarget="years-basis" aria-label="${tr('查看数据口径|About this data')}"></button>`)}
   <div popover id="years-basis" aria-labelledby="years-basis-title"><button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="years-basis" popovertargetaction="hide"></button><strong id="years-basis-title">${tr('数字从哪来|Where these numbers come from')}</strong>
-  <p>${tr('大杯装 100 颗珍珠，代表当年卖出的每 100 元，金色是赚到的，粉色是亏掉的。下排杯子的高度是全年营收。|The big cup holds 100 pearls, one for each $1 of every $100 in sales. Gold was kept, pink was lost. In the row below, cup height is the year’s revenue.')}</p>
+  <p>${tr('折线表示各财年的净利率，柱高表示金额。|The line shows each year’s net margin. Bar heights show amounts.')}</p>
   <p>${tr('每年的数字取自最先披露该年业绩的年报，后来重列的不回改。|Each year uses the first annual report that covered it. Later restatements aren’t applied.')}</p>
   <p>${tr('减值、投资重估、税改等一次性项目，可能让某一年的利润偏离平常。|One-off items such as write-downs, investment revaluations or tax changes can distort a single year.')}</p>
   ${id==='byddy'?`<p>${tr('2020 年及以前按香港财报口径，2021 年起按内地会计准则，营收口径略有不同。|Figures through 2020 follow the Hong Kong report format. From 2021 they follow mainland China standards, so revenue differs slightly.')}</p>`:''}</div>
-  <h2><button type="button" class="history-toggle" aria-expanded="true" aria-controls="history-body">${tr('这些年赚了多少|Over the Years')}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
-  <div id="history-body">${historyMarkup}</div></article>`:''}
+  <h2><button type="button" class="history-toggle" aria-expanded="false" aria-controls="history-body">${tr('这些年赚了多少|Over the Years')}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+  <div id="history-body" hidden>${historyMarkup}</div></article>`:''}
+  <template id="valuation-slot"></template>
   <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
   <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}</article>
   ${earningsPrep?`<article id="earnings-watch" tabindex="-1"><h2>${tr('财报看点|Earnings preview')}</h2>${SugarEarningsPrep.render(id,en)}</article>`:''}
@@ -136,10 +136,13 @@ const historyRoot=document.querySelector('.annual-history');
 bindAnnualHistory(historyRoot,financials,en);
 const historyToggle=historyRoot?.querySelector('.history-toggle');
 const historyBody=historyRoot?.querySelector('#history-body');
-// Open for every company. The arrow folds it.
+function setHistoryOpen(open){
+  historyBody.hidden=!open;
+  historyToggle.setAttribute('aria-expanded',String(open));
+}
 historyToggle?.addEventListener('click',()=>{
-  historyBody.hidden=!historyBody.hidden;
-  historyToggle.setAttribute('aria-expanded',String(!historyBody.hidden));
+  historyToggle.dataset.manual='true';
+  setHistoryOpen(historyBody.hidden);
 });
 const receiptArticle=document.querySelector('#price .profit-receipt');
 const receiptNote=receiptArticle.querySelector('.receipt-note');
@@ -167,6 +170,11 @@ if(receiptBadges.length){
 
 // Only these parts depend on the dated valuation feed. Never rebuild the front.
 function renderDetailValuation(){
+  // A slow quote response must not undo a reader's choice.
+  const row=valuations[id];
+  if(historyToggle&&!historyToggle.dataset.manual){
+    setHistoryOpen(row?.ticker!==card.ticker||screenSugar(id,card.ticker,tr).mode!=='M1');
+  }
   const risk=document.querySelector('.sip-notes .reading-row.risk p');
   const exposure=channelExposure();
   if(risk && exposure)risk.prepend(exposure);

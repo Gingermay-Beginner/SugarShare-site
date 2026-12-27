@@ -304,8 +304,9 @@ main.nv #price .metric-meta .metric-date{display:flex;align-items:center;justify
 .metric-meta .metric-date .info{display:grid;place-items:center;height:1em;min-height:0;width:1.4em}
 main.nv #price :is(.metric-term,.metric-date){display:block;font-size:13px;line-height:1.4;font-weight:500;color:var(--ink-2);margin-bottom:4px}
 
-.valuation-summary[data-volatile] .pe-result span{order:-1;font-size:clamp(24px,7vw,32px);font-weight:700;color:var(--ink);line-height:1.25}
-.valuation-summary[data-volatile] .pe-result strong:not(:only-child){font-size:15px;font-weight:500;color:var(--ink-2)}
+.valuation-summary .pe-risk{margin-top:12px;font-size:14px;line-height:1.55}
+main.nv .valuation-summary .pe-risk p{margin:3px 0;font-size:14px}
+.valuation-summary .pe-risk small{display:block;color:var(--ink-2);font-size:13px}
 .valuation-summary .line{flex-wrap:wrap;gap:4px 10px}
 .sugar-scale{display:flex;align-items:center;gap:4px;max-width:100%}
 .sweetness .sugar-scale .receipt-tag{white-space:nowrap;padding-inline:clamp(3px,1.2vw,7px);font-size:clamp(11px,3.1vw,13px)}
@@ -399,52 +400,59 @@ main.nv .annual-history .history-toggle{display:flex;align-items:center;justify-
 main.nv .annual-history .history-toggle svg{width:20px;height:20px;flex:none;margin:0}
 .history-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
 .annual-history #history-body{margin-top:10px}
-.years-hero{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:16px;align-items:end;margin:0 0 18px}
-.pearl-cup{display:block;width:100%;max-width:176px;height:auto;margin:0 auto;overflow:visible}
-main.nv .pearl-cup{max-width:176px}
-.pearl-tea{fill:var(--boba-color-blue-paper)}
-.pearl-cup.in-loss .pearl-tea{fill:var(--boba-color-pink-paper)}
-.pearl{fill:#c3ddf9}
-.in-loss .pearl:not(.lost){fill:#fff}
-.pearl.kept{fill:var(--boba-color-gold)}
-.pearl.lost{fill:var(--boba-color-pink)}
-.pearl-glass{fill:none;stroke:var(--ink-2);stroke-width:2.6;stroke-linecap:round}
-.years-facts small{display:block;font-size:13px;line-height:1.5;color:var(--ink-2)}
-main.nv .years-kept{margin:2px 0 12px;color:var(--ink);font-size:14px;line-height:1.45}
-.years-kept span{display:block}
-.years-kept strong{display:block;font:700 clamp(28px,9vw,36px)/1.15 var(--f-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.years-kept em{font-size:.55em;font-style:normal;letter-spacing:0}
-.years-facts dl{margin:0 0 10px;padding:8px 0 0;border-top:1px dashed var(--line)}
-.years-facts dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;font-size:13px;line-height:1.75}
-.years-facts dt{color:var(--ink-2)}
-.years-facts dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-.years-facts .years-key{font-size:12px}
-.years-key::before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:var(--boba-color-gold)}
-.years-key.loss::before{background:var(--boba-color-pink)}
-.years-chart{position:relative;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));margin:0 -6px 8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.years-chart::before{content:"";position:absolute;left:4px;right:4px;top:calc(6px + var(--water));height:1px;background:var(--line)}
-.years-chart .year{position:relative;display:grid;justify-items:center;align-content:start;gap:7px;min-width:0;min-height:44px;padding:6px 0;border:0;background:none;color:var(--ink-2);cursor:pointer}
-main.nv .years-chart svg{display:block;width:26px;max-width:none;height:auto;margin:0;overflow:visible}
-.years-chart .year>span{padding:2px 0;width:min(100%,38px);border-radius:999px;font:500 clamp(9.5px,2.9vw,11.5px)/1.4 var(--f-num);letter-spacing:-.02em;text-align:center;font-variant-numeric:tabular-nums}
-.years-chart .year[aria-pressed=true]>span{background:var(--ink);color:var(--surface);font-weight:650}
-.years-chart .year:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:7px}
-.year-sales{fill:var(--boba-color-blue)}
-.year-profit{fill:var(--boba-color-gold)}
-.year-loss{fill:var(--boba-color-pink)}
-.year-glass{fill:none;stroke:#8d918e;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
-.year[aria-pressed=true] .year-glass{stroke:var(--ink);stroke-width:1.9}
-.years-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 12px;font-size:12px;color:var(--ink-2)}
+.years-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin:0 0 14px}
+.years-readout small{grid-column:1/-1;font-size:13px;color:var(--ink-2)}
+.years-readout strong{display:block;font-size:clamp(15px,4.3vw,18px);line-height:1.4;font-variant-numeric:tabular-nums;text-wrap:balance}
+.years-readout span{font-size:13px;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.years-chart{position:relative;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));margin:0 -6px 12px;container-type:inline-size}
+.years-chart::before{content:"";position:absolute;inset:0 0 auto;height:86px;border-radius:8px;background:#fffaeb;background:color-mix(in srgb,var(--boba-color-gold) 12%,white);pointer-events:none;z-index:-1}
+.years-chart .year{display:grid;grid-template-rows:auto 58px 132px auto;gap:7px;min-width:0;text-align:center;padding:8px 0 5px;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:500 12px/1.4 var(--f-num);font-variant-numeric:tabular-nums;cursor:pointer}
+.annual-history{--margin-line:#896516}
+.margin-trend{position:relative;display:block;color:var(--margin-line);pointer-events:none}
+main.nv .margin-trend svg{display:block;width:100%;height:48px;max-width:none;margin:0;overflow:visible}
+.margin-trend::after{content:"";position:absolute;top:var(--point);left:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:var(--surface);border:1.5px solid currentColor;box-sizing:border-box}
+.year[aria-pressed=true] .margin-trend::after{width:11px;height:11px;background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 1.5px var(--surface)}
+.years-legend span:last-child::before{color:var(--margin-line);content:"";width:16px;height:8px;background:radial-gradient(circle,currentColor 2.5px,transparent 3px),linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
+.years-chart .year>span:last-child{justify-self:center;white-space:nowrap;transform:rotate(-42deg);margin:7px 0;font-size:11px}
+.years-chart .year b{--margin-size:clamp(10px,calc(100cqw / var(--count) / 2.75),12px);font-weight:400;font-size:var(--margin-size);line-height:18px;letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
+.years-chart .year.loss b{color:#b0476a}
+.year[aria-pressed=true] .year-sales,.year[aria-pressed=true] .separate .year-profit{box-shadow:0 0 0 1.5px var(--ink)}
+.year[aria-pressed=true] .year-pair i::before{height:1.5px;inset:-1.5px -3.5px auto;background:var(--ink)}
+.year[aria-pressed=true] .year-pair .year-loss::before{inset:auto -3.5px -1.5px}
+.year.loss[aria-pressed=true] .year-sales{border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:0 -1.5px var(--ink),1.5px 0 var(--ink),-1.5px 0 var(--ink)}
+.year[aria-pressed=true] .year-loss{border-radius:0 0 2px 2px;box-shadow:1.5px 0 var(--ink),-1.5px 0 var(--ink),0 1.5px var(--ink)}
+.years-chart .year[aria-pressed=true] b{font-size:calc(var(--margin-size) + 1px);font-weight:750}
+.years-chart .year[aria-pressed=true]>span:last-child{color:var(--ink);font-weight:750}
+.years-chart .year:focus-visible{outline:none}
+.years-chart .year:focus-visible>span:last-child{text-decoration:underline;text-underline-offset:3px}
+.year-pair{position:relative;display:block}
+.year-pair::before{content:"";position:absolute;inset:var(--water) 0 auto;height:1px;background:var(--line)}
+.year-pair i{position:absolute;width:min(44%,20px);bottom:calc(100% - var(--water));left:0;right:0;margin-inline:auto;background:currentColor;border-radius:1px 1px 2px 2px;transform-origin:bottom}
+.year-pair i::before{content:"";position:absolute;inset:0 -10% auto;height:min(2px,100%);border-radius:2px;background:currentColor}
+.year-pair:not(.separate) .year-profit{border-top-left-radius:0;border-top-right-radius:0}
+.year-pair:not(.separate) .year-profit::before{display:none}
+/* Net income above sales cannot be shown as a fraction of sales. */
+.year-pair.separate i{width:min(25%,16px);left:55%;right:auto}
+.year-pair.separate .year-sales{right:55%;left:auto}
+.year-pair .year-loss{top:var(--water);bottom:auto;transform-origin:top}
+.year-pair .year-loss::before{top:auto;bottom:0}
+.year-sales,.years-legend .sales::before{color:var(--boba-color-blue)}
+.year-profit,.years-legend .profit::before{color:var(--boba-color-gold)}
+.year-loss,.years-legend .loss::before{color:var(--boba-color-pink)}
+.years-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin:10px 0 6px;font-size:12px;color:var(--ink-2)}
 .years-legend span{display:inline-flex;align-items:center;gap:5px}
-.years-legend span::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--boba-color-blue)}
-.years-legend .profit::before{background:var(--boba-color-gold)}
-.years-legend .loss::before{background:var(--boba-color-pink)}
+.years-legend span[class]::before{content:"";width:9px;height:9px;border-radius:2px;background:currentColor}
+.years-legend span:last-child{margin-left:auto}
+@media(max-width:380px){
+  .years-legend{font-size:11px;gap:4px 7px}
+  .years-legend span{gap:3px}
+  .years-chart .year>span:last-child{transform:rotate(-52deg);font-size:10px}
+}
 .annual-history .years-summary{margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)}
 #years-basis{width:min(320px,85vw);padding:18px 52px 18px 18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
 #years-basis::backdrop{background:#0002}
 #years-basis p{margin:6px 0;font-size:14px}
 @keyframes years-pour{from{transform:scaleY(.02)}}
-.years-chart.pour .year-cup{animation:years-pour .55s cubic-bezier(.26,.08,.24,1) backwards}
-@keyframes pearl-drop{from{transform:translateY(-26px);opacity:0}}
-.pearl.drop{animation:pearl-drop .38s cubic-bezier(.3,.7,.3,1.25) backwards;animation-delay:calc(3.5ms * var(--i))}
-.years-chart.pour .year:nth-child(n+2) .year-cup{animation-delay:calc(35ms * var(--i,1))}
-@media(prefers-reduced-motion:reduce){.years-chart.pour .year-cup,.pearl.drop{animation:none}}
+.years-chart.pour .year-pair i{animation:years-pour .55s cubic-bezier(.26,.08,.24,1) backwards}
+.years-chart.pour .year:nth-child(n+2) .year-pair i{animation-delay:calc(35ms * var(--i,1))}
+@media(prefers-reduced-motion:reduce){.years-chart.pour .year-pair i{animation:none}}

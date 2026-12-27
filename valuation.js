@@ -399,7 +399,7 @@ function pePanel(value,caption,tr,status='',mode=null){
   }).join('');
   return `<div class="pe-caption"><span>${caption}</span>${peCaptions(tr).map(text=>`<span aria-hidden="true">${text}</span>`).join('')}</div>
     ${valuationCup(dots)}
-    <div class="pe-result">${status?'<strong>'+status+'</strong>':mode==='M2'?'<strong>'+word('read.volatile',tr,{pe:years})+'</strong>':'<strong>'+word('read.standard',tr,{payback_yrs:Math.round(value)})+'</strong><span>P/E '+years+'×'+(mode?' · TTM':'')+'</span>'}</div>
+    <div class="pe-result">${status?'<strong>'+status+'</strong>':'<strong>'+word('read.standard',tr,{payback_yrs:Math.round(value)})+'</strong><span>P/E '+years+'×'+(mode?' · TTM':'')+'</span>'}</div>
     ${status?'':`<div class="pe-legend"><span class="pe-key">${tr('杯子 = 市值|Cup = market cap')}</span>
       <span class="pe-key pearl">${tr('1 颗珍珠 ≈ '+unit+' 年净利润|1 pearl ≈ '+unit+(unit===1?' year':' years')+' of earnings')}</span></div>`}
     <small class="pe-disclaimer">${tr("假设利润不变，实际回本时间仅供参考|Assumes flat earnings. Payback is an estimate.")}</small>`;
@@ -651,14 +651,24 @@ function historicalValuation(id,ticker,tr){
   const row=valuations[id],s=screenSugar(id,ticker,tr);
   const {mode,metric,now,date,valid,benchmark,level}=s;
   const value=now.toFixed(2),price=metric==='price',pe=metric==='PE';
-  const name={M1:'read.pe',M2:'mode.2',M3:'mode.3',PB:'mode.pb',PRICE:'mode.price'}[mode];
+  const name={M1:'read.pe',M2:'read.pe',M3:'mode.3',PB:'mode.pb',PRICE:'mode.price'}[mode];
   const w=(k,args)=>word(k,tr,args);
   const card=s.proxyCard;
   const help=valuationHelp(row,s,tr);
   const labels=mode==='M3'?'<b>'+tr('暂无有效 P/E · 暂不定档|No valid P/E · Unrated')+'</b>':card?'<b>'+card.sweetness.headline+'</b>':level==null?'<b>'+sweetnessTitle(s,tr)+'</b>':
     '<div class="sugar-scale">'+sweetnessScale.map((k,i)=>'<span class="tag receipt-tag'+(i===level?s.locked?' locked':' candidate':'')+'">'+w(k)+'</span>').join('')+'</div>';
-  const cross=mode==='M2'&&row.ps>0?w('read.cross',{ps:row.ps.toFixed(2)})+
-    (Number.isFinite(row.ocf_millions)?' '+tr('近 12 个月经营现金流 |TTM operating cash flow ')+row.currency+' '+row.ocf_millions.toLocaleString('en-US')+tr(' 百万| million'):''):'';
+  const checks=[];
+  if(mode==='M2'){
+    if(row.ps>0)checks.push(tr('市销率 |P/S ')+row.ps.toFixed(2)+'×');
+    if(Number.isFinite(row.ocf_millions)){
+      const cash=row.ocf_millions;
+      const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+      const amount=Math.abs(cash)>=100
+        ?tr(fmt(cash/100)+' 亿'+({USD:'美元',CNY:'元'}[row.currency]||row.currency)+'|'+row.currency+' '+fmt(cash/1000)+'B')
+        :tr(fmt(cash)+' 百万 '+row.currency+'|'+row.currency+' '+fmt(cash)+'M');
+      checks.push(tr('近 12 个月经营现金流 |TTM operating cash flow ')+'<span style="white-space:nowrap">'+amount+'</span>');
+    }
+  }
   const secondary=row.show_nasdaq_subline===true&&row.secondary_benchmark?
     '<small>'+w('read.secondary',{secondary_benchmark:tr(row.secondary_benchmark),nasdaq_note:tr(row.nasdaq_note)})+'</small>':'';
   const proxy=!benchmark?.peer?'':row.peer_scope&&row.peer_range?w('read.peer',{peer_scope:tr(row.peer_scope),peer_range:tr(row.peer_range)}):tr(row.peer_note??'|');
@@ -666,7 +676,7 @@ function historicalValuation(id,ticker,tr){
   const term=signals?tr('经营指标|Operating Metrics'):metric==='PS'?tr('市销率（P/S）|Price-to-Sales Ratio (P/S)'):w(name);
   const title=signals?tr('赚钱进度|Path to Profitability'):
     metric==='PS'?tr('市值是收入的几倍|Price per Dollar of Sales'):
-    pe?tr(mode==='M2'?'盈利波动较大|Volatile earnings':'回本年数|Payback Years'):
+    pe?tr('回本年数|Payback Years'):
     tr(price?'收盘价|Closing price':'估值参照|Valuation reference');
   const headerDate=signals?`${row.operating_signals.period_end} <button class="info" type="button" popovertarget="signals-source" aria-label="${tr('数据来源|Source')}"></button>`:date;
   const lossContext=mode==='M3'&&row.net_millions<0&&row.watchpoints?.length&&sweetnessSnapshot.messages.ps_loss;
@@ -682,9 +692,11 @@ function historicalValuation(id,ticker,tr){
   return `<article class="valuation-summary"${mode==='M2'?' data-volatile':''}>
     ${metricHeader(term,lossContext?headerDate+` <button type="button" class="info" popovertarget="sugar-help" aria-label="${tr('查看股价和财报日期|View price and financial reporting dates')}"></button>`:headerDate)}
     <div class="line"><h2>${title}</h2></div>
-    ${mode==='M1'?'<small class="pe-subtitle">'+w('read.payback')+'</small>':''}
+    ${pe?'<small class="pe-subtitle">'+w('read.payback')+'</small>':''}
     ${main}${signals||(pe?'':'<p>'+tr(lossContext&&row.watch_line?row.watch_line:row.boundary)+'</p>')}
-    ${cross?'<p>'+(s.turnaround?s.reason:tr(row.reason))+(row.turned_profitable&&row.watch_line?' '+tr(row.watch_line):'')+'</p><small>'+cross+'</small>':''}</article>
+    ${mode==='M2'?`<div class="pe-risk"><strong>${tr('盈利波动较大|Volatile earnings')}</strong>
+      <p>${s.turnaround?s.reason:tr(row.reason)}${row.turned_profitable&&row.watch_line?' '+tr(row.watch_line):''}</p>
+      <small>${checks.length?checks.join('<br>'):tr('还要结合市销率和经营现金流判断。|Check P/S and operating cash flow as well.')}</small></div>`:''}</article>
     <article class="own-history sweetness">
     ${metricHeader(w('read.relative'),date)}
     <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}"></button></div>
