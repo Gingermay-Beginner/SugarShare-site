@@ -56,4 +56,7 @@ for(const id of covered)for(const year of ['2022','2023','2024','2025']){
   assert.ok(Number.isFinite(card.per100?.[2]??card.netMargin),id+' '+year);
   if(card.per100)assert.ok(Math.abs(card.per100.reduce((a,b)=>a+b)-100)<.11,id+' '+year);
 }
+// Payback and sweetness come first (today), then the years behind them, then the risks ahead.
+const page=read('brew-page.js'),spots=['class="profit-receipt"','<template id="valuation-slot">','<article class="annual-history">','<article class="sip-notes">'].map(x=>page.indexOf(x));
+assert.ok(spots.every((x,i)=>x>0&&(!i||x>spots[i-1])),'detail card order');
 console.log('annual history ok for '+covered.length+' companies');
