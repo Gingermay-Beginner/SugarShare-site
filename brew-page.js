@@ -118,7 +118,7 @@ document.querySelector('main').innerHTML=`
   </article>
   ${historyMarkup?`<article class="annual-history">${metricHeader(tr('营收与净利润|Revenue & Net Profit'),historyPeriod+` <button type="button" class="info" popovertarget="years-basis" aria-label="${tr('查看数据口径|About this data')}"></button>`)}
   <div popover id="years-basis" aria-labelledby="years-basis-title"><button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="years-basis" popovertargetaction="hide"></button><strong id="years-basis-title">${tr('数字从哪来|Where these numbers come from')}</strong>
-  <p>${tr('柱高表示金额，顶部数字表示净利率。|Bar heights show amounts. The numbers above show net margins.')}</p>
+  <p>${tr('大杯装 100 颗珍珠，代表当年卖出的每 100 元，金色是赚到的，粉色是亏掉的。下排杯子的高度是全年营收。|The big cup holds 100 pearls, one for each $1 of every $100 in sales. Gold was kept, pink was lost. In the row below, cup height is the year’s revenue.')}</p>
   <p>${tr('每年的数字取自最先披露该年业绩的年报，后来重列的不回改。|Each year uses the first annual report that covered it. Later restatements aren’t applied.')}</p>
   <p>${tr('减值、投资重估、税改等一次性项目，可能让某一年的利润偏离平常。|One-off items such as write-downs, investment revaluations or tax changes can distort a single year.')}</p>
   ${id==='byddy'?`<p>${tr('2020 年及以前按香港财报口径，2021 年起按内地会计准则，营收口径略有不同。|Figures through 2020 follow the Hong Kong report format. From 2021 they follow mainland China standards, so revenue differs slightly.')}</p>`:''}</div>
