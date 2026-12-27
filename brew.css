@@ -394,9 +394,14 @@ main.nv .sales-graphics h3{font-size:16px;line-height:1.4;margin:0 0 8px}
 #sugar-help.sales-status small{display:block;margin-top:14px}
 #method .ps-inputs{margin:12px 0}
 
-.years-readout{display:grid;gap:2px;min-height:78px;margin:0 0 6px}
-.years-readout small{font-size:13px;color:var(--ink-2)}
-.years-readout strong{font-size:17px;line-height:1.4}
+main.nv .annual-history h2{margin:4px 0 0}
+main.nv .annual-history .history-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0;border:0;background:none;font:inherit;text-align:left}
+main.nv .annual-history .history-toggle svg{width:20px;height:20px;flex:none;margin:0}
+.history-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.annual-history #history-body{margin-top:10px}
+.years-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin:0 0 14px}
+.years-readout small{grid-column:1/-1;font-size:13px;color:var(--ink-2)}
+.years-readout strong{display:block;font-size:clamp(15px,4.3vw,18px);line-height:1.4;font-variant-numeric:tabular-nums;text-wrap:balance}
 .years-readout span{font-size:13px;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .years-chart{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));margin:0 -6px 12px;container-type:inline-size}
 .years-chart .year{display:grid;grid-template-rows:auto 132px auto;gap:7px;min-width:0;text-align:center;padding:5px 0;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:500 12px/1.4 var(--f-num);font-variant-numeric:tabular-nums;cursor:pointer}

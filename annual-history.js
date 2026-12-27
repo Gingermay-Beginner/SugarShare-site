@@ -47,8 +47,10 @@ function historyLine({years,rev,prof,reportingCurrency:currency},i,en){
     [`${years[i]} 财年`,`每卖 100 元，${loss?'净亏':'净赚'} ${amount} 元`,`营收 ${historyMoney(rev[i],currency,en)} · 净${prof[i]<0?'亏损':'利润'} ${historyMoney(prof[i],currency,en)}`];
 }
 function historyReadout(data,i,en){
-  const [year,margin,amounts]=historyLine(data,i,en);
-  return `<small>${year}</small><strong>${margin}</strong><span>${amounts}</span>`;
+  const {years,rev,prof,reportingCurrency:currency}=data;
+  const item=(label,value)=>`<div><span>${label}</span><strong>${historyMoney(value,currency,en)}</strong></div>`;
+  const net=prof[i]<0?(en?'Net loss':'净亏损'):(en?'Net profit':'净利润');
+  return `<small>${en?'FY'+years[i]:years[i]+' 财年'}</small>${item(en?'Revenue':'营收',rev[i])}${item(net,prof[i])}`;
 }
 function bindAnnualHistory(root,data,en){
   if(!root)return;

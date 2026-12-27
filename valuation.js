@@ -103,6 +103,12 @@ function proxyValuationCard(row,ref,tr){
 }
 function salesDetails(ref,card,tr){
   const stamps=tr(`市值快照 ${card.as_of_price_date} · 营收截至 ${ref.periodEnd}|Market cap as of ${card.as_of_price_date} · Revenue through ${ref.periodEnd}`);
+  if(typeof previewingPass!=='function'||!previewingPass()){
+    return `<div class="sales-detail">
+      <strong>${tr('滚动市销率|TTM P/S')} ≈ ${ref.multiple.toFixed(1)}×</strong>
+      <button type="button" class="topping-toggle sales-pass" aria-haspopup="dialog">${tr('畅饮卡 · 市销率深度分析|Boba Pass · Explore this company’s P/S')} →</button>
+    </div>`;
+  }
   return `<div class="sales-detail"><details class="sales-method">
     <summary>${tr('估值依据 · 市销率|Valuation details · P/S')}</summary>
     <small>${stamps}</small>

@@ -19,6 +19,9 @@ for(const id of covered){
   if(data.cost[i]!=null)assert.ok(Math.abs(data.cost[i]/data.rev[i]*100-data.per100[0])<=.06,id+' cost differs from its receipt');
   for(const en of [false,true]){
     const html=lib.annualHistory(data,en);
+    const readout=lib.historyReadout(data,n-1,en);
+    assert.doesNotMatch(readout,/每卖|every \$100/);
+    assert.equal(readout.split('<strong>').length-1,2);
     assert.equal(html.split('data-year=').length-1,n,id);
     assert.doesNotMatch(html,/NaN|undefined|Infinity|null/,id);
     if(en)assert.doesNotMatch(html,/\p{Script=Han}/u,id);
@@ -35,7 +38,7 @@ for(const key of ['years','rev','prof','cost','reportingCurrency'])assert.deepEq
 assert.equal(lib.historyMoney(38090.54,'TWD',true),'NT$3.81T');
 assert.equal(lib.historyMoney(38090.54,'TWD',false),'3.81 万亿新台币');
 assert.equal(lib.historyMoney(.05,'USD',true),'$5M');
-assert.match(lib.historyReadout(lib.brewFinancials('trip',false),4,false),/2020 财年.*净亏 47\.8 元.*净亏损 2\.89 亿美元/);
+assert.match(lib.historyReadout(lib.brewFinancials('trip',false),4,false),/2020 财年.*营收.*净亏损.*2\.89 亿美元/);
 // Compare: currencies other than USD and CNY convert, and every company has a margin for a shared year.
 const context={window:{}};
 const cmp=new Function('window','localStorage','document','location',read('comparison.js')+'\nreturn window.SugarComparison;')({}, {getItem:()=>null}, {documentElement:{lang:'en'},currentScript:{src:'http://x/'}}, {hostname:'x',search:''});

@@ -2,10 +2,11 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const data=require('../data/v1/valuation-snapshot.json');
 const words=require('../data/v1/valuation-i18n.json');
-const api=new Function('data','words',fs.readFileSync('valuation.js','utf8')+`
+const api=new Function('data','words','previewingPass',fs.readFileSync('valuation.js','utf8')+`
 installValuationData(data,words);
 return {salesCup,salesReference,salesScenario,operatingSignals,sweetnessScaleFor,sugarRulers,screenSugar,historicalValuation,sweetnessIndex,valuationHelp,sweetnessTitle,screenLabel};
-`)(data,words);
+`)(data,words,()=>pass);
+let pass=true;
 const positions=['Low','Mid','High'];
 for(let a=0;a<3;a++)for(let b=0;b<3;b++)
   assert.equal(api.sweetnessIndex(positions[a],positions[b]),[[0,1,null],[1,2,3],[null,3,4]][a][b]);
@@ -79,6 +80,12 @@ for(const lang of [0,1]){
       assert.equal(card.valuation_detail_placement,'expandable_or_paid_tier');
       assert.deepEqual(card.ps_reference.basis_options,['TTM','Run-Rate']);
       assert.equal(card.ps_reference.default_basis,'TTM');
+      pass=false;
+      const free=api.historicalValuation(id,r.ticker,tr);
+      pass=true;
+      assert.match(free,/sales-pass/);
+      assert.ok(free.includes(s.salesRef.multiple.toFixed(1)+'×'));
+      assert.doesNotMatch(free,/sales-graphics|sales-tabs|sales-scenario|sales-cup|sales-method/);
       const [front,detail]=sweetness.split('<div class="sales-detail"><details class="sales-method">');
       const method=front.split('<div popover id="method"')[1].split('<footer>')[0];
       assert.ok(method.includes(tr(r.ps_caveat)));

@@ -118,11 +118,12 @@ document.querySelector('main').innerHTML=`
   </article>
   ${historyMarkup?`<article class="annual-history">${metricHeader(tr('营收与净利润|Revenue & Net Profit'),historyPeriod+` <button type="button" class="info" popovertarget="years-basis" aria-label="${tr('查看数据口径|About this data')}"></button>`)}
   <div popover id="years-basis" aria-labelledby="years-basis-title"><button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="years-basis" popovertargetaction="hide"></button><strong id="years-basis-title">${tr('数字从哪来|Where these numbers come from')}</strong>
+  <p>${tr('柱高表示金额，顶部数字表示净利率。|Bar heights show amounts. The numbers above show net margins.')}</p>
   <p>${tr('每年的数字取自最先披露该年业绩的年报，后来重列的不回改。|Each year uses the first annual report that covered it. Later restatements aren’t applied.')}</p>
   <p>${tr('减值、投资重估、税改等一次性项目，可能让某一年的利润偏离平常。|One-off items such as write-downs, investment revaluations or tax changes can distort a single year.')}</p>
   ${id==='byddy'?`<p>${tr('2020 年及以前按香港财报口径，2021 年起按内地会计准则，营收口径略有不同。|Figures through 2020 follow the Hong Kong report format. From 2021 they follow mainland China standards, so revenue differs slightly.')}</p>`:''}</div>
-  <div class="detail-card-title"><h2>${tr('这些年赚了多少|Over the Years')}</h2></div>
-  ${historyMarkup}</article>`:''}
+  <h2><button type="button" class="history-toggle" aria-expanded="false" aria-controls="history-body">${tr('这些年赚了多少|Over the Years')}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+  <div id="history-body" hidden>${historyMarkup}</div></article>`:''}
   <template id="valuation-slot"></template>
   <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
   <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}</article>
@@ -131,7 +132,18 @@ document.querySelector('main').innerHTML=`
 </section>
 <footer>${tr('奶茶看公司|Boba Shares')} · ${tr('教学示例 · 配方比例为约数，估值非实时。|For learning only · Approximate mix, not live valuations.')}</footer>`;
 
-bindAnnualHistory(document.querySelector('.annual-history'),financials,en);
+const historyRoot=document.querySelector('.annual-history');
+bindAnnualHistory(historyRoot,financials,en);
+const historyToggle=historyRoot?.querySelector('.history-toggle');
+const historyBody=historyRoot?.querySelector('#history-body');
+function setHistoryOpen(open){
+  historyBody.hidden=!open;
+  historyToggle.setAttribute('aria-expanded',String(open));
+}
+historyToggle?.addEventListener('click',()=>{
+  historyToggle.dataset.manual='true';
+  setHistoryOpen(historyBody.hidden);
+});
 const receiptArticle=document.querySelector('#price .profit-receipt');
 const receiptNote=receiptArticle.querySelector('.receipt-note');
 receiptNote.textContent=financials.per100Note;
@@ -158,6 +170,12 @@ if(receiptBadges.length){
 
 // Only these parts depend on the dated valuation feed. Never rebuild the front.
 function renderDetailValuation(){
+  // A slow quote response must not undo a reader's choice.
+  const row=valuations[id];
+  if(historyToggle&&!historyToggle.dataset.manual&&row?.ticker===card.ticker){
+    const {mode}=screenSugar(id,card.ticker,tr);
+    setHistoryOpen(mode==='M2'||mode==='M3'||row.net_millions<=0);
+  }
   const risk=document.querySelector('.sip-notes .reading-row.risk p');
   const exposure=channelExposure();
   if(risk && exposure)risk.prepend(exposure);
@@ -176,7 +194,8 @@ function renderDetailValuation(){
     if(valuations[id]?.metric==='PE')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
       tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
   }
-  const salesPanel=document.querySelector('.sales-graphics');
+  document.querySelector('.sales-pass')?.addEventListener('click',showToppingRequired);
+  const salesPanel=document.querySelector('.sales-detail');
   const salesTarget=salesPanel||(valuations[id]?.metric==='PS'?paybackArticle:null);
   if(salesTarget){
     const lesson=(en?'en/ps.html':'ps.html')+'?from=sales'+(salesPanel?'&section=taste':'');
