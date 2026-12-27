@@ -177,11 +177,11 @@ function renderDetailValuation(){
       tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
   }
   const salesPanel=document.querySelector('.sales-graphics');
-  const salesTarget=salesPanel||(valuations[id]?.metric==='PS'?document.querySelector('.sweetness .sugar-disclaimer'):null);
+  const salesTarget=salesPanel||(valuations[id]?.metric==='PS'?paybackArticle:null);
   if(salesTarget){
     const lesson=(en?'en/ps.html':'ps.html')+'?from=sales'+(salesPanel?'&section=taste':'');
     const salesLesson=cardLesson(lesson,tr('市销率是怎么算的？|How does price-to-sales work?'));
-    salesTarget.insertAdjacentHTML(salesPanel?'beforeend':'beforebegin',salesLesson);
+    salesTarget.insertAdjacentHTML('beforeend',salesLesson);
   }
   bindPeTabs(id,card.ticker,tr);
   document.querySelector('#method')?.insertAdjacentHTML('afterbegin',

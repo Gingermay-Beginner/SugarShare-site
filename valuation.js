@@ -659,7 +659,7 @@ function historicalValuation(id,ticker,tr){
   const signals=operatingSignals(row,tr);
   const term=signals?tr('经营指标|Operating Metrics'):metric==='PS'?tr('市销率（P/S）|Price-to-Sales Ratio (P/S)'):w(name);
   const title=signals?tr('赚钱进度|Path to Profitability'):
-    metric==='PS'?tr('收入值几倍|Price per Dollar of Sales'):
+    metric==='PS'?tr('市值是收入的几倍|Price per Dollar of Sales'):
     pe?tr(mode==='M2'?'盈利波动较大|Volatile earnings':'回本年数|Payback Years'):
     tr(price?'收盘价|Closing price':'估值参照|Valuation reference');
   const headerDate=signals?`${row.operating_signals.period_end} <button class="info" type="button" popovertarget="signals-source" aria-label="${tr('数据来源|Source')}"></button>`:date;

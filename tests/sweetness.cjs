@@ -49,7 +49,7 @@ for(const lang of [0,1]){
     assert.doesNotMatch(html,/市场对这家公司的预期|market’s expectations|估值预期说明/);
     const header=html.split('</article>')[0];
     const expected=id==='ant'?['经营指标|Operating Metrics','赚钱进度|Path to Profitability']:
-      r.metric==='PS'?['市销率（P/S）|Price-to-Sales Ratio (P/S)','收入值几倍|Price per Dollar of Sales']:
+      r.metric==='PS'?['市销率（P/S）|Price-to-Sales Ratio (P/S)','市值是收入的几倍|Price per Dollar of Sales']:
       r.mode==='M1'?['市盈率（P/E）|Price-to-Earnings Ratio (P/E)','回本年数|Payback Years']:null;
     if(expected){
       assert.ok(header.includes(`<small class="metric-term">${tr(expected[0])}</small>`),id);
