@@ -123,8 +123,8 @@ document.querySelector('main').innerHTML=`
   <p>${tr('每年的数字取自最先披露该年业绩的年报，后来重列的不回改。|Each year uses the first annual report that covered it. Later restatements aren’t applied.')}</p>
   <p>${tr('减值、投资重估、税改等一次性项目，可能让某一年的利润偏离平常。|One-off items such as write-downs, investment revaluations or tax changes can distort a single year.')}</p>
   ${id==='byddy'?`<p>${tr('2020 年及以前按香港财报口径，2021 年起按内地会计准则，营收口径略有不同。|Figures through 2020 follow the Hong Kong report format. From 2021 they follow mainland China standards, so revenue differs slightly.')}</p>`:''}</div>
-  <h2><button type="button" class="history-toggle" aria-expanded="false" aria-controls="history-body">${tr('这些年赚了多少|Over the Years')}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
-  <div id="history-body" hidden>${historyMarkup}</div></article>`:''}
+  <h2><button type="button" class="history-toggle" aria-expanded="true" aria-controls="history-body">${tr('这些年赚了多少|Over the Years')}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+  <div id="history-body">${historyMarkup}</div></article>`:''}
   <article class="sip-notes"><h2>${tr('饮用须知|Before You Sip')}</h2>${risks}</article>
   <article class="flavor-changes" ${earningsPrep?'':'id="earnings-watch" tabindex="-1"'}><h2>${tr('风味因子|Flavor Factor')}</h2>${watch}</article>
   ${earningsPrep?`<article id="earnings-watch" tabindex="-1"><h2>${tr('财报看点|Earnings preview')}</h2>${SugarEarningsPrep.render(id,en)}</article>`:''}
@@ -136,13 +136,10 @@ const historyRoot=document.querySelector('.annual-history');
 bindAnnualHistory(historyRoot,financials,en);
 const historyToggle=historyRoot?.querySelector('.history-toggle');
 const historyBody=historyRoot?.querySelector('#history-body');
-function setHistoryOpen(open){
-  historyBody.hidden=!open;
-  historyToggle.setAttribute('aria-expanded',String(open));
-}
+// Open for every company. The arrow folds it.
 historyToggle?.addEventListener('click',()=>{
-  historyToggle.dataset.manual='true';
-  setHistoryOpen(historyBody.hidden);
+  historyBody.hidden=!historyBody.hidden;
+  historyToggle.setAttribute('aria-expanded',String(!historyBody.hidden));
 });
 const receiptArticle=document.querySelector('#price .profit-receipt');
 const receiptNote=receiptArticle.querySelector('.receipt-note');
@@ -170,12 +167,6 @@ if(receiptBadges.length){
 
 // Only these parts depend on the dated valuation feed. Never rebuild the front.
 function renderDetailValuation(){
-  // A slow quote response must not undo a reader's choice.
-  const row=valuations[id];
-  if(historyToggle&&!historyToggle.dataset.manual&&row?.ticker===card.ticker){
-    const {mode}=screenSugar(id,card.ticker,tr);
-    setHistoryOpen(mode==='M2'||mode==='M3'||row.net_millions<=0);
-  }
   const risk=document.querySelector('.sip-notes .reading-row.risk p');
   const exposure=channelExposure();
   if(risk && exposure)risk.prepend(exposure);
