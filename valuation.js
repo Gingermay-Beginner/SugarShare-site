@@ -569,7 +569,7 @@ function valuationHelp(row,s,tr,id='sugar-help'){
     <strong id="${id}-title">${s.proxyCard?s.proxyCard.sweetness.headline:label+' · '+title}</strong>
     <h4>${w(s.locked?'help.confirmed':'help.reason')}</h4><p>${s.reason}</p>
     <h4>${w('help.boundary')}</h4><p>${tr(row.boundary)}</p>
-    <h4>${w('help.basis')}</h4><p>${s.salesRef?salesBasisLines(s.salesRef,tr):(end?method+tr('（截至 | (through ')+end+tr('）|)')+period+tr(' · 股价快照 | · Price as of ')+date:method+period+' · '+date)}</p>`}
+    <h4>${w('help.basis')}</h4><p>${s.salesRef?salesBasisLines(s.salesRef,tr):(end?tr('股价快照 |Share price as of ')+date+'<br>'+tr('近 12 个月营收和净利润截至 |Revenue and net income for the 12 months ended ')+end+tr('。|.')+'<br>'+method+period:method+period+' · '+date)}</p>`}
     <small>${w('help.footer')}</small></div>`;
 }
 function metricHeader(term,period){
@@ -674,7 +674,7 @@ function historicalValuation(id,ticker,tr){
   const method=pe?tr('股价除以过去 12 个月每股收益。|Share price divided by trailing 12-month earnings per share.'):
     metric==='PS'?tr('市值除以过去 12 个月收入。收入不等于利润。|Market cap divided by trailing sales. Sales are not profit.'):tr(row.boundary);
   return `<article class="valuation-summary"${mode==='M2'?' data-volatile':''}>
-    ${metricHeader(term,headerDate)}
+    ${metricHeader(term,lossContext?headerDate+` <button type="button" class="info" popovertarget="sugar-help" aria-label="${tr('查看股价和财报日期|View price and financial reporting dates')}"></button>`:headerDate)}
     <div class="line"><h2>${title}</h2></div>
     ${mode==='M1'?'<small class="pe-subtitle">'+w('read.payback')+'</small>':''}
     ${main}${signals||(pe?'':'<p>'+tr(lossContext&&row.watch_line?row.watch_line:row.boundary)+'</p>')}

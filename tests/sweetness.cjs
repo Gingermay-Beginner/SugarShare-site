@@ -191,7 +191,9 @@ for(const lang of [0,1]){
         assert.equal(new Set(r.watchpoints).size,3);
         assert.ok(header.includes(tr(r.watch_line)));
         assert.ok(header.includes(tr({li:'每辆车的毛利|gross profit per car',nio:'换电|battery swap',rivn:'R2|R2'}[id])));
-        assert.ok(sweetness.includes(r.review?.ttm_end??r.ttm_end));
+        assert.ok(header.includes('popovertarget="sugar-help"'));
+        assert.ok(sweetness.includes(tr('股价快照 |Share price as of ')));
+        assert.ok(sweetness.includes(tr('近 12 个月营收和净利润截至 |Revenue and net income for the 12 months ended ')+(r.review?.ttm_end??r.ttm_end)));
       }
       if(id==='rivn'){
         assert.equal(s.valid.length,4);

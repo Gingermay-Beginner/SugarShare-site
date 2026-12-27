@@ -1,6 +1,4 @@
-// "Over the years": one cup per fiscal year on a shared scale and waterline.
-// Cup height is revenue. The gold fill is what was left as net profit, so fullness is the net margin.
-// A loss continues the same cup below the waterline in pink, as on the receipt.
+// Revenue and net income share a zero baseline. Margin is a separate label.
 const historyMoney=(value,currency,en)=>{
   const n=Math.abs(value);
   const show=x=>x.toLocaleString('en-US',{maximumFractionDigits:x>=100?0:x>=10?1:2});
@@ -18,24 +16,14 @@ function annualHistory(data,en){
   if(!years||years.length<3||![...rev,...prof].every(Number.isFinite)||rev.some(v=>v<=0))return '';
   const tr=(zh,english)=>en?english:zh;
   const margins=rev.map((v,i)=>historyMargin(prof[i],v));
-  const top=6,room=132,peak=Math.max(...rev),deepest=Math.max(0,...prof.map(v=>-v));
-  const scale=room/(peak+deepest),water=top+peak*scale,height=water+deepest*scale+3;
-  const cup=(revenue,profit)=>{
-    const h=Math.max(2.5,revenue*scale),y=water-h,fill=Math.min(h,Math.max(0,profit)*scale),loss=Math.max(0,-profit)*scale;
-    // The wall leans outward from 8.5 at the base to 12 at the rim. Short cups stay nearly straight.
-    const half=at=>8.5+3.5*at/Math.max(h,48),r=loss?0:Math.min(3,h/3);
-    const wall=(from,to)=>`M${16-half(to)} ${water-to}L${16-half(from)} ${water-from}H${16+half(from)}L${16+half(to)} ${water-to}Z`;
-    const body=`M${16-half(h)} ${y}L${16-half(r)} ${water-r}Q${16-8.5} ${water} ${16-8.5+r} ${water}H${16+8.5-r}Q${16+8.5} ${water} ${16+half(r)} ${water-r}L${16+half(h)} ${y}Z`;
-    const below=Math.min(3,loss/3);
-    return `<svg viewBox="0 0 32 ${height.toFixed(1)}" aria-hidden="true"><g class="year-cup" style="transform-origin:0 ${water}px">
-      <path class="year-sales" d="${body}"/>${fill>0?`<path class="year-profit" d="${fill>r&&h>4?`M${16-half(fill)} ${water-fill}L${16-half(r)} ${water-r}Q${16-8.5} ${water} ${16-8.5+r} ${water}H${16+8.5-r}Q${16+8.5} ${water} ${16+half(r)} ${water-r}L${16+half(fill)} ${water-fill}Z`:wall(0,fill)}"/>`:''}
-      <path class="year-glass" d="${body}"/>${h>6?`<path class="year-lid" d="M${16-half(h)-1.5} ${y}H${16+half(h)+1.5}"/>`:''}
-      ${loss?`<path class="year-loss" d="M7.5 ${water}V${water+loss-below}Q7.5 ${water+loss} ${7.5+below} ${water+loss}H${24.5-below}Q24.5 ${water+loss} 24.5 ${water+loss-below}V${water}Z"/>`:''}</g></svg>`;
-  };
-  const percent=m=>(m<0?'−':'')+(Math.abs(m)>=10?Math.round(Math.abs(m)):Math.abs(m))+'%';
+  const peak=Math.max(...rev,...prof),deepest=Math.max(0,...prof.map(v=>-v));
+  const water=100*peak/(peak+deepest);
+  const bar=(value,kind)=>`<i class="year-${kind}" style="height:${100*Math.abs(value)/(peak+deepest)}%"></i>`;
+  const cup=(sales,net)=>`<span class="year-pair" aria-hidden="true">${bar(sales,'sales')}${bar(net,net<0?'loss':'profit')}</span>`;
+  const percent=m=>(m<0?'−':'')+(Math.abs(m)>=10?Math.round(Math.abs(m)):Math.abs(m));
   const last=years.length-1;
-  const columns=years.map((year,i)=>`<button type="button" class="year${margins[i]<0?' loss':''}" data-year="${i}" style="--i:${i}" aria-pressed="${i===last}" aria-label="${historyLine(data,i,en).join(' ')}">
-    ${cup(rev[i],prof[i])}<span>${year.slice(2)}</span><b>${percent(margins[i])}</b></button>`).join('');
+  const columns=years.map((year,i)=>`<button type="button" class="year${prof[i]<0?' loss':''}" data-year="${i}" style="--i:${i}" aria-pressed="${i===last}" aria-label="${historyLine(data,i,en).join(' ')}">
+    <b>${percent(margins[i])}</b>${cup(rev[i],prof[i])}<span>${year}</span></button>`).join('');
   const amount=m=>Math.abs(m).toLocaleString('en-US');
   const kept=m=>m<0?tr(`净亏 ${amount(m)} 元`,`a $${amount(m)} loss`):tr(`净赚 ${amount(m)} 元`,`$${amount(m)} in profit`);
   const losses=prof.filter(v=>v<0).length;
@@ -44,8 +32,8 @@ function annualHistory(data,en){
     `From FY${years[0]} to FY${years[last]}, revenue went from ${historyMoney(rev[0],currency,en)} to ${historyMoney(rev[last],currency,en)}. Every $100 in sales went from ${kept(margins[0])} to ${kept(margins[last])}.`)+
     (losses&&losses<years.length?tr(`其中 ${losses} 年亏损。`,` ${losses} of the ${years.length} years ended in a loss.`):losses?tr('每年都亏损。',' Every year ended in a loss.'):'');
   return `<div class="years-readout" aria-live="polite">${historyReadout(data,last,en)}</div>
-    <div class="years-chart" role="group" aria-label="${tr('选择财年','Choose a fiscal year')}" style="--count:${years.length};--water:${(water/height*100).toFixed(2)}%">${columns}</div>
-    <div class="years-legend"><span class="sales">${tr('杯高 = 营收','Cup height = revenue')}</span>${losses<years.length?`<span class="profit">${tr('杯里 = 净利润','Filled = net profit')}</span>`:''}${losses?`<span class="loss">${tr('杯底下 = 净亏损','Below the cup = net loss')}</span>`:''}</div>
+    <div class="years-legend"><span class="sales">${tr('营收','Revenue')}</span>${losses<years.length?`<span class="profit">${tr('净利润','Net profit')}</span>`:''}${losses?`<span class="loss">${tr('净亏损','Net loss')}</span>`:''}<span>${tr('净利率 (%)','Net margin (%)')}</span></div>
+    <div class="years-chart" role="group" aria-label="${tr('选择财年','Choose a fiscal year')}" style="--count:${years.length};--water:${water}%">${columns}</div>
     <p class="years-summary">${summary}</p>`;
 }
 function historyLine({years,rev,prof,reportingCurrency:currency},i,en){

@@ -394,35 +394,42 @@ main.nv .sales-graphics h3{font-size:16px;line-height:1.4;margin:0 0 8px}
 #sugar-help.sales-status small{display:block;margin-top:14px}
 #method .ps-inputs{margin:12px 0}
 
-/* Over the years: one cup per fiscal year, see annual-history.js */
 .years-readout{display:grid;gap:2px;min-height:78px;margin:0 0 6px}
 .years-readout small{font-size:13px;color:var(--ink-2)}
 .years-readout strong{font-size:17px;line-height:1.4}
 .years-readout span{font-size:13px;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.years-chart{--gold:var(--boba-color-gold);--pink:var(--boba-color-pink);display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));justify-content:center;margin:0 -6px}
-.years-chart .year{display:flex;flex-direction:column;align-items:center;min-width:0;padding:6px 0 5px;border:0;border-radius:8px;background:transparent;color:var(--ink-2);font:500 11px/1.45 var(--f-num);font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.years-chart .year svg{width:min(100%,36px);height:auto;overflow:visible}
-.years-chart .year span{margin-top:5px}
-.years-chart .year b{font-weight:650;font-size:10.5px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.years-chart{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));margin:0 -6px 12px;container-type:inline-size}
+.years-chart .year{display:grid;grid-template-rows:auto 132px auto;gap:7px;min-width:0;text-align:center;padding:5px 0;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:500 12px/1.4 var(--f-num);font-variant-numeric:tabular-nums;cursor:pointer}
+.years-chart .year>span:last-child{justify-self:center;white-space:nowrap;transform:rotate(-42deg);margin:7px 0;font-size:11px}
+.years-chart .year b{font-weight:600;font-size:clamp(10px,calc(90cqw / var(--count) / 3.3),12px);letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
 .years-chart .year.loss b{color:#b0476a}
-.years-chart .year[aria-pressed=true]{background:var(--accent-soft);color:var(--ink);border:0}
-.years-chart .year[aria-pressed=true] span{font-weight:750}
+.years-chart .year[aria-pressed=true]{background:var(--accent-soft);color:var(--ink);font-weight:750}
 .years-chart .year:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.year-sales{fill:color-mix(in srgb,var(--tea) 38%,#fff)}
-.year-profit{fill:var(--gold)}
-.year-loss{fill:var(--pink);stroke:var(--ink);stroke-width:1.1}
-.year-glass{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linejoin:round}
-.year-lid{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
-.years-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 12px;font-size:12px;color:var(--ink-2)}
+.year-pair{position:relative;display:block}
+.year-pair::before{content:"";position:absolute;inset:var(--water) 0 auto;height:1px;background:var(--line)}
+.year-pair i{position:absolute;width:min(25%,16px);bottom:calc(100% - var(--water));left:55%;background:currentColor;border-radius:1px 1px 2px 2px;transform-origin:bottom}
+.year-pair i::before{content:"";position:absolute;inset:0 -10% auto;height:min(2px,100%);border-radius:2px;background:currentColor}
+.year-pair .year-sales{right:55%;left:auto}
+.year.loss .year-pair i{left:0;right:0;margin-inline:auto;width:min(44%,20px)}
+.year-pair .year-loss{top:var(--water);bottom:auto;transform-origin:top}
+.year-pair .year-loss::before{top:auto;bottom:0}
+.year-sales,.years-legend .sales::before{color:var(--boba-color-blue)}
+.year-profit,.years-legend .profit::before{color:var(--boba-color-gold)}
+.year-loss,.years-legend .loss::before{color:var(--boba-color-pink)}
+.years-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin:10px 0 6px;font-size:12px;color:var(--ink-2)}
 .years-legend span{display:inline-flex;align-items:center;gap:5px}
-.years-legend span::before{content:"";width:10px;height:10px;border:1px solid var(--ink);border-radius:2px 2px 4px 4px;background:color-mix(in srgb,var(--tea) 38%,#fff)}
-.years-legend .profit::before{background:var(--boba-color-gold)}
-.years-legend .loss::before{background:var(--boba-color-pink)}
+.years-legend span[class]::before{content:"";width:9px;height:9px;border-radius:2px;background:currentColor}
+.years-legend span:last-child{margin-left:auto}
+@media(max-width:380px){
+  .years-legend{font-size:11px;gap:4px 7px}
+  .years-legend span{gap:3px}
+  .years-chart .year>span:last-child{transform:rotate(-52deg);font-size:10px}
+}
 .annual-history .years-summary{margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)}
 #years-basis{width:min(320px,85vw);padding:18px 52px 18px 18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
 #years-basis::backdrop{background:#0002}
 #years-basis p{margin:6px 0;font-size:14px}
 @keyframes years-pour{from{transform:scaleY(.02)}}
-.years-chart.pour .year-cup{animation:years-pour .55s cubic-bezier(.26,.08,.24,1) backwards}
-.years-chart.pour .year:nth-child(n+2) .year-cup{animation-delay:calc(35ms * var(--i,1))}
-@media(prefers-reduced-motion:reduce){.years-chart.pour .year-cup{animation:none}}
+.years-chart.pour .year-pair i{animation:years-pour .55s cubic-bezier(.26,.08,.24,1) backwards}
+.years-chart.pour .year:nth-child(n+2) .year-pair i{animation-delay:calc(35ms * var(--i,1))}
+@media(prefers-reduced-motion:reduce){.years-chart.pour .year-pair i{animation:none}}
