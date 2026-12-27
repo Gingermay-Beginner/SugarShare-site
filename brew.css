@@ -274,6 +274,9 @@ main.nv .valuation-summary h2{margin:0}
 .valuation-summary small,.valuation-metric{font-size:14px;color:var(--ink-2)}
 .valuation-metric{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
 .valuation-metric strong{font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums;color:var(--ink)}
+.valuation-metric.ps-loss{gap:4px 10px}
+.valuation-metric.ps-loss strong{font-size:18px;white-space:nowrap}
+.valuation-metric.ps-loss small{font-size:13px;line-height:1.5}
 main.nv .valuation-summary p{margin:8px 0 0;line-height:1.6}
 .pe-tabs,.sales-tabs{display:flex;gap:8px;margin:14px 0}
 main.nv .pe-tabs button,main.nv .sales-tabs button{flex:1;min-width:0;background:var(--surface-2);border:0;border-radius:999px;padding:10px 3px;color:var(--ink-2);font:600 clamp(13px,3.6vw,15px)/1.4 var(--f-body);white-space:nowrap;cursor:pointer}

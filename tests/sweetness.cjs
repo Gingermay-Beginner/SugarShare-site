@@ -15,6 +15,19 @@ for(const [key,entry] of Object.entries(words)){
 }
 for(const lang of [0,1]){
   const tr=s=>s.split('|')[lang];
+  for(const id of ['li','nio','rivn']){
+    const prev=data.companies[id];
+    if(prev.mode!=='M3')continue;
+    data.companies[id]={...prev,turned_profitable:true,mode:'M2',metric:'PE',now:25,
+      net_millions:10,eps:0.5,ocf_millions:8,benchmark:'SP500',past:Array(5).fill(null),
+      reason:'近 12 个月刚转为盈利。|Earnings turned positive.'};
+    const recovered=api.historicalValuation(id,prev.ticker,tr);
+    assert.ok(recovered.includes(tr(data.companies[id].reason)));
+    assert.ok(recovered.includes(tr(prev.watch_line)));
+    assert.ok(recovered.includes(tr('经营现金流|operating cash flow')));
+    assert.doesNotMatch(recovered,/ps-loss|暂无有效 P\/E|No valid P\/E|GM is a mature/);
+    data.companies[id]=prev;
+  }
   const spot=api.historicalValuation('spot','SPOT',tr);
   assert.ok(spot.includes(tr('过去 5 年中有 3 年亏损，只有 2 年的市盈率可供比较，暂不定档。|The company lost money in 3 of the past 5 years.')));
   assert.ok(spot.includes(tr('亏损年份 |Loss years ')+'FY2023, FY2022, FY2021'));
@@ -172,6 +185,14 @@ for(const lang of [0,1]){
       assert.ok(sweetness.includes(tr('暂无有效 P/E · 暂不定档|No valid P/E · Unrated')));
       assert.ok(sweetness.includes(r.ps.toFixed(2)+'×'));
       assert.doesNotMatch(html,/pe-cup|sales-method|回本年数|Payback Years/);
+      if(['li','nio','rivn'].includes(id)){
+        assert.ok(r.net_millions<0 && header.includes(tr(data.messages.ps_loss)));
+        assert.ok(header.includes(tr('市销率|P/S')+' '+r.ps.toFixed(2)+'×'));
+        assert.equal(new Set(r.watchpoints).size,3);
+        assert.ok(header.includes(tr(r.watch_line)));
+        assert.ok(header.includes(tr({li:'每辆车的毛利|gross profit per car',nio:'换电|battery swap',rivn:'R2|R2'}[id])));
+        assert.ok(sweetness.includes(r.review?.ttm_end??r.ttm_end));
+      }
       if(id==='rivn'){
         assert.equal(s.valid.length,4);
         assert.ok(sweetness.includes(tr(r.peer_note))&&html.includes(tr(r.boundary)));

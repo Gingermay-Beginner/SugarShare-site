@@ -42,6 +42,10 @@ def validate(key, row):
     check(number(profit) and number(eps) and (profit>0)==(eps>0), 'inconsistent TTM')
     if mode in ('M1','M2','M3'):
         check((profit>0)==(mode!='M3'), 'wrong mode for TTM profit')
+    if row.get('turned_profitable'):
+        check(mode=='M2' and profit>0, 'turnaround requires M2')
+    if row.get('watchpoints'):
+        check(len(set(row['watchpoints']))==3 and len(row['watch_line'].split('|'))==2, 'watchpoints')
     if mode=='M2':
         check(number(row['ps']) and row['ps']>0 and number(row['ocf_millions']), 'cross-check missing')
     if mode=='M3':
@@ -91,7 +95,9 @@ def audit(data, today=None):
             require(re.fullmatch('FY[0-9]{4}',p['receipt_period']), k+' receipt period')
             if p['receipt_period']==f"FY{r['fy']}" and p['receipt'][2]<0 and r['net_millions']>0 and r['metric']=='PE':
                 require(r['mode']=='M2', k+' turnaround requires M2')
-            require(bool(p.get('ttm_loss'))==(r['net_millions']<0 and p['receipt'][2]>0), k+' receipt warning')
+            # The receipt flag is an offline fallback. A reviewed return to profit supersedes it.
+            if not r.get('turned_profitable'):
+                require(bool(p.get('ttm_loss'))==(r['net_millions']<0 and p['receipt'][2]>0), k+' receipt warning')
             if 'receipt_inputs_millions' in p:
                 a=p['receipt_inputs_millions']
                 require(abs(100*a['net']/a['revenue']-p['receipt'][2])<0.11 and p['receipt_source'].startswith('https://'), k+' net margin')

@@ -513,8 +513,10 @@
       "ocf_millions": 674.6,
       "ps": 0.77,
       "review_by": "2027-01-20",
-      "reason": "过去 12 个月净亏损，市盈率无法衡量估值。|The company recorded a TTM loss, so P/E is not meaningful.",
-      "boundary": "看交付量、每辆车的毛利和现金还能支撑多久。|Watch deliveries, gross profit per vehicle and cash runway.",
+      "watchpoints": ["deliveries", "unit_margin", "cash_reserves"],
+      "watch_line": "看交付量能否回升、每辆车的毛利能否增加，以及手头现金够不够用。|Watch for a rebound in deliveries, higher gross profit per car and enough cash to fund operations.",
+      "reason": "上个财年还有盈利，但近 12 个月合计亏损。最近一季亏损收窄，仍未扭亏。|Li Auto earned a profit last fiscal year but lost money over the past 12 months. Its quarterly loss narrowed, but the company hasn’t returned to profit.",
+      "boundary": "即使交付量回升，如果降价挤压了每辆车的毛利，利润也未必跟着回升。|Deliveries can recover without a rebound in profit if price cuts eat into gross profit per car.",
       "benchmark": null,
       "show_nasdaq_subline": false,
       "status": "Needs Audit",
@@ -744,8 +746,11 @@
       "ocf_millions": null,
       "ps": 0.35,
       "review_by": "2027-01-05",
-      "reason": "过去 12 个月净亏损，市盈率无法衡量估值。|The company recorded a TTM loss, so P/E is not meaningful.",
-      "boundary": "看交付量、每辆车的毛利和现金还能支撑多久。|Watch deliveries, gross profit per vehicle and cash runway.",
+      "watchpoints": ["brand_sales", "swap_costs", "cash_runway"],
+      "watch_line": "看各品牌合计能多卖多少车、换电站成本能否摊薄，以及现金能撑多久。|Track total sales across brands, the cost per battery swap and how long cash reserves could last.",
+      "reason": "近 12 个月合计亏损，暂时不能用市盈率判断估值。|NIO recorded a net loss over the past 12 months, so P/E isn’t meaningful.",
+      "boundary": "市销率低也有风险。换电站用得越少，每次换电分摊的固定成本就越高。|A low P/S doesn’t remove risk. When swap stations see less use, each swap bears more of the fixed costs.",
+      "ttm_end": "2026-09-30",
       "benchmark": null,
       "show_nasdaq_subline": false,
       "status": "Needs Audit"
@@ -963,12 +968,15 @@
       "ocf_millions": -2629,
       "ps": 2.96,
       "review_by": "2027-01-05",
-      "reason": "过去 12 个月净亏损，市盈率无法衡量估值。|The company recorded a TTM loss, so P/E is not meaningful.",
-      "boundary": "看每季消耗多少现金、手头的钱还能撑多久，以及每辆车的毛利有没有改善。|Watch quarterly cash burn, how long cash reserves could last and whether gross profit per vehicle is improving.",
+      "watchpoints": ["r2_deliveries", "unit_cost", "cash_burn"],
+      "watch_line": "看 R2 交付量能否持续增长、每辆车的成本能否降下来，以及每季要花掉多少现金。|Watch R2 deliveries, production cost per vehicle and how much cash Rivian burns each quarter.",
+      "reason": "近 12 个月合计亏损，暂时不能用市盈率判断估值。|Rivian recorded a net loss over the past 12 months, so P/E isn’t meaningful.",
+      "boundary": "新车多卖出去只是第一步。如果每辆车的成本降不下来，销量增加也未必能减少亏损。|More R2 deliveries may not narrow losses if production costs per vehicle stay high.",
+      "ttm_end": "2026-09-30",
       "benchmark": "GM",
       "show_nasdaq_subline": false,
       "status": "Needs Audit",
-      "peer_note": "通用汽车已进入成熟期，只作背景对照。|GM is a mature automaker and provides context only."
+      "peer_note": "通用汽车已进入成熟期，Rivian 还在扩大新车产量。两家发展阶段不同，不能只凭市销率判断贵贱。|GM is a mature automaker. Rivian is still scaling up production of a new model. P/S alone can’t tell you which stock is cheaper."
     },
     "sbux": {
       "ticker": "SBUX",
@@ -1361,6 +1369,7 @@
   "messages": {
     "locked": "看更长时间的估值变化，结果也和这两项对比一致。|The wider price history supports both comparisons.",
     "conflict": "两项对照一高一低，暂不定档。|The two comparisons point in opposite directions.",
+    "ps_loss": "近 12 个月亏损，市盈率不适用。|No P/E due to a loss over the past 12 months.",
     "thin_losses": "过去 {years} 年中有 {losses} 年亏损，只有 {n} 年的市盈率可供比较，暂不定档。|The company lost money in {losses} of the past {years} years. With only {n} years of P/E ratios to compare, we’re leaving it unrated for now.",
     "thin": "近 {years} 年只有 {n} 年的数据能用来比较，至少要有 3 年才能判断。|We need at least 3 years of comparable data. Only {n} of the last {years} qualify.",
     "missing": "当天没有能直接比较的市场数据。|There’s no comparable market figure for that date."

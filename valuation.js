@@ -224,7 +224,7 @@ function screenSugar(id,ticker,tr){
   const row=valuations[id];
   if(row.ticker!==ticker)throw Error('Mismatched listing '+id);
   const {metric,date,now,fy,excluded_fy:excluded=[]}=row;
-  const turnaround=metric==='PE'&&row.net_millions>0&&row.annual?.[0]===fy&&row.annual[1]<0;
+  const turnaround=metric==='PE'&&row.net_millions>0&&(row.turned_profitable||(row.annual?.[0]===fy&&row.annual[1]<0));
   const mode=turnaround?'M2':row.mode;
   const points=[],valid=[],lossYears=[];
   row.past.forEach((v,i)=>{
@@ -256,14 +256,14 @@ function screenSugar(id,ticker,tr){
   const msg=sweetnessSnapshot.messages;
   const thinReason=lossYears.length&&valid.length+lossYears.length===row.past.length&&msg.thin_losses
     ?msg.thin_losses.replaceAll('{losses}',lossYears.length):msg.thin;
-  const reason=tr(turnaround?'上一财年亏损，最近 12 个月刚转为盈利，还要看利润能否持续。|The company lost money last fiscal year but turned profitable over the past 12 months. Watch whether profits hold up.':locked?msg.locked:conflict?msg.conflict:mode==='PRICE'?row.reason:
+  const reason=tr(row.turned_profitable&&turnaround?row.reason:turnaround?'上一财年亏损，最近 12 个月刚转为盈利，还要看利润能否持续。|The company lost money last fiscal year but turned profitable over the past 12 months. Watch whether profits hold up.':locked?msg.locked:conflict?msg.conflict:mode==='PRICE'?row.reason:
     thin?thinReason:metric==='PE'&&!benchmark?msg.missing:row.reason).replace('{n}',valid.length).replace('{years}',row.past.length);
-  return {mode,metric,level,conflict,thin,valid,points,lossYears,now,date,own,external,benchmark,locked,reason,reliability,excluded,salesRef,proxyCard,turnaround};
+  return {mode,metric,level,conflict,thin,valid,points,lossYears,peerNote:benchmark?.peer?tr(row.peer_note??'业务阶段不同，不能只凭倍数判断贵贱。|Different business stages limit direct comparisons.'):null,now,date,own,external,benchmark,locked,reason,reliability,excluded,salesRef,proxyCard,turnaround};
 }
 function anchorSummary(s,tr,years){
   if(s.metric==='PS'){
     const multiple=s.now.toFixed(2)+'×';
-    if(!s.thin&&s.benchmark?.peer)return tr(`市销率 ${multiple}，可与自身过去 ${years} 年的区间对照。${s.benchmark.title}所处阶段不同，仅供参考。|P/S is ${multiple}. Compare it with the company’s own ${years}-year range. ${s.benchmark.title} is at a different stage and provides context only.`);
+    if(!s.thin&&s.benchmark?.peer)return tr(`市销率 ${multiple}，可与自身过去 ${years} 年的区间对照。|Compare the current P/S of ${multiple} with the company’s own ${years}-year range.`)+' '+s.peerNote;
     if(!s.thin)return tr(`市销率 ${multiple}，先和自身过去 ${years} 年的区间比。|Compare the current P/S of ${multiple} with the company’s own ${years}-year range.`);
     return tr(`市销率 ${multiple}，可比较的年份还不够。|P/S is ${multiple}. There are too few comparable years to show a range.`);
   }
@@ -553,6 +553,7 @@ function valuationHelp(row,s,tr,id='sugar-help'){
   const method={PE:tr('近 12 个月市盈率|TTM P/E'),PS:tr('近 12 个月市销率|TTM P/S'),PB:tr('市净率|P/B'),price:tr('收盘价|Close')}[row.metric];
   const salesStatus=s.salesRef&&id==='sugar-help';
   const count=s.valid.length;
+  const end=row.metric==='PS'&&row.watchpoints?.length&&(row.review?.ttm_end??row.ttm_end);
   const period=row.metric==='price'?'':' · '+word('help.window',tr,{
     years:row.past.length,count,unit:tr(count===1?'份年报|annual':'份年报|annuals')
   });
@@ -568,7 +569,7 @@ function valuationHelp(row,s,tr,id='sugar-help'){
     <strong id="${id}-title">${s.proxyCard?s.proxyCard.sweetness.headline:label+' · '+title}</strong>
     <h4>${w(s.locked?'help.confirmed':'help.reason')}</h4><p>${s.reason}</p>
     <h4>${w('help.boundary')}</h4><p>${tr(row.boundary)}</p>
-    <h4>${w('help.basis')}</h4><p>${s.salesRef?salesBasisLines(s.salesRef,tr):(method+period+' · '+date)}</p>`}
+    <h4>${w('help.basis')}</h4><p>${s.salesRef?salesBasisLines(s.salesRef,tr):(end?method+tr('（截至 | (through ')+end+tr('）|)')+period+tr(' · 股价快照 | · Price as of ')+date:method+period+' · '+date)}</p>`}
     <small>${w('help.footer')}</small></div>`;
 }
 function metricHeader(term,period){
@@ -662,8 +663,10 @@ function historicalValuation(id,ticker,tr){
     pe?tr(mode==='M2'?'盈利波动较大|Volatile earnings':'回本年数|Payback Years'):
     tr(price?'收盘价|Closing price':'估值参照|Valuation reference');
   const headerDate=signals?`${row.operating_signals.period_end} <button class="info" type="button" popovertarget="signals-source" aria-label="${tr('数据来源|Source')}"></button>`:date;
+  const lossContext=mode==='M3'&&row.net_millions<0&&row.watchpoints?.length&&sweetnessSnapshot.messages.ps_loss;
   const main=signals?'':
     pe?peTabs(now,tr,mode):
+    lossContext?`<div class="valuation-metric ps-loss"><strong>${tr('市销率|P/S')} ${value}×</strong><small>${tr(lossContext)}</small></div>`:
     '<div class="valuation-metric"><strong>'+(price?'USD '+value:metric==='PB'?'P/B '+value+'×':w('read.proxy',{proxy_metric:'P/S',proxy_val:value}))+'</strong></div>';
   const fmt=x=>pe&&mode==='M1'?Number(x.toFixed(2))+tr(' 年| yrs'):x.toFixed(2)+'×';
   const missing=row.past.flatMap((v,i)=>(v==null||s.excluded.includes(row.fy-i))&&!s.lossYears.includes(row.fy-i)?['FY'+(row.fy-i)]:[]);
@@ -674,8 +677,8 @@ function historicalValuation(id,ticker,tr){
     ${metricHeader(term,headerDate)}
     <div class="line"><h2>${title}</h2></div>
     ${mode==='M1'?'<small class="pe-subtitle">'+w('read.payback')+'</small>':''}
-    ${main}${signals||(pe?'':'<p>'+tr(row.boundary)+'</p>')}
-    ${cross?'<p>'+(s.turnaround?s.reason:tr(row.reason))+'</p><small>'+cross+'</small>':''}</article>
+    ${main}${signals||(pe?'':'<p>'+tr(lossContext&&row.watch_line?row.watch_line:row.boundary)+'</p>')}
+    ${cross?'<p>'+(s.turnaround?s.reason:tr(row.reason))+(row.turned_profitable&&row.watch_line?' '+tr(row.watch_line):'')+'</p><small>'+cross+'</small>':''}</article>
     <article class="own-history sweetness">
     ${metricHeader(w('read.relative'),date)}
     <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}"></button></div>
