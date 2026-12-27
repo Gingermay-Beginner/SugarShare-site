@@ -52,7 +52,11 @@ def validate(key, row):
         check(row['now']==row['ps'], 'proxy mismatch')
     if mode=='PRICE':
         check(row['now']==row['close'], 'price mismatch')
-    check(len(row['past'])==(0 if mode=='PRICE' else 5), 'window')
+    if mode=='M3' and not row['past']:
+        check(number(row.get('ttm_sales_usd_millions')) and row['ttm_sales_usd_millions']>0 and
+              row['ttm_end']<=row['date'], 'missing trailing sales')
+    else:
+        check(len(row['past'])==(0 if mode=='PRICE' else 5), 'window')
     for val in [row['close'],row['now']]+[v for v in row['past'] if v is not None]:
         check(number(val) and val>0, 'invalid multiple or price')
     if 'annual' in row:
@@ -86,7 +90,22 @@ def audit(data, today=None):
         ref = r['benchmark']
         if r['metric']=='PE':
             require(ref==('HSI' if k=='tencent' else 'SP500'), k+' benchmark')
-        if ref:
+        if r['metric']=='PS':
+            refs = [('SP500_PS',False)]
+            if not r['past']:
+                cap=caps[k]
+                require(cap['date']==r['date'] and round(cap['marketCapUSD']/1e6/r['ttm_sales_usd_millions'],2)==r['ps'], k+' trailing sales mismatch')
+            if ref or r['past']:
+                refs.append((ref,True))
+            for code,peer in refs:
+                b = data['benchmarks'].get(code,{})
+                require(code!=t and b.get('metric')=='PS' and b.get('basis')=='TTM' and
+                        b.get('date')==r['date'] and b.get('peer') is peer and
+                        number(b.get('value')) and b['value']>0 and b.get('source','').startswith('https://') and
+                        len(b.get('title','').split('|'))==2 and all(b['title'].split('|')), k+' invalid P/S reference')
+            note = r.get('peer_note','').split('|')
+            require(not ref or len(note)==2 and all(x.strip() for x in note), k+' missing peer context')
+        elif ref:
             b = data['benchmarks'][ref]
             require(b['metric']==r['metric'] and b['date']==r['date'] and number(b['value']) and b['value']>0 and
                     b['peer']==(r['metric']=='PS') and b['source'].startswith('https://'), k+' incomparable benchmark')

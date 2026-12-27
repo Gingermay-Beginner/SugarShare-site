@@ -69,6 +69,15 @@ class ReviewTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit(candidate)
 
+    def test_sales_benchmarks(self):
+        for code in ('GEMI','SP500_PS'):
+            for change in (dict(date='2000-01-01'),dict(metric='PE'),dict(basis='Run-Rate'),
+                           dict(value=0),dict(peer=code=='SP500_PS')):
+                candidate=copy.deepcopy(snapshot)
+                candidate['benchmarks'][code].update(change)
+                with self.assertRaises(ValueError):
+                    audit(candidate)
+
     def test_expiry_and_benchmark(self):
         with self.assertRaises(ValueError):
             audit(snapshot,'2099-01-01')

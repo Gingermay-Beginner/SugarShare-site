@@ -65,14 +65,15 @@ window.SugarComparison=(()=>{
         const base=valuations[id];
         if(!base||base.ticker!==brews[id]?.ticker){target.textContent=unavailable;continue}
         const screen=screenSugar(id,brews[id].ticker,tr);
-        const {now,date,valid}=screen;
-        const format=value=>base.metric==='price'?'$'+value.toFixed(2):value.toFixed(2)+'×';
+        const {date,valid,salesRef}=screen;
+        const now=salesRef?.multiple??screen.now;
+        const format=value=>!screen.family?'$'+value.toFixed(2):value.toFixed(2)+'×';
         const tier=sweetnessTitle(screen,tr);
-        const metric={PE:'P/E',PS:'P/S',PB:'P/B',price:t('股价','Price')}[base.metric];
+        const metric=salesRef?'P/S':{PE:'P/E',PS:'P/S',PB:'P/B',price:t('股价','Price')}[base.metric];
         target.innerHTML='<b>'+esc(tier)+'</b>'+
           valuationHelp(base,screen,tr,'sugar-help-'+id)+
           '<p><strong>'+metric+' '+format(now)+'</strong><br>'+esc(date)+'</p>'+
-          (base.metric==='price'?'':screen.thin?'<p>'+screen.points.join('<br>')+'</p>':valid.length?'<p>'+sugarRangeLabel(base.metric,base.past.length,tr)+'<br><strong>'+format(valid[0])+' – '+format(valid.at(-1))+'</strong></p>':'');
+          (!valid.length?'':screen.thin?'<p>'+screen.points.join('<br>')+'</p>':valid.length?'<p>'+sugarRangeLabel(base.metric,base.past.length,tr)+'<br><strong>'+format(valid[0])+' – '+format(valid.at(-1))+'</strong></p>':'');
       }
     });
   }

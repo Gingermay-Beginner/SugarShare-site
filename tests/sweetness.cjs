@@ -7,6 +7,17 @@ installValuationData(data,words);
 return {salesCup,salesReference,salesScenario,operatingSignals,sweetnessScaleFor,sugarRulers,screenSugar,historicalValuation,sweetnessIndex,valuationHelp,sweetnessTitle,screenLabel};
 `)(data,words,()=>pass);
 let pass=true;
+{
+  const ref=data.benchmarks.SP500_PS;
+  for(const change of [{date:'2000-01-01'},{metric:'PE'},{basis:'annualized'},{peer:true},{value:0},null]){
+    data.benchmarks.SP500_PS=change&&{...ref,...change};
+    const screen=api.screenSugar('rivn','RIVN',s=>s.split('|')[0]);
+    assert.equal(screen.marketPS,null);
+    assert.equal(screen.benchmark.peer,true);
+    assert.equal(screen.level,null);
+  }
+  data.benchmarks.SP500_PS=ref;
+}
 const positions=['Low','Mid','High'];
 for(let a=0;a<3;a++)for(let b=0;b<3;b++)
   assert.equal(api.sweetnessIndex(positions[a],positions[b]),[[0,1,null],[1,2,3],[null,3,4]][a][b]);
@@ -26,7 +37,7 @@ for(const lang of [0,1]){
     assert.ok(recovered.includes(tr(data.companies[id].reason)));
     assert.ok(recovered.includes(tr(prev.watch_line)));
     assert.ok(recovered.includes(tr('经营现金流|operating cash flow')));
-    assert.doesNotMatch(recovered,/ps-loss|暂无有效 P\/E|No valid P\/E|GM is a mature/);
+    assert.doesNotMatch(recovered,/compact-multiple|暂无有效 P\/E|No valid P\/E|GM is a mature/);
     data.companies[id]=prev;
   }
   // Optional editorial fields cannot determine the size of a P/S headline.
@@ -36,7 +47,7 @@ for(const lang of [0,1]){
     data.companies.trip={...original,watch_line:null,watchpoints:null};
     delete data.messages.ps_loss;
     const compact=api.historicalValuation('trip',original.ticker,tr).split('</article>')[0];
-    assert.ok(compact.includes('class="valuation-metric ps-loss"'));
+    assert.ok(compact.includes('class="valuation-metric compact-multiple"'));
     assert.ok(compact.includes(tr(original.boundary)));
     assert.doesNotMatch(compact,/undefined|null/);
   }finally{data.companies.trip=original;data.messages.ps_loss=message}
@@ -60,6 +71,11 @@ for(const lang of [0,1]){
     assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.metric==='PE');
     assert.doesNotMatch(html,/市场对这家公司的预期|market’s expectations|估值预期说明/);
     const header=html.split('</article>')[0];
+    if(r.metric==='PB'){
+      assert.ok(header.includes('class="valuation-metric compact-multiple"'));
+      assert.ok(header.includes('<strong>'+tr('市净率|P/B')+' '+r.now.toFixed(2)+'×</strong>'));
+      assert.ok(header.includes(tr('市值是净资产的几倍|Price per Dollar of Book Value')));
+    }
     const expected=id==='ant'?['经营指标|Operating Metrics','赚钱进度|Path to Profitability']:
       r.metric==='PS'?['市销率（P/S）|Price-to-Sales Ratio (P/S)','市值是收入的几倍|Price per Dollar of Sales']:
       r.metric==='PE'?['市盈率（P/E）|Price-to-Earnings Ratio (P/E)','回本年数|Payback Years']:null;
@@ -197,10 +213,27 @@ for(const lang of [0,1]){
         assert.equal(api.operatingSignals({...r,operating_signals:incomplete},tr),'');
     }
     assert.doesNotMatch(sweetness,/数据不足|Insufficient|偏暖溢价/);
+    assert.equal(s.family,({PE:'earnings',PS:'sales',PB:'assets',price:s.salesRef?'sales':null})[r.metric]);
     if(r.mode==='M3'){
       assert.equal(s.level,null);
       assert.equal(api.screenLabel(s,tr),tr('替代参照|Alternative measure'));
-      assert.ok(sweetness.includes(tr('暂无有效 P/E · 暂不定档|No valid P/E · Unrated')));
+      assert.ok(sweetness.includes('<b>'+api.sweetnessTitle(s,tr)+'</b>'));
+      assert.doesNotMatch(sweetness,/暂无有效 P\/E|No valid P\/E/);
+      assert.equal(s.external,'NA');
+      assert.equal(s.marketPS.date,r.date);
+      assert.ok(sweetness.includes('<h3>'+tr(data.benchmarks.SP500_PS.title)+'</h3>'));
+      assert.equal((sweetness.match(/class="sugar-rule external"/g)||[]).length,r.benchmark?2:1);
+      if(!r.benchmark){
+        assert.equal(id,'spcx');
+        assert.ok(sweetness.includes(tr(r.reason)));
+        assert.doesNotMatch(sweetness,/range-tube|可比较的年份|Years we can compare|0 years/);
+      }else{
+      assert.equal(s.benchmark.peer,true);
+      assert.equal(s.benchmark.basis,'TTM');
+      assert.ok(sweetness.includes(tr(r.peer_note))&&sweetness.includes(s.benchmark.source));
+      assert.ok(sweetness.includes(s.benchmark.title+tr(' · 同行参考| · Peer comparison')));
+      assert.doesNotMatch(sweetness,/尚未纳入|No comparable peer/);
+      }
       assert.ok(sweetness.includes(r.ps.toFixed(2)+'×'));
       assert.doesNotMatch(html,/pe-cup|sales-method|回本年数|Payback Years/);
       if(r.metric==='PS'){
@@ -369,7 +402,8 @@ async function compare(lang){
   for(const target of targets){
     const id=target.closest().dataset.brew;
     assert.ok(target.innerHTML?.includes('popovertarget="sugar-help-'+id+'"'),id);
-    assert.doesNotMatch(target.innerHTML,/undefined|NaN/);
+    assert.doesNotMatch(target.innerHTML,/undefined|NaN|<p><\/p>/);
+    if(['ant','spcx'].includes(id))assert.match(target.innerHTML,/<strong>P\/S [0-9.]+×/);
   }
 }
 Promise.all(['zh','en'].map(compare)).then(()=>console.log('Both comparison views passed'));

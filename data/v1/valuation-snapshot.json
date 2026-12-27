@@ -9,6 +9,15 @@
       "source": "https://streetstats.finance/valuation/market",
       "peer": false
     },
+    "SP500_PS": {
+      "value": 3.39,
+      "title": "标普 500 市销率|S&P 500 P/S",
+      "date": "2026-12-24",
+      "metric": "PS",
+      "basis": "TTM",
+      "source": "https://lense-analytics.com/fundamentals/sp500-ps-ratio",
+      "peer": false
+    },
     "HSI": {
       "value": 10.27,
       "title": "恒生指数|Hang Seng Index",
@@ -23,6 +32,34 @@
       "date": "2026-12-24",
       "metric": "PS",
       "source": "https://stockanalysis.com/stocks/gm/financials/ratios/",
+      "peer": true,
+      "basis": "TTM"
+    },
+    "GEMI": {
+      "value": 0.89,
+      "title": "Gemini|Gemini",
+      "date": "2026-12-24",
+      "metric": "PS",
+      "basis": "TTM",
+      "source": "https://stockanalysis.com/stocks/gemi/financials/ratios/",
+      "peer": true
+    },
+    "EXPE": {
+      "value": 1.72,
+      "title": "Expedia|Expedia",
+      "date": "2026-12-24",
+      "metric": "PS",
+      "basis": "TTM",
+      "source": "https://stockanalysis.com/stocks/expe/financials/ratios/",
+      "peer": true
+    },
+    "XPEV": {
+      "value": 0.78,
+      "title": "小鹏汽车|XPeng",
+      "date": "2026-12-24",
+      "metric": "PS",
+      "basis": "TTM",
+      "source": "https://stockanalysis.com/stocks/xpev/financials/ratios/",
       "peer": true
     }
   },
@@ -319,7 +356,7 @@
       "review_by": "2027-01-20",
       "reason": "过去 12 个月净亏损，市盈率无法衡量估值。|The company recorded a TTM loss, so P/E is not meaningful.",
       "boundary": "留意交易量、手续费收入和经营现金流。|Watch trading volume, fee revenue and operating cash flow.",
-      "benchmark": null,
+      "benchmark": "GEMI",
       "show_nasdaq_subline": false,
       "status": "Needs Audit",
       "review": {
@@ -338,7 +375,8 @@
         "review_by": "2027-01-20",
         "ratios": "https://stockanalysis.com/stocks/coin/financials/ratios/",
         "mode": "M3"
-      }
+      },
+      "peer_note": "Coinbase 和 Gemini 都做加密资产交易，但交易规模和收费方式不同。|Coinbase and Gemini both offer crypto trading, but trading volumes and fee structures differ."
     },
     "cola": {
       "ticker": "KO",
@@ -517,7 +555,7 @@
       "watch_line": "看交付量能否回升、每辆车的毛利能否增加，以及手头现金够不够用。|Watch for a rebound in deliveries, higher gross profit per car and enough cash to fund operations.",
       "reason": "上个财年还有盈利，但近 12 个月合计亏损。最近一季亏损收窄，仍未扭亏。|Li Auto earned a profit last fiscal year but lost money over the past 12 months. Its quarterly loss narrowed, but the company hasn’t returned to profit.",
       "boundary": "市销率低不代表利润会回升。如果靠降价多卖车，每辆车的毛利可能反而更少。|A low P/S doesn’t guarantee a profit recovery. Price cuts may lift deliveries but leave less gross profit per car.",
-      "benchmark": null,
+      "benchmark": "XPEV",
       "show_nasdaq_subline": false,
       "status": "Needs Audit",
       "review": {
@@ -536,7 +574,8 @@
         "review_by": "2027-01-20",
         "ratios": "https://stockanalysis.com/stocks/li/financials/ratios/",
         "mode": "M3"
-      }
+      },
+      "peer_note": "理想和小鹏都卖新能源车，比较时还要看车价和每辆车的毛利。|Li Auto and XPeng both sell electric vehicles. Compare selling prices and gross profit per vehicle, too."
     },
     "mcd": {
       "ticker": "MCD",
@@ -751,9 +790,10 @@
       "reason": "近 12 个月合计亏损，暂时不能用市盈率判断估值。|NIO recorded a net loss over the past 12 months, so P/E isn’t meaningful.",
       "boundary": "市销率低也有风险。换电站用得越少，每次换电分摊的固定成本就越高。|A low P/S doesn’t remove risk. When swap stations see less use, each swap bears more of the fixed costs.",
       "ttm_end": "2026-09-30",
-      "benchmark": null,
+      "benchmark": "XPEV",
       "show_nasdaq_subline": false,
-      "status": "Needs Audit"
+      "status": "Needs Audit",
+      "peer_note": "蔚来和小鹏都卖电动车，蔚来还要看换电站的投入能否摊薄。|NIO and XPeng both sell EVs. For NIO, also check whether higher sales spread battery swap costs over more cars."
     },
     "nke": {
       "ticker": "NKE",
@@ -1053,14 +1093,14 @@
     },
     "spcx": {
       "ticker": "SPCX",
-      "metric": "price",
-      "now": 155.15,
+      "metric": "PS",
+      "now": 65.76,
       "date": "2026-12-24",
-      "mode": "PRICE",
+      "mode": "M3",
       "fy": 2025,
       "past": [],
       "excluded_fy": [],
-      "source": "https://stockanalysis.com/stocks/spcx/financials/ratios/",
+      "source": "https://stockanalysis.com/stocks/spcx/statistics/",
       "filing": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm",
       "currency": "USD",
       "quote_currency": "USD",
@@ -1069,13 +1109,15 @@
       "net_millions": -3431,
       "eps": -0.55,
       "ocf_millions": 15762,
-      "ps": null,
+      "ps": 65.76,
       "review_by": "2027-01-05",
-      "reason": "缺少连续可比的盈利数据，收盘价只作背景。|Comparable earnings history is incomplete. Price is shown for context.",
-      "boundary": "缺少可比估值，暂不定档。|No rating without comparable valuation data.",
+      "reason": "上市时间短，缺少可比的历史市销率。航天、卫星通信和 AI 业务也很难用一家同行来对照。|SpaceX has little trading history. No single peer captures its mix of space, satellite communications and AI.",
+      "boundary": "看星链收入增长得有多快，经营赚到的现金能否跟上卫星和算力投入。|Watch how fast Starlink sales grow and whether operating cash flow keeps up with satellite and computing costs.",
       "benchmark": null,
       "show_nasdaq_subline": false,
-      "status": "Needs Audit"
+      "status": "Needs Audit",
+      "ttm_end": "2026-09-30",
+      "ttm_sales_usd_millions": 32043
     },
     "spot": {
       "ticker": "SPOT",
@@ -1192,9 +1234,10 @@
       ],
       "reason": "近 12 个月亏损，市盈率不适用。三季度的亏损主要来自商誉减值。|The company lost money over the past 12 months, so P/E isn’t useful. A goodwill write-down drove most of the third-quarter loss.",
       "boundary": "餐厅预订业务已出售，和往年比较时要留意收入构成的变化。|The sale of TheFork changed the revenue mix. Keep that in mind when comparing past sales multiples.",
-      "benchmark": null,
+      "benchmark": "EXPE",
       "show_nasdaq_subline": false,
-      "status": "Needs Audit"
+      "status": "Needs Audit",
+      "peer_note": "Tripadvisor 和 Expedia 都做在线旅游，但广告和预订收入占比不同。|Tripadvisor and Expedia both serve travelers, but advertising and bookings make up different shares of sales."
     },
     "tsla": {
       "ticker": "TSLA",
