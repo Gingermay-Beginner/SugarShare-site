@@ -416,11 +416,10 @@ main.nv .margin-trend svg{display:block;width:100%;height:48px;max-width:none;ma
 .years-chart .year>span:last-child{justify-self:center;white-space:nowrap;transform:rotate(-42deg);margin:7px 0;font-size:11px}
 .years-chart .year b{--margin-size:clamp(10px,calc(100cqw / var(--count) / 2.75),12px);font-weight:400;font-size:var(--margin-size);line-height:18px;letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
 .years-chart .year.loss b{color:#b0476a}
-.year[aria-pressed=true] .year-sales,.year[aria-pressed=true] .separate .year-profit{box-shadow:0 0 0 1.5px var(--ink)}
+.year[aria-pressed=true] .year-sales,.year[aria-pressed=true] .year-loss,.year[aria-pressed=true] .separate .year-profit{box-shadow:0 0 0 1.5px var(--ink)}
 .year[aria-pressed=true] .year-pair i::before{height:1.5px;inset:-1.5px -3.5px auto;background:var(--ink)}
 .year[aria-pressed=true] .year-pair .year-loss::before{inset:auto -3.5px -1.5px}
-.year.loss[aria-pressed=true] .year-sales{border-bottom-left-radius:0;border-bottom-right-radius:0;box-shadow:0 -1.5px var(--ink),1.5px 0 var(--ink),-1.5px 0 var(--ink)}
-.year[aria-pressed=true] .year-loss{border-radius:0 0 2px 2px;box-shadow:1.5px 0 var(--ink),-1.5px 0 var(--ink),0 1.5px var(--ink)}
+.year.loss .year-sales{border-radius:1px 1px 4px 4px}
 .years-chart .year[aria-pressed=true] b{font-size:calc(var(--margin-size) + 1px);font-weight:750}
 .years-chart .year[aria-pressed=true]>span:last-child{color:var(--ink);font-weight:750}
 .years-chart .year:focus-visible{outline:none}
@@ -434,7 +433,7 @@ main.nv .margin-trend svg{display:block;width:100%;height:48px;max-width:none;ma
 /* Net income above sales cannot be shown as a fraction of sales. */
 .year-pair.separate i{width:min(25%,16px);left:55%;right:auto}
 .year-pair.separate .year-sales{right:55%;left:auto}
-.year-pair .year-loss{top:var(--water);bottom:auto;transform-origin:top}
+.year-pair .year-loss{top:var(--water);bottom:auto;border-radius:4px 4px 1px 1px;transform-origin:top}
 .year-pair .year-loss::before{top:auto;bottom:0}
 .year-sales,.years-legend .sales::before{color:var(--boba-color-blue)}
 .year-profit,.years-legend .profit::before{color:var(--boba-color-gold)}
