@@ -38,10 +38,14 @@ function annualHistory(data,en){
   const amount=m=>Math.abs(m).toLocaleString('en-US');
   const kept=m=>m<0?tr(`净亏 ${amount(m)} 元`,`a $${amount(m)} loss`):tr(`净赚 ${amount(m)} 元`,`$${amount(m)} in profit`);
   const losses=prof.filter(v=>v<0).length;
-  const summary=tr(
-    `${years[0]} 到 ${years[last]} 财年，营收从 ${historyMoney(rev[0],currency,en)}变为 ${historyMoney(rev[last],currency,en)}。每卖 100 元，从${kept(margins[0])}变为${kept(margins[last])}。`,
-    `From FY${years[0]} to FY${years[last]}, revenue went from ${historyMoney(rev[0],currency,en)} to ${historyMoney(rev[last],currency,en)}. Every $100 in sales went from ${kept(margins[0])} to ${kept(margins[last])}.`)+
-    (losses&&losses<years.length?tr(`其中 ${losses} 年亏损。`,` ${losses} of the ${years.length} years ended in a loss.`):losses?tr('每年都亏损。',' Every year ended in a loss.'):'');
+  const period=tr(`${years[0]} 到 ${years[last]} 财年`,`FY${years[0]}–FY${years[last]}`);
+  const lossNote=losses===years.length?tr('每年都亏损','Losses every year'):
+    losses?tr(`其中 ${losses} 年亏损`,`Losses in ${losses} of ${years.length} years`):'';
+  const sales=i=>`<span class="year-amount">${historyMoney(rev[i],currency,en)}</span>`;
+  const result=i=>`<span class="year-amount">${kept(margins[i])}</span>`;
+  const summary=`<span>${period}${lossNote?' · '+lossNote:''}</span>
+    <span><b>${tr('营收：','Revenue: ')}</b>${tr(`从 ${sales(0)} 变为 ${sales(last)}。`,`From ${sales(0)} to ${sales(last)}.`)}</span>
+    <span><b>${tr('净利率：','Net margin: ')}</b>${tr(`每卖 100 元，从${result(0)}变为${result(last)}。`,`From ${result(0)} to ${result(last)} per $100 in sales.`)}</span>`;
   return `<div class="years-readout" aria-live="polite">${historyReadout(data,last,en)}</div>
     <div class="years-legend">
       <span class="sales">${tr('营收','Revenue')}</span>

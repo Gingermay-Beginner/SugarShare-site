@@ -458,7 +458,9 @@ main.nv .margin-trend svg{display:block;width:100%;height:48px;max-width:none;ma
   .years-legend span{gap:3px}
   .years-chart .year>span:last-child{transform:rotate(-52deg);font-size:10px}
 }
-.annual-history .years-summary{margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)}
+.years-summary .year-amount{white-space:nowrap}
+.years-summary b{font-weight:650}
+.annual-history .years-summary{display:grid;gap:4px;margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)}
 #years-basis{width:min(320px,85vw);padding:18px 52px 18px 18px;border:1px solid var(--line);border-radius:12px;box-shadow:0 5px 24px #0002}
 #years-basis::backdrop{background:#0002}
 #years-basis p{margin:6px 0;font-size:14px}
