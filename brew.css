@@ -405,9 +405,13 @@ main.nv .annual-history .history-toggle svg{width:20px;height:20px;flex:none;mar
 .years-readout strong{display:block;word-break:keep-all;font-size:clamp(14px,4.5cqw,18px);line-height:1.4;font-variant-numeric:tabular-nums;text-wrap:balance}
 .years-readout span{font-size:13px;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .years-chart{position:relative;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));margin:0 -6px 12px;container-type:inline-size}
-.years-chart::before{content:"";position:absolute;inset:0 0 auto;height:86px;border-radius:8px;background:#fffaeb;background:color-mix(in srgb,var(--boba-color-gold) 12%,white);pointer-events:none;z-index:-1}
-.years-chart .year{--plot-height:132px;--row-gap:7px;display:grid;grid-template-rows:auto 58px var(--plot-height) auto;gap:var(--row-gap);min-width:0;text-align:center;padding:8px 0 5px;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:500 12px/1.4 var(--f-num);font-variant-numeric:tabular-nums;cursor:pointer}
-.annual-history{--margin-line:#896516}
+/* Each fiscal year owns its background and adjacent half-segments. */
+.years-chart .year:first-child::before{border-radius:8px 0 0 8px}
+.years-chart .year:last-child::before{border-radius:0 8px 8px 0}
+.years-chart .year::before{content:"";position:absolute;inset:0 0 auto;height:86px;background:var(--margin-fallback);background:color-mix(in srgb,var(--margin-tint) 12%,white);pointer-events:none;z-index:-1}
+.years-chart .year{position:relative;--plot-height:132px;--row-gap:7px;display:grid;grid-template-rows:auto 58px var(--plot-height) auto;gap:var(--row-gap);min-width:0;text-align:center;padding:8px 0 5px;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:500 12px/1.4 var(--f-num);font-variant-numeric:tabular-nums;cursor:pointer}
+.annual-history{--margin-line:#896516;--margin-tint:var(--boba-color-gold);--margin-fallback:#fffaeb;--margin-loss:#b0476a}
+.annual-history .year.loss{--margin-line:var(--margin-loss);--margin-tint:var(--boba-color-pink);--margin-fallback:#fff5f7}
 .margin-trend{position:relative;display:block;color:var(--margin-line);pointer-events:none}
 main.nv .margin-trend svg{display:block;width:100%;height:48px;max-width:none;margin:0;overflow:visible}
 .margin-trend::after{content:"";position:absolute;top:var(--point);left:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:var(--surface);border:1.5px solid currentColor;box-sizing:border-box}
@@ -417,10 +421,10 @@ main.nv .margin-trend svg{display:block;width:100%;height:48px;max-width:none;ma
   background:repeating-linear-gradient(var(--ink-2) 0 2px,transparent 2px 4px);
 }
 .year[aria-pressed=true] .margin-trend::after{width:11px;height:11px;background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 1.5px var(--surface)}
-.years-legend span:last-child::before{color:var(--margin-line);content:"";width:16px;height:8px;background:radial-gradient(circle,currentColor 2.5px,transparent 3px),linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
+.years-legend span:last-child::before{color:var(--ink);content:"";width:16px;height:8px;background:radial-gradient(circle,currentColor 2.5px,transparent 3px),linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
 .years-chart .year>span:last-child{justify-self:center;white-space:nowrap;transform:rotate(-42deg);margin:7px 0;font-size:11px}
 .years-chart .year b{--margin-size:clamp(10px,calc(100cqw / var(--count) / 2.75),12px);font-weight:400;font-size:var(--margin-size);line-height:18px;letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
-.years-chart .year.loss b{color:#b0476a}
+.years-chart .year.loss b{color:var(--margin-loss)}
 .year[aria-pressed=true] .year-sales,.year[aria-pressed=true] .year-loss,.year[aria-pressed=true] .separate .year-profit{box-shadow:0 0 0 1.5px var(--ink)}
 .year[aria-pressed=true] .year-pair i::before{height:1.5px;inset:-1.5px -3.5px auto;background:var(--ink)}
 .year[aria-pressed=true] .year-pair .year-loss::before{inset:auto -3.5px -1.5px}
