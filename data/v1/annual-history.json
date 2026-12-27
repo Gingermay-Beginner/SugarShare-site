@@ -1621,6 +1621,31 @@
     null,
     null
    ]
+  },
+  "ANT": {
+   "reportingCurrency": "USD",
+   "years": [
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "rev": [
+    0.41,
+    3.86,
+    45.85
+   ],
+   "prof": [
+    -15.31,
+    -83.09,
+    -419.65
+   ],
+   "cost": [
+    null,
+    null,
+    null
+   ],
+   "basis": "IPO prospectus (424B4), Consolidated Statements of Operations, years ended December 31",
+   "source": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm"
   }
  }
 }

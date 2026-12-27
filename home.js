@@ -184,8 +184,8 @@ function warmDetailAssets(){
   if(detailWarmed || !canWarmDetail())return;
   detailWarmed=true;
   const base=new URL(brewLink('aapl'),document.baseURI);
-  for(const file of ['brew.css?v=history463','earnings-type.css?v=thin170','receipt.css?v=receipt351',
-    'annual-history.js?v=history463','brew-page.js?v=history450','brew-front.js?v=fast289','ingredient-notes.js?v=claude337','nvda-cup.js?v=turn260']){
+  for(const file of ['brew.css?v=history464','earnings-type.css?v=thin170','receipt.css?v=receipt351',
+    'annual-history.js?v=history464','brew-page.js?v=history464','brew-front.js?v=fast289','ingredient-notes.js?v=claude337','nvda-cup.js?v=turn260']){
     const link=document.createElement('link');
     link.rel='prefetch';
     link.href=new URL(file,base).href;

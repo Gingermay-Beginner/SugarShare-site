@@ -119,8 +119,10 @@ document.querySelector('main').innerHTML=`
   ${historyMarkup?`<article class="annual-history">${metricHeader(tr('营收与净利润|Revenue & Net Profit'),historyPeriod+` <button type="button" class="info" popovertarget="years-basis" aria-label="${tr('查看数据口径|About this data')}"></button>`)}
   <div popover id="years-basis" aria-labelledby="years-basis-title"><button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="years-basis" popovertargetaction="hide"></button><strong id="years-basis-title">${tr('数字从哪来|Where these numbers come from')}</strong>
   <p>${tr('折线表示各财年的净利率，柱高表示金额。|The line shows each year’s net margin. Bar heights show amounts.')}</p>
-  <p>${tr('每年的数字取自最先披露该年业绩的年报，后来重列的不回改。|Each year uses the first annual report that covered it. Later restatements aren’t applied.')}</p>
-  <p>${tr('减值、投资重估、税改等一次性项目，可能让某一年的利润偏离平常。|One-off items such as write-downs, investment revaluations or tax changes can distort a single year.')}</p>
+  ${id==='ant'?`<p>${tr('数据来自招股书的合并利润表，按截至 12 月 31 日的完整财年统计。|Figures come from the consolidated statements of operations in the IPO prospectus. Each fiscal year ends December 31.')}</p>
+  <p>${tr('净亏损包含部分融资协议重新估值产生的非现金损失，不能直接当作当年花掉的现金。|Net losses include noncash losses from revaluing financing agreements. Cash used during the year can differ substantially.')}</p>
+  <a href="${financials.receiptFiling}" target="_blank" rel="noopener noreferrer">${tr('查看招股书|View prospectus')}</a>`:`<p>${tr('每年的数字取自最先披露该年业绩的年报，后来重列的不回改。|Each year uses the first annual report that covered it. Later restatements aren’t applied.')}</p>
+  <p>${tr('减值、投资重估、税改等一次性项目，可能让某一年的利润偏离平常。|One-off items such as write-downs, investment revaluations or tax changes can distort a single year.')}</p>`}
   ${id==='byddy'?`<p>${tr('2020 年及以前按香港财报口径，2021 年起按内地会计准则，营收口径略有不同。|Figures through 2020 follow the Hong Kong report format. From 2021 they follow mainland China standards, so revenue differs slightly.')}</p>`:''}</div>
   <h2><button type="button" class="history-toggle" aria-expanded="false" aria-controls="history-body">${tr('这些年赚了多少|Over the Years')}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div id="history-body" hidden>${historyMarkup}</div></article>`:''}

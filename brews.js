@@ -40,6 +40,12 @@ const brews = {
       }
     },
     watchItems: [[["营收增长", "付费客户和收入还能继续快速增长吗？"], ["Revenue growth", "Can paying customers and revenue keep growing quickly?"]], [["算力成本", "每收入一元，花在算力上的钱有没有变少？"], ["Compute costs", "Is Anthropic spending less on computing per dollar of revenue?"]]],
+    // FY2023–25, IPO prospectus. Keep in sync with data/v1/annual-history.json.
+    "reportingCurrency": "USD",
+    "years": ["2023", "2024", "2025"],
+    "rev": [0.41, 3.86, 45.85],
+    "prof": [-15.31, -83.09, -419.65],
+    "cost": [null, null, null],
     "ticker": "ANT"
   },
   "spcx": {

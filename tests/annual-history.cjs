@@ -5,11 +5,11 @@ const read=file=>readFileSync(file,'utf8');
 const lib=new Function(read('brews.js')+'\ninstallCards('+read('data/v1/companies.public.json')+');\n'+read('annual-history.js')+
   '\nreturn {brews,brewFinancials,annualHistory,historyMoney,historyReadout}')();
 const saved=JSON.parse(read('data/v1/annual-history.json')).companies;
-const covered=Object.keys(lib.brews).filter(id=>!['ant','spcx'].includes(id));
-assert.equal(covered.length,33);
+const covered=Object.keys(lib.brews).filter(id=>id!=='spcx');
+assert.equal(covered.length,34);
 for(const id of covered){
   const data=lib.brewFinancials(id,false),n=data.years?.length;
-  assert.ok(n>=5&&n<=10,id+' years');
+  assert.ok(n>=(id==='ant'?3:5)&&n<=10,id+' years');
   for(const key of ['rev','prof','cost'])assert.equal(data[key].length,n,id+' '+key);
   data.years.forEach((y,i)=>i&&assert.equal(Number(y),Number(data.years[i-1])+1,id+' consecutive'));
   // The latest years must agree with the receipt shown on the same page.
@@ -43,7 +43,13 @@ for(const id of covered){
       data.prof.map(v=>v<0?'loss':'profit'),id+' actual results');
   }
 }
-for(const id of ['ant','spcx'])assert.equal(lib.annualHistory(lib.brewFinancials(id,false),false),'');
+assert.equal(lib.annualHistory(lib.brewFinancials('spcx',false),false),'');
+const ant=lib.brewFinancials('ant',false);
+assert.deepEqual(ant.years,['2023','2024','2025']);
+assert.deepEqual(ant.rev,[0.41,3.86,45.85]);
+assert.deepEqual(ant.prof,[-15.31,-83.09,-419.65]);
+assert.equal(ant.receiptFiling,saved.ANT.source);
+for(const k of ['years','rev','prof','cost','reportingCurrency'])assert.deepEqual(ant[k],saved.ANT[k]);
 // Altria lives in brews.js, so keep its copy in step with the data file.
 for(const key of ['years','rev','prof','cost','reportingCurrency'])assert.deepEqual(lib.brews.mo[key],saved.MO[key]);
 assert.equal(lib.historyMoney(38090.54,'TWD',true),'NT$3.81T');
@@ -57,6 +63,7 @@ assert.ok(Math.abs(cmp.convertMoney(330.54,'TWD','USD',7)-10)<1e-9);
 assert.ok(Math.abs(cmp.convertMoney(10,'EUR','CNY',7)-74.865)<1e-9);
 for(const id of covered)for(const year of ['2022','2023','2024','2025']){
   const card=cmp.marginForYear(id,lib.brewFinancials(id,false),year);
+  if(id==='ant'&&year==='2022'){assert.equal(card.per100,null);assert.equal(card.netMargin,undefined);continue}
   assert.ok(Number.isFinite(card.per100?.[2]??card.netMargin),id+' '+year);
   if(card.per100)assert.ok(Math.abs(card.per100.reduce((a,b)=>a+b)-100)<.11,id+' '+year);
 }
