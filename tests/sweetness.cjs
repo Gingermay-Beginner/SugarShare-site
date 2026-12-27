@@ -29,6 +29,17 @@ for(const lang of [0,1]){
     assert.doesNotMatch(recovered,/ps-loss|暂无有效 P\/E|No valid P\/E|GM is a mature/);
     data.companies[id]=prev;
   }
+  // Optional editorial fields cannot determine the size of a P/S headline.
+  const original=data.companies.trip;
+  const message=data.messages.ps_loss;
+  try{
+    data.companies.trip={...original,watch_line:null,watchpoints:null};
+    delete data.messages.ps_loss;
+    const compact=api.historicalValuation('trip',original.ticker,tr).split('</article>')[0];
+    assert.ok(compact.includes('class="valuation-metric ps-loss"'));
+    assert.ok(compact.includes(tr(original.boundary)));
+    assert.doesNotMatch(compact,/undefined|null/);
+  }finally{data.companies.trip=original;data.messages.ps_loss=message}
   const spot=api.historicalValuation('spot','SPOT',tr);
   assert.ok(spot.includes(tr('过去 5 年中有 3 年亏损，只有 2 年的市盈率可供比较，暂不定档。|The company lost money in 3 of the past 5 years.')));
   assert.ok(spot.includes(tr('亏损年份 |Loss years ')+'FY2023, FY2022, FY2021'));
@@ -192,9 +203,16 @@ for(const lang of [0,1]){
       assert.ok(sweetness.includes(tr('暂无有效 P/E · 暂不定档|No valid P/E · Unrated')));
       assert.ok(sweetness.includes(r.ps.toFixed(2)+'×'));
       assert.doesNotMatch(html,/pe-cup|sales-method|回本年数|Payback Years/);
+      if(r.metric==='PS'){
+        assert.ok(header.includes('<strong>'+tr('市销率|P/S')+' '+r.ps.toFixed(2)+'×</strong>'));
+        if(r.net_millions<0)assert.ok(header.includes('<small>'+tr(data.messages.ps_loss)+'</small>'));
+        assert.ok(header.includes('<p>'+tr(r.watch_line||r.boundary)+'</p>'));
+        if(['trip','coin'].includes(id)){
+          assert.ok(header.includes('popovertarget="sugar-help"'));
+          assert.ok(sweetness.includes(r.review?.ttm_end??r.ttm_end??tr('2026 年 9 月|Sep 2026')));
+        }
+      }
       if(['li','nio','rivn'].includes(id)){
-        assert.ok(r.net_millions<0 && header.includes(tr(data.messages.ps_loss)));
-        assert.ok(header.includes(tr('市销率|P/S')+' '+r.ps.toFixed(2)+'×'));
         assert.equal(new Set(r.watchpoints).size,3);
         assert.ok(header.includes(tr(r.watch_line)));
         assert.ok(header.includes(tr({li:'每辆车的毛利|gross profit per car',nio:'换电|battery swap',rivn:'R2|R2'}[id])));
