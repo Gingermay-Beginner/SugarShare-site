@@ -18,7 +18,7 @@ function annualHistory(data,en){
   const margins=rev.map((v,i)=>historyMargin(prof[i],v));
   const peak=Math.max(...rev,...prof),deepest=Math.max(0,...prof.map(v=>-v));
   const water=100*peak/(peak+deepest);
-  const bar=(value,kind)=>`<i class="year-${kind}" style="height:${100*Math.abs(value)/(peak+deepest)}%"></i>`;
+  const bar=(value,kind)=>`<i class="year-${kind}" style="--bar-height:${100*Math.abs(value)/(peak+deepest)}%"></i>`;
   const cup=(sales,net)=>`<span class="year-pair${net>sales?' separate':''}" aria-hidden="true">${bar(sales,'sales')}${bar(net,net<0?'loss':'profit')}</span>`;
   const percent=m=>(m<0?'−':'')+(Math.abs(m)>=10?Math.round(Math.abs(m)):Math.abs(m));
   const last=years.length-1;
@@ -33,7 +33,7 @@ function annualHistory(data,en){
     const right=i===last?'':`M50 ${y}L100 ${(positions[i+1]+y)/2}`;
     return `<span class="margin-trend" aria-hidden="true" style="--point:${y}px;--bar-top:${(peak-Math.max(rev[i],prof[i]))/(peak+deepest)}"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><path d="${left}${right}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>`;
   };
-  const columns=years.map((year,i)=>`<button type="button" class="year${prof[i]<0?' loss':''}" data-year="${i}" style="--i:${i}" aria-pressed="${i===last}" aria-label="${historyLine(data,i,en).join(' ')}">
+  const columns=years.map((year,i)=>`<button type="button" class="year${prof[i]<0?' loss':''}" data-year="${i}" style="--i:${i}${prof[i]<0?`;--short-bar:${100*Math.min(rev[i],-prof[i])/(peak+deepest)}%`:''}" aria-pressed="${i===last}" aria-label="${historyLine(data,i,en).join(' ')}">
     <b>${percent(margins[i])}</b>${trend(i)}${cup(rev[i],prof[i])}<span>${year}</span></button>`).join('');
   const amount=m=>Math.abs(m).toLocaleString('en-US');
   const kept=m=>m<0?tr(`净亏 ${amount(m)} 元`,`a $${amount(m)} loss`):tr(`净赚 ${amount(m)} 元`,`$${amount(m)} in profit`);
