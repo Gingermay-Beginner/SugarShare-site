@@ -21,7 +21,11 @@ for(const id of covered){
     const html=lib.annualHistory(data,en);
     const readout=lib.historyReadout(data,n-1,en);
     assert.doesNotMatch(readout,/每卖|every \$100/);
-    assert.equal(readout.split('<strong>').length-1,2);
+    assert.equal(readout.split('<strong>').length-1,3);
+    data.years.forEach((year,j)=>{
+      const pct=Math.round(data.prof[j]/data.rev[j]*1000)/10;
+      assert.ok(lib.historyReadout(data,j,en).includes(`<span>${en?'Net margin':'净利率'}</span><strong>${pct}%</strong>`),id+' '+year);
+    });
     assert.equal(html.split('data-year=').length-1,n,id);
     const points=[...html.matchAll(/class="margin-trend"[^>]+--point:([\d.]+)px/g)].map(m=>Number(m[1]));
     assert.equal(points.length,n,id);

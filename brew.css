@@ -400,17 +400,22 @@ main.nv .annual-history .history-toggle{display:flex;align-items:center;justify-
 main.nv .annual-history .history-toggle svg{width:20px;height:20px;flex:none;margin:0}
 .history-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
 .annual-history #history-body{margin-top:10px}
-.years-readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin:0 0 14px}
+.years-readout{display:grid;container-type:inline-size;grid-template-columns:repeat(2,minmax(0,1fr)) max-content;gap:4px 8px;margin:0 0 14px}
 .years-readout small{grid-column:1/-1;font-size:13px;color:var(--ink-2)}
-.years-readout strong{display:block;font-size:clamp(15px,4.3vw,18px);line-height:1.4;font-variant-numeric:tabular-nums;text-wrap:balance}
+.years-readout strong{display:block;word-break:keep-all;font-size:clamp(14px,4.5cqw,18px);line-height:1.4;font-variant-numeric:tabular-nums;text-wrap:balance}
 .years-readout span{font-size:13px;line-height:1.5;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .years-chart{position:relative;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));margin:0 -6px 12px;container-type:inline-size}
 .years-chart::before{content:"";position:absolute;inset:0 0 auto;height:86px;border-radius:8px;background:#fffaeb;background:color-mix(in srgb,var(--boba-color-gold) 12%,white);pointer-events:none;z-index:-1}
-.years-chart .year{display:grid;grid-template-rows:auto 58px 132px auto;gap:7px;min-width:0;text-align:center;padding:8px 0 5px;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:500 12px/1.4 var(--f-num);font-variant-numeric:tabular-nums;cursor:pointer}
+.years-chart .year{--plot-height:132px;--row-gap:7px;display:grid;grid-template-rows:auto 58px var(--plot-height) auto;gap:var(--row-gap);min-width:0;text-align:center;padding:8px 0 5px;border:0;border-radius:7px;background:transparent;color:var(--ink-2);font:500 12px/1.4 var(--f-num);font-variant-numeric:tabular-nums;cursor:pointer}
 .annual-history{--margin-line:#896516}
 .margin-trend{position:relative;display:block;color:var(--margin-line);pointer-events:none}
 main.nv .margin-trend svg{display:block;width:100%;height:48px;max-width:none;margin:0;overflow:visible}
 .margin-trend::after{content:"";position:absolute;top:var(--point);left:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:var(--surface);border:1.5px solid currentColor;box-sizing:border-box}
+.year[aria-pressed=true] .margin-trend::before, .years-chart.pour .margin-trend::before{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);width:1px;
+  top:calc(-1 * var(--row-gap));height:calc(100% + 2 * var(--row-gap) + var(--bar-top) * var(--plot-height));
+  background:repeating-linear-gradient(var(--ink-2) 0 2px,transparent 2px 4px);
+}
 .year[aria-pressed=true] .margin-trend::after{width:11px;height:11px;background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 1.5px var(--surface)}
 .years-legend span:last-child::before{color:var(--margin-line);content:"";width:16px;height:8px;background:radial-gradient(circle,currentColor 2.5px,transparent 3px),linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
 .years-chart .year>span:last-child{justify-self:center;white-space:nowrap;transform:rotate(-42deg);margin:7px 0;font-size:11px}
@@ -452,6 +457,13 @@ main.nv .margin-trend svg{display:block;width:100%;height:48px;max-width:none;ma
 #years-basis::backdrop{background:#0002}
 #years-basis p{margin:6px 0;font-size:14px}
 @keyframes years-pour{from{transform:scaleY(.02)}}
-.years-chart.pour .year-pair i{animation:years-pour .55s cubic-bezier(.26,.08,.24,1) backwards}
-.years-chart.pour .year:nth-child(n+2) .year-pair i{animation-delay:calc(35ms * var(--i,1))}
-@media(prefers-reduced-motion:reduce){.years-chart.pour .year-pair i{animation:none}}
+@keyframes years-guide{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference){
+  .years-chart.await-pour .year-pair i{transform:scaleY(.02)}
+  .years-chart.await-pour .margin-trend::before{visibility:hidden}
+  .years-chart.pour .year{--rise:550ms;--stagger:calc(35ms * var(--i,0))}
+  .years-chart.pour .year-pair i{animation:years-pour var(--rise) cubic-bezier(.26,.08,.24,1) var(--stagger) backwards}
+  /* Each guide shares its bar's clock, so sliding doesn't restart the delay. */
+  .years-chart.pour .margin-trend::before{animation:years-guide 260ms ease-out calc(var(--stagger) + var(--rise)) backwards}
+}
+.years-chart.pour .year[aria-pressed=false] .margin-trend::before{visibility:hidden}

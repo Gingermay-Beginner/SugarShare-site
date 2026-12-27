@@ -31,7 +31,7 @@ function annualHistory(data,en){
     const y=positions[i];
     const left=i===0?'':`M0 ${(positions[i-1]+y)/2}L50 ${y}`;
     const right=i===last?'':`M50 ${y}L100 ${(positions[i+1]+y)/2}`;
-    return `<span class="margin-trend" aria-hidden="true" style="--point:${y}px"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><path d="${left}${right}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>`;
+    return `<span class="margin-trend" aria-hidden="true" style="--point:${y}px;--bar-top:${(peak-Math.max(rev[i],prof[i]))/(peak+deepest)}"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><path d="${left}${right}" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>`;
   };
   const columns=years.map((year,i)=>`<button type="button" class="year${prof[i]<0?' loss':''}" data-year="${i}" style="--i:${i}" aria-pressed="${i===last}" aria-label="${historyLine(data,i,en).join(' ')}">
     <b>${percent(margins[i])}</b>${trend(i)}${cup(rev[i],prof[i])}<span>${year}</span></button>`).join('');
@@ -59,9 +59,11 @@ function historyLine({years,rev,prof,reportingCurrency:currency},i,en){
 }
 function historyReadout(data,i,en){
   const {years,rev,prof,reportingCurrency:currency}=data;
-  const item=(label,value)=>`<div><span>${label}</span><strong>${historyMoney(value,currency,en)}</strong></div>`;
+  const item=(label,value)=>`<div><span>${label}</span><strong>${value}</strong></div>`;
   const net=prof[i]<0?(en?'Net loss':'净亏损'):(en?'Net profit':'净利润');
-  return `<small>${en?'FY'+years[i]:years[i]+' 财年'}</small>${item(en?'Revenue':'营收',rev[i])}${item(net,prof[i])}`;
+  const margin=historyMargin(prof[i],rev[i]);
+  const money=value=>historyMoney(value,currency,en);
+  return `<small>${en?'FY'+years[i]:years[i]+' 财年'}</small>${item(en?'Revenue':'营收',money(rev[i]))}${item(net,money(prof[i]))}${item(en?'Net margin':'净利率',margin+'%')}`;
 }
 function bindAnnualHistory(root,data,en){
   if(!root)return;
@@ -101,10 +103,11 @@ function bindAnnualHistory(root,data,en){
   }
   // Pour the cups once, when the row is first seen.
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  chart.classList.add('await-pour');
   const seen=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting)return;
     seen.disconnect();
-    chart.classList.add('pour');
+    chart.classList.replace('await-pour','pour');
   },{threshold:.05});
   seen.observe(chart);
 }
