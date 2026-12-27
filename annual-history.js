@@ -19,7 +19,7 @@ function annualHistory(data,en){
   const peak=Math.max(...rev,...prof),deepest=Math.max(0,...prof.map(v=>-v));
   const water=100*peak/(peak+deepest);
   const bar=(value,kind)=>`<i class="year-${kind}" style="height:${100*Math.abs(value)/(peak+deepest)}%"></i>`;
-  const cup=(sales,net)=>`<span class="year-pair" aria-hidden="true">${bar(sales,'sales')}${bar(net,net<0?'loss':'profit')}</span>`;
+  const cup=(sales,net)=>`<span class="year-pair${net>sales?' separate':''}" aria-hidden="true">${bar(sales,'sales')}${bar(net,net<0?'loss':'profit')}</span>`;
   const percent=m=>(m<0?'−':'')+(Math.abs(m)>=10?Math.round(Math.abs(m)):Math.abs(m));
   const last=years.length-1;
   const columns=years.map((year,i)=>`<button type="button" class="year${prof[i]<0?' loss':''}" data-year="${i}" style="--i:${i}" aria-pressed="${i===last}" aria-label="${historyLine(data,i,en).join(' ')}">
@@ -32,7 +32,12 @@ function annualHistory(data,en){
     `From FY${years[0]} to FY${years[last]}, revenue went from ${historyMoney(rev[0],currency,en)} to ${historyMoney(rev[last],currency,en)}. Every $100 in sales went from ${kept(margins[0])} to ${kept(margins[last])}.`)+
     (losses&&losses<years.length?tr(`其中 ${losses} 年亏损。`,` ${losses} of the ${years.length} years ended in a loss.`):losses?tr('每年都亏损。',' Every year ended in a loss.'):'');
   return `<div class="years-readout" aria-live="polite">${historyReadout(data,last,en)}</div>
-    <div class="years-legend"><span class="sales">${tr('营收','Revenue')}</span>${losses<years.length?`<span class="profit">${tr('净利润','Net profit')}</span>`:''}${losses?`<span class="loss">${tr('净亏损','Net loss')}</span>`:''}<span>${tr('净利率 (%)','Net margin (%)')}</span></div>
+    <div class="years-legend">
+      <span class="sales">${tr('营收','Revenue')}</span>
+      <span class="profit">${tr('净利润','Net profit')}</span>
+      <span class="loss">${tr('净亏损','Net loss')}</span>
+      <span>${tr('净利率 (%)','Net margin (%)')}</span>
+    </div>
     <div class="years-chart" role="group" aria-label="${tr('选择财年','Choose a fiscal year')}" style="--count:${years.length};--water:${water}%">${columns}</div>
     <p class="years-summary">${summary}</p>`;
 }

@@ -407,10 +407,13 @@ main.nv .sales-graphics h3{font-size:16px;line-height:1.4;margin:0 0 8px}
 .years-chart .year:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .year-pair{position:relative;display:block}
 .year-pair::before{content:"";position:absolute;inset:var(--water) 0 auto;height:1px;background:var(--line)}
-.year-pair i{position:absolute;width:min(25%,16px);bottom:calc(100% - var(--water));left:55%;background:currentColor;border-radius:1px 1px 2px 2px;transform-origin:bottom}
+.year-pair i{position:absolute;width:min(44%,20px);bottom:calc(100% - var(--water));left:0;right:0;margin-inline:auto;background:currentColor;border-radius:1px 1px 2px 2px;transform-origin:bottom}
 .year-pair i::before{content:"";position:absolute;inset:0 -10% auto;height:min(2px,100%);border-radius:2px;background:currentColor}
-.year-pair .year-sales{right:55%;left:auto}
-.year.loss .year-pair i{left:0;right:0;margin-inline:auto;width:min(44%,20px)}
+.year-pair:not(.separate) .year-profit{border-top-left-radius:0;border-top-right-radius:0}
+.year-pair:not(.separate) .year-profit::before{display:none}
+/* Net income above sales cannot be shown as a fraction of sales. */
+.year-pair.separate i{width:min(25%,16px);left:55%;right:auto}
+.year-pair.separate .year-sales{right:55%;left:auto}
 .year-pair .year-loss{top:var(--water);bottom:auto;transform-origin:top}
 .year-pair .year-loss::before{top:auto;bottom:0}
 .year-sales,.years-legend .sales::before{color:var(--boba-color-blue)}

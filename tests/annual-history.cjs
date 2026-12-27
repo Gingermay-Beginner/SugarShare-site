@@ -22,7 +22,11 @@ for(const id of covered){
     assert.equal(html.split('data-year=').length-1,n,id);
     assert.doesNotMatch(html,/NaN|undefined|Infinity|null/,id);
     if(en)assert.doesNotMatch(html,/\p{Script=Han}/u,id);
-    assert.equal(/class="loss"/.test(html),data.prof.some(v=>v<0),id+' loss legend');
+    const legend=html.match(/class="years-legend">([\s\S]*?)<\/div>/)[1];
+    assert.deepEqual([...legend.matchAll(/<span class="(\w+)">([^<]+)<\/span>/g)].map(m=>m.slice(1)),
+      [['sales',en?'Revenue':'营收'],['profit',en?'Net profit':'净利润'],['loss',en?'Net loss':'净亏损']],id);
+    assert.deepEqual([...html.matchAll(/<i class="year-(profit|loss)"/g)].map(m=>m[1]),
+      data.prof.map(v=>v<0?'loss':'profit'),id+' actual results');
   }
 }
 for(const id of ['ant','spcx'])assert.equal(lib.annualHistory(lib.brewFinancials(id,false),false),'');
