@@ -143,7 +143,7 @@ for(const lang of [0,1]){
       assert.ok(sweetness.split('class="sales-note">')[1].split('</small>')[0].includes(tr('2026-09-30|Sep 30, 2026')));
       assert.ok(detail.includes(s.salesRef.multiple.toFixed(1)+'×')&&detail.includes('Nebius')&&detail.includes('CoreWeave'));
       assert.doesNotMatch(detail,/sales-bar|12\.7×|3\.2×/);
-      assert.ok(detail.includes(tr('仍可能亏损|still lose money')));
+      assert.ok(detail.includes(tr('收入增长不代表公司已经盈利|Higher sales don’t guarantee a profit')));
       assert.ok(detail.includes(tr('方块大小会自动调整|Cubes resize to fit')));
       assert.ok(detail.includes(tr('过去一年营收的 2 倍|2× the previous year’s revenue')));
       const changed=structuredClone(r);
@@ -174,9 +174,15 @@ for(const lang of [0,1]){
         const operating_signals={...r.operating_signals,revenue:{...revenue,quarter_usd_millions:q}};
         assert.equal(api.salesReference({...r,operating_signals},tr).run,null);
       }
-      assert.equal(api.salesScenario(s.salesRef.multiple,50).growth,100);
-      assert.equal(api.salesScenario(s.salesRef.multiple,0).growth,0);
-      assert.equal(api.salesScenario(s.salesRef.multiple,80).growth,400);
+      assert.ok(detail.includes(tr('收入要涨多少，估值才显得没那么贵？|How much would sales need to grow for the stock to look less expensive?')));
+      for(const basis of [s.salesRef,s.salesRef.run]){
+        for(const [growth,factor,drop] of [[0,1,0],[50,1.5,33.3],[100,2,50],[300,4,75]]){
+          const trial=api.salesScenario(basis.multiple,basis.sales,growth);
+          assert.equal(trial.sales,basis.sales*factor);
+          assert.equal(trial.target,(basis.multiple/factor).toFixed(1));
+          assert.equal(trial.drop,drop);
+        }
+      }
       assert.equal(sweetness.split('class="ps-inputs"').length,2);
       const ref=r.sales_reference;
       r.sales_reference={...ref,sector:ref.sector.map(p=>({...p,date:'2000-01-01'}))};

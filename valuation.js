@@ -118,9 +118,12 @@ function salesDetails(ref,tr){
     ${salesGraphics(ref,tr)}
   </details></div>`;
 }
-function salesScenario(multiple,cut){
-  const fraction=1-cut/100;
-  return {target:(multiple*fraction).toFixed(1),growth:Math.round(100*(1/fraction-1))};
+function salesScenario(multiple,sales,growth){
+  const factor=1+growth/100;
+  return {sales:sales*factor,target:(multiple/factor).toFixed(1),drop:Number(((1-1/factor)*100).toFixed(1))};
+}
+function salesAmount(n,en){
+  return en?`$${(n/1000).toFixed(2)}B`:`${Number((n/100).toFixed(2))} 亿`;
 }
 function valuationCup(dots){
   return `<svg class="pe-cup" viewBox="16 38 168 204" aria-hidden="true">
@@ -155,15 +158,15 @@ function salesCup(value){
 }
 function salesGraphics(ref,tr){
   const {multiple,sales,cap,sector,run}=ref;
-  const amount=n=>tr(`${Number((n/100).toFixed(2))} 亿|$${(n/1000).toFixed(2)}B`);
+  const en=tr('zh|en')==='en';
+  const amount=n=>salesAmount(n,en);
   const bases=[{sales,multiple},...(run?[run]:[])];
   const peers=sector.map(p=>p.name);
   const bills=ref.billsRatio>0
     ?tr(`截至 ${ref.periodEnd}，未来一年要付的采购和租赁款约为过去一年营收的 ${ref.billsRatio} 倍。|As of ${ref.periodEnd}, purchase and lease payments due over the next year were about ${ref.billsRatio}× the previous year’s revenue.`)
     :tr('未来一年要付多少，以公司披露为准。|Check the company’s disclosures for payments due over the next year.');
-  const sample=salesScenario(multiple,50);
-  const heading=tr('收入要涨多少，市销率才会降？|How much must sales grow to lower the P/S ratio?');
-  const runHeading=tr('单季收入要涨多少，年化倍数才会降？|How much must quarterly sales grow to lower the run-rate multiple?');
+  const heading=tr('收入要涨多少，估值才显得没那么贵？|How much would sales need to grow for the stock to look less expensive?');
+  const marketCap=tr(`${cap} 万亿|$${cap}T`);
   return `<div class="sales-graphics">
     <section><h3>${tr('市值是收入的多少倍？|How much per dollar of sales?')}</h3>
       <small class="sales-term">${tr('市销率（P/S）|Price-to-Sales Ratio (P/S)')}</small>
@@ -177,21 +180,30 @@ function salesGraphics(ref,tr){
       <div class="sales-readout" aria-live="polite">
       ${bases.map((basis,i)=>`<div class="sales-basis" data-multiple="${basis.multiple}" aria-hidden="${i!==0}">
         <div class="sales-equation">
-          <div><b>${tr(`${cap} 万亿|$${cap}T`)}</b><small>${tr('市值（美元）|Market cap')}</small></div>÷
+          <div><b>${marketCap}</b><small>${tr('市值（美元）|Market cap')}</small></div>÷
           <div><b>${amount(basis.sales)}</b><small>${i?tr('年化收入（美元）|Annualized sales'):tr('近一年收入（美元）|12-month sales')}</small></div>≈
-          <div><b>${basis.multiple.toFixed(1)}×</b><small>${i?tr('年化倍数|Run-rate multiple'):tr('市销率|P/S')}</small></div>
+          <div><b>${basis.multiple.toFixed(1)}×</b><small class="sales-result-label">${i?tr('年化倍数|Run-rate multiple'):tr('市销率|P/S')}</small></div>
         </div>
         <small class="sales-note">${i?tr(`${ref.periodEnd.slice(0,4)} 年 Q${run.quarter} 营收 ${amount(run.q)}美元 × 4，仅作年化演算，不代表预测。|Q${run.quarter} revenue for ${ref.periodEnd.slice(0,4)} (${amount(run.q)}) × 4. This is an illustration, not a forecast.`):tr(`截至 ${ref.periodEnd} 的过去 12 个月实际营收。|Actual sales for the 12 months ended ${new Date(ref.periodEnd+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}.`)}</small>
       </div>`).join('')}
       </div>
     </section>
-    <section class="sales-scenario" data-multiple="${multiple}">
-      <h3>${bases.map((_,i)=>`<span aria-hidden="${i!==0}">${i?runHeading:heading}</span>`).join('')}</h3>
-      <small>${tr('假设市值不变，拖动滑杆试算。|Try a scenario with market cap held constant.')}</small>
-      <div class="sales-slider"><label for="sales-cut">${tr('倍数降低|Multiple reduction')} <b>50%</b></label><span><span class="sales-start">${multiple.toFixed(1)}×</span> → <b>${sample.target}×</b></span></div>
-      <input id="sales-cut" type="range" min="0" max="80" step="5" value="50">
-      <output for="sales-cut">${tr('所需收入增幅|Required sales growth')} <b>+${sample.growth}%</b></output>
-      <small>${tr('实际股价也会变。即使收入翻倍、市销率下降，公司仍可能亏损。|Share prices also move. Even if sales double and P/S falls, the company can still lose money.')}</small>
+    <section class="sales-scenario" lang="${en?'en':'zh'}">
+      <h3>${heading}</h3>
+      <div class="sales-trials">
+        ${bases.map((basis,i)=>`<div class="sales-trial" data-sales="${basis.sales}" data-multiple="${basis.multiple}" aria-hidden="${i!==0}">
+          <small>${tr('市值|Market cap')}</small><span>÷</span>
+          <small>${i?tr('年化收入|Annualized sales'):tr('近一年收入|12-month sales')}</small><span>≈</span>
+          <small class="sales-result-label">${i?tr('年化倍数|Run-rate multiple'):tr('市销率|P/S')}</small>
+          <span>${marketCap}</span><span>${amount(basis.sales)}</span><span>${basis.multiple.toFixed(1)}×</span>
+          <span aria-hidden="true">↓</span><span aria-hidden="true">↓</span><span aria-hidden="true">↓</span>
+          <b>${marketCap}</b><b class="sales-adjusted"></b><b class="sales-result"></b>
+          <small>${tr('不变|Unchanged')}</small><small class="sales-growth"></small><small class="sales-drop"></small>
+        </div>`).join('')}
+      </div>
+      <input type="range" aria-label="${tr('收入增幅|Sales growth')}" min="0" max="300" step="5" value="100">
+      <div class="sales-limits" aria-hidden="true"><span>0%</span><span>+300%</span></div>
+      <small>${tr('假设市值不变（金额均为美元）。收入增长不代表公司已经盈利。|Assumes a fixed market cap. Higher sales don’t guarantee a profit.')}</small>
       <div class="sales-check"><strong>${tr('收入增长还要过哪两关？|What else needs to go right?')}</strong>
         <div>${tr('算力承诺：新增收入能覆盖新增算力成本吗？|Compute commitments. Can extra revenue cover the extra cost of computing? ')}${bills}${tr('即使增长放缓，也得按合同付款。| Payments still come due if growth slows.')}</div>
         <div>${tr('渠道分成：如果公司公布的收入已经扣了平台分成，算利润时就别再扣一次。|Platform fees. If reported revenue already excludes the platform’s cut, don’t subtract it again when calculating profit.')}</div>
@@ -205,12 +217,20 @@ function salesGraphics(ref,tr){
 function bindSalesScenario(panel){
   if(!panel)return;
   const slider=panel.querySelector('input');
-  const [cut,target,growth]=panel.querySelectorAll('b');
+  const trials=panel.querySelectorAll('.sales-trial');
   function update(){
-    const result=salesScenario(Number(panel.dataset.multiple),slider.valueAsNumber);
-    cut.textContent=slider.value+'%';
-    target.textContent=result.target+'×';
-    growth.textContent='+'+result.growth+'%';
+    const growth=slider.valueAsNumber;
+    const change=growth?'+'+growth+'%':'0%';
+    trials.forEach(trial=>{
+      const result=salesScenario(Number(trial.dataset.multiple),Number(trial.dataset.sales),growth);
+      trial.querySelector('.sales-adjusted').textContent=salesAmount(result.sales,panel.lang==='en');
+      trial.querySelector('.sales-result').textContent=result.target+'×';
+      trial.querySelector('.sales-growth').textContent=change;
+      trial.querySelector('.sales-drop').textContent=result.drop?'−'+result.drop+'%':'0%';
+      if(trial.getAttribute('aria-hidden')==='false'){
+        slider.setAttribute('aria-valuetext',change+', '+trial.querySelector('.sales-result-label').textContent+' '+result.target+'×');
+      }
+    });
   }
   const root=panel.closest('.sales-graphics');
   const buttons=root.querySelectorAll('.sales-tabs button');
@@ -219,10 +239,8 @@ function bindSalesScenario(panel){
   buttons.forEach((button,i)=>button.addEventListener('click',()=>{
     buttons.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
     bases.forEach((basis,j)=>basis.setAttribute('aria-hidden',String(i!==j)));
-    panel.querySelectorAll('h3 > span').forEach((title,j)=>title.setAttribute('aria-hidden',String(i!==j)));
-    panel.dataset.multiple=bases[i].dataset.multiple;
-    updatePePanel(cup,salesCup(Number(panel.dataset.multiple)));
-    panel.querySelector('.sales-start').textContent=Number(panel.dataset.multiple).toFixed(1)+'×';
+    trials.forEach((trial,j)=>trial.setAttribute('aria-hidden',String(i!==j)));
+    updatePePanel(cup,salesCup(Number(bases[i].dataset.multiple)));
     update();
   }));
   slider.addEventListener('input',update);
