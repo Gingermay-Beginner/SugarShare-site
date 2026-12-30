@@ -38,6 +38,9 @@ class ReviewTests(unittest.TestCase):
     def test_ev_recovery(self):
         for key in ('li','nio','rivn'):
             candidate=copy.deepcopy(snapshot)
+            # Keep synthetic test data within its review window regardless of today's quotes.
+            for item in candidate['companies'].values():
+                item['review_by']='2099-01-01'
             r=candidate['companies'][key]
             if r['mode']!='M3':
                 continue
@@ -76,18 +79,20 @@ class ReviewTests(unittest.TestCase):
         from valuation_daily import merge
         import datetime as dt
         k='aapl'
-        row=snapshot['companies'][k]
+        fixture=copy.deepcopy(snapshot)
+        row=fixture['companies'][k]
+        row['review_by']='2099-01-01'
         day=(dt.date.fromisoformat(latest)+dt.timedelta(days=1)).isoformat()
         caps=read('market-caps')['companies']
         quote=dict(ticker=row['ticker'],date=day,close=200,PE=25,PS=8)
         cap=dict(caps[k],date=day,close=200)
         first=dict(companies={k:dict(quote=quote,cap=cap,period=row['ttm_month'])},benchmarks={})
-        old,unchanged=merge(snapshot,caps,[first],day)
+        old,unchanged=merge(fixture,caps,[first],day)
         self.assertEqual(old['companies'][k],row)
         self.assertEqual(unchanged,caps)
         ref=dict(snapshot['benchmarks']['SP500'],date=day)
         second=dict(companies={},benchmarks={'SP500':ref})
-        new,paired=merge(snapshot,caps,[first,second],day)
+        new,paired=merge(fixture,caps,[first,second],day)
         self.assertEqual(new['companies'][k]['date'],day)
         self.assertEqual(paired[k],cap)
         self.assertEqual(new['companies'][k]['now'],25)

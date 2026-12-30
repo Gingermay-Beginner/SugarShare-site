@@ -14,7 +14,7 @@
 <style>.slot-bar.compact .company-slots{flex:1;min-width:0;align-items:center}.slot-bar.compact .company-slot{height:32px;aspect-ratio:auto;border-radius:16px}.slot-bar.compact .company-slot.picked{display:flex;align-items:center;gap:4px;width:auto;min-width:0;padding:0 9px;font-size:12px}.slot-bar.compact .picked span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.slot-bar.compact .picked small{position:static;flex:none}.slot-bar.compact .add,.slot-bar.compact .vacant{width:40px;flex-shrink:0}.slot-bar.compact .add{font-size:21px}.slot-bar.compact #compareJump{flex:none;margin-inline-start:auto}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;display=swap"><style>@font-face{font-family:LessonPen;src:local("HanziPenSC-W5"),local("HanziPen SC Bold");font-weight:100 900}#v-know .kc .topic-description{line-height:1.55}</style>
 <style>.list-grid .lc > .cupsvg{transform:translateY(-16px)}</style>
 <link rel="stylesheet" href="./nvda.css?v=question287"><script src="./nvda.js?v=valuation29"></script><link rel="stylesheet" href="./home.css?v=metrics435"><script src="./brews.js?v=paired475"></script><script src="./card-data.js?v=fast235"></script><script src="./home.js?v=paired475"></script><link rel="stylesheet" href="./toppings.css?v=dialog353"><script src="./toppings.js?v=sales472"></script><link id="light-palette" rel="stylesheet" href="./palette.css?v=cups353">
-<script src="./valuation.js?v=paired475"></script><script src="./comparison.js?v=basis470"></script>
+<script src="./valuation.js?v=paired475"></script><script src="./comparison.js?v=paired476"></script>
 <link rel="stylesheet" href="./devbox.css?v=dev169"><script src="./devbox.js?v=sales472"></script>
 <link rel="stylesheet" href="./earnings-prep.css?v=actions164"><script src="./earnings-prep.js?v=window220"></script><link rel="stylesheet" href="./following.css?v=dialog352"><script src="./earnings-follow-data.js?v=shop262"></script><script src="./following.js?v=dialog352"></script>
 </head><body>
@@ -2045,8 +2045,7 @@ function renderCompareResults(){
   revenueYear=filters.year;
   const capValue=company=>SugarComparison.convertMoney(company.cap,company.region==='cn'?'CNY':'USD',revenueUnit,COMPARE_CNY_PER_USD);
   const capLabel=company=>fmtCap({cap:capValue(company),region:revenueUnit==='CNY'?'cn':'gl'});
-  const capDates=[...new Set(caps.map(c=>c?.marketCapUSDDate).filter(Boolean))].sort();
-  const capAsOf=caps.every(c=>c?.marketCapUSDDate)?capDates.join(' – '):'示例约数';
+  const capAsOf=SugarComparison.sharedCapDate(caps);
   const capRange=[0,Math.max(...caps.filter(Boolean).map(capValue),0)];
   const financialRow=render=>cards.map((card,i)=>cell(i,card?render(card,i):'<p class="sub">暂无财务数据</p>')).join('');
   results.style.setProperty("--companies",cards.length);
@@ -2060,9 +2059,9 @@ function renderCompareResults(){
     }).join('')+
     '</div></div></div>'+
     filters.controls+
-    '<h2 class="compare-cap-title">市值 <small class="sub">'+esc(capAsOf)+'</small></h2>'+
+    '<h2 class="compare-cap-title">市值'+(capAsOf?' <small class="sub">'+esc(capAsOf)+'</small>':'')+'</h2>'+
     '<div class="compare-scroll" tabindex="0" role="region" aria-label="公司对比图表"><div class="compare-table">'+
-    caps.map((company,i)=>cell(i,!company?'<span class="sub">暂无市值数据</span>':'<strong class="compare-value">'+esc(capLabel(company))+'</strong>'+(caps.filter(Boolean).length>=2?SugarComparison.metricBar(capValue(company),...capRange,"cap"):"")," compare-metric")).join('')+
+    caps.map((company,i)=>cell(i,!company?'<span class="sub">暂无市值数据</span>':'<strong class="compare-value">'+esc(capLabel(company))+'</strong>'+(capAsOf?'':'<small class="sub">'+esc(company.marketCapUSDDate||'示例约数')+'</small>')+(caps.filter(Boolean).length>=2?SugarComparison.metricBar(capValue(company),...capRange,"cap"):"")," compare-metric")).join('')+
     '<h2>钱从哪来</h2>'+financialRow(card=>'<div class="compare-mix">'+incomeLayers(card,recipeColors)+'<p class="src">'+esc(card.pieTitle)+'</p></div>')+
     '<h2>利润率</h2>' +financialRow((card,i)=>{
       const receipt=SugarComparison.marginForYear(selected[i],card,revenueYear);

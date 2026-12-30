@@ -156,14 +156,14 @@ for(const lang of [0,1]){
       const ttmCup=api.salesCup(s.salesRef.multiple),runCup=api.salesCup(s.salesRef.run.multiple);
       const full=dots(ttmCup),run=dots(runCup);
       assert.ok(html.includes(ttmCup));
-      assert.equal(full.length,Math.ceil(s.salesRef.multiple));
+      assert.equal(full.length,Math.ceil(Number(s.salesRef.multiple.toFixed(1))));
       const rowCounts=new Map();
       for(const dot of full){
         const y=dot.match(/translate\([^ ]+ ([^)]+)/)[1];
         rowCounts.set(y,(rowCounts.get(y)||0)+1);
       }
       assert.ok(Math.max(...rowCounts.values())-Math.min(...rowCounts.values())<=1);
-      assert.equal(run.length,Math.ceil(s.salesRef.run.multiple));
+      assert.equal(run.length,Math.ceil(Number(s.salesRef.run.multiple.toFixed(1))));
       const side=svg=>Number(svg.match(/<rect [^>]*width="([.0-9]+)"/)[1]);
       assert.ok(side(runCup)>side(ttmCup));
       assert.equal(s.salesRef.run.sales,16956*4);
@@ -391,6 +391,10 @@ async function compare(lang){
   assert.equal(cmp.convertMoney(5,'USD','CNY',7),35);
   assert.equal(cmp.convertMoney(35,'CNY','USD',7),5);
   assert.equal(cmp.convertMoney(35,'CNY','CNY',7),35);
+  const dated=marketCapUSDDate=>({marketCapUSDDate});
+  assert.equal(cmp.sharedCapDate([dated('2026-12-29'),dated('2026-12-29')]),'2026-12-29');
+  assert.equal(cmp.sharedCapDate([dated('2026-12-29'),dated('2026-12-24')]),'');
+  assert.equal(cmp.sharedCapDate([dated('2026-12-29'),null]),'');
   const metrics=()=>cmp.financialRows(pair,'2025',v=>v*2,String,
     (i,html,cls)=>`<div data-brew="${['msft','amzn'][i]}" class="compare-cell${cls}">${html}</div>`);
   assert.deepEqual([...metrics().matchAll(/data-brew="(.*?)"/g)].map(m=>m[1]),['msft','amzn','msft','amzn']);

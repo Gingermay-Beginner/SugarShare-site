@@ -87,6 +87,10 @@ window.SugarComparison=(()=>{
       caps=Object.fromEntries(Object.entries(companies).filter(([,q])=>Number.isFinite(q.marketCapUSD)&&q.marketCapUSD>0&&Number.isFinite(q.changePct)));
     }catch(error){console.warn('Using map examples where available',error)}
   }
+  function sharedCapDate(rows){
+    const date=rows[0]?.marketCapUSDDate;
+    return date&&rows.every(row=>row?.marketCapUSDDate===date)?date:'';
+  }
   function company(id,all){
     const q=caps[id];
     // The legacy Tencent example is in CNY. Never scale it as a USD quote.
@@ -261,5 +265,5 @@ window.SugarComparison=(()=>{
     },v=>v.toFixed(1)+'%')+row(t('净利润','Net profit'),'profit',(card,i)=>
       Number.isFinite(card.prof?.[i])?profitInUnit(card.prof[i],card):null,formatProfit);
   }
-  return {mode,limit,resultIds,syncColumns,preview,attach,details,loadValues,refreshCaps,company,draw,layout,metricBar,financialRows,financialFilters,convertMoney,marginForYear};
+  return {sharedCapDate,mode,limit,resultIds,syncColumns,preview,attach,details,loadValues,refreshCaps,company,draw,layout,metricBar,financialRows,financialFilters,convertMoney,marginForYear};
 })();
