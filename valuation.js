@@ -4,7 +4,7 @@ function installValuationData(data,words){
   if(data?.version!==3||!data.companies||!data.benchmarks||!words?.['sweet.mild'])throw Error('Incomplete valuation feed');
   if(!data.messages||/[<>]/.test(JSON.stringify([data,words])))throw Error('Invalid valuation text');
   const safeURL=url=>typeof url==='string'&&/^https:\/\/[^\s"<>]+$/.test(url);
-  for(const ref of Object.values(data.benchmarks)){
+  for(const ref of [...Object.values(data.benchmarks),...Object.values(data.previous_benchmarks||{}).flatMap(Object.values)]){
     if(!safeURL(ref.source)||typeof ref.title!=='string')throw Error('Invalid benchmark');
   }
   for(const [id,row] of Object.entries(data.companies)){
@@ -67,7 +67,7 @@ function salesReference(row,tr){
   const sales=trailingSales(data);
   if(!(sales>0))return null;
   const multiple=ref.marketCapUSD/1e6/sales;
-  const cap=ref.marketCapUSD/1e12;
+  const cap=Number((ref.marketCapUSD/1e12).toFixed(2));
   const sector=(Array.isArray(ref.sector)?ref.sector:[]).filter(p=>p&&p.date===row.date&&p.period_end===data.period_end&&
     /^[A-Z]{1,6}$/.test(p.ticker)&&p.ticker!==row.ticker&&/^[A-Za-z0-9 .-]+$/.test(p.name)&&
     [p.marketCapUSD,p.ttm_sales_usd_millions].every(x=>Number.isFinite(x)&&x>0))
@@ -106,8 +106,7 @@ function proxyValuationCard(row,ref,tr){
       period_end:ref.periodEnd,caveat:tr(row.ps_caveat)}
   };
 }
-function salesDetails(ref,card,tr){
-  const stamps=tr(`估算市值 · ${card.as_of_price_date}<br>营收截至 · ${ref.periodEnd}|Estimated market cap on ${card.as_of_price_date}<br>Revenue through ${ref.periodEnd}`);
+function salesDetails(ref,tr){
   if(typeof previewingPass!=='function'||!previewingPass()){
     return `<div class="sales-detail">
       <strong>${tr('滚动市销率|TTM P/S')} ≈ ${ref.multiple.toFixed(1)}×</strong>
@@ -116,7 +115,6 @@ function salesDetails(ref,card,tr){
   }
   return `<div class="sales-detail"><details class="sales-method">
     <summary>${tr('估值依据 · 市销率|Valuation details · P/S')}</summary>
-    <small>${stamps}</small>
     ${salesGraphics(ref,tr)}
   </details></div>`;
 }
@@ -248,11 +246,13 @@ function screenSugar(id,ticker,tr){
   const own=thin?'NA':rank<=.25?'Low':rank>=.75?'High':'Mid';
   const comparable=ref=>ref&&ref.date===date&&ref.metric===metric&&ref.value>0&&Number.isFinite(ref.value)?
     {...ref,title:tr(ref.title)}:null;
-  const candidate=comparable(sweetnessSnapshot.benchmarks[row.benchmark]);
+  const dated=key=>comparable(sweetnessSnapshot.benchmarks[key])||
+    comparable(sweetnessSnapshot.previous_benchmarks?.[date]?.[key]);
+  const candidate=dated(row.benchmark);
   const benchmark=metric!=='PS'||(candidate?.peer===true&&candidate.basis==='TTM'&&row.benchmark!==ticker)?candidate:null;
   // Market context only. Never use the index as a peer or a rating input.
-  const indexPS=sweetnessSnapshot.benchmarks.SP500_PS;
-  const marketPS=metric==='PS'&&indexPS?.basis==='TTM'&&indexPS.peer===false?comparable(indexPS):null;
+  const indexPS=dated('SP500_PS');
+  const marketPS=metric==='PS'&&indexPS?.basis==='TTM'&&indexPS.peer===false?indexPS:null;
   const ratio=benchmark?now/benchmark.value:null;
   const external=!benchmark||benchmark.peer?'NA':ratio<=.8?'Low':ratio>=1.25?'High':'Mid';
   const conflict=(own==='High'&&external==='Low')||(own==='Low'&&external==='High');
@@ -551,7 +551,7 @@ function bindPeTabs(id,ticker,tr){
       caps??=fetch('./data/v1/market-caps.json').then(r=>r.json());
       const row=(await caps).companies[id];
       if(request!==revision)return;
-      if(!row?.date || row.ticker!==ticker || !Number.isFinite(row.marketCapUSD) || row.marketCapUSD<=0){
+      if(!row?.date || row.date!==date || row.ticker!==ticker || !Number.isFinite(row.marketCapUSD) || row.marketCapUSD<=0){
         show(missing);
         return;
       }
@@ -740,7 +740,7 @@ function historicalValuation(id,ticker,tr){
     ${benchmark?' · <a href="'+benchmark.source+'">'+benchmark.title+'</a>':''}${s.marketPS?` · <a href="${s.marketPS.source}">LENSE Analytics</a>`:''}</footer></div></div>
     <div class="receipt-badges sugar-levels">${labels}${level==null?help:''}</div>
     ${card?`<div class="sugar-summary">${card.sweetness.anchor_note}</div>`:''}
-    ${card?salesDetails(s.salesRef,card,tr):price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,row.past.length)}
+    ${card?salesDetails(s.salesRef,tr):price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,row.past.length)}
     ${secondary}
     <small class="sugar-disclaimer">${card?.sweetness.disclaimer??w('help.footer')}</small></article>`;
 }

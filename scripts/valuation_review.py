@@ -72,9 +72,17 @@ def validate(key, row):
             check(rev[field]==row[field], 'review mismatch '+field)
 
 
-def audit(data, today=None):
+def benchmark_at(data, code, day):
+    ref = data['benchmarks'].get(code, {})
+    if ref.get('date') == day:
+        return ref
+    return data.get('previous_benchmarks', {}).get(day, {}).get(code, {})
+
+
+def audit(data, today=None, caps=None, allow_frozen=False):
     cards = read('companies.public')['companies']
-    caps = read('market-caps')['companies']
+    if caps is None:
+        caps = read('market-caps')['companies']
     expected = {c['id']:t for t,c in cards.items()}
     expected.update(ant='ANT', spcx='SPCX', mo='MO')
     rows = data['companies']
@@ -85,6 +93,19 @@ def audit(data, today=None):
         validate(k,r)
         t = r['ticker']
         require(expected[k]==t==caps[k]['ticker'], k+' listing mismatch')
+        cap = caps[k]
+        require(cap['date']==r['date'] and number(cap['marketCapUSD']) and cap['marketCapUSD']>0
+                and number(cap['changePct']), k+' market cap date or value mismatch')
+        require(not today or r['date']<=today, k+' future close')
+        if 'close' in cap:
+            require(cap['close']==r['close'], k+' closing price mismatch')
+        if k=='tencent':
+            require(cap['fxDate']==r['date'] and cap['closeHKD']==r['close']
+                    and abs(cap['marketCapHKD']/cap['hkdPerUSD']-cap['marketCapUSD'])<1, 'HK FX mismatch')
+        if 'sales_reference' in r:
+            a=r['sales_reference']
+            require(a['date']==r['date'] and a['ticker']==t and a['marketCapUSD']==cap['marketCapUSD']
+                    and a['period_end']==r['operating_signals']['period_end'], k+' sales inputs mismatch')
         if today and r['review_by']<=today:
             late.append(k)
         ref = r['benchmark']
@@ -98,7 +119,7 @@ def audit(data, today=None):
             if ref or r['past']:
                 refs.append((ref,True))
             for code,peer in refs:
-                b = data['benchmarks'].get(code,{})
+                b = benchmark_at(data,code,r['date'])
                 require(code!=t and b.get('metric')=='PS' and b.get('basis')=='TTM' and
                         b.get('date')==r['date'] and b.get('peer') is peer and
                         number(b.get('value')) and b['value']>0 and b.get('source','').startswith('https://') and
@@ -106,8 +127,8 @@ def audit(data, today=None):
             note = r.get('peer_note','').split('|')
             require(not ref or len(note)==2 and all(x.strip() for x in note), k+' missing peer context')
         elif ref:
-            b = data['benchmarks'][ref]
-            require(b['metric']==r['metric'] and b['date']==r['date'] and number(b['value']) and b['value']>0 and
+            b = benchmark_at(data,ref,r['date'])
+            require(b.get('metric')==r['metric'] and b['date']==r['date'] and number(b['value']) and b['value']>0 and
                     b['peer']==(r['metric']=='PS') and b['source'].startswith('https://'), k+' incomparable benchmark')
         if t in cards:
             p = cards[t]['recipe']
@@ -120,7 +141,10 @@ def audit(data, today=None):
             if 'receipt_inputs_millions' in p:
                 a=p['receipt_inputs_millions']
                 require(abs(100*a['net']/a['revenue']-p['receipt'][2])<0.11 and p['receipt_source'].startswith('https://'), k+' net margin')
-    require(not late,'TTM review due: '+', '.join(late))
+    if late and allow_frozen:
+        print('::warning::Frozen pending TTM review: '+', '.join(late))
+    else:
+        require(not late,'TTM review due: '+', '.join(late))
     print(len(rows),'cards reviewed,',len(caps),'listings checked')
 
 

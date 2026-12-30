@@ -366,7 +366,6 @@ main.nv .sales-pass span{width:auto;max-width:none;text-align:left}
 .sales-detail summary{min-height:42px;color:var(--ink)}
 .sales-detail summary::after{display:none}
 .sales-detail details[open] summary{margin-bottom:4px}
-.sales-detail details>small{display:block;font-size:12px;line-height:1.5;color:var(--ink-2)}
 .sales-check div+div{margin-top:8px}
 .sales-graphics section{margin:22px 0}
 main.nv .sales-graphics h3{font-size:16px;line-height:1.4;margin:0 0 8px}

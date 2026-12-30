@@ -11,8 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Refresh comparison market caps
-        run: python3 scripts/refresh-market-caps.py
       - name: Read latest quotes
         shell: python
         run: |
@@ -39,7 +37,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add market-quotes.json data/v1/market-caps.json
+          git add market-quotes.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update market quote snapshot'
             git pull --rebase origin main

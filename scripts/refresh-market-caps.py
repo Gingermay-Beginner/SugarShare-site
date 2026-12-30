@@ -22,7 +22,10 @@ def parse(line, ticker):
     # Field 45 is total cap in USD 100 millions. Field 44 is float cap.
     if not math.isclose(cap * 1e8, price * shares, rel_tol=0.01):
         raise ValueError('price and listed-equivalent share count disagree with cap')
-    return dict(ticker=ticker, date=date, changePct=change, marketCapUSD=round(cap * 1e8))
+    # Never accept intraday values as final closing prices.
+    if fields[30][11:16] < '16:00' or datetime.date.fromisoformat(date).weekday()>=5:
+        raise ValueError('not a regular close')
+    return dict(ticker=ticker, source=SOURCE+"us"+ticker, date=date, close=price, changePct=change, marketCapUSD=round(cap * 1e8))
 
 
 def refresh():
@@ -48,16 +51,15 @@ def refresh():
         previous = rows.get(key,{})
         if previous.get('source') and row['date'] <= previous['date']:
             continue
-        if previous.get('source') and abs(row['marketCapUSD']/previous['marketCapUSD']/(1+row['changePct']/100)-1)>0.02:
+        if previous.get('close') and abs((row['marketCapUSD']/row['close'])/(previous['marketCapUSD']/previous['close'])-1)>0.02:
             print('::warning::Check listing share count before replacing', ticker)
             continue
         if row['date'] >= previous.get('date',''):
             rows[key] = row
     if not valid or not set(symbols).issubset(rows):
         raise ValueError('Incomplete quote coverage: '+str(set(symbols)-set(rows)))
-    FILE.write_text(json.dumps(dict(source=SOURCE,companies=rows),sort_keys=True,indent=2)+'\n')
-    print(f'{valid}/{len(symbols)} verified quotes, keeping prior dates for missing updates')
+    return rows
 
 
 if __name__=='__main__':
-    refresh()
+    raise SystemExit('Run refresh-valuations.py to publish paired data.')

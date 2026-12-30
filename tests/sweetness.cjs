@@ -8,15 +8,17 @@ return {salesCup,salesReference,salesScenario,operatingSignals,sweetnessScaleFor
 `)(data,words,()=>pass);
 let pass=true;
 {
-  const ref=data.benchmarks.SP500_PS;
+  const date=data.companies.rivn.date;
+  const refs=data.benchmarks.SP500_PS.date===date?data.benchmarks:data.previous_benchmarks[date];
+  const ref=refs.SP500_PS;
   for(const change of [{date:'2000-01-01'},{metric:'PE'},{basis:'annualized'},{peer:true},{value:0},null]){
-    data.benchmarks.SP500_PS=change&&{...ref,...change};
+    refs.SP500_PS=change&&{...ref,...change};
     const screen=api.screenSugar('rivn','RIVN',s=>s.split('|')[0]);
     assert.equal(screen.marketPS,null);
     assert.equal(screen.benchmark.peer,true);
     assert.equal(screen.level,null);
   }
-  data.benchmarks.SP500_PS=ref;
+  refs.SP500_PS=ref;
 }
 const positions=['Low','Mid','High'];
 for(let a=0;a<3;a++)for(let b=0;b<3;b++)
@@ -125,21 +127,21 @@ for(const lang of [0,1]){
       assert.ok(status.includes(s.reason)&&status.includes(tr(r.boundary)));
       assert.doesNotMatch(status,/ps-inputs/);
       assert.ok(!method.includes(s.reason)&&!method.includes(tr(r.boundary)));
-      assert.ok(method.includes('60.9×')&&!method.includes('USD '+r.close));
+      assert.ok(method.includes(s.salesRef.multiple.toFixed(1)+'×')&&!method.includes('USD '+r.close));
       for(const popup of [method,api.valuationHelp(r,s,tr,'sugar-help-ant')]){
         const inputs=popup.split('class="ps-inputs">')[1].split('</time></span>')[0];
         assert.equal(inputs.split('<time>').length,3);
-        assert.ok(inputs.includes(tr('2.15 万亿美元|$2.15T')+'</span><time>'+r.date));
+        assert.ok(inputs.includes(tr(`${s.salesRef.cap} 万亿美元|$${s.salesRef.cap}T`)+'</span><time>'+r.date));
         assert.ok(inputs.includes(tr('352.82 亿美元|$35.282B')+'</span><time>'+card.ps_reference.period_end));
       }
       assert.equal(sweetness.split(tr(r.ps_caveat)).length,2);
       assert.ok(detail.includes('<small class="sugar-disclaimer">'+tr('仅供参考，不构成投资建议。数据以最新披露为准。|For reference only. Not investment advice. Based on the latest disclosures.')+'</small>'));
       assert.ok(front.includes('<b>'+tr('暂不定档|Unrated')+'</b>')&&front.includes(tr(r.sweetness.anchor_note)));
       assert.doesNotMatch(front,/sales-graphics|sales-cup|sales-scenario/);
-      assert.ok(detail.includes(tr(r.sweetness.disclaimer))&&detail.includes(r.date)&&detail.includes(card.ps_reference.period_end));
+      assert.ok(detail.includes(tr(r.sweetness.disclaimer))&&!detail.includes(r.date)&&detail.includes(card.ps_reference.period_end));
       assert.ok(detail.includes(tr('别再扣一次|don’t subtract it again')));
       assert.ok(sweetness.split('class="sales-note">')[1].split('</small>')[0].includes(tr('2026-09-30|Sep 30, 2026')));
-      assert.ok(detail.includes('60.9×')&&detail.includes('Nebius')&&detail.includes('CoreWeave'));
+      assert.ok(detail.includes(s.salesRef.multiple.toFixed(1)+'×')&&detail.includes('Nebius')&&detail.includes('CoreWeave'));
       assert.doesNotMatch(detail,/sales-bar|12\.7×|3\.2×/);
       assert.ok(detail.includes(tr('仍可能亏损|still lose money')));
       assert.ok(detail.includes(tr('方块大小会自动调整|Cubes resize to fit')));
@@ -154,19 +156,19 @@ for(const lang of [0,1]){
       const ttmCup=api.salesCup(s.salesRef.multiple),runCup=api.salesCup(s.salesRef.run.multiple);
       const full=dots(ttmCup),run=dots(runCup);
       assert.ok(html.includes(ttmCup));
-      assert.equal(full.length,61);
+      assert.equal(full.length,Math.ceil(s.salesRef.multiple));
       const rowCounts=new Map();
       for(const dot of full){
         const y=dot.match(/translate\([^ ]+ ([^)]+)/)[1];
         rowCounts.set(y,(rowCounts.get(y)||0)+1);
       }
-      assert.deepEqual([...rowCounts.values()],[6,6,6,6,6,6,6,6,6,7]);
-      assert.equal(run.length,32);
+      assert.ok(Math.max(...rowCounts.values())-Math.min(...rowCounts.values())<=1);
+      assert.equal(run.length,Math.ceil(s.salesRef.run.multiple));
       const side=svg=>Number(svg.match(/<rect [^>]*width="([.0-9]+)"/)[1]);
       assert.ok(side(runCup)>side(ttmCup));
       assert.equal(s.salesRef.run.sales,16956*4);
-      assert.equal(s.salesRef.run.multiple.toFixed(1),'31.7');
-      assert.ok(html.includes('31.7×')&&html.includes(tr('Q3 营收|Q3 revenue')));
+      assert.equal(s.salesRef.run.multiple,r.sales_reference.marketCapUSD/1e6/(16956*4));
+      assert.ok(html.includes(s.salesRef.run.multiple.toFixed(1)+'×')&&html.includes(tr('Q3 营收|Q3 revenue')));
       const revenue=r.operating_signals.revenue;
       for(const q of [null,0,-1,Infinity,40000]){
         const operating_signals={...r.operating_signals,revenue:{...revenue,quarter_usd_millions:q}};

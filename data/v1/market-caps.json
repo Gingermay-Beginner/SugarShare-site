@@ -2,14 +2,18 @@
   "companies": {
     "aapl": {
       "changePct": -0.1,
+      "close": 343.4,
       "date": "2026-12-29",
       "marketCapUSD": 4990351299000,
+      "source": "https://qt.gtimg.cn/q=usAAPL",
       "ticker": "AAPL"
     },
     "amzn": {
       "changePct": -0.02,
+      "close": 273.99,
       "date": "2026-12-29",
       "marketCapUSD": 2962691764000,
+      "source": "https://qt.gtimg.cn/q=usAMZN",
       "ticker": "AMZN"
     },
     "ant": {
@@ -22,14 +26,18 @@
     },
     "baba": {
       "changePct": -1.9,
+      "close": 81.68,
       "date": "2026-12-29",
       "marketCapUSD": 203344005000,
+      "source": "https://qt.gtimg.cn/q=usBABA",
       "ticker": "BABA"
     },
     "brkb": {
       "changePct": 0.29,
+      "close": 590.88,
       "date": "2026-12-29",
       "marketCapUSD": 1255335924000,
+      "source": "https://qt.gtimg.cn/q=usBRK.B",
       "ticker": "BRK.B"
     },
     "byddy": {
@@ -41,33 +49,41 @@
       "ticker": "BYDDY"
     },
     "coin": {
-      "changePct": -1.71,
-      "date": "2026-12-29",
-      "marketCapUSD": 25523193000,
+      "changePct": 3.55,
+      "date": "2026-12-24",
+      "marketCapUSD": 26931735000,
       "ticker": "COIN"
     },
     "cola": {
       "changePct": -0.17,
+      "close": 94.7,
       "date": "2026-12-29",
       "marketCapUSD": 407390151000,
+      "source": "https://qt.gtimg.cn/q=usKO",
       "ticker": "KO"
     },
     "cost": {
       "changePct": 0.36,
+      "close": 1056.83,
       "date": "2026-12-29",
       "marketCapUSD": 468992869000,
+      "source": "https://qt.gtimg.cn/q=usCOST",
       "ticker": "COST"
     },
     "dis": {
       "changePct": 0.15,
+      "close": 135.5,
       "date": "2026-12-29",
       "marketCapUSD": 231438020000,
+      "source": "https://qt.gtimg.cn/q=usDIS",
       "ticker": "DIS"
     },
     "googl": {
       "changePct": -1.59,
+      "close": 285.55,
       "date": "2026-12-29",
       "marketCapUSD": 3510551700000,
+      "source": "https://qt.gtimg.cn/q=usGOOGL",
       "ticker": "GOOGL"
     },
     "hermes": {
@@ -77,9 +93,9 @@
       "ticker": "HESAY"
     },
     "li": {
-      "changePct": 0.5,
-      "date": "2026-12-29",
-      "marketCapUSD": 11815248000,
+      "changePct": 2.05,
+      "date": "2026-12-24",
+      "marketCapUSD": 12176840000,
       "ticker": "LI"
     },
     "loreal": {
@@ -90,44 +106,56 @@
     },
     "mcd": {
       "changePct": 0.81,
+      "close": 290.14,
       "date": "2026-12-29",
       "marketCapUSD": 204776386000,
+      "source": "https://qt.gtimg.cn/q=usMCD",
       "ticker": "MCD"
     },
     "meta": {
       "changePct": -0.97,
+      "close": 722.07,
       "date": "2026-12-29",
       "marketCapUSD": 1845785122000,
+      "source": "https://qt.gtimg.cn/q=usMETA",
       "ticker": "META"
     },
     "mo": {
       "changePct": 0.28,
+      "close": 77.78,
       "date": "2026-12-29",
       "marketCapUSD": 129382123000,
+      "source": "https://qt.gtimg.cn/q=usMO",
       "ticker": "MO"
     },
     "msft": {
       "changePct": -0.41,
+      "close": 461.84,
       "date": "2026-12-29",
       "marketCapUSD": 3429713692000,
+      "source": "https://qt.gtimg.cn/q=usMSFT",
       "ticker": "MSFT"
     },
     "nflx": {
       "changePct": -2.43,
+      "close": 63.03,
       "date": "2026-12-29",
       "marketCapUSD": 258821722000,
+      "source": "https://qt.gtimg.cn/q=usNFLX",
       "ticker": "NFLX"
     },
     "nio": {
-      "changePct": -0.39,
-      "date": "2026-12-29",
-      "marketCapUSD": 6339338000,
+      "changePct": 1.14,
+      "date": "2026-12-24",
+      "marketCapUSD": 6665074000,
       "ticker": "NIO"
     },
     "nke": {
       "changePct": -0.8,
+      "close": 33.42,
       "date": "2026-12-29",
       "marketCapUSD": 49639021000,
+      "source": "https://qt.gtimg.cn/q=usNKE",
       "ticker": "NKE"
     },
     "ntdo": {
@@ -138,56 +166,72 @@
     },
     "nvda": {
       "changePct": -1.23,
+      "close": 140.11,
       "date": "2026-12-29",
       "marketCapUSD": 3362640000000,
+      "source": "https://qt.gtimg.cn/q=usNVDA",
       "ticker": "NVDA"
     },
     "pdd": {
       "changePct": -1.33,
+      "close": 88.15,
       "date": "2026-12-29",
       "marketCapUSD": 125472398000,
+      "source": "https://qt.gtimg.cn/q=usPDD",
       "ticker": "PDD"
     },
     "pltr": {
       "changePct": 0.83,
+      "close": 208.53,
       "date": "2026-12-29",
       "marketCapUSD": 502452508000,
+      "source": "https://qt.gtimg.cn/q=usPLTR",
       "ticker": "PLTR"
     },
     "pypl": {
       "changePct": -0.56,
+      "close": 56.49,
       "date": "2026-12-29",
       "marketCapUSD": 46923887000,
+      "source": "https://qt.gtimg.cn/q=usPYPL",
       "ticker": "PYPL"
     },
     "rivn": {
-      "changePct": 0.71,
-      "date": "2026-12-29",
-      "marketCapUSD": 18942616000,
+      "changePct": 0.54,
+      "date": "2026-12-24",
+      "estimated": false,
+      "marketCapUSD": 19194000000,
+      "source": "https://stockanalysis.com/stocks/rivn/financials/ratios/",
       "ticker": "RIVN"
     },
     "sbux": {
       "changePct": -0.06,
+      "close": 107.82,
       "date": "2026-12-29",
       "marketCapUSD": 122925582000,
+      "source": "https://qt.gtimg.cn/q=usSBUX",
       "ticker": "SBUX"
     },
     "shop": {
       "changePct": 1.26,
+      "close": 177.28,
       "date": "2026-12-29",
       "marketCapUSD": 228074622000,
+      "source": "https://qt.gtimg.cn/q=usSHOP",
       "ticker": "SHOP"
     },
     "spcx": {
-      "changePct": 0.02,
-      "date": "2026-12-29",
-      "marketCapUSD": 2098274343000,
+      "changePct": 0.15,
+      "date": "2026-12-24",
+      "marketCapUSD": 2107102034000,
       "ticker": "SPCX"
     },
     "spot": {
       "changePct": 0.87,
+      "close": 624.92,
       "date": "2026-12-29",
       "marketCapUSD": 128436967000,
+      "source": "https://qt.gtimg.cn/q=usSPOT",
       "ticker": "SPOT"
     },
     "tencent": {
@@ -203,15 +247,18 @@
       "ticker": "00700"
     },
     "trip": {
-      "changePct": -2.82,
-      "date": "2026-12-29",
-      "marketCapUSD": 841414000,
+      "changePct": 1.65,
+      "date": "2026-12-24",
+      "marketCapUSD": 870740000,
+      "source": "https://stockanalysis.com/stocks/trip/market-cap/",
       "ticker": "TRIP"
     },
     "tsla": {
       "changePct": -0.41,
+      "close": 384.24,
       "date": "2026-12-29",
       "marketCapUSD": 1518807713000,
+      "source": "https://qt.gtimg.cn/q=usTSLA",
       "ticker": "TSLA"
     },
     "tsm": {
@@ -224,20 +271,26 @@
     },
     "unh": {
       "changePct": -0.38,
+      "close": 353.85,
       "date": "2026-12-29",
       "marketCapUSD": 317057601000,
+      "source": "https://qt.gtimg.cn/q=usUNH",
       "ticker": "UNH"
     },
     "visa": {
       "changePct": -0.04,
+      "close": 446.89,
       "date": "2026-12-29",
       "marketCapUSD": 833136666000,
+      "source": "https://qt.gtimg.cn/q=usV",
       "ticker": "V"
     },
     "wmt": {
       "changePct": 0.23,
+      "close": 124.61,
       "date": "2026-12-29",
       "marketCapUSD": 986720534000,
+      "source": "https://qt.gtimg.cn/q=usWMT",
       "ticker": "WMT"
     }
   },

@@ -221,7 +221,7 @@ function renderDetailValuation(){
       if(!current||!!current.querySelector('.sales-method')===previewingPass())return;
       const s=screenSugar(id,card.ticker,tr);
       if(!s.proxyCard)return;
-      current.outerHTML=salesDetails(s.salesRef,s.proxyCard,tr);
+      current.outerHTML=salesDetails(s.salesRef,tr);
       setupSales(document.querySelector('.sales-detail'));
     });
   }

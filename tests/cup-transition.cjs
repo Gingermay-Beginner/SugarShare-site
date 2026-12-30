@@ -5,8 +5,8 @@ const source=fs.readFileSync('home.js','utf8');
 const preview=source.slice(source.indexOf('function showCupPreview'),source.indexOf('const drinkGroups'));
 for(const file of ['brew.html','nvda-b.html']){
   const html=fs.readFileSync(file,'utf8');
-  assert.ok(html.indexOf('<body>')<html.indexOf('home.js?v=plain474'));
-  assert.ok(html.indexOf('home.js?v=plain474')<html.indexOf('card-data.js'));
+  assert.ok(html.indexOf('<body>')<html.indexOf('home.js?v=paired475'));
+  assert.ok(html.indexOf('home.js?v=paired475')<html.indexOf('card-data.js'));
   for(const lang of ['zh','en']){
     const target='https://example.org/'+file+'?pearls=2&lang='+lang+'#taste';
     let now=1000,saved;

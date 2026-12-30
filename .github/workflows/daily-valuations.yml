@@ -4,6 +4,7 @@ on:
     # After the US close (21:00 UTC) and after Hong Kong's close the next morning.
     - cron: '41 22 * * *'
     - cron: '41 9 * * 1-5'
+    - cron: '41 2 * * 2-6'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,21 +12,35 @@ concurrency: market-quotes
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
-      - name: Audit all listings and import reviewed observations
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the public index page with Chrome
+        run: python3 -m pip install playwright==1.51.0
+      - uses: actions/cache@v4
+        with:
+          path: .valuation-cache
+          key: dated-closes-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: dated-closes-v1-
+      - name: Pair market closes, multiples and benchmarks
         env:
           FEED: ${{ vars.VALUATION_SNAPSHOT_URL }}
         run: |
           python3 scripts/refresh-valuations.py --input "$FEED"
+          python3 scripts/valuation_review.py
+          python3 tests/valuation_review.py
           node tests/sweetness.cjs
       - name: Save snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/v1/valuation-snapshot.json
+          git add data/v1/valuation-snapshot.json data/v1/market-caps.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update daily valuations'
             git pull --rebase origin main
+            python3 scripts/valuation_review.py
             git push origin HEAD:main
           fi
