@@ -13,17 +13,22 @@
 html:has(#topping-required[open]){overflow:hidden}
 #topping-required{
   box-sizing:border-box;width:min(396px,calc(100% - 40px));max-height:88vh;max-height:90dvh;
-  overflow:auto;overscroll-behavior:contain;margin:auto;padding:24px clamp(16px,calc(12vw - 24px),26px);border:1px solid #dfe4dd;
-  border-radius:22px;text-align:center;color:#191a19;font:14px/1.45 var(--f-body,system-ui,sans-serif);
+  overflow:auto;overscroll-behavior:contain;margin:auto;padding:36px 0 0;
+  text-align:center;color:#191a19;font:14px/1.45 var(--f-body,system-ui,sans-serif);
+}
+#topping-required:has(.pass-sheet){background:transparent;border:0;box-shadow:none;filter:drop-shadow(0 10px 18px #0002)}
+#topping-required .pass-sheet{
+  position:relative;padding:0 clamp(16px,calc(12vw - 24px),26px) 10px;
+  border:1px solid var(--line,#dfe4dd);border-radius:18px;
   background:#fff;
-  box-shadow:0 14px 48px #102a4024;
+
 }
 #topping-required::backdrop{background:rgb(255 255 255 / 58%)}
 #topping-required button{display:grid;place-items:center;padding:0;border:0;cursor:pointer;font:inherit}
 
 #topping-required .pass-glass{
   position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
-  width:min(236px,80%);aspect-ratio:1.72;margin:9px auto 25px;
+  width:min(210px,calc(100% - 62px));aspect-ratio:1.72;margin:-21px auto 17px;
   display:flex;flex-direction:column;justify-content:space-between;
   transform:rotate(-3deg);border-radius:15px;border:1px solid #ffffffd9;
   background:linear-gradient(135deg,#e4faf2,#8fdfc4);
@@ -41,9 +46,10 @@ html:has(#topping-required[open]){overflow:hidden}
   background-size:140px;
 }
 .pass-brand{display:flex;margin:13px 0 0 14px}
+.pass-brand > svg{width:23px;height:25px}
 .pass-infinity{
   position:absolute;right:-11%;top:5%;width:72%;height:auto;
-  color:#fff;opacity:.49;transform:rotate(-14deg);pointer-events:none;
+  z-index:-1;color:#fff;opacity:.49;transform:rotate(-14deg);pointer-events:none;
 }
 #topping-required #topping-title:focus{outline:none}
 #topping-required .pass-glass h2{
@@ -51,32 +57,42 @@ html:has(#topping-required[open]){overflow:hidden}
   font:800 25px/1.15 var(--f-body,system-ui,sans-serif);letter-spacing:-.7px;color:inherit;
 }
 @media(max-height:720px){
-  #topping-required .pass-glass{width:min(192px,76%);margin:5px auto 19px}
+  #topping-required{max-height:94vh;max-height:94dvh;padding-top:32px}
+  #topping-required .pass-sheet{padding:0 16px 5px}
+  #topping-required .pass-glass{width:min(178px,calc(100% - 62px));margin:-21px auto 14px}
   #topping-required .pass-glass h2{font-size:21px}
-  #topping-required[open] ul{margin:12px 0;gap:8px}
+  #topping-required[open] ul{margin:10px 0;gap:7px}
 }
 #topping-required p{margin:0;font-size:14px;line-height:1.45;color:#505350}
-#topping-required ul{display:grid;gap:12px;list-style:none;text-align:left;margin:18px 0;padding:0}
+#topping-required ul{display:grid;gap:9px;list-style:none;text-align:left;margin:14px 0;padding:0}
 #topping-required li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:1px 10px;margin:0;padding:0}
 #topping-required li svg{grid-row:1/3;align-self:center;width:28px;height:28px;filter:saturate(80%)}
 #topping-required li b{font-size:15px;font-weight:600}
 #topping-required li span{grid-column:2;font-size:13px;color:#41474b}
-#topping-required fieldset{border:0;padding:10px 0 0;margin:0;min-width:0}
+#topping-required fieldset{border:0;padding:0;margin:0;min-width:0}
 #topping-required .pass-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#topping-required label{display:grid;grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:3px 8px;padding:10px 12px;background:#fff;border:1px solid #dadeda;border-radius:13px;cursor:pointer}
+#topping-required label{display:grid;grid-template-columns:auto 1fr;justify-items:start;align-items:center;gap:1px 8px;padding:7px 10px;background:#fff;border:1px solid #dadeda;border-radius:13px;cursor:pointer}
 #topping-required label:has(:checked){background:#f5faf8;border-color:#191a19;box-shadow:inset 0 0 0 .5px #191a19}
 #topping-required input{margin:0;accent-color:#191a19;width:15px;height:15px}
 #topping-required strong{grid-column:1/-1;font-size:20px}
 /* Both notes size the same row, including when text wraps. */
 #topping-required output span{grid-area:1/1}
 #topping-required output [aria-hidden="true"]{visibility:hidden}
-#topping-required output{display:grid;align-items:center;font-size:12px;color:#34554a;margin-top:8px;line-height:1.45}
+#topping-required output{padding:0;font-weight:600;display:grid;align-items:center;font-size:12px;color:#34554a;margin-top:8px;line-height:1.45}
 #topping-required :is(.pass-coming,.pass-free){width:100%;min-height:46px;border-radius:24px;font-weight:600}
-#topping-required .pass-coming{background:#f0f2ef;color:#56646a;opacity:1;cursor:default;margin-top:14px}
-#topping-required .pass-free{background:#191a19;color:white;margin-top:10px}
+#topping-required .pass-coming{background:#191a19;color:white;opacity:1;margin-top:10px}
+#topping-required .pass-free{background:transparent;color:var(--ink,#191a19);border:1px solid var(--line,#d9dbd8);margin-top:10px}
+
+/* The iOS bridge inserts purchase feedback between the two actions. */
+#topping-required .pass-status:empty{min-height:0;margin:0;padding:0;height:0}
+#topping-required .pass-status:not(:empty){line-height:1.45}
+#topping-required .pass-glass ~ .pass-legal{margin:10px 0 0;font-size:12px;color:var(--ink-2,#505350);line-height:1.55;text-align:center;text-wrap:pretty}
+#topping-required .pass-legal-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px;margin-top:2px}
+#topping-required .pass-legal-links :is(a,button){display:inline-flex;flex:none;width:auto;margin:0;align-items:center;min-height:32px;white-space:nowrap;text-underline-offset:3px;text-decoration:underline;background:none;color:inherit;font:inherit;padding:0}
+#topping-required :is(.pass-coming,.pass-legal-links button):disabled{cursor:not-allowed;opacity:1;-webkit-text-fill-color:currentColor}
 
 /* Shared dialog chrome. Keep each panel's content layout and scrolling. */
-:is(dialog,[popover],#topping-required):has(button.dialog-close){
+:is(dialog,[popover]):not(#topping-required):has(button.dialog-close){
   box-sizing:border-box;border:1px solid var(--line,#dfe4dd);border-radius:18px;
   background:var(--surface,#fff);color:var(--ink,#191a19);font-family:var(--f-body,system-ui,sans-serif);
   box-shadow:0 10px 36px #0002;

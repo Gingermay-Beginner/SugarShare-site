@@ -117,10 +117,20 @@ for(const lang of [0,1]){
       pass=false;
       const free=api.historicalValuation(id,r.ticker,tr);
       pass=true;
-      assert.match(free,/sales-pass/);
+      assert.match(free,/preview-fade[\s\S]*sales-pass[\s\S]*topping-toggle[\s\S]*plus-stem/);
+      const opening=html=>html.match(/<span class="sales-step">[\s\S]*?<small class="sales-intro">[^<]+<\/small>/)[0];
+      assert.equal(opening(free),opening(sweetness));
+      assert.doesNotMatch(free,/畅饮卡|Boba Pass/);
       assert.ok(free.includes(s.salesRef.multiple.toFixed(1)+'×'));
-      assert.doesNotMatch(free,/sales-graphics|sales-tabs|sales-scenario|sales-cup|sales-method/);
-      const [front,detail]=sweetness.split('<div class="sales-detail"><details class="sales-method">');
+      assert.doesNotMatch(free,/sales-graphics|sales-tabs|sales-scenario|sales-cup/);
+      const panel='<details class="sales-method">';
+      for(const html of [free,sweetness]){
+        assert.ok(html.includes(panel));
+        assert.ok(html.split(panel)[1].trimStart().startsWith('<summary>'+tr('估值依据 · 市销率|Valuation details · P/S')+'</summary>'));
+      }
+      assert.ok(free.split(panel)[1].split('</details>')[0].includes('sales-pass'));
+      assert.doesNotMatch(sweetness,/sales-pass|preview-fade/);
+      const [front,detail]=sweetness.split(panel);
       const method=front.split('<div popover id="method"')[1].split('<footer>')[0];
       assert.ok(method.includes(tr(r.ps_caveat)));
       const status=api.valuationHelp(r,s,tr);
@@ -517,4 +527,22 @@ for(const lang of [0,1]){
   assert.equal((same.match(/class="sugar-guide /g)||[]).length,1);
   assert.match(same,/data-shared="history-low history-high benchmark-guide"/);
   assert.doesNotMatch(chart(27.75,22.94,28.83,20.59),/data-shared/);
+}
+
+// The lesson stays ahead of the expandable analysis for both tiers.
+{
+  const page=fs.readFileSync('brew-page.js','utf8');
+  const setup=new Function('salesLesson','bindSalesScenario','showToppingRequired',
+    page.slice(page.indexOf('function setupSales('),page.indexOf('    setupSales(salesTarget);'))+'return setupSales;'
+  )('lesson',()=>{},()=>{});
+  for(const paid of [false,true]){
+    const order=['analysis'];
+    const panel={
+      insertAdjacentHTML(where,html){order.splice(where==='beforebegin'?0:1,0,html)},
+      querySelector(selector){return selector==='.sales-pass'&&!paid?{addEventListener(){}}:null}
+    };
+    setup({querySelector:()=>panel,insertAdjacentHTML:(_,html)=>order.push(html)});
+    assert.deepEqual(order,['lesson','analysis']);
+    assert.equal(panel.open,false);
+  }
 }

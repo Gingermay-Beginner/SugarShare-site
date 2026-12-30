@@ -199,30 +199,27 @@ function renderDetailValuation(){
   if(salesTarget){
     const lesson=(en?'en/ps.html':'ps.html')+'?from=sales'+(salesPanel?'&section=taste':'');
     const salesLesson=cardLesson(lesson,tr('市销率是怎么算的？|How does price-to-sales work?'));
-    function setupSales(target){
-      const passButton=target.querySelector('.sales-pass');
-      if(passButton){
-        passButton.insertAdjacentHTML('beforebegin',salesLesson);
-        passButton.insertAdjacentHTML('afterbegin',bobaPassIcon);
-        passButton.append(target.querySelector('.card-lesson svg:last-child').cloneNode(true));
-        passButton.addEventListener('click',showToppingRequired);
-      }else{
+    function setupSales(target,open=false){
+      const details=target.querySelector('.sales-method');
+      if(!details){
         target.insertAdjacentHTML('beforeend',salesLesson);
-        const details=target.querySelector('.sales-method');
-        if(details){
-          details.open=true;
-          bindSalesScenario(details.querySelector('.sales-scenario'));
-        }
+        return;
       }
+      details.insertAdjacentHTML('beforebegin',salesLesson);
+      details.open=open;
+      details.querySelector('.sales-pass')?.addEventListener('click',showToppingRequired);
+      const scenario=details.querySelector('.sales-scenario');
+      if(scenario)bindSalesScenario(scenario);
     }
     setupSales(salesTarget);
     if(salesPanel)document.addEventListener('pass-preview-change',()=>{
       const current=document.querySelector('.sales-detail');
-      if(!current||!!current.querySelector('.sales-method')===previewingPass())return;
+      if(!current||!!current.querySelector('.sales-graphics')===previewingPass())return;
       const s=screenSugar(id,card.ticker,tr);
       if(!s.proxyCard)return;
+      const open=current.querySelector('.sales-method').open;
       current.outerHTML=salesDetails(s.salesRef,tr);
-      setupSales(document.querySelector('.sales-detail'));
+      setupSales(document.querySelector('.sales-detail'),open);
     });
   }
   bindPeTabs(id,card.ticker,tr);

@@ -27,7 +27,7 @@ function showToppingRequired(){
       <circle cx="8" cy="19" r="5"/>
       <circle cx="20" cy="19" r="5"/>
     </g>`),
-     t('每杯都能加料','Company deep dives'),t('看懂业务风险、利润变化和估值假设','Explore risks, profit trends and valuation.')],
+     t('免费加料','Toppings included'),t('看懂业务风险、利润变化和估值假设','Explore risks, profits and valuation.')],
     [icon(`<g class="cheers-left">
         <path fill="#fff" d="M1.5 5h9L9.5 22q-.1 1.5-1.5 1.5H4q-1.4 0-1.5-1.5Z"/>
         <path fill="#191a19" stroke="none" d="M2.65 10h6.7l-.68 12q0 .7-.67.7H4q-.67 0-.67-.7Z"/>
@@ -37,15 +37,16 @@ function showToppingRequired(){
         <path fill="#191a19" stroke="none" d="M18.7 14h6.6l-.6 8q0 .7-.7.7h-4q-.7 0-.7-.7Z"/>
         <path d="M16.5 9h11"/>
       </g>`),
-     t('完整对比','Full comparisons'),t('最多对比 5 家公司的营收、增速和净利润','Compare sales, growth and net profit for up to 5 companies.')],
+     t('完整对比','Full comparisons'),t('最多对比 5 家公司的营收、增速和净利润','Compare up to 5 companies.')],
     [icon(`<g transform="translate(14 14) scale(.94 .87) translate(-12 -13.75)">
       <path fill="#191a19" d="M12 7C5 5 1 9 2.3 15.2C3.4 20.6 8.6 26 12 26s8.6-5.4 9.7-10.8C23 9 19 5 12 7Z"/>
       <path fill="#fff" stroke-width="1.4" d="M8.8 6Q7 4 5.4 3.6Q8.6 3 10.8 4.7L12 1.5l1.6 3.2Q15.5 3.3 18 4l-2.8 2.6L18.6 9q-3 .8-5.1-.3L12 11l-1.8-2.4Q8 10 5.4 9Z"/>
       <path stroke="#fff" stroke-width="1.5" d="M6.6 13v1m5.4 0v1m5.4-2v1m-8.2 3.5v1m5.6-1v1M12 21v.8"/>
     </g>`),
-     t('财报上新提醒','Earnings alerts'),t('关注的公司发布财报时，及时收到提醒','Get alerts for companies you follow.')]
+     t('财报更新提醒','Earnings review alerts'),t('关注的公司有新财报解读时，收到提醒','Get alerts when we review companies you follow.')]
   ];
   dialog.innerHTML=`
+    <div class="pass-sheet">
     <button class="dialog-close" type="button" aria-label="${t('关闭','Close')}"></button>
     <div class="pass-glass">
       <div class="pass-brand" aria-hidden="true">
@@ -68,8 +69,15 @@ function showToppingRequired(){
         <span data-period="year" aria-hidden="true">${t('约 US$2.50/月，比连续买 12 个月省 US$17.89','About US$2.50/mo · Save US$17.89 over 12 monthly payments')}</span>
       </output>
     </fieldset>
-    <button class="pass-coming" type="button" disabled>${t('畅饮卡即将上线','Boba Pass · Coming Soon')}</button>
-    <button class="pass-free" type="button">${t('继续免费试喝','Continue with Free Sip')}</button>`;
+    <button class="pass-coming" type="button" disabled>${t('开通畅饮卡','Get Boba Pass')}</button>
+    <button class="pass-free" type="button">${t('继续免费试喝','Continue with Free Sip')}</button>
+    <p class="pass-legal">${t('订阅会自动续订，费用从你的 Apple 账户扣，可以随时在 Apple 账户的订阅设置里取消。','The subscription renews automatically and is charged to your Apple account. Cancel any time in your Apple account’s subscription settings.')}
+      <span class="pass-legal-links">
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">${t('使用条款','Terms of use')}</a>
+        <a href="${location.pathname.includes('/en/')?'../':'./'}privacy.html">${t('隐私说明','Privacy')}</a>
+        <button type="button" disabled>${t('恢复购买','Restore purchases')}</button>
+      </span>
+    </p></div>`;
   function updatePeriod(){
     const period=dialog.querySelector('input:checked').value;
     for(const note of dialog.querySelectorAll('output [data-period]')){
@@ -78,13 +86,28 @@ function showToppingRequired(){
   }
   dialog.onchange=updatePeriod;
   updatePeriod();
-  dialog.querySelectorAll('button:enabled').forEach(button=>button.onclick=()=>dialog.close());
+  dialog.querySelectorAll('.dialog-close,.pass-free').forEach(button=>button.onclick=()=>dialog.close());
   dialog.onclick=e=>{
     if(e.target!==dialog)return;
-    const r=dialog.getBoundingClientRect();
+    const r=dialog.querySelector('.pass-sheet').getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
   };
-  dialog.onclose=()=>dialog.remove();
+  // iOS appends renewal text and controls after StoreKit responds.
+  // Move the original controls so Restore keeps its native callback.
+  const legalObserver=new MutationObserver(()=>{
+    const legal=dialog.querySelector(':scope > .pass-legal');
+    if(!legal)return;
+    legalObserver.disconnect();
+    dialog.querySelector('.pass-sheet .pass-legal').replaceWith(legal);
+    const actions=legal.querySelectorAll(':scope > a, :scope > button');
+    if(actions.length!==3||legal.firstChild?.nodeType!==Node.TEXT_NODE)return;
+    const links=document.createElement('span');
+    links.className='pass-legal-links';
+    links.append(...actions);
+    legal.replaceChildren(legal.firstChild,links);
+  });
+  legalObserver.observe(dialog,{childList:true});
+  dialog.onclose=()=>{legalObserver.disconnect();dialog.remove()};
   document.body.append(dialog);
   dialog.showModal();
   followPassTilt(dialog);

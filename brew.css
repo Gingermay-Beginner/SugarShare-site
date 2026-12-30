@@ -356,12 +356,10 @@ main.nv #signals-source p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 .operating-signals:lang(zh) figcaption strong{font-size:clamp(15px,4.65vw,16px)}
 
 .sales-detail{margin:14px 0}
-main.nv .sales-detail .card-lesson:has(+ .sales-pass){margin-bottom:0}
-main.nv .sales-pass{display:grid;grid-template-columns:18px minmax(0,1fr) 15px;justify-items:stretch;align-items:center;gap:6px;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--ink-2);font:inherit;font-size:13px;line-height:1.45;text-align:left;cursor:pointer}
-.sales-pass svg{flex:none}
-.sales-pass svg:first-child{width:18px;height:18px}
-main.nv .sales-pass span{width:auto;max-width:none;text-align:left}
-.sales-pass:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:3px}
+main.nv .sales-pass{display:block;width:100%;margin:10px 0 0;padding:0;border:0;background:none;color:var(--ink-2);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.sales-method .sales-preview{margin:16px 0 0;max-height:none;font-variant-numeric:tabular-nums;-webkit-mask-image:linear-gradient(#000 48%,transparent 99%);mask-image:linear-gradient(#000 48%,transparent 99%)}
+main.nv .sales-pass .topping-toggle{margin-top:0}
+.sales-pass:is(:hover,:focus-visible) .topping-toggle span{text-decoration:underline;text-underline-offset:3px}
 .sales-detail details{background:none;border:none;margin:0;padding:0}
 .sales-detail summary{min-height:42px;color:var(--ink)}
 .sales-detail summary::after{display:none}
@@ -369,11 +367,11 @@ main.nv .sales-pass span{width:auto;max-width:none;text-align:left}
 .sales-check div+div{margin-top:8px}
 .sales-graphics>section{margin:16px 0 0}
 .sales-graphics>section+section{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-.sales-graphics .sales-step{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;color:var(--ink-2);font-size:12px;font-weight:600;line-height:1.4}
-main.nv .sales-graphics h3{font-size:16px;line-height:1.4;margin:0 0 8px}
-.sales-graphics small{display:block;color:var(--ink-2);font-size:12px;line-height:1.5}
+:is(.sales-graphics,.sales-preview) .sales-step{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;color:var(--ink-2);font-size:12px;font-weight:600;line-height:1.4}
+main.nv :is(.sales-graphics,.sales-preview) h3{font-size:16px;line-height:1.4;margin:0 0 8px}
+:is(.sales-graphics,.sales-preview) small{display:block;color:var(--ink-2);font-size:12px;line-height:1.5}
 .sales-graphics{font-variant-numeric:tabular-nums}
-.sales-graphics .sales-term{margin-top:-4px;font-weight:500;line-height:1.4}
+:is(.sales-graphics,.sales-preview) .sales-term{margin-top:-4px;font-weight:500;line-height:1.4}
 .sales-intro{margin-top:6px}
 .sales-cup .pe-cup{color:var(--boba-color-blue);margin-bottom:8px}
 .sales-graphics .sales-key{display:flex;align-items:center;justify-content:center;gap:6px}

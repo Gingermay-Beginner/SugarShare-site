@@ -106,17 +106,27 @@ function proxyValuationCard(row,ref,tr){
       period_end:ref.periodEnd,caveat:tr(row.ps_caveat)}
   };
 }
+const salesToppingIcon=`<svg width="46" height="46" viewBox="0 0 50 48" fill="none" stroke="#262726" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#fff" d="M4 18L8 38Q8.7 42 13 42H31Q35.3 42 36 38L40 18"/><g fill="#262726" stroke="none"><circle cx="12" cy="16" r="3.2"/><circle cx="20" cy="11" r="3.2"/><circle cx="11" cy="24.5" r="3.2"/><circle cx="19.5" cy="20.8" r="3.2"/><circle cx="27" cy="25" r="3.2"/><circle cx="14" cy="33.4" r="3.2"/><circle cx="22" cy="35.5" r="3.2"/><circle cx="30.2" cy="33" r="3.2"/><circle cx="19" cy="28.2" r="3.2"/><circle cx="25.5" cy="17" r="3.2"/></g><circle cx="39" cy="15" r="9.5" fill="#262726" stroke="white"/><path d="M35 15h8" stroke="white"/><path class="plus-stem" d="M39 11v8" stroke="white"/></svg>`;
+function salesOpening(tr){
+  return `<span class="sales-step"><span aria-hidden="true">01</span>${tr('现在贵不贵？|Is the stock expensive today?')}</span>
+      <h3>${tr('市值是收入的多少倍？|How much per dollar of sales?')}</h3>
+      <small class="sales-term">${tr('市销率（P/S）|Price-to-Sales Ratio (P/S)')}</small>
+      <small class="sales-intro">${tr('只看股价，很难判断一家公司贵不贵。公司还没稳定赚钱，先看看按现在的股价，每 1 元收入对应多少元市值。|The share price alone tells you little about how expensive a stock is. Since the company isn’t consistently profitable yet, see how much market value each dollar of revenue represents at today’s share price.')}</small>`;
+}
 function salesDetails(ref,tr){
-  if(typeof previewingPass!=='function'||!previewingPass()){
-    return `<div class="sales-detail">
-      <strong>${tr('滚动市销率|TTM P/S')} ≈ ${ref.multiple.toFixed(1)}×</strong>
-      <button type="button" class="sales-pass" aria-haspopup="dialog"><span>${tr('畅饮卡 · 市销率深度分析|Boba Pass · P/S deep dive')}</span></button>
-    </div>`;
-  }
-  return `<div class="sales-detail"><details class="sales-method">
-    <summary>${tr('估值依据 · 市销率|Valuation details · P/S')}</summary>
-    ${salesGraphics(ref,tr)}
-  </details></div>`;
+  const pass=typeof previewingPass==='function'&&previewingPass();
+  const content=pass?salesGraphics(ref,tr):`
+      <section class="sales-preview preview-fade">${salesOpening(tr)}</section>
+      <button type="button" class="sales-pass" aria-haspopup="dialog">
+        <span class="topping-toggle">${salesToppingIcon}<span>${tr('加料看市销率分析|Unlock the P/S deep dive')}</span></span>
+      </button>`;
+  return `<div class="sales-detail">
+    <strong>${tr('滚动市销率|TTM P/S')} ≈ ${ref.multiple.toFixed(1)}×</strong>
+    <details class="sales-method">
+      <summary>${tr('估值依据 · 市销率|Valuation details · P/S')}</summary>
+      ${content}
+    </details>
+  </div>`;
 }
 function salesScenario(multiple,sales,growth){
   const factor=1+growth/100;
@@ -172,10 +182,7 @@ function salesGraphics(ref,tr){
           <small>${i?tr('年化收入<span class="sales-unit">（美元）</span>|Annualized sales'):tr('近一年收入<span class="sales-unit">（美元）</span>|12-month sales')}</small>`;
   return `<div class="sales-graphics">
     <section>
-      <span class="sales-step"><span aria-hidden="true">01</span>${tr('现在贵不贵？|Is the stock expensive today?')}</span>
-      <h3>${tr('市值是收入的多少倍？|How much per dollar of sales?')}</h3>
-      <small class="sales-term">${tr('市销率（P/S）|Price-to-Sales Ratio (P/S)')}</small>
-      <small class="sales-intro">${tr('只看股价，很难判断一家公司贵不贵。公司还没稳定赚钱，先看看按现在的股价，每 1 元收入对应多少元市值。|The share price alone tells you little about how expensive a stock is. Since the company isn’t consistently profitable yet, see how much market value each dollar of revenue represents at today’s share price.')}</small>
+      ${salesOpening(tr)}
       ${run?`<div class="sales-tabs" role="group" aria-label="${tr('营收怎么算|How revenue is calculated')}">
         <button type="button" aria-pressed="true">${tr('滚动 TTM|TTM')}</button>
         <button type="button" aria-pressed="false">${tr('年化 Run-Rate|Run Rate')}</button>
