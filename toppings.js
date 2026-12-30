@@ -10,7 +10,7 @@ const bobaPassIcon=`<svg width="56" height="46" viewBox="0 0 56 46" fill="none" 
   </g>
 </svg>`;
 // Public pages only show the pass offer. No local flag grants access.
-function previewingPass(){return false}
+function previewingPass(){return window.SugarDevbox?.comparison()==='pass'}
 
 // The preview never requests a purchase or grants an entitlement.
 function showToppingRequired(){

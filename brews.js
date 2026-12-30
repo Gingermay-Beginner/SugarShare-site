@@ -5,7 +5,7 @@ const brews = {
     "nickname": ["前沿算力杯", "Frontier Compute Brew"],
     "tags": ["云渠道 · 算力承诺", "Cloud Channels · Compute Commitments"],
     "takeaway": ["市场预期高，收入一旦放缓，长期合约就会成为负担。", "Expectations are high. Long-term contracts could weigh on profits if revenue growth slows."],
-    "intro": "靠企业与开发者调用模型起量，再借订阅与云渠道变现，但高算力支出与渠道分成决定留存|Businesses and developers drive model usage. Subscriptions and cloud distribution bring in revenue, but heavy compute costs and partner fees determine how much Anthropic keeps.",
+    "intro": "企业和开发者用得越多，订阅和云渠道带来的收入就越多。扣掉算力费用和渠道分成，才知道能留下多少|Businesses and developers drive model usage. Subscriptions and cloud distribution bring in revenue, but heavy compute costs and partner fees determine how much Anthropic keeps.",
     "recipe": "按量收费、订阅收费|Usage fees、Subscriptions",
     "shares": [82.8, 17.2],
     "roles": [["茶底", "Base"], ["奶盖", "Cream"]],
@@ -72,7 +72,7 @@ const brews = {
     ],
     "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
     "pearls": 5,
-    "note": "2025 年每 100 美元收入对应约 26.4 美元合并净亏损。点阵显示总净支出的构成。合并净亏损与卫星连接分部的营业利润是不同口径。|In 2025, every $100 of revenue came with about $26.4 of combined net loss. The 100-dot grid shows what the total net spending was made of. The combined net loss and the Connectivity segment's operating profit are measured differently.",
+    "note": "2025 年每 100 美元收入对应约 26.4 美元合并净亏损。点阵显示总净支出的构成。净亏损看整家公司，这里的营业利润只看卫星连接业务。|In 2025, every $100 of revenue came with about $26.4 of combined net loss. The 100-dot grid shows what the total net spending was made of. Net loss covers the whole company. Operating profit here covers only the Connectivity business.",
     "red": 2,
     "risks": "资本开支极其庞大，重资产扩张节奏一旦放缓或遇阻，现金流与预期都会受影响/发射任务进度、技术路线与卫星、太空监管存在工程与政策不确定性/市场给予的远期成长预期较高，波动幅度大|Satellite deployment requires cash./Launch delays disrupt service./High expectations leave little room for setbacks.",
     "price": "航天与 AI · 星链能养活新业务吗？|Space & AI · Can Starlink fund expansion?",
@@ -111,7 +111,7 @@ const brews = {
     "red": 2,
     "risks": "传统卷烟销量持续下滑，仅靠涨价能撑多久存在天花板/无烟业务面临激烈竞争与监管变数，此前也曾撤回过 2028 年无烟营收目标/烟草行业政策与健康控烟趋势是长期结构性逆风|Cigarette sales keep falling./New products face regulation./Smoking restrictions curb demand.",
     "price": "高分红 · 提价能补回销量吗？|Dividends · Can pricing offset falling volumes?",
-    "view": "小白看它往往更看重“股息吸引力”与历史估值/股息率分位，属于典型的低增长、高派息型标的。|A high dividend yield depends on cash from a shrinking cigarette business. Can higher prices offset fewer packs sold?",
+    "view": "股息率看着高，但卖烟的生意在缩小。涨价能补上销量下降少赚的钱吗？|A high dividend yield depends on cash from a shrinking cigarette business. Can higher prices offset fewer packs sold?",
     readingNotes:{
       zh:{growth:'无烟产品收入的增长能不能补上卷烟收入的缺口',balance:'卖烟赚到的现金够不够支付股息'},
       en:{growth:'Can smoke-free sales growth offset lost cigarette revenue?',balance:'Does cash from operations cover dividend payments?'}

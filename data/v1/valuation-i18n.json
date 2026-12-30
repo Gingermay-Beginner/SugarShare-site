@@ -47,9 +47,13 @@
     "zh": "盈利波动",
     "en": "Volatile"
   },
-  "rel.proxy": {
-    "zh": "替代参照",
-    "en": "Alternative measure"
+  "rel.ps": {
+    "zh": "市销率参照",
+    "en": "P/S reference"
+  },
+  "rel.pb": {
+    "zh": "市净率参照",
+    "en": "P/B reference"
   },
   "rel.insufficient": {
     "zh": "待核对",

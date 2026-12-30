@@ -219,7 +219,8 @@ main.nv .sweetness h2,main.nv .sweetness h3{margin:0}
 .sugar-question{display:flex;align-items:center;gap:8px;margin-top:6px}
 .sweetness .sugar-question .pe-subtitle{margin:0;min-width:0}
 .sweetness .sugar-levels{align-items:center;margin:7px 0 18px}
-.sugar-status{margin-left:auto;padding:3px 7px;border:1px solid #a4aaa5;border-radius:2px;color:var(--ink-2);font-size:12px;line-height:1.4;white-space:nowrap}
+:is(.sugar-question,.sugar-levels) .sugar-status{margin-left:auto}
+.sugar-status{padding:3px 7px;border:1px solid #a4aaa5;border-radius:2px;color:var(--ink-2);font-size:12px;line-height:1.4;white-space:nowrap}
 .sugar-summary{font-size:14px;line-height:1.6;margin-top:14px;text-wrap:pretty}
 main.nv .sweetness .sugar-heading h3{font-size:14px;font-weight:500}
 .sweetness .sugar-heading strong{white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
@@ -355,6 +356,12 @@ main.nv #signals-source p{font-size:14px;color:var(--ink-2);margin:4px 0 0}
 .operating-signals:lang(zh) figcaption strong{font-size:clamp(15px,4.65vw,16px)}
 
 .sales-detail{margin:14px 0}
+main.nv .sales-detail .card-lesson:has(+ .sales-pass){margin-bottom:0}
+main.nv .sales-pass{display:grid;grid-template-columns:18px minmax(0,1fr) 15px;justify-items:stretch;align-items:center;gap:6px;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;color:var(--ink-2);font:inherit;font-size:13px;line-height:1.45;text-align:left;cursor:pointer}
+.sales-pass svg{flex:none}
+.sales-pass svg:first-child{width:18px;height:18px}
+main.nv .sales-pass span{width:auto;max-width:none;text-align:left}
+.sales-pass:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:3px}
 .sales-detail details{background:none;border:none;margin:0;padding:0}
 .sales-detail summary{min-height:42px;color:var(--ink)}
 .sales-detail summary::after{display:none}
@@ -381,7 +388,7 @@ main.nv .sales-graphics h3{font-size:16px;line-height:1.4;margin:0 0 8px}
 .sales-hint{text-align:center;margin-top:3px}
 .sales-slider,.sales-scenario output{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:14px;margin:10px 0 4px}
 .sales-scenario output b{font-size:20px}
-.sales-basis-note,.sales-check{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.sales-check{margin-top:12px;font-size:14px;line-height:1.55;color:var(--ink-2)}
 .sales-check strong{display:block;color:var(--ink);margin-bottom:4px}
 .sales-scenario input{accent-color:var(--ink);width:100%;margin:0;height:32px;display:block}
 

@@ -16,6 +16,17 @@
     <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="8" font-weight="800" fill="var(--accent)">100 万</text></g></svg><strong>100 万元</strong><span>市值</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="#a4cdf8" stroke="var(--ink2)" stroke-width="2"><ellipse cx="38" cy="62" rx="24" ry="8"/><ellipse cx="38" cy="52" rx="24" ry="8"/><ellipse cx="38" cy="42" rx="24" ry="8"/><ellipse cx="38" cy="32" rx="24" ry="8"/><ellipse cx="38" cy="22" rx="24" ry="8" fill="#e6f2ff"/></g></svg><strong>20 万元</strong><span>近一年收入</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="#e6f2ff" stroke="var(--ink2)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">5×</text></svg><strong>5 倍</strong><span>市销率</span></div></div>
     <p>市销率 5 倍，意思是店里每卖出 1 元奶茶，市场就给这家店 5 元的估值。卖了 1 元，还没扣成本，所以不能说 5 年就能回本。</p>
   </section>
+  <section><h2>同一家店，为什么能算出两个倍数？</h2>
+    <p>假设这家店过去四季分别卖了 3 万、4 万、5 万和 8 万元。市值一直是 100 万元。</p>
+    <div class="checks">
+      <h3>滚动 TTM · 过去一年实际卖了多少？</h3>
+      <p>四季加起来是 20 万元。<br>100 万元 ÷ 20 万元 = <strong>5 倍</strong></p>
+      <h3>年化 Run-Rate · 每季都像最近一季呢？</h3>
+      <p>按最近一季算，8 万元 × 4 = 32 万元。<br>100 万元 ÷ 32 万元 ≈ <strong>3.13 倍</strong></p>
+    </div>
+    <p>过去四季平均每季卖了 5 万元，最近一季卖了 8 万元。用最近一季的收入去算全年，收入就算得更高。同样的市值除以更高的收入，倍数就更低。</p>
+    <p>如果最近一季刚好赶上夏天，入秋后生意可能会淡下来。年化只是按最近一季推算，不能当作明年一定能卖到的金额。</p>
+  </section>
   <section><h2>收入翻倍会怎样？</h2><p>市值保持 100 万元。拖动滑杆，把年收入从 20 万元调到 40 万元。</p>
     <div class="demo">
       <label for="sales">年收入<output for="sales" id="amount"></output></label>

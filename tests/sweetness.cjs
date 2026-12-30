@@ -65,7 +65,12 @@ for(const lang of [0,1]){
     assert.doesNotMatch(html,/Needs Audit|待复核|undefined|NaN|\{\w+\}/,id);
     assert.ok(html.includes(s.salesRef?s.salesRef.multiple.toFixed(1)+"×":r.now.toFixed(2))&&html.includes(r.date),id);
     assert.doesNotMatch(html,/这杯|基底|配料|连续历史分位|有效财年末|年度样本|代理口径|这档甜度|this cup|proxy basis|valid year-ends|annual samples?|(?:continuous|consecutive) historical percentiles?/i,id);
-    assert.match(html,/<div class="sugar-question"><small[^>]*>[^<]+<\/small><button[^>]*class="sugar-status"/,id);
+    assert.equal(/class="sugar-question"><small[^>]*>[^<]+<\/small><button[^>]*class="sugar-status"/.test(html),s.level!==null,id);
+    assert.equal(/class="receipt-badges sugar-levels"><b>[^<]+<\/b><button[^>]*class="sugar-status"/.test(html),s.level===null,id);
+    assert.doesNotMatch(html,/替代参照|营收参照|Alternative measure|Sales reference|先看营收倍数/);
+    if(s.family==='assets')assert.equal(api.screenLabel(s,tr),tr('市净率参照|P/B reference'));
+    if(s.thin&&s.metric==='PE')assert.equal(api.screenLabel(s,tr),tr('待核对|Pending review'));
+
     assert.equal(html.match(/class="sugar-status"/g)?.length,1,id);
     assert.ok(html.includes(tr('现在的估值算高吗？|Is the current valuation high?')));
     assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.metric==='PE');
@@ -97,7 +102,7 @@ for(const lang of [0,1]){
       assert.ok(order.every((pos,i)=>pos>=0&&(!i||pos>order[i-1])));
       assert.ok(html.includes(tr('新增算力成本|extra cost of computing')));
       assert.deepEqual(s.reliability,['rel.proxy']);
-      assert.equal(api.screenLabel(s,tr),tr('营收参照|Sales reference'));
+      assert.equal(api.screenLabel(s,tr),tr('市销率参照|P/S reference'));
       const card=s.proxyCard;
       assert.equal(card.ticker,r.ticker);
       assert.equal(card.as_of_price_date,r.date);
@@ -129,7 +134,7 @@ for(const lang of [0,1]){
       }
       assert.equal(sweetness.split(tr(r.ps_caveat)).length,2);
       assert.ok(detail.includes('<small class="sugar-disclaimer">'+tr('仅供参考，不构成投资建议。数据以最新披露为准。|For reference only. Not investment advice. Based on the latest disclosures.')+'</small>'));
-      assert.ok(front.includes(tr(r.sweetness.headline))&&front.includes(tr(r.sweetness.anchor_note)));
+      assert.ok(front.includes('<b>'+tr('暂不定档|Unrated')+'</b>')&&front.includes(tr(r.sweetness.anchor_note)));
       assert.doesNotMatch(front,/sales-graphics|sales-cup|sales-scenario/);
       assert.ok(detail.includes(tr(r.sweetness.disclaimer))&&detail.includes(r.date)&&detail.includes(card.ps_reference.period_end));
       assert.ok(detail.includes(tr('别再扣一次|don’t subtract it again')));
@@ -177,7 +182,7 @@ for(const lang of [0,1]){
       r.sales_reference={...ref,date:'2000-01-01'};
       assert.equal(api.screenSugar(id,r.ticker,tr).salesRef,null);
       const salesFallback=api.historicalValuation(id,r.ticker,tr);
-      assert.ok(!salesFallback.includes(tr(r.sweetness.headline))&&!salesFallback.includes('sales-graphics'));
+      assert.ok(!salesFallback.includes(tr(r.sweetness.anchor_note))&&!salesFallback.includes('sales-graphics'));
       r.sales_reference=ref;
       const signals=r.operating_signals;
       assert.ok(header.includes(lang?'+1,127% <small>YoY</small>':'<small>同比</small> +1,127%'));
@@ -216,7 +221,7 @@ for(const lang of [0,1]){
     assert.equal(s.family,({PE:'earnings',PS:'sales',PB:'assets',price:s.salesRef?'sales':null})[r.metric]);
     if(r.mode==='M3'){
       assert.equal(s.level,null);
-      assert.equal(api.screenLabel(s,tr),tr('替代参照|Alternative measure'));
+      assert.equal(api.screenLabel(s,tr),tr('市销率参照|P/S reference'));
       assert.ok(sweetness.includes('<b>'+api.sweetnessTitle(s,tr)+'</b>'));
       assert.doesNotMatch(sweetness,/暂无有效 P\/E|No valid P\/E/);
       assert.equal(s.external,'NA');
@@ -250,7 +255,7 @@ for(const lang of [0,1]){
         assert.ok(header.includes(tr(r.watch_line)));
         assert.ok(header.includes(tr({li:'每辆车的毛利|gross profit per car',nio:'换电|battery swap',rivn:'R2|R2'}[id])));
         assert.ok(header.includes('popovertarget="sugar-help"'));
-        assert.ok(sweetness.includes(tr('股价快照 |Share price as of ')));
+        assert.ok(sweetness.includes(tr('股价日期 · |Share price on ')));
         assert.ok(sweetness.includes(tr('近 12 个月营收和净利润截至 |Revenue and net income for the 12 months ended ')+(r.review?.ttm_end??r.ttm_end)));
       }
       if(id==='rivn'){

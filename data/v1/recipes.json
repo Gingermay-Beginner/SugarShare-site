@@ -1017,7 +1017,7 @@
         [
           [
             "客户预算",
-            "云厂商的资本开支和订单指引还在增加吗？"
+            "云厂商还在增加设备投入、上调订单预期吗？"
           ],
           [
             "Customer budgets",
@@ -1597,7 +1597,7 @@
         ],
         [
           [
-            "费用指引",
+            "预计开支",
             "新一轮设备和运营预算增长多快？"
           ],
           [
@@ -1984,7 +1984,7 @@
         "High expectations"
       ],
       "view": [
-        "估值高于传统车企和大盘，未来业务要兑现更多利润。",
+        "估值高于传统车企和大盘，以后得赚更多钱才能撑住这个估值。",
         "Trades at a much higher multiple than traditional automakers or broad market averages, swinging widely across its own history on growth and AI narratives."
       ],
       "watch": [
@@ -2858,7 +2858,7 @@
         12.9
       ],
       "note": [
-        "版权分成占去大笔收入，提价效果取决于用户留存。",
+        "版权分成占去大笔收入，提价后能多赚多少，要看多少用户继续付费。",
         "Music licensing/royalty costs keep gross and net margins tighter than typical software subscriptions."
       ],
       "valuationLabel": [
@@ -3582,8 +3582,8 @@
       "red": 2,
       "risks": "医疗赔付率（MCR，如 2026 年 Q3 约 88.4%）一旦高于预期，利润会被迅速挤压/美国联邦医疗保险（Medicare）、州医疗补助（Medicaid）报销政策与监管变化会直接影响收入与利润/医疗服务成本通胀与部分亏损合同调整需要持续消化|Higher claims squeeze margins./Government rates can change./Optum may recover slowly.",
       "price": "医疗保险 · 保费能覆盖医疗账单吗？|Medical costs · Can premiums cover claims?",
-      "view": "经历此前医疗成本与政策扰动带来的估值波动后，当前估值取决于“赔付率控制 + 盈利修复兑现”是否符合预期。|Small changes in claims can erase much of the margin. Compare premium increases with medical spending.",
-      "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各板块利润修复与全年盈利指引|Track medical costs and membership./Check Optum profits and guidance.",
+      "view": "医疗成本和政策变化曾让估值起伏。现在要看赔付占保费的比例能否控制住，利润能否如期回升。|Medical costs and policy changes have moved the valuation. Watch how much of each premium goes to claims and whether profits recover as expected.",
+      "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各项业务的利润有没有回升、公司预计全年赚多少|Track medical costs and membership./Check Optum profits and the company’s full-year profit forecast.",
       "watch_items": [
         [
           [

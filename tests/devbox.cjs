@@ -32,3 +32,11 @@ for(const location of [{protocol:'capacitor:',hostname:'localhost'},{protocol:'h
  assert.equal(app.SugarDevbox.phaseFor('aapl'),undefined);
  assert.equal(app.SugarDevbox.comparison(),'launch');
 }
+
+const isPass=new Function('window','const document={addEventListener(){}};'+fs.readFileSync('toppings.js','utf8')+'\nreturn previewingPass()');
+const passState=JSON.stringify({enabled:true,compareMode:'pass'});
+assert.equal(isPass(boot(passState).window),true);
+assert.equal(isPass(boot(JSON.stringify({enabled:false,compareMode:'pass'})).window),false);
+for(const location of [{protocol:'capacitor:',hostname:'localhost'},{protocol:'https:',hostname:'example.com'},{protocol:'http:',hostname:'example.com'}]){
+  assert.equal(isPass(boot(passState,false,location).window),false);
+}

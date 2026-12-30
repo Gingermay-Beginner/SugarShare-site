@@ -8,13 +8,25 @@
  }
  const modes=['launch','free','pass'];
  const KEY='sugarshare-devbox-v1',phases=['regular','preheat','released'];
- let state={enabled:false,compareMode:'launch',aaplPhase:'released'},persistent=true;
+ const defaults={enabled:false,compareMode:'launch',aaplPhase:'released'};
+ let state,persistent=true;
+ function load(){
+ state={...defaults};
  try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object'){state.enabled=saved.enabled===true;if(modes.includes(saved.compareMode))state.compareMode=saved.compareMode;if(phases.includes(saved.aaplPhase))state.aaplPhase=saved.aaplPhase;}}catch{persistent=false}
+ }
+ load();
  const read=()=>({...state,persistent});
  const phaseFor=id=>state.enabled&&id==='aapl'?state.aaplPhase:undefined;
  function save(patch){state={...state,...patch};try{localStorage.setItem(KEY,JSON.stringify(state));persistent=true}catch{persistent=false}return read()}
  const comparison=()=>state.enabled?state.compareMode:'launch';
  window.SugarDevbox={read,phaseFor,comparison};
+ function syncPreview(){
+   const before=comparison();
+   load();
+   if(before!==comparison())document.dispatchEvent(new Event('pass-preview-change'));
+ }
+ window.addEventListener?.('storage',e=>{if(e.key===KEY||e.key===null)syncPreview()});
+ window.addEventListener?.('pageshow',e=>{if(e.persisted)syncPreview()});
  document.addEventListener(document.documentElement?.hasAttribute('data-company-detail')?'company-rendered':'DOMContentLoaded',()=>{
   const en=document.documentElement.lang==='en',t=(zh,english)=>en?english:zh;
   const companyURL=hash=>(en?'../':'./')+'brew.html?id=aapl&pearls=4'+(en?'&lang=en':'')+hash;
@@ -25,16 +37,17 @@
    preferences.append(row);
    const panel=document.createElement('section');panel.className='devbox-panel';panel.id='devbox-panel';
    panel.innerHTML=`<h3>Devbox</h3>
-    <label for="devbox-compare">${t('公司对比','Company comparison')}</label>
+    <label for="devbox-compare">${t('版本预览','Plan preview')}</label>
     <select id="devbox-compare">
-      <option value="launch">${t('1.0 · 全部免费（默认）','1.0 · All free (default)')}</option>
-      <option value="free">${t('1.1 · 免费版（前三项）','1.1 · Free (first three)')}</option>
-      <option value="pass">${t('1.1 · 畅饮卡（最多 5 家）','1.1 · Boba Pass (up to 5)')}</option>
+      <option value="launch">${t('1.0 · 默认版','1.0 · Default')}</option>
+      <option value="free">${t('1.1 · 免费版','1.1 · Free')}</option>
+      <option value="pass">${t('1.1 · 畅饮卡','1.1 · Boba Pass')}</option>
     </select>
     <div class="devbox-links"><a href="#compare-results/aapl,nvda,msft,amzn,googl">${t('预览公司对比','Preview company comparison')} →</a></div><label for="devbox-phase">${t('苹果财报阶段','Apple earnings phase')}</label><select id="devbox-phase"><option value="regular">${t('常规 · 原版观察信号','Regular · original watch signals')}</option><option value="preheat">${t('预热 · 展开问题与小知识','Pre-earnings · questions and lessons')}</option><option value="released">${t('财报后 · 原版观察信号','After earnings · original watch signals')}</option></select><p class="devbox-caption">${t('只预览页面状态，金额仍沿用现有内容。关闭 Devbox 即恢复正式配置。','Preview states only; amounts remain unchanged. Turn Devbox off to restore editorial settings.')}</p><div class="devbox-links"><a href="${companyURL('#taste')}">${t('看苹果正面','Preview Apple front')}</a><a href="${companyURL('#earnings-watch')}">${t('看苹果财报区','Preview Apple earnings section')}</a><a href="${en?'../':'./'}apple-earnings-rehearsal.html${en?'?lang=en':''}">${t('打开财报演练','Open earnings rehearsal')}</a></div><p class="devbox-status" role="status"></p>`;
    preferences.after(panel);
    const toggle=row.querySelector('button'),select=panel.querySelector('#devbox-phase'),compare=panel.querySelector('#devbox-compare'),status=panel.querySelector('[role="status"]');
    const update=()=>{toggle.setAttribute('aria-checked',String(state.enabled));panel.hidden=!state.enabled;select.value=state.aaplPhase;compare.value=state.compareMode;status.textContent=persistent?'':t('当前无法保存，设置仅在本页有效。','Storage unavailable; settings apply to this page only.');};
+   document.addEventListener('pass-preview-change',update);
    const changePreview=patch=>{
      save(patch);update();
      document.dispatchEvent(new Event('pass-preview-change'));

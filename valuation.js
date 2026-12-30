@@ -44,7 +44,12 @@ function sweetnessIndex(own,external){
 }
 function sweetnessTitle(screen,tr){return word(sweetnessScale[screen.level]??'sweet.unrated',tr)}
 function screenLabel(s,tr){
-  if(s.proxyCard)return s.proxyCard.sweetness.badge;
+  if(s.reliability.includes('rel.proxy')){
+    const sales=s.family==='sales';
+    const key=sales?'rel.ps':'rel.pb';
+    // Older cached dictionaries have only the generic proxy label.
+    return valuationWords[key]?word(key,tr):tr(sales?'市销率参照|P/S reference':'市净率参照|P/B reference');
+  }
   return s.reliability.map(key=>word(key,tr)).join(' · ');
 }
 function trailingSales({revenue={},gross_margin:margin}){
@@ -102,11 +107,11 @@ function proxyValuationCard(row,ref,tr){
   };
 }
 function salesDetails(ref,card,tr){
-  const stamps=tr(`市值快照 ${card.as_of_price_date} · 营收截至 ${ref.periodEnd}|Market cap as of ${card.as_of_price_date} · Revenue through ${ref.periodEnd}`);
+  const stamps=tr(`估算市值 · ${card.as_of_price_date}<br>营收截至 · ${ref.periodEnd}|Estimated market cap on ${card.as_of_price_date}<br>Revenue through ${ref.periodEnd}`);
   if(typeof previewingPass!=='function'||!previewingPass()){
     return `<div class="sales-detail">
       <strong>${tr('滚动市销率|TTM P/S')} ≈ ${ref.multiple.toFixed(1)}×</strong>
-      <button type="button" class="topping-toggle sales-pass" aria-haspopup="dialog">${tr('畅饮卡 · 市销率深度分析|Boba Pass · Explore this company’s P/S')} →</button>
+      <button type="button" class="sales-pass" aria-haspopup="dialog"><span>${tr('畅饮卡 · 市销率深度分析|Boba Pass · P/S deep dive')}</span></button>
     </div>`;
   }
   return `<div class="sales-detail"><details class="sales-method">
@@ -164,7 +169,7 @@ function salesGraphics(ref,tr){
   return `<div class="sales-graphics">
     <section><h3>${tr('市值是收入的多少倍？|How much per dollar of sales?')}</h3>
       <small class="sales-term">${tr('市销率（P/S）|Price-to-Sales Ratio (P/S)')}</small>
-      ${run?`<div class="sales-tabs" role="group" aria-label="${tr('营收口径|Revenue basis')}">
+      ${run?`<div class="sales-tabs" role="group" aria-label="${tr('营收怎么算|How revenue is calculated')}">
         <button type="button" aria-pressed="true">${tr('滚动 TTM|TTM')}</button>
         <button type="button" aria-pressed="false">${tr('年化 Run-Rate|Run Rate')}</button>
       </div>`:''}
@@ -182,7 +187,6 @@ function salesGraphics(ref,tr){
       </div>`).join('')}
       </div>
     </section>
-    ${run?`<div class="sales-basis-note">${tr('滚动口径加总过去四季收入，年化口径把最近一季收入乘以 4。同一市值下，最近一季高于四季平均时，年化倍数就更低。|TTM adds up four quarters. Run rate multiplies the latest quarter by four. When that quarter beats the four-quarter average, the same market cap gives a lower multiple.')}</div>`:''}
     <section class="sales-scenario" data-multiple="${multiple}">
       <h3>${bases.map((_,i)=>`<span aria-hidden="${i!==0}">${i?runHeading:heading}</span>`).join('')}</h3>
       <small>${tr('假设市值不变，拖动滑杆试算。|Try a scenario with market cap held constant.')}</small>
@@ -275,7 +279,7 @@ function screenSugar(id,ticker,tr){
 function anchorSummary(s,tr,years){
   if(s.metric==='PS'){
     const reason=!years?s.reason:s.thin?tr('可比较的年份还不够。|There are too few comparable years.'):
-      s.peerNote||tr('尚未纳入同口径的同业市销率。|No comparable peer P/S has been included yet.');
+      s.peerNote||tr('还没有能直接比较的同业市销率。|No peer P/S is available for a direct comparison yet.');
     return reason+(s.marketPS?tr('标普 500 只作大盘参考。| The S&P 500 is for context only.'):'');
   }
   if(s.metric!=='PE'||s.thin||s.conflict||!s.benchmark||s.benchmark.peer)return s.reason;
@@ -413,7 +417,7 @@ function pePanel(value,caption,tr,status='',mode=null){
 }
 function peTabs(now,tr,mode){
   const labels=[[1,'静态|Last FY'],[0,'滚动 TTM|TTM']];
-  return `<div class="pe-tabs" role="group" aria-label="${tr('市盈率口径|P/E basis')}">${labels.map(([i,label])=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
+  return `<div class="pe-tabs" role="group" aria-label="${tr('市盈率怎么算|How P/E is calculated')}">${labels.map(([i,label])=>`<button type="button" data-pe="${i}" aria-pressed="${i===0}">${tr(label)}</button>`).join('')}</div>
     <div class="pe-output" aria-live="polite">${pePanel(now,peCaptions(tr)[0],tr,'',mode)}</div>
     <div popover id="pe-dates" aria-labelledby="pe-dates-title">
       <button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="pe-dates" popovertargetaction="hide"></button>
@@ -588,10 +592,10 @@ function valuationHelp(row,s,tr,id='sugar-help'){
     ${salesStatus?`<strong id="${id}-title">${tr('为什么暂不定档？|Why is this unrated?')}</strong>
     <p>${s.reason}</p>
     <h4>${tr('接下来看什么？|What to watch')}</h4><p>${tr(row.boundary)}</p>`:`
-    <strong id="${id}-title">${s.proxyCard?s.proxyCard.sweetness.headline:label+' · '+title}</strong>
+    <strong id="${id}-title">${s.proxyCard?title:label+' · '+title}</strong>
     <h4>${w(s.locked?'help.confirmed':'help.reason')}</h4><p>${s.reason}${s.metric==='PS'?tr('市销率只反映市场愿意为收入付多少，不能单凭它定甜度。| P/S shows what investors pay for sales. It cannot determine a sweetness rating on its own.'):''}</p>
     <h4>${w('help.boundary')}</h4><p>${tr(row.boundary)}</p>
-    <h4>${w('help.basis')}</h4><p>${s.salesRef?salesBasisLines(s.salesRef,tr):(end?tr('股价快照 |Share price as of ')+date+'<br>'+tr('近 12 个月营收和净利润截至 |Revenue and net income for the 12 months ended ')+end+tr('。|.')+'<br>'+method+period:method+period+' · '+date)}</p>`}
+    <h4>${w('help.basis')}</h4><p>${s.salesRef?salesBasisLines(s.salesRef,tr):(end?tr('股价日期 · |Share price on ')+date+'<br>'+tr('近 12 个月营收和净利润截至 |Revenue and net income for the 12 months ended ')+end+tr('。|.')+'<br>'+method+period:method+period+' · '+date)}</p>`}
     <small>${w('help.footer')}</small></div>`;
 }
 function metricHeader(term,period){
@@ -671,7 +675,7 @@ function historicalValuation(id,ticker,tr){
   const w=(k,args)=>word(k,tr,args);
   const card=s.proxyCard;
   const help=valuationHelp(row,s,tr);
-  const labels=card?'<b>'+card.sweetness.headline+'</b>':level==null?'<b>'+sweetnessTitle(s,tr)+'</b>':
+  const labels=level==null?'<b>'+sweetnessTitle(s,tr)+'</b>':
     '<div class="sugar-scale">'+sweetnessScale.map((k,i)=>'<span class="tag receipt-tag'+(i===level?s.locked?' locked':' candidate':'')+'">'+w(k)+'</span>').join('')+'</div>';
   const checks=[];
   if(mode==='M2'){
@@ -718,7 +722,7 @@ function historicalValuation(id,ticker,tr){
     <article class="own-history sweetness">
     ${metricHeader(w('read.relative'),date)}
     <div class="line"><h2>${tr('甜度|Sweetness')}</h2><button class="info" popovertarget="method" aria-label="${tr('怎么算的、数据来自哪里|Calculation and sources')}"></button></div>
-    <div class="sugar-question"><small class="pe-subtitle">${w('read.question')}</small>${help}</div>
+    <div class="sugar-question"><small class="pe-subtitle">${w('read.question')}</small>${level==null?'':help}</div>
     <div popover id="method" aria-labelledby="method-title">
     <div id="method-title">${s.salesRef?tr('市销率怎么算？|How is P/S calculated?'):tr('如何理解估值|Understanding the valuation')}</div><div class="method-body">
     ${s.salesRef?`<strong>${tr('滚动市销率|Trailing P/S')} ≈ ${s.salesRef.multiple.toFixed(1)}×</strong>
@@ -734,7 +738,7 @@ function historicalValuation(id,ticker,tr){
     ${pe?'<details class="rating-method"><summary>'+tr('计算方法与评级依据|How the rating works')+'</summary><p>'+tr('把现在的市盈率和往年比。如果比现在低的年份不超过四分之一，就算偏低。达到四分之三，就算偏高。再和市场比，不超过市场的 80% 算偏低，达到 125% 算偏高。其余情况算居中。两项一高一低时暂不定档。|Count how often the year-end P/E was below today’s. If it happened a quarter of the time or less, today’s P/E is low. If it happened at least three quarters of the time, it’s high. Compared with the market, 80% or less is low and 125% or more is high. Values in between are in the middle. If one comparison is high and the other low, we leave the company unrated.')+'</p></details>':''}
     <footer>${tr('来源|Sources')} · <a href="${row.filing}">${tr('公司披露|Filing')}</a> · <a href="${s.salesRef?.source??row.source}">Stock Analysis</a>
     ${benchmark?' · <a href="'+benchmark.source+'">'+benchmark.title+'</a>':''}${s.marketPS?` · <a href="${s.marketPS.source}">LENSE Analytics</a>`:''}</footer></div></div>
-    <div class="receipt-badges sugar-levels">${labels}</div>
+    <div class="receipt-badges sugar-levels">${labels}${level==null?help:''}</div>
     ${card?`<div class="sugar-summary">${card.sweetness.anchor_note}</div>`:''}
     ${card?salesDetails(s.salesRef,card,tr):price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,row.past.length)}
     ${secondary}

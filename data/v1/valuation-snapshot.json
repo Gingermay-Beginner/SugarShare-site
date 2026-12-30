@@ -167,9 +167,9 @@
       "valuation_detail_placement": "expandable_or_paid_tier",
       "sweetness": {
         "status": "Pending",
-        "badge": "营收参照|Sales reference",
-        "headline": "暂不定档 · 先看营收倍数|Unrated · Start with sales multiples",
-        "anchor_note": "还没实现持续盈利，上市时间也短。现在股价已经按“收入得飞快长起来”来定价了，后面能不能撑住，得看算力账单和客户留存跟不跟得上。|Profits aren’t consistent yet, and trading history is short. The stock price already assumes rapid revenue growth. Whether the company can live up to those expectations depends on keeping computing costs in check and holding on to customers.",
+        "badge": "市销率参照|P/S reference",
+        "headline": "暂不定档|Unrated",
+        "anchor_note": "上市时间短，缺少可比的历史区间和同业参照。先看市销率，再看收入增长能否覆盖算力成本、客户能否持续付费。|Anthropic has a short trading history and few comparable peers. Start with P/S, then watch whether revenue growth covers computing costs and customers keep paying.",
         "disclaimer": "仅供参考，不构成投资建议。数据以最新披露为准。|For reference only. Not investment advice. Based on the latest disclosures."
       },
       "ps_caveat": "年化收入按最近一季营收乘以 4 估算。两种倍数都不能说明当前估值在历史上算高还是低。|Annualized sales use the latest quarter’s revenue multiplied by four. Neither multiple shows how today’s valuation compares with the past.",

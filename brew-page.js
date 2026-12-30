@@ -109,21 +109,21 @@ document.querySelector('main').innerHTML=`
   ${basisInfo||filingLink?`<div popover id="receipt-basis" aria-label="${receiptDate}"><button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="receipt-basis" popovertargetaction="hide"></button><strong>${[receiptDate,basisInfo?'':receiptBasis].filter(Boolean).join(' · ')}</strong>${basisInfo?`<p>${basisInfo}</p>`:''}${filingLink}</div>`:''}
   <div class="detail-card-title"><h2>${en?`${money(profit)} ${metric.toLowerCase()} on ${money(100)} in sales`:profit===0?'每卖 100 元，刚好保本':`每卖 100 元，${loss?'净亏':metric} ${money(profit)}`}</h2></div>
   <template id="loss-note"></template>
-  ${id==='mo'?'<small>'+tr('营收含消费税，净利润采用合并口径。|Sales include excise taxes. Profit is consolidated.')+'</small>':''}
+  ${id==='mo'?'<small>'+tr('营收含消费税，净利润为集团合计数。|Sales include excise taxes. Net profit covers the whole group.')+'</small>':''}
   <div class="bill ss-receipt">${receiptMatrix(rows,`<div class="dots" aria-hidden="true">${dots}</div>`,en)}<div class="key">
   <div class="line"><b>${tr('营收|Revenue')}</b><strong>${money(100)}</strong></div>
   ${receiptLines}</div></div>
   <p class="receipt-note"></p>
   ${cardLesson('earnings-knowledge.html?topic=profit&from=receipt'+(en?'&lang=en':''),tr('毛利和净利润有什么区别？|What’s the difference between gross and net profit?'))}
   </article>
-  ${historyMarkup?`<article class="annual-history">${metricHeader(tr('营收与净利润|Revenue & Net Profit'),historyPeriod+` <button type="button" class="info" popovertarget="years-basis" aria-label="${tr('查看数据口径|About this data')}"></button>`)}
+  ${historyMarkup?`<article class="annual-history">${metricHeader(tr('营收与净利润|Revenue & Net Profit'),historyPeriod+` <button type="button" class="info" popovertarget="years-basis" aria-label="${tr('查看数据说明|How these figures are calculated')}"></button>`)}
   <div popover id="years-basis" aria-labelledby="years-basis-title"><button type="button" class="dialog-close" aria-label="${tr('关闭|Close')}" popovertarget="years-basis" popovertargetaction="hide"></button><strong id="years-basis-title">${tr('数字从哪来|Where these numbers come from')}</strong>
   <p>${tr('折线表示各财年的净利率，柱高表示金额。|The line shows each year’s net margin. Bar heights show amounts.')}</p>
   ${id==='ant'?`<p>${tr('数据来自招股书的合并利润表，按截至 12 月 31 日的完整财年统计。|Figures come from the consolidated statements of operations in the IPO prospectus. Each fiscal year ends December 31.')}</p>
   <p>${tr('净亏损包含部分融资协议重新估值产生的非现金损失，不能直接当作当年花掉的现金。|Net losses include noncash losses from revaluing financing agreements. Cash used during the year can differ substantially.')}</p>
   <a href="${financials.receiptFiling}" target="_blank" rel="noopener noreferrer">${tr('查看招股书|View prospectus')}</a>`:`<p>${tr('每年的数字取自最先披露该年业绩的年报，后来重列的不回改。|Each year uses the first annual report that covered it. Later restatements aren’t applied.')}</p>
   <p>${tr('减值、投资重估、税改等一次性项目，可能让某一年的利润偏离平常。|One-off items such as write-downs, investment revaluations or tax changes can distort a single year.')}</p>`}
-  ${id==='byddy'?`<p>${tr('2020 年及以前按香港财报口径，2021 年起按内地会计准则，营收口径略有不同。|Figures through 2020 follow the Hong Kong report format. From 2021 they follow mainland China standards, so revenue differs slightly.')}</p>`:''}</div>
+  ${id==='byddy'?`<p>${tr('2020 年及以前的数据来自香港财报，2021 年起按内地会计准则计算，营收的算法略有变化。|Figures through 2020 come from Hong Kong reports. The switch to mainland Chinese accounting rules in 2021 slightly changed how revenue was calculated.')}</p>`:''}</div>
   <h2><button type="button" class="history-toggle" aria-expanded="false" aria-controls="history-body">${tr('这些年赚了多少|Over the Years')}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h2>
   <div id="history-body" hidden>${historyMarkup}</div></article>`:''}
   <template id="valuation-slot"></template>
@@ -188,20 +188,42 @@ function renderDetailValuation(){
   const markup=valuations[id]?.ticker===card.ticker?historicalValuation(id,card.ticker,tr):`<article><small class="metric-term">${tr('相对估值|Relative valuation')}</small><h2>${tr('甜度|Sweetness')}</h2><p>${tr('缺少可比的历史估值，暂不定档。|Comparable valuation history is unavailable.')}</p></article>`;
   slot.insertAdjacentHTML('beforebegin',markup);
   slot.remove();
-  bindSalesScenario(document.querySelector('.sales-scenario'));
   const paybackArticle=document.querySelector('#price .valuation-summary');
   if(paybackArticle){
     paybackArticle.id='payback';
     if(valuations[id]?.metric==='PE')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
       tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
   }
-  document.querySelector('.sales-pass')?.addEventListener('click',showToppingRequired);
   const salesPanel=document.querySelector('.sales-detail');
   const salesTarget=salesPanel||(valuations[id]?.metric==='PS'?paybackArticle:null);
   if(salesTarget){
     const lesson=(en?'en/ps.html':'ps.html')+'?from=sales'+(salesPanel?'&section=taste':'');
     const salesLesson=cardLesson(lesson,tr('市销率是怎么算的？|How does price-to-sales work?'));
-    salesTarget.insertAdjacentHTML('beforeend',salesLesson);
+    function setupSales(target){
+      const passButton=target.querySelector('.sales-pass');
+      if(passButton){
+        passButton.insertAdjacentHTML('beforebegin',salesLesson);
+        passButton.insertAdjacentHTML('afterbegin',bobaPassIcon);
+        passButton.append(target.querySelector('.card-lesson svg:last-child').cloneNode(true));
+        passButton.addEventListener('click',showToppingRequired);
+      }else{
+        target.insertAdjacentHTML('beforeend',salesLesson);
+        const details=target.querySelector('.sales-method');
+        if(details){
+          details.open=true;
+          bindSalesScenario(details.querySelector('.sales-scenario'));
+        }
+      }
+    }
+    setupSales(salesTarget);
+    if(salesPanel)document.addEventListener('pass-preview-change',()=>{
+      const current=document.querySelector('.sales-detail');
+      if(!current||!!current.querySelector('.sales-method')===previewingPass())return;
+      const s=screenSugar(id,card.ticker,tr);
+      if(!s.proxyCard)return;
+      current.outerHTML=salesDetails(s.salesRef,s.proxyCard,tr);
+      setupSales(document.querySelector('.sales-detail'));
+    });
   }
   bindPeTabs(id,card.ticker,tr);
   document.querySelector('#method')?.insertAdjacentHTML('afterbegin',

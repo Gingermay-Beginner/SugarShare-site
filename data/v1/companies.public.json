@@ -1838,7 +1838,7 @@
           [
             [
               "客户预算",
-              "云厂商的资本开支和订单指引还在增加吗？"
+              "云厂商还在增加设备投入、上调订单预期吗？"
             ],
             [
               "Customer budgets",
@@ -2686,13 +2686,13 @@
       "reading_notes": {
         "zh": {
           "risk": "砸钱太猛，利润迟迟吐不出来",
-          "distortion": "送货网络摊薄、云账本分拆",
+          "distortion": "每单分摊的配送费、云业务怎么单独算账",
           "growth": "云业务和广告能不能继续涨",
           "balance": "送货成本占多少、手里现金够不够"
         },
         "en": {
           "risk": "Heavy spending; profits take too long to show",
-          "distortion": "Delivery network spread; cloud accounting splits",
+          "distortion": "Delivery costs per order and how cloud results are separated",
           "growth": "Cloud and ads still climbing",
           "balance": "Delivery cost share; enough cash"
         }
@@ -2858,7 +2858,7 @@
           ],
           [
             [
-              "费用指引",
+              "预计开支",
               "新一轮设备和运营预算增长多快？"
             ],
             [
@@ -3172,13 +3172,13 @@
       "reading_notes": {
         "zh": {
           "risk": "建厂投入太重，碰上地缘或断供卡壳",
-          "distortion": "新厂折旧爬坡、汇率、代工报价",
+          "distortion": "新厂折旧费增加、汇率和代工报价变化",
           "growth": "最先进工艺占多少、订单排到哪",
           "balance": "赚钱效率稳不稳、每年建厂花多少"
         },
         "en": {
           "risk": "Heavy fab spend; geopolitics or supply snags",
-          "distortion": "New-fab depreciation, FX, foundry pricing",
+          "distortion": "Rising depreciation at new plants, exchange rates and production prices",
           "growth": "Leading-node share; order backlog",
           "balance": "Earning efficiency; annual fab spend"
         }
@@ -3567,7 +3567,7 @@
           "High expectations"
         ],
         "view": [
-          "估值高于传统车企和大盘，未来业务要兑现更多利润。",
+          "估值高于传统车企和大盘，以后得赚更多钱才能撑住这个估值。",
           "Trades at a much higher multiple than traditional automakers or broad market averages, swinging widely across its own history on growth and AI narratives."
         ],
         "watch": [
@@ -4120,14 +4120,14 @@
       "reading_notes": {
         "zh": {
           "risk": "换代衔接不上，销量断一截",
-          "distortion": "交车节奏、充电桩投入、统计口径",
-          "growth": "每月交多少车、新车爬坡顺不顺",
+          "distortion": "交车节奏、充电桩投入、统计方式变化",
+          "growth": "每月交多少车、新车交付量能否稳步增加",
           "balance": "造车利润稳不稳、研发花钱有没有失控"
         },
         "en": {
           "risk": "Model handoffs leave sales gaps",
-          "distortion": "Delivery pace, charging spend, reporting shifts",
-          "growth": "Monthly deliveries; new-model ramp",
+          "distortion": "Delivery pace, charging costs, changes in how figures are counted",
+          "growth": "Monthly deliveries and how fast new model deliveries grow",
           "balance": "Vehicle profit; R&D spend contained"
         }
       }
@@ -4346,13 +4346,13 @@
       "reading_notes": {
         "zh": {
           "risk": "一直亏钱，现金消耗扛不住",
-          "distortion": "换电和代工算法、融资摊薄",
+          "distortion": "换电和代工怎么算账、增发后老股东持股比例下降",
           "growth": "每月交多少车、换电站用得勤不勤",
           "balance": "亏钱有没有收窄、账上现金够不够"
         },
         "en": {
           "risk": "Ongoing losses; cash burn gets hard to carry",
-          "distortion": "Swap/agency accounting; dilution risk",
+          "distortion": "How battery swaps and contract production are recorded, and whether new shares reduce existing owners’ stakes",
           "growth": "Monthly deliveries; swap usage",
           "balance": "Narrowing losses; cash runway"
         }
@@ -4794,13 +4794,13 @@
       "reading_notes": {
         "zh": {
           "risk": "短视频抢时间，再涨价就退订",
-          "distortion": "拍片摊薄节奏、广告版怎么算",
+          "distortion": "拍片费用分几年算、广告版收入怎么算",
           "growth": "订阅人数涨不涨、广告能不能收钱",
           "balance": "利润稳不稳、拍片花钱有没有超支"
         },
         "en": {
           "risk": "Short video steals time; more hikes trigger churn",
-          "distortion": "Content amortization; ad-tier accounting",
+          "distortion": "How film costs are spread over time and ad plan revenue is counted",
           "growth": "Net adds; ad monetization",
           "balance": "Profit steady; content spend in check"
         }
@@ -5171,7 +5171,7 @@
           12.9
         ],
         "note": [
-          "版权分成占去大笔收入，提价效果取决于用户留存。",
+          "版权分成占去大笔收入，提价后能多赚多少，要看多少用户继续付费。",
           "Music licensing/royalty costs keep gross and net margins tighter than typical software subscriptions."
         ],
         "valuationLabel": [
@@ -5516,13 +5516,13 @@
       },
       "reading_notes": {
         "zh": {
-          "risk": "电商份额承压，修复比想得慢",
+          "risk": "电商份额被抢，回升比预期慢",
           "distortion": "业务分拆重组、消费环境偏弱",
           "growth": "核心电商涨不涨、云业务稳不稳",
           "balance": "电商和云的利润有没有止跌"
         },
         "en": {
-          "risk": "Market share stays tight; recovery slower than hoped",
+          "risk": "Rivals take market share and recovery takes longer than expected",
           "distortion": "Spin-offs/restructuring; soft spending",
           "growth": "Core commerce and cloud holding",
           "balance": "Commerce and cloud profits stopping slide"
@@ -6543,8 +6543,8 @@
         "red": 2,
         "risks": "医疗赔付率（MCR，如 2026 年 Q3 约 88.4%）一旦高于预期，利润会被迅速挤压/美国联邦医疗保险（Medicare）、州医疗补助（Medicaid）报销政策与监管变化会直接影响收入与利润/医疗服务成本通胀与部分亏损合同调整需要持续消化|Higher claims squeeze margins./Government rates can change./Optum may recover slowly.",
         "price": "医疗保险 · 保费能覆盖医疗账单吗？|Medical costs · Can premiums cover claims?",
-        "view": "经历此前医疗成本与政策扰动带来的估值波动后，当前估值取决于“赔付率控制 + 盈利修复兑现”是否符合预期。|Small changes in claims can erase much of the margin. Compare premium increases with medical spending.",
-        "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各板块利润修复与全年盈利指引|Track medical costs and membership./Check Optum profits and guidance.",
+        "view": "医疗成本和政策变化曾让估值起伏。现在要看赔付占保费的比例能否控制住，利润能否如期回升。|Medical costs and policy changes have moved the valuation. Watch how much of each premium goes to claims and whether profits recover as expected.",
+        "watch": "医疗赔付率（MCR）与参保人数变化/Optum 各项业务的利润有没有回升、公司预计全年赚多少|Track medical costs and membership./Check Optum profits and the company’s full-year profit forecast.",
         "watch_items": [
           [
             [
