@@ -142,8 +142,28 @@ for(const lang of [0,1]){
       assert.ok(detail.includes(tr('别再扣一次|don’t subtract it again')));
       assert.ok(sweetness.split('class="sales-note">')[1].split('</small>')[0].includes(tr('2026-09-30|Sep 30, 2026')));
       assert.ok(detail.includes(s.salesRef.multiple.toFixed(1)+'×')&&detail.includes('Nebius')&&detail.includes('CoreWeave'));
+      assert.deepEqual([...detail.matchAll(/class="sales-step"><span aria-hidden="true">(\d+)<\/span>([^<]+)/g)].map(m=>m[1]+m[2]),[
+        '01'+tr('现在贵不贵？|Is the stock expensive today?'),
+        '02'+tr('收入涨了，还贵吗？|Still expensive if sales grow?'),
+        '03'+tr('还要注意哪些风险？|What risks should you watch for?')
+      ]);
+      const risks=detail.split('<section class="sales-risks">')[1].split('</section>')[0];
+      assert.equal(risks.match(/<h3>/g).length,2);
+      assert.ok(risks.includes('class="sales-check"')&&risks.includes('class="sales-context"'));
+      const costs=detail.split('class="cost-examples"')[1].split('</table>')[0];
+      assert.equal(costs.split('icons/lucide/').length,7);
+      assert.ok(costs.includes(tr('折旧与摊销|Depreciation and amortization'))&&costs.includes(tr('模型研发|Model research')));
+      assert.doesNotMatch(costs,/%/);
+      assert.doesNotMatch(detail,/cost-shares/);
+      assert.ok(detail.includes(tr('单看市销率，很难判断哪家更贵|P/S alone can’t tell you which stock is more expensive')));
       assert.doesNotMatch(detail,/sales-bar|12\.7×|3\.2×/);
-      assert.ok(detail.includes(tr('收入增长不代表公司已经盈利|Higher sales don’t guarantee a profit')));
+      assert.doesNotMatch(detail,/金额均为美元|All amounts in USD/);
+      for(const label of ['近一年收入<span class="sales-unit">（美元）</span>|12-month sales','年化收入<span class="sales-unit">（美元）</span>|Annualized sales']){
+        assert.equal(detail.split('<small>'+tr(label)+'</small>').length,3);
+      }
+      assert.ok(detail.includes('<label for="sales-growth">'+tr('收入增长幅度|Revenue growth')+'</label>'));
+      assert.ok(detail.includes(tr('市销率降了，不代表公司就赚钱了。|A lower P/S ratio doesn’t mean the company is profitable.')));
+      assert.ok(detail.includes(tr('年化倍数降了，不代表公司就赚钱了。|A lower run-rate multiple doesn’t mean the company is profitable.')));
       assert.ok(detail.includes(tr('方块大小会自动调整|Cubes resize to fit')));
       assert.ok(detail.includes(tr('过去一年营收的 2 倍|2× the previous year’s revenue')));
       const changed=structuredClone(r);
@@ -174,7 +194,13 @@ for(const lang of [0,1]){
         const operating_signals={...r.operating_signals,revenue:{...revenue,quarter_usd_millions:q}};
         assert.equal(api.salesReference({...r,operating_signals},tr).run,null);
       }
-      assert.ok(detail.includes(tr('收入要涨多少，估值才显得没那么贵？|How much would sales need to grow for the stock to look less expensive?')));
+      assert.match(detail,/<b>[\d.]+×<\/b><span>≈<\/span><b>[^<]+<\/b><span>÷<\/span><b>[^<]+<\/b>/);
+      assert.ok(detail.includes('<b class="sales-result"></b><span>≈</span><b>'+tr(`${s.salesRef.cap} 万亿|$${s.salesRef.cap}T`)+'</b><span>÷</span><b class="sales-adjusted"></b>'));
+      assert.equal(detail.split(tr('只看股价，很难判断一家公司贵不贵。公司还没稳定赚钱，先看看按现在的股价，每 1 元收入对应多少元市值。|The share price alone tells you little about how expensive a stock is. Since the company isn’t consistently profitable yet, see how much market value each dollar of revenue represents at today’s share price.')).length,2);
+      assert.ok(detail.includes(tr('现在的股价，需要多高的收入来支撑？|How much revenue would it take to support today’s stock price?')));
+      assert.equal(detail.split(tr('市值 = 股价 × 总股数。|Market cap = share price × shares outstanding.')).length,2);
+      assert.ok(detail.includes(tr('假设股价和总股数不变，看看收入增长后，市销率会怎么变。|If the share price and share count stay the same, how does revenue growth affect P/S?')));
+      assert.ok(detail.includes(tr('假设股价和总股数不变，看看年化收入增长后，年化倍数会怎么变。|If the share price and share count stay the same, how does growth in annualized revenue affect the run-rate multiple?')));
       for(const basis of [s.salesRef,s.salesRef.run]){
         for(const [growth,factor,drop] of [[0,1,0],[50,1.5,33.3],[100,2,50],[300,4,75]]){
           const trial=api.salesScenario(basis.multiple,basis.sales,growth);
@@ -279,10 +305,10 @@ for(const lang of [0,1]){
       if(!s.thin)assert.match(html,/history-high/);
     }
     const headings=[...html.matchAll(/<h4>(.*?)<\/h4>/g)].map(m=>m[1]);
-    if(id==='ant')assert.deepEqual(headings,[tr('接下来看什么？|What to watch')]);
+    if(id==='ant')assert.deepEqual(headings,[tr('接下来看什么？|What to watch'),tr('钱主要花在哪？|Where does the money go?')]);
     else assert.deepEqual(headings,lang?['Why this read','How to read this tier','Which numbers this uses']:
       [s.locked?'为什么这样判断':'为什么先不拍板','怎么理解这档估值','用的是哪份数据']);
-    assert.equal((html.match(/<h4>/g)||[]).length,id==='ant'?1:3);
+    assert.equal((html.match(/<h4>/g)||[]).length,id==='ant'?2:3);
     assert.ok(html.includes('popovertarget="sugar-help"'));
     assert.ok(html.includes(api.screenLabel(s,tr))&&(id==='ant'||html.includes(api.sweetnessTitle(s,tr))));
     assert.equal((html.match(/receipt-tag (candidate|locked)/g)||[]).length,Number(s.level!==null));

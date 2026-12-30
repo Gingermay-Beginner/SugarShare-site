@@ -3,9 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="./ps.html"><link rel="alternate" hreflang="en" href="./en/ps.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="zh",other="./en/";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here&&new URLSearchParams(location.search).get("from")!=="sales"){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
 <title>市销率 · Boba Shares</title>
+<link rel="stylesheet" href="./tabular.css?v=digits479">
 <link rel="stylesheet" href="./basics.css?v=spacing53">
 <link rel="stylesheet" href="./pe-lesson.css?v=398">
-<link rel="stylesheet" href="./lesson-equation.css?v=pe153">
+<link rel="stylesheet" href="./lesson-equation.css?v=digits479">
+<link rel="stylesheet" href="./palette.css?v=cost497">
+<link rel="stylesheet" href="./sales-trial.css?v=cost497">
 <body>
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>市销率</b><span></span></div></header>
 <script src="./lesson-return.js?v=lesson398"></script>
@@ -13,25 +16,33 @@
   <h1>公司还在亏钱，怎么看估值？</h1>
   <p>一家奶茶店市值 100 万元，过去一年卖了 20 万元的奶茶。扣掉原料、房租和人工等费用，店里还亏了 2 万元。</p><p>店里没赚到钱，市盈率就派不上用场了。换个问题，整家店的市值是过去一年收入的多少倍？</p>
   <section><h2>市销率（P/S）怎么算？</h2>
-    <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="8" font-weight="800" fill="var(--accent)">100 万</text></g></svg><strong>100 万元</strong><span>市值</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="#a4cdf8" stroke="var(--ink2)" stroke-width="2"><ellipse cx="38" cy="62" rx="24" ry="8"/><ellipse cx="38" cy="52" rx="24" ry="8"/><ellipse cx="38" cy="42" rx="24" ry="8"/><ellipse cx="38" cy="32" rx="24" ry="8"/><ellipse cx="38" cy="22" rx="24" ry="8" fill="#e6f2ff"/></g></svg><strong>20 万元</strong><span>近一年收入</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="#e6f2ff" stroke="var(--ink2)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">5×</text></svg><strong>5 倍</strong><span>市销率</span></div></div>
+    <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="#e6f2ff" stroke="var(--ink2)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">5×</text></svg><strong>5 倍</strong><span>市销率</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="8" font-weight="800" fill="var(--accent)">100 万</text></g></svg><strong>100 万元</strong><span>市值</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="#a4cdf8" stroke="var(--ink2)" stroke-width="2"><ellipse cx="38" cy="62" rx="24" ry="8"/><ellipse cx="38" cy="52" rx="24" ry="8"/><ellipse cx="38" cy="42" rx="24" ry="8"/><ellipse cx="38" cy="32" rx="24" ry="8"/><ellipse cx="38" cy="22" rx="24" ry="8" fill="#e6f2ff"/></g></svg><strong>20 万元</strong><span>近一年收入</span></div></div>
     <p>市销率 5 倍，意思是店里每卖出 1 元奶茶，市场就给这家店 5 元的估值。卖了 1 元，还没扣成本，所以不能说 5 年就能回本。</p>
   </section>
   <section><h2>同一家店，为什么能算出两个倍数？</h2>
     <p>假设这家店过去四季分别卖了 3 万、4 万、5 万和 8 万元。市值一直是 100 万元。</p>
     <div class="checks">
       <h3>滚动 TTM · 过去一年实际卖了多少？</h3>
-      <p>四季加起来是 20 万元。<br>100 万元 ÷ 20 万元 = <strong>5 倍</strong></p>
+      <p>四季加起来是 20 万元。<br><strong>5 倍</strong> = 100 万元 ÷ 20 万元</p>
       <h3>年化 Run-Rate · 每季都像最近一季呢？</h3>
-      <p>按最近一季算，8 万元 × 4 = 32 万元。<br>100 万元 ÷ 32 万元 ≈ <strong>3.13 倍</strong></p>
+      <p>按最近一季算，8 万元 × 4 = 32 万元。<br><strong>3.13 倍</strong> ≈ 100 万元 ÷ 32 万元</p>
     </div>
     <p>过去四季平均每季卖了 5 万元，最近一季卖了 8 万元。用最近一季的收入去算全年，收入就算得更高。同样的市值除以更高的收入，倍数就更低。</p>
     <p>如果最近一季刚好赶上夏天，入秋后生意可能会淡下来。年化只是按最近一季推算，不能当作明年一定能卖到的金额。</p>
   </section>
-  <section><h2>收入翻倍会怎样？</h2><p>市值保持 100 万元。拖动滑杆，把年收入从 20 万元调到 40 万元。</p>
+  <section><h2>现在的股价，需要多高的收入来支撑？</h2>
+    <p>市值 = 股价 × 总股数。假设股价和总股数不变，奶茶店的市值就一直是 100 万元。拖动滑杆，看看年收入从 20 万元往上涨时，市销率怎么变。</p>
     <div class="demo">
-      <label for="sales">年收入<output for="sales" id="amount"></output></label>
-      <input type="range" min="10" max="100" step="5" value="20" id="sales">
-      <div class="math"><span>市值 ÷ 年收入 = 市销率</span><strong aria-live="polite" id="result"></strong></div>
+      <div class="sales-trials">
+        <div class="sales-trial">
+          <small>市销率</small><small>市值</small><small>年收入</small>
+          <b class="sales-result" id="result"></b><span id="op">=</span><b>100 万元</b><span>÷</span><b class="sales-adjusted" id="amount"></b>
+          <small class="sales-drop"></small><small>不变</small><small class="sales-growth"></small>
+        </div>
+      </div>
+      <input type="range" min="0" max="300" step="5" value="100" id="sales">
+      <div class="sales-limits"><span aria-hidden="true">0%</span><label for="sales">收入增长幅度</label><span aria-hidden="true">+300%</span></div>
+      <small class="sales-note">市销率降了，不代表公司就赚钱了。</small>
     </div>
   </section>
   <section><h2>市销率一样，生意就一样吗？</h2><p>隔壁奶茶店的市值也是 100 万元，年收入也是 20 万元，但它只花了 18 万元。</p>
@@ -43,5 +54,5 @@
   </section>
   <footer>奶茶店数据为教学示例 · 不构成投资建议</footer>
 </main>
-<script src="./ps-lesson.js?v=398"></script>
+<script src="./ps-lesson.js?v=cost497"></script>
 </body></html>

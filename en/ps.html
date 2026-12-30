@@ -3,9 +3,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../ps.html"><link rel="alternate" hreflang="en" href="./ps.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here&&new URLSearchParams(location.search).get("from")!=="sales"){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
 <title>P/S · Boba Shares</title>
+<link rel="stylesheet" href="../tabular.css?v=digits479">
 <link rel="stylesheet" href="../basics.css?v=spacing53">
 <link rel="stylesheet" href="../pe-lesson.css?v=399">
-<link rel="stylesheet" href="../lesson-equation.css?v=pe153">
+<link rel="stylesheet" href="../lesson-equation.css?v=digits479">
+<link rel="stylesheet" href="../palette.css?v=cost497">
+<link rel="stylesheet" href="../sales-trial.css?v=cost497">
 <body>
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>P/S</b><span></span></div></header>
 <script src="../lesson-return.js?v=lesson398"></script>
@@ -13,25 +16,33 @@
   <h1>How do you value an unprofitable company?</h1>
   <p>A boba shop has a market cap of $1 million. It sold $200,000 worth of drinks over the past year and lost $20,000 after expenses.</p><p>With no profit, P/E tells us little. Instead, how many times the past year’s sales is the shop worth?</p>
   <section><h2>How is P/S calculated?</h2>
-    <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="8" font-weight="800" fill="var(--accent)">$1M</text></g></svg><strong>$1M</strong><span>Market cap</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="#a4cdf8" stroke="var(--ink2)" stroke-width="2"><ellipse cx="38" cy="62" rx="24" ry="8"/><ellipse cx="38" cy="52" rx="24" ry="8"/><ellipse cx="38" cy="42" rx="24" ry="8"/><ellipse cx="38" cy="32" rx="24" ry="8"/><ellipse cx="38" cy="22" rx="24" ry="8" fill="#e6f2ff"/></g></svg><strong>$200K</strong><span>12-month sales</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="#e6f2ff" stroke="var(--ink2)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">5×</text></svg><strong>5×</strong><span>P/S</span></div></div>
+    <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="#e6f2ff" stroke="var(--ink2)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="28" font-weight="700" fill="var(--ink)">5×</text></svg><strong>5×</strong><span>P/S</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="8" font-weight="800" fill="var(--accent)">$1M</text></g></svg><strong>$1M</strong><span>Market cap</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="#a4cdf8" stroke="var(--ink2)" stroke-width="2"><ellipse cx="38" cy="62" rx="24" ry="8"/><ellipse cx="38" cy="52" rx="24" ry="8"/><ellipse cx="38" cy="42" rx="24" ry="8"/><ellipse cx="38" cy="32" rx="24" ry="8"/><ellipse cx="38" cy="22" rx="24" ry="8" fill="#e6f2ff"/></g></svg><strong>$200K</strong><span>12-month sales</span></div></div>
     <p>A P/S of 5 means the market values the shop at $5 for every $1 of annual sales. That dollar still has to cover costs, so 5× doesn’t mean a five-year payback.</p>
   </section>
   <section><h2>Why does the same shop have two sales multiples?</h2>
     <p>Suppose the shop sold $30K, $40K, $50K and $80K over the last four quarters. Its market cap stays at $1 million.</p>
     <div class="checks">
       <h3>TTM · What did the shop actually sell?</h3>
-      <p>The last four quarters add up to $200K.<br>$1M ÷ $200K = <strong>5×</strong></p>
+      <p>The last four quarters add up to $200K.<br><strong>5×</strong> = $1M ÷ $200K</p>
       <h3>Run rate · What if every quarter matched the latest one?</h3>
-      <p>Four quarters at $80K each would bring in $320K.<br>$1M ÷ $320K ≈ <strong>3.13×</strong></p>
+      <p>Four quarters at $80K each would bring in $320K.<br><strong>3.13×</strong> ≈ $1M ÷ $320K</p>
     </div>
     <p>The latest quarter brought in $80K, well above the $50K quarterly average. That makes annualized sales higher. Dividing the same market cap by higher sales gives a lower multiple.</p>
     <p>If summer brought in more customers, business might slow down in the fall. The run rate tells you what a year at that pace would look like. It doesn’t predict next year’s sales.</p>
   </section>
-  <section><h2>What if sales double?</h2><p>Keep the market cap at $1 million. Move annual sales from $200,000 to $400,000.</p>
+  <section><h2>How much revenue would it take to support today’s stock price?</h2>
+    <p>Market cap = share price × shares outstanding. If both stay the same, the shop’s market cap stays at $1 million. Move the slider to see how P/S changes as annual sales grow from $200,000.</p>
     <div class="demo">
-      <label for="sales">Annual sales<output for="sales" id="amount"></output></label>
-      <input type="range" min="10" max="100" step="5" value="20" id="sales">
-      <div class="math"><span>Market cap ÷ annual sales = P/S</span><strong aria-live="polite" id="result"></strong></div>
+      <div class="sales-trials">
+        <div class="sales-trial">
+          <small>P/S</small><small>Market cap</small><small>Annual sales</small>
+          <b class="sales-result" id="result"></b><span id="op">=</span><b>$1M</b><span>÷</span><b class="sales-adjusted" id="amount"></b>
+          <small class="sales-drop"></small><small>Unchanged</small><small class="sales-growth"></small>
+        </div>
+      </div>
+      <input type="range" min="0" max="300" step="5" value="100" id="sales">
+      <div class="sales-limits"><span aria-hidden="true">0%</span><label for="sales">Revenue growth</label><span aria-hidden="true">+300%</span></div>
+      <small class="sales-note">A lower P/S ratio doesn’t mean the company is profitable.</small>
     </div>
   </section>
   <section><h2>Same P/S, same business?</h2><p>The shop next door also has a $1 million market cap and $200,000 in annual sales. It spends just $180,000.</p>
@@ -43,5 +54,5 @@
   </section>
   <footer>Illustrative shop figures · For learning only</footer>
 </main>
-<script src="../ps-lesson.js?v=398"></script>
+<script src="../ps-lesson.js?v=cost497"></script>
 </body></html>

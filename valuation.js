@@ -165,11 +165,17 @@ function salesGraphics(ref,tr){
   const bills=ref.billsRatio>0
     ?tr(`截至 ${ref.periodEnd}，未来一年要付的采购和租赁款约为过去一年营收的 ${ref.billsRatio} 倍。|As of ${ref.periodEnd}, purchase and lease payments due over the next year were about ${ref.billsRatio}× the previous year’s revenue.`)
     :tr('未来一年要付多少，以公司披露为准。|Check the company’s disclosures for payments due over the next year.');
-  const heading=tr('收入要涨多少，估值才显得没那么贵？|How much would sales need to grow for the stock to look less expensive?');
+  const heading=tr('现在的股价，需要多高的收入来支撑？|How much revenue would it take to support today’s stock price?');
   const marketCap=tr(`${cap} 万亿|$${cap}T`);
+  const salesLabels=i=>`<small class="sales-result-label">${i?tr('年化倍数|Run-rate multiple'):tr('市销率|P/S')}</small>
+          <small>${tr('市值<span class="sales-unit">（美元）</span>|Market cap')}</small>
+          <small>${i?tr('年化收入<span class="sales-unit">（美元）</span>|Annualized sales'):tr('近一年收入<span class="sales-unit">（美元）</span>|12-month sales')}</small>`;
   return `<div class="sales-graphics">
-    <section><h3>${tr('市值是收入的多少倍？|How much per dollar of sales?')}</h3>
+    <section>
+      <span class="sales-step"><span aria-hidden="true">01</span>${tr('现在贵不贵？|Is the stock expensive today?')}</span>
+      <h3>${tr('市值是收入的多少倍？|How much per dollar of sales?')}</h3>
       <small class="sales-term">${tr('市销率（P/S）|Price-to-Sales Ratio (P/S)')}</small>
+      <small class="sales-intro">${tr('只看股价，很难判断一家公司贵不贵。公司还没稳定赚钱，先看看按现在的股价，每 1 元收入对应多少元市值。|The share price alone tells you little about how expensive a stock is. Since the company isn’t consistently profitable yet, see how much market value each dollar of revenue represents at today’s share price.')}</small>
       ${run?`<div class="sales-tabs" role="group" aria-label="${tr('营收怎么算|How revenue is calculated')}">
         <button type="button" aria-pressed="true">${tr('滚动 TTM|TTM')}</button>
         <button type="button" aria-pressed="false">${tr('年化 Run-Rate|Run Rate')}</button>
@@ -180,39 +186,63 @@ function salesGraphics(ref,tr){
       <div class="sales-readout" aria-live="polite">
       ${bases.map((basis,i)=>`<div class="sales-basis" data-multiple="${basis.multiple}" aria-hidden="${i!==0}">
         <div class="sales-equation">
-          <div><b>${marketCap}</b><small>${tr('市值（美元）|Market cap')}</small></div>÷
-          <div><b>${amount(basis.sales)}</b><small>${i?tr('年化收入（美元）|Annualized sales'):tr('近一年收入（美元）|12-month sales')}</small></div>≈
-          <div><b>${basis.multiple.toFixed(1)}×</b><small class="sales-result-label">${i?tr('年化倍数|Run-rate multiple'):tr('市销率|P/S')}</small></div>
+          ${salesLabels(i)}
+          <b>${basis.multiple.toFixed(1)}×</b><span>≈</span><b>${marketCap}</b><span>÷</span><b>${amount(basis.sales)}</b>
         </div>
         <small class="sales-note">${i?tr(`${ref.periodEnd.slice(0,4)} 年 Q${run.quarter} 营收 ${amount(run.q)}美元 × 4，仅作年化演算，不代表预测。|Q${run.quarter} revenue for ${ref.periodEnd.slice(0,4)} (${amount(run.q)}) × 4. This is an illustration, not a forecast.`):tr(`截至 ${ref.periodEnd} 的过去 12 个月实际营收。|Actual sales for the 12 months ended ${new Date(ref.periodEnd+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}.`)}</small>
       </div>`).join('')}
       </div>
     </section>
     <section class="sales-scenario" lang="${en?'en':'zh'}">
+      <span class="sales-step"><span aria-hidden="true">02</span>${tr('收入涨了，还贵吗？|Still expensive if sales grow?')}</span>
       <h3>${heading}</h3>
+      <small>${tr('市值 = 股价 × 总股数。|Market cap = share price × shares outstanding.')}</small>
+      <div class="sales-guides">
+        ${bases.map((_,i)=>`<small aria-hidden="${i!==0}">${i?tr('假设股价和总股数不变，看看年化收入增长后，年化倍数会怎么变。|If the share price and share count stay the same, how does growth in annualized revenue affect the run-rate multiple?'):tr('假设股价和总股数不变，看看收入增长后，市销率会怎么变。|If the share price and share count stay the same, how does revenue growth affect P/S?')}</small>`).join('')}
+      </div>
       <div class="sales-trials">
         ${bases.map((basis,i)=>`<div class="sales-trial" data-sales="${basis.sales}" data-multiple="${basis.multiple}" aria-hidden="${i!==0}">
-          <small>${tr('市值|Market cap')}</small><span>÷</span>
-          <small>${i?tr('年化收入|Annualized sales'):tr('近一年收入|12-month sales')}</small><span>≈</span>
-          <small class="sales-result-label">${i?tr('年化倍数|Run-rate multiple'):tr('市销率|P/S')}</small>
-          <span>${marketCap}</span><span>${amount(basis.sales)}</span><span>${basis.multiple.toFixed(1)}×</span>
-          <span aria-hidden="true">↓</span><span aria-hidden="true">↓</span><span aria-hidden="true">↓</span>
-          <b>${marketCap}</b><b class="sales-adjusted"></b><b class="sales-result"></b>
-          <small>${tr('不变|Unchanged')}</small><small class="sales-growth"></small><small class="sales-drop"></small>
+          ${salesLabels(i)}
+          <b class="sales-result"></b><span>≈</span><b>${marketCap}</b><span>÷</span><b class="sales-adjusted"></b>
+          <small class="sales-drop"></small><small>${tr('不变|Unchanged')}</small><small class="sales-growth"></small>
         </div>`).join('')}
       </div>
-      <input type="range" aria-label="${tr('收入增幅|Sales growth')}" min="0" max="300" step="5" value="100">
-      <div class="sales-limits" aria-hidden="true"><span>0%</span><span>+300%</span></div>
-      <small>${tr('假设市值不变（金额均为美元）。收入增长不代表公司已经盈利。|Assumes a fixed market cap. Higher sales don’t guarantee a profit.')}</small>
-      <div class="sales-check"><strong>${tr('收入增长还要过哪两关？|What else needs to go right?')}</strong>
-        <div>${tr('算力承诺：新增收入能覆盖新增算力成本吗？|Compute commitments. Can extra revenue cover the extra cost of computing? ')}${bills}${tr('即使增长放缓，也得按合同付款。| Payments still come due if growth slows.')}</div>
-        <div>${tr('渠道分成：如果公司公布的收入已经扣了平台分成，算利润时就别再扣一次。|Platform fees. If reported revenue already excludes the platform’s cut, don’t subtract it again when calculating profit.')}</div>
+      <input id="sales-growth" type="range" min="0" max="300" step="5" value="100">
+      <div class="sales-limits"><span aria-hidden="true">0%</span><label for="sales-growth">${tr('收入增长幅度|Revenue growth')}</label><span aria-hidden="true">+300%</span></div>
+      <div class="sales-guides">
+        ${bases.map((_,i)=>`<small aria-hidden="${i!==0}">${i?tr('年化倍数降了，不代表公司就赚钱了。|A lower run-rate multiple doesn’t mean the company is profitable.'):tr('市销率降了，不代表公司就赚钱了。|A lower P/S ratio doesn’t mean the company is profitable.')}</small>`).join('')}
       </div>
     </section>
-    ${peers.length?`<section class="sales-context"><h3>${tr('为什么不能直接比市销率？|Why can’t we compare P/S directly?')}</h3>
-      <small>${tr(`Anthropic 卖模型服务，${peers.join('、')} 主要出租算力。两类业务的成本结构不同，单看市销率难判断谁更贵。|Anthropic sells access to AI models. ${peers.join(' and ')} ${peers.length===1?'rents':'rent'} out computing capacity. The cost of earning a dollar of revenue differs, so P/S alone can’t tell you which stock is more expensive.`)}</small>
-    </section>`:''}
+    <section class="sales-risks">
+      <span class="sales-step"><span aria-hidden="true">03</span>${tr('还要注意哪些风险？|What risks should you watch for?')}</span>
+      <h3>${tr('收入增长还要过哪两关？|What else needs to go right?')}</h3>
+      <div class="sales-check">
+        <div>${tr('<b>算力承诺：</b>新增收入能覆盖新增算力成本吗？|<b>Compute commitments.</b> Can extra revenue cover the extra cost of computing? ')}${bills}${tr('即使增长放缓，也得按合同付款。| Payments still come due if growth slows.')}</div>
+        <div>${tr('<b>渠道分成：</b>如果公司公布的收入已经扣了平台分成，算利润时就别再扣一次。|<b>Platform fees.</b> If reported revenue already excludes the platform’s cut, don’t subtract it again when calculating profit.')}</div>
+      </div>
+      ${peers.length?costComparison(peers,tr):''}
+    </section>
     </div>`;
+}
+function costComparison(peers,tr){
+  const rows=[
+    ['cpu',tr('算力与基础设施|Compute and infrastructure'),'server',tr('折旧与摊销|Depreciation and amortization')],
+    ['flask-conical',tr('模型研发|Model research'),'zap',tr('电费与机房租金|Power and rent')],
+    ['receipt-text',tr('渠道分成|Platform fees'),'cloud-cog',tr('机房运维|Data center upkeep')]
+  ];
+  const cell=(icon,label)=>`<td><div><img src="./icons/lucide/${icon}.svg" width="18" height="18" alt="">${label}</div></td>`;
+  return `<div class="sales-context">
+    <h3>${tr('同样做 AI，为什么不能直接比市销率？|Why can’t we compare AI stocks on P/S alone?')}</h3>
+    <h4>${tr('钱主要花在哪？|Where does the money go?')}</h4>
+    <table class="cost-examples" aria-label="${tr('两类业务的开支举例|Examples of costs by business model')}">
+      <thead><tr>
+        <th scope="col">${tr('模型服务|AI model services')}<small>Anthropic</small></th>
+        <th scope="col">${tr('云算力租赁|Compute rentals')}<small>${peers.join(' / ')}</small></th>
+      </tr></thead>
+      <tbody>${rows.map(([a,b,c,d])=>`<tr>${cell(a,b)}${cell(c,d)}</tr>`).join('')}</tbody>
+    </table>
+    <small>${tr('同样是 100 元收入，两种生意最后能留下的钱可能不同。单看市销率，很难判断哪家更贵。|With the same $100 in revenue, these businesses may keep different amounts as profit. P/S alone can’t tell you which stock is more expensive.')}</small>
+  </div>`;
 }
 function bindSalesScenario(panel){
   if(!panel)return;
@@ -240,6 +270,9 @@ function bindSalesScenario(panel){
     buttons.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(i===j)));
     bases.forEach((basis,j)=>basis.setAttribute('aria-hidden',String(i!==j)));
     trials.forEach((trial,j)=>trial.setAttribute('aria-hidden',String(i!==j)));
+    panel.querySelectorAll('.sales-guides').forEach(group=>{
+      group.querySelectorAll('small').forEach((guide,j)=>guide.setAttribute('aria-hidden',String(i!==j)));
+    });
     updatePePanel(cup,salesCup(Number(bases[i].dataset.multiple)));
     update();
   }));
