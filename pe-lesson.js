@@ -35,17 +35,6 @@ const pearlCup=(n,aria,id)=>{const top=46,bot=236,shape=cupD(24,176,top,40,160,b
   const g=ps.filter(p=>p.r>.3).map((p,i)=>{const cw=(2*p.r*p.h).toFixed(1);return `<clipPath id="${id}k${i}"><rect x="${(p.x-p.r-1).toFixed(1)}" y="0" width="${(+cw+1).toFixed(1)}" height="300"/></clipPath><g clip-path="url(#${id}k${i})"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="var(--pearl)"/></g>`}).join('');
   return `<svg viewBox="-6 34 212 212" ${aria?`role="img" aria-label="${aria}"`:'aria-hidden="true"'}><path d="${shape}" fill="var(--glass)"/><g>${g}</g><path d="${shape}" fill="none" stroke="var(--ink2)" stroke-width="2.5"/>${rim(24,176,top,3.5)}</svg>`};
 
-const back=$('tbBack');
-if(new URL(back.href).hash==='#payback'){
-  const link=$('case-link');
-  link.href=back.href;
-  link.firstChild.textContent=(en?'Back to payback years':'返回公司卡片');
-  link.addEventListener('click',event=>{
-    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    event.preventDefault();
-    back.click();
-  });
-}
 const slider=$('earn');
 const shares=50000,price=20,marketCap=price*shares;
 function update(){

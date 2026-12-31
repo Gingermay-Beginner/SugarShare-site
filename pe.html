@@ -5,7 +5,7 @@
 <title>市盈率 · Boba Shares</title>
 <link rel="stylesheet" href="./tabular.css?v=digits479">
 <link rel="stylesheet" href="./basics.css?v=spacing53">
-<link rel="stylesheet" href="./pe-lesson.css?v=546">
+<link rel="stylesheet" href="./pe-lesson.css?v=552">
 <link rel="stylesheet" href="./lesson-equation.css?v=digits479">
 <link rel="stylesheet" href="./palette.css?v=book536">
 <link rel="stylesheet" href="./sales-trial.css?v=cost497">
@@ -14,20 +14,23 @@
 <script src="./lesson-return.js?v=lesson286"></script>
 <main>
   <h1>市盈率 20 倍，<wbr>要等 20 年回本吗？</h1>
-  <p>假设你花 20 元买了这家奶茶店的一股股票。过去一年，奶茶店每股净赚 1 元。</p>
-  <section>
-    <h2>用股价怎么算市盈率？</h2>
-    <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 52 Z" fill="var(--rose)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><strong>20 倍</strong><span>市盈率</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="26" fill="var(--sugar)" stroke="var(--accent)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="var(--accent)">¥</text></svg><strong>20 元</strong><span>股价</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g stroke="var(--ink2)" stroke-width="2"><path d="M14 38 V46 A24 8 0 0 0 62 46 V38" fill="var(--rose)"/><ellipse cx="38" cy="38" rx="24" ry="8" fill="var(--rose2)"/></g></svg><strong>1 元</strong><span>每股收益</span></div></div>
-  </section>
-  <section>
-    <h2>用市值怎么算市盈率？</h2>
-    <p>这家奶茶店一共有 5 万股。每股 20 元，市值就是 100 万元。每股赚 1 元，全年净利润就是 5 万元。</p>
+  <p>假设一家奶茶店一共有 5 万股，每股 20 元，去年净赚了 5 万元。</p>
+  <section class="pe-methods pe-steps">
+    <h2>市盈率怎么算？</h2>
+    <h3>整家店值多少钱？</h3>
+    <p class="pe-helper">市值 = 股价 × 总股数<strong>100 万元 = 20 元 × 5 万股</strong></p>
+    <h3>每一股赚了多少钱？</h3>
+    <p class="pe-helper">每股收益 = 年净利润 ÷ 总股数<strong>1 元 = 5 万元 ÷ 5 万股</strong></p>
+    <h3>两种算法，为什么结果一样？</h3>
+    <p class="pe-caption">看整家公司</p>
     <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 52 Z" fill="var(--rose)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><strong>20 倍</strong><span>市盈率</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><path d="M18 22 L58 22 L53.8 64 Q53.2 70 47.5 70 L28.5 70 Q22.8 70 22.2 64 Z" fill="var(--glass)" stroke="var(--ink2)" stroke-width="2"/><line x1="15.5" x2="60.5" y1="22" y2="22" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/><g transform="translate(30 40) rotate(-8)"><rect width="44" height="17" rx="4" fill="var(--milk)" stroke="var(--accent)"/><text x="22" y="12" text-anchor="middle" font-size="8" font-weight="800" fill="var(--accent)">100 万</text></g></svg><strong>100 万元</strong><span>市值</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g fill="var(--rose)" stroke="var(--ink2)" stroke-width="2"><ellipse cx="38" cy="62" rx="24" ry="8"/><ellipse cx="38" cy="52" rx="24" ry="8"/><ellipse cx="38" cy="42" rx="24" ry="8"/><ellipse cx="38" cy="32" rx="24" ry="8"/><ellipse cx="38" cy="22" rx="24" ry="8" fill="var(--rose2)"/></g></svg><strong>5 万元</strong><span>年净利润</span></div></div>
-    <p class="note">股价和每股收益都乘以 5 万，得到市值和年净利润。两数相除，结果仍是 20 倍。</p>
+    <p class="pe-caption">看一股股票</p>
+    <div class="lesson-equation"><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="28" fill="var(--surface2)" stroke="var(--ink2)" stroke-width="2"/><path d="M38 40 L38 12 A28 28 0 1 1 13 52 Z" fill="var(--rose)" stroke="var(--ink2)" stroke-width="2" stroke-linejoin="round"/><circle cx="38" cy="40" r="4" fill="var(--ink2)"/></svg><strong>20 倍</strong><span>市盈率</span></div><span class="op">=</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="40" r="26" fill="var(--sugar)" stroke="var(--accent)" stroke-width="2"/><text x="38" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="var(--accent)">¥</text></svg><strong>20 元</strong><span>股价</span></div><span class="op">÷</span><div><svg viewBox="0 0 76 76" aria-hidden="true"><g stroke="var(--ink2)" stroke-width="2"><path d="M14 38 V46 A24 8 0 0 0 62 46 V38" fill="var(--rose)"/><ellipse cx="38" cy="38" rx="24" ry="8" fill="var(--rose2)"/></g></svg><strong>1 元</strong><span>每股收益</span></div></div>
+    <p class="note">把市值和年净利润都除以 5 万股，就得到了股价和每股收益。两个数一起缩小，算出的市盈率仍是 20 倍。</p>
   </section>
   <section>
-    <h2>光靠分红，20 年能回本吗？</h2>
-    <p>不一定。如果以后每股每年都赚 1 元，而且公司把这 1 元全部作为分红发给你，20 年的分红才刚好抵得上买这股花的 20 元。实际利润和分红都可能变化。</p>
+    <h2>光靠分红，多久能回本？</h2>
+    <p>如果每股每年都分红 1 元，你要等 20 年才能收回买这股花的 20 元。公司可能只把一部分利润拿来分红，也可能不分红，所以只看市盈率算不出实际要等多久。</p>
   </section>
   <section>
     <h2>利润翻倍，市盈率会怎么变？</h2>
@@ -37,21 +40,27 @@
       <div class="cup-key"><span class="key">1 颗珍珠 ≈ 1 年净利润</span></div>
       <div class="pe-years">按利润不变估算 <strong id="yrsV" aria-live="polite"></strong></div>
       <div class="sales-trials"><div class="sales-trial">
-        <small>市盈率</small><small>股价</small><small>每股收益</small>
-        <b class="sales-result" id="share"></b><span class="pe-sign">=</span><b>20 元</b><span>÷</span><b class="sales-growth" id="eps"></b>
-      </div></div>
-      <div class="sales-trials"><div class="sales-trial">
         <small>市盈率</small><small>市值</small><small>年净利润</small>
         <b class="sales-result" id="whole"></b><span class="pe-sign">=</span><b>100 万元</b><span>÷</span><b class="sales-growth" id="earnV"></b>
+      </div></div>
+      <div class="sales-trials"><div class="sales-trial">
+        <small>市盈率</small><small>股价</small><small>每股收益</small>
+        <b class="sales-result" id="share"></b><span class="pe-sign">=</span><b>20 元</b><span>÷</span><b class="sales-growth" id="eps"></b>
       </div></div>
       <p id="eps-formula">每股收益 = 年净利润 ÷ 总股数</p>
       <input id="earn" aria-describedby="eps-formula" type="range" min="5" max="25" step="1" value="5">
       <div class="sales-limits"><span>5 万</span><label for="earn">调整年净利润</label><span>25 万</span></div>
     </div>
   </section>
-  <section>
+  <section class="pe-steps">
     <h2>为什么同一家公司有三个市盈率？</h2>
-    <p>假设现在是 2025 年 7 月 1 日，奶茶店市值 100 万元，每年 12 月底结束一个财年。三个市盈率都用一年的净利润，区别在于选哪 12 个月。</p>
+    <h3>三种市盈率分别看哪段时间的利润？</h3>
+    <dl class="pe-periods">
+      <dt>静态</dt><dd>上个完整财年赚了多少钱？</dd>
+      <dt>滚动 TTM</dt><dd>最近 12 个月赚了多少钱？</dd>
+      <dt>动态</dt><dd>未来 12 个月预计能赚多少钱？</dd>
+    </dl>
+    <p>假设现在是 2025 年 7 月 1 日，奶茶店市值 100 万元，每年 12 月底结束一个财年。</p>
     <div class="kinds">
       <div class="pe-time" aria-hidden="true">
         <div class="pe-axis"><span>2024<br>1 月</span><span>2025<br>1 月</span><span>2026<br>1 月</span></div>
@@ -69,7 +78,11 @@
       </table>
       <p class="pe-fiscal-note">财年不一定从 1 月开始。比如，有些公司的财年从 7 月到次年 6 月。</p>
     </div>
-    <p class="note">动态市盈率用的是预测。要是未来一年只赚 10 万元，按原价算就仍是 10 倍。比较两家公司时，要用同一段时间的利润，别把实际利润和预测利润混着比。</p>
+    <h3>把三个倍数放在一起，能看出什么？</h3>
+    <p>可以分两步看。先看利润实际涨了多少，再看接下来预计还能涨多少。</p>
+    <p><strong>静态 → 滚动：最近赚得更多了吗？</strong><br>上个财年净赚 8 万元，最近 12 个月净赚 10 万元，多赚了 2 万元。市值没变，市盈率就从 12.5 倍降到了 10 倍。</p>
+    <p><strong>滚动 → 动态：未来预计还能多赚多少？</strong><br>未来 12 个月预计净赚 12.5 万元，比最近 12 个月多 25%。按这个预测算，市盈率是 8 倍。要是仍只赚 10 万元，按同样的市值算就还是 10 倍。</p>
+    <p class="note">比较两家公司时，先看各自的滚动市盈率，再把预测和预测放在一起比。</p>
   </section>
   <section>
     <h2>倍数低，就一定便宜吗？</h2>
@@ -82,12 +95,14 @@
       <p>净利润为零或负数，就没法用它估算回本年数。可以先看收入有没有增长、亏损有没有收窄。</p>
     </div>
   </section>
-  <section class="demo apply">
-    <h2>回到公司卡片</h2>
-    <p>先看滚动市盈率，有动态数据时再切到动态。如果动态倍数更低，想一想，未来的利润增长要靠什么？可以到「风味因子」里找线索。</p>
-    <a id="case-link" href="./brew.html?id=aapl#payback">看苹果的回本年数 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+  <section>
+    <h2>哪些公司适合看市盈率？</h2>
+    <p>如果一家公司连着几年都靠主营业务赚钱，每年赚的钱也比较稳定，市盈率就更有参考价值。</p>
+    <p><strong>日用品公司。</strong>牙膏、纸巾用完了还会再买。如果销量稳定，每卖一件赚的钱也差不多，去年的利润就能大致反映这家公司平常一年能赚多少。</p>
+    <p><strong>靠订阅赚钱的软件公司。</strong>如果老客户每年都续费，公司靠订阅费也能稳定赚钱，就可以用市盈率看看，今天的股价是每股年收益的多少倍。</p>
+    <p class="note">像钢铁公司，利润可能跟着钢价大起大落。碰上特别赚钱的一年，市盈率看起来会很低，最好再看看过去几年通常能赚多少。</p>
   </section>
   <footer>奶茶店数据为教学示例 · 不构成投资建议</footer>
 </main>
-<script src="./pe-lesson.js?v=541"></script>
+<script src="./pe-lesson.js?v=551"></script>
 </body></html>

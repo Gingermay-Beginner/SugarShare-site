@@ -59,8 +59,6 @@ input{width:100%;accent-color:var(--ink);height:38px;margin:0;display:block;curs
 #cup svg{display:block;width:100%;height:auto}
 .checks h3:not(:first-child){margin-top:18px}
 .checks p{margin-top:4px;font-size:15px;color:var(--ink2)}
-#case-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 18px;border-radius:28px;background:var(--ink);color:white;font-size:15px;text-decoration:none;font-weight:600}
-#case-link svg{width:18px;height:18px;flex:none}
 footer{text-align:center;margin-top:32px;font-size:11px}
 @media(max-width:365px){.demo,.checks,.kinds{padding-inline:12px}}
 main{container-type:inline-size;counter-reset:lesson}
@@ -83,3 +81,20 @@ html[data-lesson="ps"] .math strong{font-size:clamp(16px,5.3cqi,21px)}
 :is([data-lesson="pe"],[data-lesson="pb"]) .sales-limits{margin-bottom:0}
 .cup-demo .pe-years{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
 #eps-formula{border-top:1px solid var(--line);padding-top:12px;margin-top:16px;text-align:center;color:var(--ink2);font-size:13px;line-height:1.5;text-wrap:balance}
+
+[data-lesson="pe"] main,
+[data-lesson="pe"] main :is(h1,h2,h3,p,svg text){font-family:BobaDigits,var(--lesson-font)}
+.pe-helper{margin-top:12px;padding:12px 8px;text-align:center;text-wrap:balance;color:var(--ink2);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.pe-helper strong{display:block;margin-top:6px;color:var(--ink);font-size:clamp(14px,4.6cqi,19px)}
+.pe-steps{counter-reset:pe-step}
+.pe-steps h3{counter-increment:pe-step;display:flex;align-items:flex-start;gap:.45em;margin-top:16px}
+.pe-steps h3::before{
+  content:counter(pe-step);box-sizing:border-box;flex:none;display:grid;place-items:center;
+  width:1.5em;height:1.5em;margin-top:.15em;border:1px solid currentColor;border-radius:50%;
+  font-size:.78em;line-height:1;font-weight:600;
+}
+.pe-methods .pe-caption{font-size:14px;color:var(--ink2);margin-top:12px}
+.pe-methods :is(.lesson-equation,.pe-helper){margin-top:8px}
+.pe-periods{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0 14px}
+.pe-periods dt{font-weight:700}
+.pe-periods dd{margin:0}
