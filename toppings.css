@@ -1,3 +1,16 @@
+/* Company list offer. Override the inline layout supplied by the app. */
+#v-learn #passBanner.pass-offer{
+  box-sizing:border-box;grid-template-columns:46px minmax(0,1fr) 14px!important;
+  padding:12px 15px!important;gap:11px!important;
+  background:linear-gradient(110deg,#e4f7f0,#f4fbf8)!important;
+  border-color:#c1e3d7!important;color:#173b30!important;
+}
+#passBanner.pass-offer>svg{display:block;width:46px;height:auto}
+#passBanner.pass-offer b{line-height:1.35;text-wrap:balance}
+@media(max-width:360px){#passBanner.pass-offer:lang(en) b{font-size:15px!important;text-wrap:wrap;letter-spacing:-.2px}}
+#passBanner.pass-offer .pass-benefits{display:block;margin-top:3px;text-wrap:balance;font:400 13px/1.45 var(--f-body,system-ui,sans-serif);color:#405b52}
+#passBanner.pass-offer>span:last-child{font-size:0!important;justify-self:center;width:7px;height:7px;border:solid #405b52;border-width:1.6px 1.6px 0 0;transform:rotate(45deg)}
+#v-learn #passBanner.pass-offer:active{background:#d9f1e8!important}
 #v-know #more-pass{
   width:100%;box-sizing:border-box;cursor:pointer;text-align:left;color:var(--ink);
   margin:0 0 26px;
@@ -90,6 +103,19 @@ html:has(#topping-required[open]){overflow:hidden}
 #topping-required .pass-legal-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px;margin-top:2px}
 #topping-required .pass-legal-links :is(a,button){display:inline-flex;flex:none;width:auto;margin:0;align-items:center;min-height:32px;white-space:nowrap;text-underline-offset:3px;text-decoration:underline;background:none;color:inherit;font:inherit;padding:0}
 #topping-required :is(.pass-coming,.pass-legal-links button):disabled{cursor:not-allowed;opacity:1;-webkit-text-fill-color:currentColor}
+
+/* Let taller screens spend the extra room between groups, keeping tap targets stable. */
+@media(min-height:740px) and (min-width:360px){
+  #topping-required{--pass-space:clamp(0px,calc(6dvh - 44.4px),7px)}
+  #topping-required .pass-sheet{padding-bottom:calc(10px + var(--pass-space))}
+  #topping-required .pass-glass{margin-bottom:calc(17px + var(--pass-space))}
+  #topping-required ul{gap:calc(9px + var(--pass-space));margin-bottom:calc(14px + 1.5 * var(--pass-space))}
+  #topping-required label{padding-block:calc(7px + .5 * var(--pass-space))}
+  #topping-required output{margin-top:calc(8px + .75 * var(--pass-space))}
+  #topping-required .pass-coming{margin-top:calc(10px + var(--pass-space))}
+  #topping-required .pass-glass ~ .pass-legal{margin-top:calc(10px + var(--pass-space))}
+  #topping-required .pass-legal-links{margin-top:calc(2px + .5 * var(--pass-space))}
+}
 
 /* Shared dialog chrome. Keep each panel's content layout and scrolling. */
 :is(dialog,[popover]):not(#topping-required):has(button.dialog-close){

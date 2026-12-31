@@ -9,6 +9,29 @@ const bobaPassIcon=`<svg width="56" height="46" viewBox="0 0 56 46" fill="none" 
     <path d="M38 23c-2.1-2.7-3.1-4-5-4a4 4 0 0 0 0 8c3.6 0 6.4-8 10-8a4 4 0 0 1 0 8c-1.9 0-2.9-1.3-5-4Z"/>
   </g>
 </svg>`;
+// iOS owns the banner's eligibility, trial title and purchase handler.
+// Its legacy renderer rewrites the subtitle on every DOM change, so keep
+// that node intact and supply the current benefits in a separate element.
+function setupPassBanner(root){
+  function render(){
+    const card=root.querySelector(':scope > #passBanner');
+    if(!card||card.querySelector('.pass-benefits'))return;
+    const title=card.querySelector('b');
+    const subtitle=title?.nextElementSibling;
+    if(!subtitle||!card.firstElementChild.matches('svg'))return;
+    const benefits=document.createElement('small');
+    benefits.className='pass-benefits';
+    benefits.textContent=document.documentElement.lang==='en'
+      ?'Deep dives · Compare up to 5 companies'
+      :'免费加料，最多对比 5 家公司';
+    subtitle.style.display='none';
+    subtitle.after(benefits);
+    card.firstElementChild.outerHTML=bobaPassIcon;
+    card.classList.add('pass-offer');
+  }
+  render();
+  new MutationObserver(render).observe(root,{childList:true});
+}
 // Public pages only show the pass offer. No local flag grants access.
 function previewingPass(){return window.SugarDevbox?.comparison()==='pass'}
 
