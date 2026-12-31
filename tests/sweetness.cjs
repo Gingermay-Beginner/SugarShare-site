@@ -20,6 +20,26 @@ let pass=true;
   }
   refs.SP500_PS=ref;
 }
+{
+  const row=data.companies.brkb;
+  const saved=data.benchmarks.SP500_PB;
+  const ref={...saved,date:row.date,metric:'PB',peer:false,value:5.088};
+  for(const lang of [0,1]){
+    const tr=text=>text.split('|')[lang];
+    for(const invalid of [null,{metric:'PE'},{peer:true},{date:'2001-01-01'},{value:0}]){
+      data.benchmarks.SP500_PB={...ref,...invalid};
+      const result=api.screenSugar('brkb',row.ticker,tr);
+      const html=api.historicalValuation('brkb',row.ticker,tr);
+      assert.equal(result.level,null);
+      assert.equal(result.external,'NA');
+      assert.equal(result.conflict,false);
+      assert.equal(!!result.marketPB,!invalid);
+      assert.ok(html.includes(invalid?tr('暂无同日数据|No same-day data'):'5.09×'));
+      assert.equal(html.includes(ref.source),!invalid);
+    }
+  }
+  data.benchmarks.SP500_PB=saved;
+}
 const positions=['Low','Mid','High'];
 for(let a=0;a<3;a++)for(let b=0;b<3;b++)
   assert.equal(api.sweetnessIndex(positions[a],positions[b]),[[0,1,null],[1,2,3],[null,3,4]][a][b]);
@@ -78,7 +98,16 @@ for(const lang of [0,1]){
     assert.equal(html.includes(tr('按当前利润算，大概要等几年？|How many years would it take at current earnings?')),r.metric==='PE');
     assert.doesNotMatch(html,/市场对这家公司的预期|market’s expectations|估值预期说明/);
     const header=html.split('</article>')[0];
+    assert.equal(header.includes('class="book-value-dots"'),r.metric==='PB');
     if(r.metric==='PB'){
+      const book=r.book_reference;
+      const market=book.marketCapUSD/1e6;
+      const unit=10000*Math.max(1,Math.ceil(Math.max(book.assets_millions,market)/2000000));
+      const grids=header.split('class="book-value-dots"')[1].match(/<svg[^>]*>[\s\S]*?<\/svg>/g);
+      assert.deepEqual(grids.map(svg=>svg.match(/<circle /g)?.length||0),[book.assets_millions,market].map(n=>Math.round(n/unit)));
+      assert.equal(grids[0].match(/class="liability"/g).length,Math.round(book.assets_millions/unit)-Math.round((book.assets_millions-book.liabilities_millions)/unit));
+      assert.ok(header.includes(book.period_end)&&header.includes(book.date));
+      assert.ok(!header.includes('165 元')&&!header.includes('$165'));
       assert.ok(header.includes('class="valuation-metric compact-multiple"'));
       assert.ok(header.includes('<strong>'+tr('市净率|P/B')+' '+r.now.toFixed(2)+'×</strong>'));
       assert.ok(header.includes(tr('市值是净资产的几倍|Price per Dollar of Book Value')));

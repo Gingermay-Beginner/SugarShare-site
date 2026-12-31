@@ -109,6 +109,18 @@ def audit(data, today=None, caps=None, allow_frozen=False):
         if today and r['review_by']<=today:
             late.append(k)
         ref = r['benchmark']
+        if r['metric']=='PB':
+            require(ref is None, k+' P/B must not use a rating benchmark')
+            if r.get('book_reference'):
+                book=r['book_reference']
+                equity=book['assets_millions']-book['liabilities_millions']-book['noncontrolling_millions']
+                require(book['period_end']<=book['date']==r['date'] and book['marketCapUSD']==cap['marketCapUSD']
+                        and equity>0 and round(cap['marketCapUSD']/1e6/equity,2)==r['now'],k+' book value mismatch')
+            pb=benchmark_at(data,'SP500_PB',r['date'])
+            if pb:
+                require(pb.get('metric')=='PB' and pb.get('peer') is False and pb.get('date')==r['date']
+                        and number(pb.get('value')) and pb['value']>0 and pb.get('source','').startswith('https://')
+                        and len(pb.get('title','').split('|'))==2,k+' invalid P/B context')
         if r['metric']=='PE':
             require(ref==('HSI' if k=='tencent' else 'SP500'), k+' benchmark')
         if r['metric']=='PS':

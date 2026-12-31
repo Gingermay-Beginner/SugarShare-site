@@ -44,12 +44,12 @@ function update(){
   const sign=Math.abs(rounded-multiple)>1e-8?'≈':'=';
   const amount=en?'$'+netIncome/1000+'K':profit+' 万元';
   const years=rounded+(en?' years':' 年');
-  const ratio=' '+sign+' '+rounded+(en?'×':' 倍');
+  const ratio=rounded+(en?'×':' 倍')+' '+sign+' ';
   $('earnV').textContent=amount;
   slider.setAttribute('aria-valuetext',amount);
   $('yrsV').textContent=(sign==='≈'?'≈ ':'')+years;
-  $('whole').textContent=(en?'$'+marketCap/1e6+'M':marketCap/1e4+' 万元')+' ÷ '+amount+ratio;
-  $('share').textContent=(en?'$'+price+' ÷ $':price+' 元 ÷ ')+eps+(en?'':' 元')+ratio;
+  $('whole').textContent=ratio+(en?'$'+marketCap/1e6+'M':marketCap/1e4+' 万元')+' ÷ '+amount;
+  $('share').textContent=ratio+(en?'$'+price+' ÷ $':price+' 元 ÷ ')+eps+(en?'':' 元');
   $('cup').innerHTML=pearlCup(multiple,years,'dynamic');
 }
 slider.addEventListener('input',update);

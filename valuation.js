@@ -311,6 +311,8 @@ function screenSugar(id,ticker,tr){
   // Market context only. Never use the index as a peer or a rating input.
   const indexPS=dated('SP500_PS');
   const marketPS=metric==='PS'&&indexPS?.basis==='TTM'&&indexPS.peer===false?indexPS:null;
+  const indexPB=metric==='PB'?dated('SP500_PB'):null;
+  const marketPB=indexPB?.peer===false?indexPB:null;
   const ratio=benchmark?now/benchmark.value:null;
   const external=!benchmark||benchmark.peer?'NA':ratio<=.8?'Low':ratio>=1.25?'High':'Mid';
   const conflict=(own==='High'&&external==='Low')||(own==='Low'&&external==='High');
@@ -332,9 +334,10 @@ function screenSugar(id,ticker,tr){
     ?msg.thin_losses.replaceAll('{losses}',lossYears.length):msg.thin;
   const reason=tr(row.turned_profitable&&turnaround?row.reason:turnaround?'上一财年亏损，最近 12 个月刚转为盈利，还要看利润能否持续。|The company lost money last fiscal year but turned profitable over the past 12 months. Watch whether profits hold up.':locked?msg.locked:conflict?msg.conflict:mode==='PRICE'||!row.past.length?row.reason:
     thin?thinReason:metric==='PE'&&!benchmark?msg.missing:row.reason).replace('{n}',valid.length).replace('{years}',row.past.length);
-  return {family,mode,metric,level,conflict,thin,valid,points,lossYears,peerNote:benchmark?.peer?tr(row.peer_note??'业务阶段不同，不能只凭倍数判断贵贱。|Different business stages limit direct comparisons.'):null,now,date,own,external,benchmark,marketPS,locked,reason,reliability,excluded,salesRef,proxyCard,turnaround};
+  return {family,mode,metric,level,conflict,thin,valid,points,lossYears,peerNote:benchmark?.peer?tr(row.peer_note??'业务阶段不同，不能只凭倍数判断贵贱。|Different business stages limit direct comparisons.'):null,now,date,own,external,benchmark,marketPS,marketPB,locked,reason,reliability,excluded,salesRef,proxyCard,turnaround};
 }
 function anchorSummary(s,tr,years){
+  if(s.marketPB)return tr('主要看自身历史，标普 500 只作参考。市净率低于大盘，也不一定便宜。|Start with the company’s own P/B history. The S&P 500 adds context, but a lower P/B doesn’t necessarily mean the stock is cheap.');
   if(s.metric==='PS'){
     const reason=!years?s.reason:s.thin?tr('可比较的年份还不够。|There are too few comparable years.'):
       s.peerNote||tr('还没有能直接比较的同业市销率。|No peer P/S is available for a direct comparison yet.');
@@ -368,7 +371,7 @@ function sweetnessScaleFor(maximum,current,years){
 }
 function sugarRulers(screen,metric,tr,format,periods){
   const {valid,now,marketPS}=screen;
-  const benchmark=marketPS||screen.benchmark;
+  const benchmark=screen.marketPB||marketPS||screen.benchmark;
   const peer=marketPS&&screen.benchmark?.peer?screen.benchmark:null;
   const low=valid[0]??now,high=valid.at(-1)??now;
   const isPE=metric==='PE'&&screen.mode==='M1';
@@ -434,7 +437,7 @@ function sugarRulers(screen,metric,tr,format,periods){
     ${[peer,benchmark].filter(Boolean).map(item=>`<div class="line sugar-heading"><h3>${item.title}${item.peer?tr(' · 同行参考| · Peer comparison'):''}</h3><strong>≈ ${format(item.value)}</strong></div>
     ${ruler(item.value,'external')}`).join('')}${marketGuide}
     </div>
-    ${benchmark||metric==='PS'?'':`<div class="line sugar-heading"><h3>${tr('外部参照|Benchmark')}</h3><strong>${tr('暂无可比数据|No comparable data')}</strong></div>`}
+    ${benchmark||metric==='PS'?'':metric==='PB'?`<div class="line sugar-heading"><h3>${tr('标普 500 市净率|S&P 500 P/B')}</h3><strong>${tr('暂无同日数据|No same-day data')}</strong></div>`:`<div class="line sugar-heading"><h3>${tr('外部参照|Benchmark')}</h3><strong>${tr('暂无可比数据|No comparable data')}</strong></div>`}
     <figcaption>${tr('1 颗珍珠 ≈ |1 pearl ≈ ')}${isPE?step+tr(' 年|'+(step===1?' year':' years')):step+'×'}${sharedNotes.map(note=>'<br>'+note).join('')}</figcaption>
   </figure>`;
 }
@@ -725,6 +728,31 @@ function operatingSignals(row,tr){
       <a href="${row.filing}">${tr('查看招股书|View prospectus')}</a>
     </div></div>`;
 }
+function bookValueDots(row,tr){
+  const book=row.book_reference;
+  if(!book||book.date!==row.date||row.currency!=='USD'||!/^\d{4}-\d{2}-\d{2}$/.test(book.period_end)||book.period_end>row.date)return '';
+  const {assets_millions:assets,liabilities_millions:debt,noncontrolling_millions:other}=book;
+  const market=book.marketCapUSD/1e6,equity=assets-debt,owners=equity-other;
+  if(![assets,debt,other,market].every(n=>Number.isFinite(n)&&n>=0)||owners<=0||
+     (market/owners).toFixed(2)!==row.now.toFixed(2))return '';
+  const money=n=>tr((n/100).toLocaleString('en-US',{maximumFractionDigits:2})+' 亿美元|$'+(n/1000).toLocaleString('en-US',{maximumFractionDigits:2})+'B');
+  const unit=10000*Math.max(1,Math.ceil(Math.max(assets,market)/2000000));
+  const rows=Math.ceil(Math.max(assets,market)/(10*unit));
+  const grid=(label,amount,date,split)=>{
+    const dots=Array.from({length:Math.round(amount/unit)},(_,i)=>
+      `<circle ${i>=split?'class="liability" ':''}cx="${5+i%10*10}" cy="${rows*10-5-Math.floor(i/10)*10}" r="3.6"/>`).join('');
+    return `<div><svg aria-hidden="true" viewBox="0 0 100 ${rows*10}">${dots}</svg>
+      <span>${label}</span><b>${money(amount)}</b><time>${date}</time></div>`;
+  };
+  return `<div class="book-value-dots">
+    ${grid(tr('总资产|Total assets'),assets,book.period_end,Math.round(equity/unit))}
+    ${grid(tr('市值|Market cap'),market,row.date,Infinity)}
+    <small>${tr('1 个点 ≈ |1 dot ≈ ')}${money(unit)}</small>
+    <div class="book-split"><span>${tr('净资产|Total equity')}</span><b>${money(equity)}</b>
+      <span class="liability">${tr('负债|Liabilities')}</span><b>${money(debt)}</b></div>
+    <small>${tr('市净率按归属股东的净资产 |P/B uses shareholders’ equity of ')}<span style="white-space:nowrap;font-size:inherit">${money(owners)}</span>${tr('计算。|.')}</small>
+  </div>`;
+}
 function historicalValuation(id,ticker,tr){
   const row=valuations[id],s=screenSugar(id,ticker,tr);
   const {mode,metric,now,date,valid,benchmark,level,family}=s;
@@ -759,7 +787,8 @@ function historicalValuation(id,ticker,tr){
   const headerDate=signals?`${row.operating_signals.period_end} <button class="info" type="button" popovertarget="signals-source" aria-label="${tr('数据来源|Source')}"></button>`:date;
   const salesCard=s.family==='sales'&&metric==='PS';
   const lossNote=salesCard&&row.net_millions<0&&sweetnessSnapshot.messages.ps_loss;
-  const note=metric==='PB'?'账面净资产，就是总资产扣掉全部负债后剩下的部分。|Book value is what’s left after subtracting liabilities from assets.':(salesCard&&row.watch_line)||row.boundary;
+  const bookChart=metric==='PB'?bookValueDots(row,tr):'';
+  const note=bookChart?'':metric==='PB'?'账面净资产 = 总资产 − 全部负债|Book value = total assets − total liabilities':(salesCard&&row.watch_line)||row.boundary;
   const main=signals?'':
     pe?peTabs(now,tr,mode):
     salesCard||metric==='PB'?`<div class="valuation-metric compact-multiple"><strong>${tr(salesCard?'市销率|P/S':'市净率|P/B')} ${value}×</strong>${lossNote?'<small>'+tr(lossNote)+'</small>':''}</div>`:
@@ -773,7 +802,7 @@ function historicalValuation(id,ticker,tr){
     ${metricHeader(term,salesCard&&salesPeriodEnd(row,tr)?headerDate+` <button type="button" class="info" popovertarget="sugar-help" aria-label="${tr('查看股价和财报日期|View price and financial reporting dates')}"></button>`:headerDate)}
     <div class="line"><h2>${title}</h2></div>
     ${pe?'<small class="pe-subtitle">'+w('read.payback')+'</small>':''}
-    ${main}${signals||(pe||!note?'':'<p>'+tr(note)+'</p>')}
+    ${main}${bookChart}${signals||(pe||!note?'':'<p>'+tr(note)+'</p>')}
     ${mode==='M2'?`<div class="pe-risk"><strong>${tr('盈利波动较大|Volatile earnings')}</strong>
       <p>${s.turnaround?s.reason:tr(row.reason)}${row.turned_profitable&&row.watch_line?' '+tr(row.watch_line):''}</p>
       <small>${checks.length?checks.join('<br>'):tr('还要结合市销率和经营现金流判断。|Check P/S and operating cash flow as well.')}</small></div>`:''}</article>
@@ -792,10 +821,11 @@ function historicalValuation(id,ticker,tr){
     ${s.lossYears.length?'<p>'+tr('亏损年份 |Loss years ')+s.lossYears.map(y=>'FY'+y).join(', ')+'</p>':''}
     ${missing.length?'<p>'+tr('这些年份缺少可比数据 |No comparable figures for ')+missing.join(', ')+'</p>':''}
     ${benchmark?'<p>'+benchmark.title+' · '+benchmark.date+' · '+benchmark.value+'× '+(delta==null?proxy:(delta>0?'+':'')+delta.toFixed(1)+'%')+'</p>':''}
+    ${s.marketPB?`<p>${s.marketPB.title} · ${s.marketPB.date} · ≈ ${s.marketPB.value.toFixed(2)}×</p>`:''}
     ${s.marketPS?`<p>${s.marketPS.title} · TTM · ${s.marketPS.date} · ${s.marketPS.value.toFixed(2)}×</p>`:''}
     ${pe?'<details class="rating-method"><summary>'+tr('计算方法与评级依据|How the rating works')+'</summary><p>'+tr('把现在的市盈率和往年比。如果比现在低的年份不超过四分之一，就算偏低。达到四分之三，就算偏高。再和市场比，不超过市场的 80% 算偏低，达到 125% 算偏高。其余情况算居中。两项一高一低时暂不定档。|Count how often the year-end P/E was below today’s. If it happened a quarter of the time or less, today’s P/E is low. If it happened at least three quarters of the time, it’s high. Compared with the market, 80% or less is low and 125% or more is high. Values in between are in the middle. If one comparison is high and the other low, we leave the company unrated.')+'</p></details>':''}
     <footer>${tr('来源|Sources')} · <a href="${row.filing}">${tr('公司披露|Filing')}</a> · <a href="${s.salesRef?.source??row.source}">Stock Analysis</a>
-    ${benchmark?' · <a href="'+benchmark.source+'">'+benchmark.title+'</a>':''}${s.marketPS?` · <a href="${s.marketPS.source}">LENSE Analytics</a>`:''}</footer></div></div>
+    ${benchmark?' · <a href="'+benchmark.source+'">'+benchmark.title+'</a>':''}${s.marketPS?` · <a href="${s.marketPS.source}">LENSE Analytics</a>`:''}${s.marketPB?` · <a href="${s.marketPB.source}">${s.marketPB.title}</a>`:''}</footer></div></div>
     <div class="receipt-badges sugar-levels">${labels}${level==null?help:''}</div>
     ${card?`<div class="sugar-summary">${card.sweetness.anchor_note}</div>`:''}
     ${card?salesDetails(s.salesRef,tr):price?'<p>'+s.reason+'</p>':sugarRulers(s,metric,tr,fmt,row.past.length)}

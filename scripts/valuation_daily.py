@@ -11,13 +11,15 @@ from zoneinfo import ZoneInfo
 
 from valuation_review import read, require, audit, benchmark_at
 
+BOOK_SOURCES = ('https://www.gurufocus.com/economic_indicators/4240/sp-500-price-to-book-value',
+                'https://lense-analytics.com/fundamentals/sp500-pb-ratio')
 STOCK = 'https://stockanalysis.com/'
 FX = 'https://api.frankfurter.dev/v1/'
 DATE = r'[A-Z][a-z]{2} \d{1,2}, \d{4}'
 
 
 def download(url):
-    require(url.startswith((STOCK, FX, 'https://lense-analytics.com/', 'https://guzhi.suilang.net/')), 'unexpected data source')
+    require(url in BOOK_SOURCES or url.startswith((STOCK, FX, 'https://lense-analytics.com/', 'https://guzhi.suilang.net/')), 'unexpected data source')
     time.sleep(.5)
     return subprocess.check_output(['curl', '-fsSL', '--proto', '=https', '--max-time', '20',
                                     '--retry', '1', url], text=True)
@@ -92,6 +94,14 @@ def index_value(code, page):
         m=re.search(r'As of market close on (\w+ \d+, \d{4}), the S&P 500 .{0,350}?trailing P/E ratio is ([\d.]+),',page)
         require(m,'missing dated trailing P/E')
         return dt.datetime.strptime(m[1],'%B %d, %Y').date().isoformat(),float(m[2])
+    if code=='SP500_PB':
+        m=re.search(r'S&P 500 Price to Book Value was ([0-9.]+) as of (\d{4}-\d{2}-\d{2})',page)
+        if m:
+            return dt.date.fromisoformat(m[2]).isoformat(),float(m[1])
+        date=day(match('Updated ('+DATE+') S&P 500 P/B Ratio',page))
+        value=float(match(r'S&P 500 P/B Ratio currently stands at ([0-9.]+)x',page))
+        require('Last update: '+date in page and value==float(match(r'Last S&P 500 P/B Ratio\s*:\s*([0-9.]+)x',page)), 'conflicting index P/B')
+        return date,value
     if code=='SP500_PS':
         require('P/S (TTM)' in page, 'index not TTM')
         return day(match('Updated ('+DATE+') S&P 500 P/S Ratio',page)),float(match(r'S&P 500 P/S Ratio currently stands at ([\d.]+)x',page))
@@ -112,6 +122,16 @@ def references(snapshot, observations, rendered=streetstats, get=download):
     refs={}
     for code,ref in snapshot['benchmarks'].items():
         try:
+            if code=='SP500_PB':
+                for source in BOOK_SOURCES:
+                    try:
+                        date,value=index_value(code,text(get(source)))
+                        require(value>0,'invalid index P/B')
+                        refs[code]=dict(ref,date=date,value=value,source=source)
+                        break
+                    except (ValueError,OSError,subprocess.SubprocessError) as exc:
+                        print('::warning::P/B reference unavailable',source,str(exc)[:120])
+                continue
             if ref['peer']:
                 q=observations[code]
                 date,value=q['date'],q['PS']
@@ -200,6 +220,15 @@ def merge(snapshot, caps, batches, today):
             cap=entry['cap']
             require(cap['ticker']==row['ticker'] and cap['date']==d and cap['close']==q['close'],
                     k+' inconsistent staged quote')
+            if metric=='PB' and row.get('book_reference'):
+                book=row['book_reference']
+                equity=book['assets_millions']-book['liabilities_millions']-book['noncontrolling_millions']
+                calculated=round(cap['marketCapUSD']/1e6/equity,2)
+                if abs(calculated-value)>.02:
+                    print('::warning::Book value review required',k)
+                    continue
+                value=calculated
+                book.update(date=d,marketCapUSD=cap['marketCapUSD'])
             if metric=='PS' and not row['past']:
                 calculated=round(cap['marketCapUSD']/1e6/row['ttm_sales_usd_millions'],2)
                 if abs(calculated-value)>.02:
@@ -220,6 +249,11 @@ def merge(snapshot, caps, batches, today):
                 row.pop('basis')
             output[k]=cap
             break
+        # Optional context can arrive later without holding up the company close.
+        if row['metric']=='PB':
+            key=('SP500_PB',row['date'])
+            if key in available:
+                used[key]=available[key]
         for code in codes:
             d=row['date']
             used[code,d]=benchmark_at(snapshot,code,d) or available[code,d]

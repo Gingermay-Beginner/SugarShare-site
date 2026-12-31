@@ -27,6 +27,11 @@ for(const mode of ['launch','free','pass','invalid']){
   assert.equal(preview(false),'launch');
   assert.equal(preview(true),mode==='invalid'?'launch':mode);
 }
+for(const [compareMode,expected] of Object.entries({eligible:'free',expired:'free',trial:'pass'})){
+  const saved=JSON.stringify({enabled:true,compareMode});
+  assert.equal(boot(saved).window.SugarDevbox.comparison(),expected);
+  assert.equal(boot(saved,false,{protocol:'capacitor:',hostname:'localhost'}).window.SugarDevbox.comparison(),'launch');
+}
 for(const location of [{protocol:'capacitor:',hostname:'localhost'},{protocol:'https:',hostname:'localhost'},{protocol:'https:',hostname:'example.com'}]){
  const app=boot(JSON.stringify({enabled:true,aaplPhase:'preheat',compareMode:'free'}),false,location).window;
  assert.equal(app.SugarDevbox.phaseFor('aapl'),undefined);

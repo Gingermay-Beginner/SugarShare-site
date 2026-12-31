@@ -9,6 +9,14 @@
       "source": "https://streetstats.finance/valuation/market",
       "peer": false
     },
+    "SP500_PB": {
+      "value": 5.088,
+      "title": "标普 500 市净率|S&P 500 P/B",
+      "date": "2026-12-29",
+      "metric": "PB",
+      "source": "https://www.gurufocus.com/economic_indicators/4240/sp-500-price-to-book-value",
+      "peer": false
+    },
     "SP500_PS": {
       "value": 3.39,
       "title": "标普 500 市销率|S&P 500 P/S",
@@ -280,7 +288,15 @@
       ],
       "excluded_fy": [],
       "source": "https://stockanalysis.com/stocks/brk.b/financials/",
-      "filing": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526452530/brka-ex99_1.htm",
+      "filing": "https://www.berkshirehathaway.com/qtrly/3rdqtr26.pdf#page=4",
+      "book_reference": {
+        "period_end": "2026-09-30",
+        "assets_millions": 1303907,
+        "liabilities_millions": 540279,
+        "noncontrolling_millions": 2260,
+        "date": "2026-12-29",
+        "marketCapUSD": 1255335924000
+      },
       "currency": "USD",
       "quote_currency": "USD",
       "close": 590.88,
@@ -291,7 +307,7 @@
       "ps": 3.17,
       "review_by": "2027-01-05",
       "reason": "投资浮盈亏会影响净利润，这里用市净率看账面净资产。|Investment gains and losses affect earnings. P/B compares price with book value.",
-      "boundary": "只与自身市净率比较，不与大盘市盈率比较。|Compare historical P/B only. Market P/E uses a different denominator.",
+      "boundary": "先和自己过去的市净率比。标普 500 里各类公司都有，市净率比它低，不一定就便宜。|Compare P/B with the company’s own history first. The S&P 500 includes many different businesses, so a lower P/B alone doesn’t mean the stock is cheap.",
       "benchmark": null,
       "show_nasdaq_subline": false,
       "status": "Needs Audit"

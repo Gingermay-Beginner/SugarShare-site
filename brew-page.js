@@ -40,7 +40,7 @@ const historyPeriod=historyMarkup?tr(`${financials.years[0]}–${financials.year
 const loss=profit<0;
 const metric=loss?tr('净亏损|Net loss'):tr('净赚|Net profit');
 const labels=[...financials.per100Labels,metric];
-const colors=['#e1ddd6','var(--c4)',loss?'var(--receipt-loss)':'var(--c2)'];
+const colors=['var(--receipt-gray,#e1ddd6)','var(--c4)',loss?'var(--receipt-loss)':'var(--c2)'];
 const money=x=>en?(id==='tencent'?'¥':'$')+Math.abs(x):Math.abs(x)+' 元';
 const dots=receiptCounts(rows).map((count,i)=>
   `<i style="background:${colors[i]}"></i>`.repeat(count)
@@ -191,6 +191,8 @@ function renderDetailValuation(){
   const paybackArticle=document.querySelector('#price .valuation-summary');
   if(paybackArticle){
     paybackArticle.id='payback';
+    if(row?.metric==='PB')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pb.html?from=book':'pb.html?from=book',
+      tr('市净率是怎么算的？|How is P/B calculated?')));
     if(valuations[id]?.metric==='PE')paybackArticle.insertAdjacentHTML('beforeend',cardLesson(en?'en/pe.html?from=payback':'pe.html?from=payback',
       tr('市盈率和回本年数有什么关系？|How does P/E relate to payback?')));
   }

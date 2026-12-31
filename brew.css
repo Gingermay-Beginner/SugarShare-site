@@ -1,4 +1,5 @@
 :root{
+  --receipt-gray:#e1ddd6;
   --bg:#f5f6f5; --surface:#fff; --surface-2:#e8eae8; --ink:#191a19; --ink-2:#505350; --line:#dedfdf;
   --accent:#252625; --accent-soft:#f0f2ef;
   --c1:#D99AA0; --c2:#DCC59C; --c3:#A7B08C; --c4:#B5C0C9; --c5:#BDB4D0; --milk:#FBF8F2;
@@ -278,7 +279,19 @@ main.nv .valuation-summary h2{margin:0}
 .valuation-metric.compact-multiple{gap:4px 10px}
 .valuation-metric.compact-multiple strong{font-size:18px;white-space:nowrap}
 .valuation-metric.compact-multiple small{font-size:13px;line-height:1.5}
-main.nv .valuation-summary p{margin:8px 0 0;line-height:1.6}
+.book-value-dots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px auto 10px;max-width:336px;text-align:center;font-variant-numeric:tabular-nums}
+.book-value-dots svg{display:block;width:min(100%,100px);margin:0 auto 8px;fill:var(--boba-color-mint,#94ddc5)}
+.book-value-dots div+div svg{fill:var(--boba-color-blue,#a4cdf8)}
+.book-value-dots span{font-size:14px;color:var(--ink-2)}
+.book-value-dots b{display:block;font-size:clamp(14px,4vw,17px);line-height:1.4}
+.valuation-summary .book-value-dots small{grid-column:1/-1;font-size:12px}
+.book-value-dots time{font-size:12px;color:var(--ink-2)}
+.book-value-dots .liability{fill:var(--receipt-gray)}
+.book-split{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:6px;text-align:left;align-items:center}
+.book-split span:before{content:"";display:inline-block;background:var(--boba-color-mint,#94ddc5);width:9px;height:9px;border-radius:50%;margin-right:7px}
+.book-split .liability:before{background:var(--receipt-gray)}
+.book-split b{text-align:right;font-size:14px}
+.book-value-dots small:last-child{text-align:left;line-height:1.5}
 .pe-tabs,.sales-tabs{display:flex;gap:8px;margin:14px 0}
 main.nv .pe-tabs button,main.nv .sales-tabs button{flex:1;min-width:0;background:var(--surface-2);border:0;border-radius:999px;padding:10px 3px;color:var(--ink-2);font:600 clamp(13px,3.6vw,15px)/1.4 var(--f-body);white-space:nowrap;cursor:pointer}
 main.nv .pe-tabs button[aria-pressed=true],main.nv .sales-tabs button[aria-pressed=true]{background:var(--ink);color:var(--surface)}

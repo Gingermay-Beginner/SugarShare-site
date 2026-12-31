@@ -1,0 +1,60 @@
+<!doctype html>
+<html data-lesson="pb" lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="./pb.html"><link rel="alternate" hreflang="en" href="./en/pb.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="zh",other="./en/";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here&&new URLSearchParams(location.search).get("from")!=="book"){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>市净率 · Boba Shares</title>
+<link rel="stylesheet" href="./tabular.css?v=digits479">
+<link rel="stylesheet" href="./basics.css?v=spacing53">
+<link rel="stylesheet" href="./pe-lesson.css?v=525">
+<link rel="stylesheet" href="./lesson-equation.css?v=digits479">
+<link rel="stylesheet" href="./palette.css?v=book536">
+<link rel="stylesheet" href="./sales-trial.css?v=cost497">
+<link rel="stylesheet" href="./pb-lesson.css?v=book536">
+<body>
+<header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>市净率</b><span></span></div></header>
+<script src="./lesson-return.js?v=book518"></script>
+<main>
+  <h1>市值是净资产的几倍？</h1>
+  <p>一家奶茶店账上有 100 万元资产。要是花 120 万元买下整家店，就算便宜吗？先看看它还欠多少钱。</p>
+  <section><h2>什么是净资产？</h2>
+    <p>现金、设备和原料都算资产。减去银行贷款、欠供应商的钱等负债，账面上剩下的部分就叫净资产。</p>
+    <div class="demo">
+      <div class="asset-grid">
+        <svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <small>1 个点 = 1 万元</small>
+      </div>
+      <div class="sales-trials"><div class="sales-trial">
+        <small>净资产</small><small>总资产</small><small>总负债</small>
+        <b>60 万元</b><span>=</span><b>100 万元</b><span>−</span><b>40 万元</b>
+      </div></div>
+    </div>
+  </section>
+  <section><h2>市净率怎么算？</h2>
+    <p>假设这家店的市值是 120 万元。用市值除以账面净资产，得到的就是市净率（P/B）。</p>
+    <div class="demo">
+      <svg id="book-cup" viewBox="-70 -154 140 158" aria-hidden="true"></svg>
+      <div class="book-key"><span class="key">1 颗珍珠 = 0.1 倍市净率</span></div>
+      <div class="sales-trials"><div class="sales-trial">
+        <small>市净率</small><small>市值</small><small>净资产</small>
+        <b class="sales-result" id="multiple">2 倍</b><span>=</span><b class="sales-growth" id="market">120 万元</b><span>÷</span><b>60 万元</b>
+      </div></div>
+      <input type="range" min="30" max="180" step="6" value="120" id="price">
+      <div class="sales-limits"><span>30 万</span><label for="price">调整市值</label><span>180 万</span></div>
+    </div>
+    <p>每 1 元账面净资产对应 <span id="per-unit">2 元</span>市值。即使低于 1 倍，也不一定便宜。比如旧设备真要卖掉，可能卖不到账上的价钱。</p>
+  </section>
+  <section><h2>哪些公司适合看市净率？</h2>
+    <p><strong>银行。</strong>两家银行的净资产都是 100 元，一家每年能赚 12 元，另一家只能赚 6 元。即使市净率相同，赚钱能力也不同。还得看看有多少贷款可能收不回来。</p>
+    <p><strong>保险公司。</strong>除了看账上有多少净资产，还要看收来的保费能不能覆盖赔款和开支，以及为未来赔款预留的钱够不够。</p>
+  </section>
+  <template data-company="brkb">
+    <section class="demo company-example"><h2>伯克希尔为什么看市净率？</h2>
+      <p>伯克希尔持有很多股票。即使一股没卖，股价涨跌也会让净利润大起大落，市盈率就很难反映主营业务的变化。</p>
+      <p>可以先把今天的市净率和伯克希尔自己的历史比一比。想知道生意有没有变好，再看保险、铁路等业务的经营利润。</p>
+      <p><small><a href="https://www.berkshirehathaway.com/2024ar/2024ar.pdf">伯克希尔 2024 年报</a></small></p>
+    </section>
+  </template>
+  <footer>奶茶店数据为教学示例 · 不构成投资建议</footer>
+</main>
+<script src="./pb-lesson.js?v=book536"></script>
+</body></html>

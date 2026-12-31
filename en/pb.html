@@ -1,0 +1,60 @@
+<!doctype html>
+<html data-lesson="pb" lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- lang:start --><link rel="alternate" hreflang="zh-CN" href="../pb.html"><link rel="alternate" hreflang="en" href="./pb.html"><script>/* 中英切换：记住读者选的语言，打开另一种语言的页面时自动跳到同一页 / remember the reader's language */(function(){var here="en",other="../";try{var p=localStorage.getItem("sugarshare-lang");if(p&&p!==here&&new URLSearchParams(location.search).get("from")!=="book"){var f=location.pathname.split("/").pop()||"index.html";location.replace(other+f+location.search+location.hash)}}catch(e){}})();</script><!-- lang:end -->
+<title>P/B · Boba Shares</title>
+<link rel="stylesheet" href="../tabular.css?v=digits479">
+<link rel="stylesheet" href="../basics.css?v=spacing53">
+<link rel="stylesheet" href="../pe-lesson.css?v=525">
+<link rel="stylesheet" href="../lesson-equation.css?v=digits479">
+<link rel="stylesheet" href="../palette.css?v=book536">
+<link rel="stylesheet" href="../sales-trial.css?v=cost497">
+<link rel="stylesheet" href="../pb-lesson.css?v=book536">
+<body>
+<header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>P/B</b><span></span></div></header>
+<script src="../lesson-return.js?v=book518"></script>
+<main>
+  <h1>How does market value compare with book value?</h1>
+  <p>A boba shop has $1 million in assets. Would $1.2 million be a bargain for the whole business? First, check what it owes.</p>
+  <section><h2>What’s book value?</h2>
+    <p>Cash, equipment and ingredients are assets. Subtract what the shop owes the bank and its suppliers. What’s left on the books is the owners’ equity, or book value.</p>
+    <div class="demo">
+      <div class="asset-grid">
+        <svg viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <small>1 dot = $10K</small>
+      </div>
+      <div class="sales-trials"><div class="sales-trial">
+        <small>Book value</small><small>Assets</small><small>Liabilities</small>
+        <b>$600K</b><span>=</span><b>$1M</b><span>−</span><b>$400K</b>
+      </div></div>
+    </div>
+  </section>
+  <section><h2>How is P/B calculated?</h2>
+    <p>Suppose the shop is worth $1.2 million on the market. Divide its market value by its book value to get the price-to-book ratio (P/B).</p>
+    <div class="demo">
+      <svg id="book-cup" viewBox="-70 -154 140 158" aria-hidden="true"></svg>
+      <div class="book-key"><span class="key">1 pearl = 0.1× P/B</span></div>
+      <div class="sales-trials"><div class="sales-trial">
+        <small>P/B</small><small>Market cap</small><small>Book value</small>
+        <b class="sales-result" id="multiple">2×</b><span>=</span><b class="sales-growth" id="market">$1.2M</b><span>÷</span><b>$600K</b>
+      </div></div>
+      <input type="range" min="30" max="180" step="6" value="120" id="price">
+      <div class="sales-limits"><span>$300K</span><label for="price">Adjust market cap</label><span>$1.8M</span></div>
+    </div>
+    <p>Each $1 of book value corresponds to <span id="per-unit">$2</span> in market value. Even below 1×, the shop may be no bargain. Used equipment might sell for less than its value on the books.</p>
+  </section>
+  <section><h2>When is P/B useful?</h2>
+    <p><strong>Banks.</strong> Two banks each have $100 in equity. One earns $12 a year and the other earns $6. The same P/B can hide very different returns. Check how much of each bank’s loans might go unpaid, too.</p>
+    <p><strong>Insurers.</strong> Alongside book value, check whether premiums cover claims and expenses and whether reserves are adequate for future claims.</p>
+  </section>
+  <template data-company="brkb">
+    <section class="demo company-example"><h2>Why use P/B for Berkshire Hathaway?</h2>
+      <p>Berkshire owns a large portfolio of stocks. Even if it sells no shares, changes in their prices can swing net income and make P/E hard to interpret.</p>
+      <p>Compare today’s P/B with Berkshire’s own history. To see how the businesses are doing, check operating earnings from insurance, railroads and other divisions.</p>
+      <p><small><a href="https://www.berkshirehathaway.com/2024ar/2024ar.pdf">Berkshire Hathaway 2024 Annual Report</a></small></p>
+    </section>
+  </template>
+  <footer>Illustrative shop figures · For learning only · Not investment advice</footer>
+</main>
+<script src="../pb-lesson.js?v=book536"></script>
+</body></html>

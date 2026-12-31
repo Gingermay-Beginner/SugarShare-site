@@ -128,6 +128,21 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(index_value('SP500','As of market close on December 29, 2026, the S&P 500 is up. The forward P/E ratio is 18.00, and the trailing P/E ratio is 20.48,'),('2026-12-29',20.48))
         self.assertEqual(index_value('SP500_PS','Last update: 2026-12-29 P/S (TTM) Updated Dec 28, 2026 S&P 500 P/S Ratio currently stands at 3.37x'),('2026-12-28',3.37))
 
+    def test_book_context(self):
+        from valuation_daily import index_value, merge
+        self.assertEqual(index_value('SP500_PB','S&P 500 Price to Book Value was 5.088 as of 2026-12-29'),('2026-12-29',5.088))
+        page='Last S&P 500 P/B Ratio : 4.90x Last update: 2026-12-28 Updated Dec 28, 2026 S&P 500 P/B Ratio currently stands at 4.90x'
+        self.assertEqual(index_value('SP500_PB',page),('2026-12-28',4.9))
+        with self.assertRaises(ValueError):
+            index_value('SP500_PB',page.replace('at 4.90x','at 4.88x'))
+        old=copy.deepcopy(snapshot)
+        ref=old['benchmarks']['SP500_PB']
+        day=old['companies']['brkb']['date']
+        ref['date']='2000-01-01'
+        batch=dict(companies={},benchmarks={'SP500_PB':dict(ref,date=day)})
+        merged,_=merge(old,read('market-caps')['companies'],[batch],latest)
+        self.assertEqual(merged['benchmarks']['SP500_PB']['date'],day)
+
     def test_coverage(self):
         audit(snapshot)
         for field in ('aapl','shop','rivn'):
