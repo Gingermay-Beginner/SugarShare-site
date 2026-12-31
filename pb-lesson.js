@@ -15,6 +15,7 @@
     // Keep each pearl 16px across and leave only 4px above and below the stack.
     const rows=Math.ceil(Math.sqrt(count*1.25));
     const height=24+(rows-1)*18;
+    cup.setAttribute('viewBox',`-70 ${-79-height/2} 140 158`);
     const perRow=Array.from({length:rows},(_,i)=>Math.floor((count+i)/rows));
     const base=Math.max(...perRow.map((n,i)=>n*9+3-.08*(12+i*18)));
     const rim=base+.08*height;

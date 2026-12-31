@@ -5,8 +5,10 @@
 <title>P/E · Boba Shares</title>
 <link rel="stylesheet" href="../tabular.css?v=digits479">
 <link rel="stylesheet" href="../basics.css?v=spacing53">
-<link rel="stylesheet" href="../pe-lesson.css?v=525">
+<link rel="stylesheet" href="../pe-lesson.css?v=546">
 <link rel="stylesheet" href="../lesson-equation.css?v=digits479">
+<link rel="stylesheet" href="../palette.css?v=book536">
+<link rel="stylesheet" href="../sales-trial.css?v=cost497">
 <body>
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>P/E</b><span></span></div></header>
 <script src="../lesson-return.js?v=lesson286"></script>
@@ -30,36 +32,42 @@
   <section>
     <h2>What if profits double?</h2>
     <p>Keep the price at $20 and the share count at 50,000. Move annual profit from $50K to $100K and see how both calculations change.</p>
-    <div class="demo">
-      <label for="earn">Annual net profit<output id="earnV" for="earn"></output></label>
-      <input id="earn" type="range" min="5" max="25" step="1" value="5">
-      <div class="visual">
-        <div id="cup"></div>
-        <div><span>At flat earnings</span><strong id="yrsV" aria-live="polite"></strong><span class="key">1 pearl ≈ 1 year of profit</span></div>
-      </div>
-      <div class="math"><span>Per share · P/E = Price ÷ earnings per share</span><strong id="share"></strong></div>
-      <div class="math"><span>Company · P/E = Market cap ÷ annual net income</span><strong id="whole"></strong></div>
+    <div class="demo cup-demo">
+      <div class="cup-stage" id="cup"></div>
+      <div class="cup-key"><span class="key">1 pearl ≈ 1 year of profit</span></div>
+      <div class="pe-years">At flat earnings <strong id="yrsV" aria-live="polite"></strong></div>
+      <div class="sales-trials"><div class="sales-trial">
+        <small>P/E</small><small>Share price</small><small>Earnings per share</small>
+        <b class="sales-result" id="share"></b><span class="pe-sign">=</span><b>$20</b><span>÷</span><b class="sales-growth" id="eps"></b>
+      </div></div>
+      <div class="sales-trials"><div class="sales-trial">
+        <small>P/E</small><small>Market cap</small><small>Annual net profit</small>
+        <b class="sales-result" id="whole"></b><span class="pe-sign">=</span><b>$1M</b><span>÷</span><b class="sales-growth" id="earnV"></b>
+      </div></div>
+      <p id="eps-formula">EPS = Annual net profit ÷ Total shares</p>
+      <input id="earn" aria-describedby="eps-formula" type="range" min="5" max="25" step="1" value="5">
+      <div class="sales-limits"><span>$50K</span><label for="earn">Adjust annual profit</label><span>$250K</span></div>
     </div>
   </section>
   <section>
     <h2>Why can one company have three P/E ratios?</h2>
-    <p>A year later, suppose the shop is still worth $1 million and earned $100K over the last 12 months. The ratio depends on which earnings period you use.</p>
+    <p>Suppose it’s July 1, 2025. The shop is worth $1 million and its fiscal year ends in December. Each P/E uses a different 12 months of profit.</p>
     <div class="kinds">
-      <div class="kind">
-        <span data-cup="12.5"></span>
-        <div><h3>Last FY</h3><span>Last full fiscal year</span><span>Net income $80K</span></div>
-        <strong>12.5 years</strong>
+      <div class="pe-time" aria-hidden="true">
+        <div class="pe-axis"><span>Jan<br>2024</span><span>Jan<br>2025</span><span>Jan<br>2026</span></div>
+        <div class="pe-now">Now<br>Jul<br>2025</div>
+        <b>Last FY</b><div class="pe-window">Last full FY</div>
+        <b>TTM</b><div class="pe-window">Last 12 mo.</div>
+        <b>Forward</b><div class="pe-window">Next 12 mo.</div>
       </div>
-      <div class="kind">
-        <span data-cup="10"></span>
-        <div><h3>TTM</h3><span>Last 12 months</span><span>Net income $100K</span></div>
-        <strong>10 years</strong>
-      </div>
-      <div class="kind">
-        <span data-cup="8"></span>
-        <div><h3>Forward</h3><span>Next 12 months, estimated</span><span>Net income $125K</span></div>
-        <strong>8 years</strong>
-      </div>
+      <table><thead><tr><th>Period</th><th>Net profit</th><th>P/E</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Last FY<span>Jan–Dec 2024</span></th><td>$80K</td><td>12.5×</td></tr>
+          <tr><th scope="row">TTM<span>Jul 2024 – Jun 2025</span></th><td>$100K</td><td>10×</td></tr>
+          <tr><th scope="row">Forward<span>Jul 2025 – Jun 2026</span></th><td>$125K est.</td><td>8×</td></tr>
+        </tbody>
+      </table>
+      <p class="pe-fiscal-note">A fiscal year can start in any month. Some companies run from July through June.</p>
     </div>
     <p class="note">Forward earnings are estimates. If profit comes in at $100K, the same price works out to 10×. Compare the same period for both companies and keep actual profits separate from forecasts.</p>
   </section>
@@ -81,5 +89,5 @@
   </section>
   <footer>Illustrative shop figures · For learning only · Not investment advice</footer>
 </main>
-<script src="../pe-lesson.js?v=525"></script>
+<script src="../pe-lesson.js?v=541"></script>
 </body></html>

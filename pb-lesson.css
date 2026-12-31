@@ -4,12 +4,7 @@
 .asset-grid small{font-size:12px}
 .asset-grid+.sales-trials small:is(:first-child,:nth-child(3))::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;background:var(--boba-color-mint)}
 .asset-grid+.sales-trials small:nth-child(3)::before{background:var(--receipt-gray)}
-.demo{--ink-2:var(--ink2)}
-.sales-trials{margin:0}
-.sales-trial{grid-template-columns:1fr 12px 1.12fr 12px 1fr;padding:0}
-.sales-trial small,.sales-limits label{font-size:12px;font-weight:400}
-.sales-limits{margin-bottom:0}
 footer a{color:inherit;text-underline-offset:3px}
 .company-example a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
-#book-cup{display:block;width:140px;height:158px;margin:auto;fill:var(--boba-color-gold)}
-.book-key{--pearl:var(--boba-color-gold);text-align:center;font-size:13px;color:var(--ink2);margin:6px 0 14px}
+#book-cup{fill:var(--boba-color-gold)}
+.cup-key{--pearl:var(--boba-color-gold)}

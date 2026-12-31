@@ -5,8 +5,10 @@
 <title>市盈率 · Boba Shares</title>
 <link rel="stylesheet" href="./tabular.css?v=digits479">
 <link rel="stylesheet" href="./basics.css?v=spacing53">
-<link rel="stylesheet" href="./pe-lesson.css?v=525">
+<link rel="stylesheet" href="./pe-lesson.css?v=546">
 <link rel="stylesheet" href="./lesson-equation.css?v=digits479">
+<link rel="stylesheet" href="./palette.css?v=book536">
+<link rel="stylesheet" href="./sales-trial.css?v=cost497">
 <body>
 <header class="tbar"><div><a id="tbBack" href="./index.html#know" aria-label="返回"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a><b>市盈率</b><span></span></div></header>
 <script src="./lesson-return.js?v=lesson286"></script>
@@ -30,36 +32,42 @@
   <section>
     <h2>利润翻倍，市盈率会怎么变？</h2>
     <p>股价保持 20 元，股数保持 5 万股。把年净利润从 5 万元调到 10 万元，看看两个算式有什么变化。</p>
-    <div class="demo">
-      <label for="earn">年净利润<output id="earnV" for="earn"></output></label>
-      <input id="earn" type="range" min="5" max="25" step="1" value="5">
-      <div class="visual">
-        <div id="cup"></div>
-        <div><span>按利润不变估算</span><strong id="yrsV" aria-live="polite"></strong><span class="key">1 颗珍珠 ≈ 1 年净利润</span></div>
-      </div>
-      <div class="math"><span>每股 · 市盈率 = 股价 ÷ 每股收益</span><strong id="share"></strong></div>
-      <div class="math"><span>整家公司 · 市盈率 = 市值 ÷ 年净利润</span><strong id="whole"></strong></div>
+    <div class="demo cup-demo">
+      <div class="cup-stage" id="cup"></div>
+      <div class="cup-key"><span class="key">1 颗珍珠 ≈ 1 年净利润</span></div>
+      <div class="pe-years">按利润不变估算 <strong id="yrsV" aria-live="polite"></strong></div>
+      <div class="sales-trials"><div class="sales-trial">
+        <small>市盈率</small><small>股价</small><small>每股收益</small>
+        <b class="sales-result" id="share"></b><span class="pe-sign">=</span><b>20 元</b><span>÷</span><b class="sales-growth" id="eps"></b>
+      </div></div>
+      <div class="sales-trials"><div class="sales-trial">
+        <small>市盈率</small><small>市值</small><small>年净利润</small>
+        <b class="sales-result" id="whole"></b><span class="pe-sign">=</span><b>100 万元</b><span>÷</span><b class="sales-growth" id="earnV"></b>
+      </div></div>
+      <p id="eps-formula">每股收益 = 年净利润 ÷ 总股数</p>
+      <input id="earn" aria-describedby="eps-formula" type="range" min="5" max="25" step="1" value="5">
+      <div class="sales-limits"><span>5 万</span><label for="earn">调整年净利润</label><span>25 万</span></div>
     </div>
   </section>
   <section>
     <h2>为什么同一家公司有三个市盈率？</h2>
-    <p>假设一年后，奶茶店的市值仍是 100 万元，最近 12 个月净赚了 10 万元。选取不同时间段的利润，算出的倍数也会不同。</p>
+    <p>假设现在是 2025 年 7 月 1 日，奶茶店市值 100 万元，每年 12 月底结束一个财年。三个市盈率都用一年的净利润，区别在于选哪 12 个月。</p>
     <div class="kinds">
-      <div class="kind">
-        <span data-cup="12.5"></span>
-        <div><h3>静态</h3><span>上个完整财年</span><span>净利润 8 万元</span></div>
-        <strong>12.5 年</strong>
+      <div class="pe-time" aria-hidden="true">
+        <div class="pe-axis"><span>2024<br>1 月</span><span>2025<br>1 月</span><span>2026<br>1 月</span></div>
+        <div class="pe-now">现在<br>2025<br>7 月</div>
+        <b>静态</b><div class="pe-window">上个完整财年</div>
+        <b>滚动 TTM</b><div class="pe-window">最近 12 个月</div>
+        <b>动态</b><div class="pe-window">未来 12 个月</div>
       </div>
-      <div class="kind">
-        <span data-cup="10"></span>
-        <div><h3>滚动 TTM</h3><span>最近 12 个月</span><span>净利润 10 万元</span></div>
-        <strong>10 年</strong>
-      </div>
-      <div class="kind">
-        <span data-cup="8"></span>
-        <div><h3>动态</h3><span>未来 12 个月预估</span><span>净利润 12.5 万元</span></div>
-        <strong>8 年</strong>
-      </div>
+      <table><thead><tr><th>时间段</th><th>净利润</th><th>市盈率</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">静态<span>2024.01 – 2024.12</span></th><td>8 万元</td><td>12.5 倍</td></tr>
+          <tr><th scope="row">滚动 TTM<span>2024.07 – 2025.06</span></th><td>10 万元</td><td>10 倍</td></tr>
+          <tr><th scope="row">动态<span>2025.07 – 2026.06</span></th><td>预计 12.5 万元</td><td>8 倍</td></tr>
+        </tbody>
+      </table>
+      <p class="pe-fiscal-note">财年不一定从 1 月开始。比如，有些公司的财年从 7 月到次年 6 月。</p>
     </div>
     <p class="note">动态市盈率用的是预测。要是未来一年只赚 10 万元，按原价算就仍是 10 倍。比较两家公司时，要用同一段时间的利润，别把实际利润和预测利润混着比。</p>
   </section>
@@ -81,5 +89,5 @@
   </section>
   <footer>奶茶店数据为教学示例 · 不构成投资建议</footer>
 </main>
-<script src="./pe-lesson.js?v=525"></script>
+<script src="./pe-lesson.js?v=541"></script>
 </body></html>

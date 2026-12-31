@@ -11,32 +11,58 @@ h3{font-size:16px;line-height:1.4}
 p{margin-top:8px}
 section{margin-top:26px}
 .demo,.kinds,.checks{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
-label,.math,.visual,.kind{font-variant-numeric:tabular-nums}
+label,.cup-demo,.kinds{font-variant-numeric:tabular-nums}
 label{display:flex;align-items:center;justify-content:space-between;font-weight:600}
 output{font-size:20px}
 input{width:100%;accent-color:var(--ink);height:38px;margin:0;display:block;cursor:pointer}
-.visual{display:flex;align-items:center;gap:12px;margin:8px 0 16px}
-#cup{flex:0 0 39%;max-width:150px}
-.visual span,.math span,.kind span,.note,footer{display:block;color:var(--ink2);font-size:14px;line-height:1.5}
-#yrsV{display:block;font-size:clamp(24px,7.5vw,36px);line-height:1.25;letter-spacing:-.035em;margin:4px 0 8px}
-.visual .key{font-size:12px}
+.note,footer{display:block;color:var(--ink2);font-size:14px;line-height:1.5}
+.cup-stage{display:block;width:140px;height:158px;margin:auto}
+.cup-key{text-align:center;font-size:13px;color:var(--ink2);margin:6px 0 14px}
+#cup.cup-stage{display:grid;place-items:center}
+.pe-years{display:flex;align-items:baseline;justify-content:center;gap:8px;font-size:14px;color:var(--ink2);margin:-6px 0 12px}
+#yrsV{color:var(--ink);font-size:18px}
+.cup-demo .sales-trials+.sales-trials{margin-top:14px}
+.cup-demo .sales-trial{align-items:end;row-gap:6px}
+.cup-demo .sales-trial small{line-height:1.3;text-wrap:balance}
+.cup-demo .sales-trial span{align-self:center}
 .key::before{content:"";display:inline-block;border-radius:50%;width:10px;height:10px;background:var(--pearl);margin-right:5px}
 .math{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 .math strong{display:block;font-size:clamp(16px,4.4vw,20px);margin-top:2px}
 .note{margin-top:12px}
-.kinds{padding-block:0}
-.kind{display:grid;grid-template-columns:15% 1fr auto;align-items:center;gap:10px;padding:15px 0}
-.kind+.kind{border-top:1px solid var(--line)}
-.kind strong{font-size:clamp(18px,5vw,24px);letter-spacing:-.025em}
-.kind span{font-size:13px}
-.kind h3{margin-bottom:3px}
-[data-cup] svg,#cup svg{display:block;width:100%;height:auto}
+/* Five six-month columns. The example starts in January 2024. */
+.pe-time{display:grid;grid-template-columns:auto repeat(5,1fr);align-items:center;row-gap:10px;font-size:clamp(12px,3.6cqi,14px)}
+.pe-time>b{grid-column:1;padding-right:10px}
+.pe-time>b:first-of-type{grid-row:2}
+.pe-time>b:nth-of-type(2){grid-row:3}
+.pe-time>b:last-of-type{grid-row:4}
+.pe-axis{grid-column:2/-1;grid-row:1;position:relative;align-self:stretch;text-align:center;color:var(--ink2);font-size:12px;line-height:1.35;white-space:nowrap}
+.pe-axis span{position:absolute;left:0;bottom:0;transform:translateX(-50%)}
+.pe-axis span:nth-child(2){left:40%}
+.pe-axis span:last-child{left:80%}
+.pe-now{grid-column:4/6;grid-row:1;justify-self:center;text-align:center;line-height:1.35;white-space:nowrap;font-size:12px;font-weight:600}
+.pe-time::before,.pe-time::after{content:"";grid-row:2/5;align-self:stretch;margin-block:-5px;border-left:1px dashed var(--line)}
+.pe-time::before{grid-column:2/4;border-right:1px dashed var(--line)}
+.pe-time::after{grid-column:5;border-left-color:var(--ink2);border-right:1px dashed var(--line)}
+.pe-fiscal-note{margin-top:14px;font-size:13px;color:var(--ink2);line-height:1.5}
+.pe-window{z-index:1;grid-column:2/4;grid-row:2;text-align:center;background:var(--pearl);border-radius:6px;padding:6px 0}
+.pe-window:nth-of-type(4){grid-column:3/5;grid-row:3}
+.pe-window:last-child{grid-column:5/7;grid-row:4;background:var(--boba-color-peach-paper);border:1px dashed var(--boba-color-peach-pearl)}
+.kinds table{width:100%;border-collapse:collapse;margin-top:18px;font-size:clamp(12px,3.6cqi,14px);text-align:right}
+.kinds th:first-child{text-align:left}
+.kinds thead th,.kinds th span{font-size:12px;color:var(--ink2);font-weight:400}
+.kinds th span{display:block}
+.kinds :is(th,td){padding:6px 0}
+.kinds td{white-space:nowrap;padding-left:5px}
+.kinds td:last-child{font-weight:700}
+.kinds tbody tr{border-top:1px solid var(--line)}
+.kinds tbody tr:last-child>*{padding-bottom:0}
+#cup svg{display:block;width:100%;height:auto}
 .checks h3:not(:first-child){margin-top:18px}
 .checks p{margin-top:4px;font-size:15px;color:var(--ink2)}
 #case-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 18px;border-radius:28px;background:var(--ink);color:white;font-size:15px;text-decoration:none;font-weight:600}
 #case-link svg{width:18px;height:18px;flex:none}
 footer{text-align:center;margin-top:32px;font-size:11px}
-@media(max-width:365px){.kind{gap:6px}.demo,.checks,.kinds{padding-inline:12px}.kind strong{font-size:16px}.kind h3{font-size:15px}}
+@media(max-width:365px){.demo,.checks,.kinds{padding-inline:12px}}
 main{container-type:inline-size;counter-reset:lesson}
 main>section:not(.demo){counter-increment:lesson}
 main>section:not(.demo)>h2{display:flex;gap:.55em}
@@ -49,3 +75,11 @@ main .lesson-equation{margin-top:12px;padding:12px 8px 14px;background:var(--sur
 .lesson-equation div span{font-size:13px;color:var(--ink2);line-height:1.35}
 html[data-lesson="pe"] .lesson-equation div:first-child{--rose:#a4cdf8}
 html[data-lesson="ps"] .math strong{font-size:clamp(16px,5.3cqi,21px)}
+
+:is([data-lesson="pe"],[data-lesson="pb"]) .demo{--ink-2:var(--ink2)}
+:is([data-lesson="pe"],[data-lesson="pb"]) .sales-trials{margin:0}
+:is([data-lesson="pe"],[data-lesson="pb"]) .sales-trial{grid-template-columns:1fr 12px 1.12fr 12px 1fr;padding:0}
+:is([data-lesson="pe"],[data-lesson="pb"]) .sales-trial small,:is([data-lesson="pe"],[data-lesson="pb"]) .sales-limits label{font-size:12px;font-weight:400}
+:is([data-lesson="pe"],[data-lesson="pb"]) .sales-limits{margin-bottom:0}
+.cup-demo .pe-years{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:16px}
+#eps-formula{border-top:1px solid var(--line);padding-top:12px;margin-top:16px;text-align:center;color:var(--ink2);font-size:13px;line-height:1.5;text-wrap:balance}
