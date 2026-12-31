@@ -242,14 +242,15 @@
       "ticker": "SPOT"
     },
     "tencent": {
-      "changePct": -0.44,
-      "closeHKD": 359,
-      "date": "2026-12-24",
-      "fxDate": "2026-12-24",
-      "fxSource": "https://ycharts.com/indicators/us_dollar_to_hong_kong_dollar_exchange_rate",
-      "hkdPerUSD": 7.838,
-      "marketCapHKD": 3229742000000,
-      "marketCapUSD": 412062005614,
+      "changePct": -0.62,
+      "close": 350.6,
+      "closeHKD": 350.6,
+      "date": "2026-12-31",
+      "fxDate": "2026-12-31",
+      "fxSource": "https://api.frankfurter.dev/v1/2026-12-31?base=USD&symbols=HKD",
+      "hkdPerUSD": 7.8432,
+      "marketCapHKD": 3154171367878,
+      "marketCapUSD": 402153632175,
       "source": "https://stockanalysis.com/quote/hkg/0700/financials/ratios/",
       "ticker": "00700"
     },

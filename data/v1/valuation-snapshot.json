@@ -27,9 +27,9 @@
       "peer": false
     },
     "HSI": {
-      "value": 10.27,
+      "value": 10.37,
       "title": "恒生指数|Hang Seng Index",
-      "date": "2026-12-24",
+      "date": "2026-12-31",
       "metric": "PE",
       "source": "https://guzhi.suilang.net/i/HSI/",
       "peer": false
@@ -1204,8 +1204,8 @@
     "tencent": {
       "ticker": "00700",
       "metric": "PE",
-      "now": 11.98,
-      "date": "2026-12-24",
+      "now": 11.7,
+      "date": "2026-12-31",
       "mode": "M1",
       "fy": 2025,
       "past": [
@@ -1220,12 +1220,12 @@
       "filing": "https://www.tencent.com/wp-content/uploads/2026/11/Tencent-Announces-2026-Third-Quarter-Results.pdf#page=1",
       "currency": "CNY",
       "quote_currency": "HKD",
-      "close": 359,
+      "close": 350.6,
       "ttm_month": "Sep '26",
       "net_millions": 235987,
       "eps": 25.62,
       "ocf_millions": 223188,
-      "ps": 3.44,
+      "ps": 3.36,
       "review_by": "2027-01-05",
       "reason": "目前主要看近几年的年报对比，还没走完更严的连续校验，先作初步参考。|This mainly compares recent annual filings and hasn't cleared stricter continuity checks yet—treat it as an early read.",
       "boundary": "按过去一年的利润估算，以后赚钱变多或变少，年数也会跟着变。|Estimated from trailing 12-month profit; changes in earnings will shift this number.",
