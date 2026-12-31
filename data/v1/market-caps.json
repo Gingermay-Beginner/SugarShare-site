@@ -42,10 +42,10 @@
       "ticker": "BRK.B"
     },
     "byddy": {
-      "changePct": 1.96,
-      "date": "2026-12-24",
-      "estimated": false,
-      "marketCapUSD": 88290000000,
+      "changePct": 1.37,
+      "close": 7.38,
+      "date": "2026-12-30",
+      "marketCapUSD": 91817922689,
       "source": "https://stockanalysis.com/quote/otc/BYDDY/financials/ratios/",
       "ticker": "BYDDY"
     },
@@ -56,11 +56,11 @@
       "ticker": "COIN"
     },
     "cola": {
-      "changePct": -0.17,
-      "close": 94.7,
-      "date": "2026-12-29",
-      "marketCapUSD": 407390151000,
-      "source": "https://qt.gtimg.cn/q=usKO",
+      "changePct": -0.62,
+      "close": 94.11,
+      "date": "2026-12-30",
+      "marketCapUSD": 404852028747,
+      "source": "https://stockanalysis.com/stocks/ko/financials/ratios/",
       "ticker": "KO"
     },
     "cost": {
