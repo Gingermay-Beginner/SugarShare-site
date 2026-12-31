@@ -1,43 +1,44 @@
 {
   "companies": {
     "aapl": {
-      "changePct": -0.1,
-      "close": 343.4,
-      "date": "2026-12-29",
-      "marketCapUSD": 4990351299000,
-      "source": "https://qt.gtimg.cn/q=usAAPL",
+      "changePct": -1.0,
+      "close": 339.98,
+      "date": "2026-12-30",
+      "marketCapUSD": 4940651236360,
+      "source": "https://stockanalysis.com/stocks/aapl/financials/ratios/",
       "ticker": "AAPL"
     },
     "amzn": {
-      "changePct": -0.02,
-      "close": 273.99,
-      "date": "2026-12-29",
-      "marketCapUSD": 2962691764000,
-      "source": "https://qt.gtimg.cn/q=usAMZN",
+      "changePct": -0.78,
+      "close": 271.84,
+      "date": "2026-12-30",
+      "marketCapUSD": 2939443517103,
+      "source": "https://stockanalysis.com/stocks/amzn/financials/ratios/",
       "ticker": "AMZN"
     },
     "ant": {
-      "changePct": 2.71,
-      "date": "2026-12-24",
+      "changePct": 2.02,
+      "close": 153.37,
+      "date": "2026-12-30",
       "estimated": true,
-      "marketCapUSD": 2150000000000,
-      "source": "https://stockanalysis.com/stocks/ant/market-cap/",
+      "marketCapUSD": 2098085539247,
+      "source": "https://stockanalysis.com/stocks/ant/financials/ratios/",
       "ticker": "ANT"
     },
     "baba": {
-      "changePct": -1.9,
-      "close": 81.68,
-      "date": "2026-12-29",
-      "marketCapUSD": 203344005000,
-      "source": "https://qt.gtimg.cn/q=usBABA",
+      "changePct": -0.12,
+      "close": 81.58,
+      "date": "2026-12-30",
+      "marketCapUSD": 202950232124,
+      "source": "https://stockanalysis.com/stocks/baba/financials/ratios/",
       "ticker": "BABA"
     },
     "brkb": {
-      "changePct": 0.29,
-      "close": 590.88,
-      "date": "2026-12-29",
-      "marketCapUSD": 1255335924000,
-      "source": "https://qt.gtimg.cn/q=usBRK.B",
+      "changePct": 0.08,
+      "close": 591.36,
+      "date": "2026-12-30",
+      "marketCapUSD": 1255981159852,
+      "source": "https://stockanalysis.com/stocks/brk.b/financials/ratios/",
       "ticker": "BRK.B"
     },
     "byddy": {
@@ -63,33 +64,35 @@
       "ticker": "KO"
     },
     "cost": {
-      "changePct": 0.36,
-      "close": 1056.83,
-      "date": "2026-12-29",
-      "marketCapUSD": 468992869000,
-      "source": "https://qt.gtimg.cn/q=usCOST",
+      "changePct": -0.28,
+      "close": 1053.83,
+      "date": "2026-12-30",
+      "marketCapUSD": 467661549294,
+      "source": "https://stockanalysis.com/stocks/cost/financials/ratios/",
       "ticker": "COST"
     },
     "dis": {
-      "changePct": 0.15,
-      "close": 135.5,
-      "date": "2026-12-29",
-      "marketCapUSD": 231438020000,
-      "source": "https://qt.gtimg.cn/q=usDIS",
+      "changePct": -0.47,
+      "close": 134.86,
+      "date": "2026-12-30",
+      "marketCapUSD": 230344881026,
+      "source": "https://stockanalysis.com/stocks/dis/financials/ratios/",
       "ticker": "DIS"
     },
     "googl": {
-      "changePct": -1.59,
-      "close": 285.55,
-      "date": "2026-12-29",
-      "marketCapUSD": 3510551700000,
-      "source": "https://qt.gtimg.cn/q=usGOOGL",
+      "changePct": -1.23,
+      "close": 282.05,
+      "date": "2026-12-30",
+      "marketCapUSD": 3467522700000,
+      "source": "https://stockanalysis.com/stocks/googl/financials/ratios/",
       "ticker": "GOOGL"
     },
     "hermes": {
-      "changePct": -0.82,
-      "date": "2026-12-29",
-      "marketCapUSD": 133261455000,
+      "changePct": -1.33,
+      "close": 25.2,
+      "date": "2026-12-30",
+      "marketCapUSD": 131487418000,
+      "source": "https://qt.gtimg.cn/q=usHESAY",
       "ticker": "HESAY"
     },
     "li": {
@@ -99,49 +102,51 @@
       "ticker": "LI"
     },
     "loreal": {
-      "changePct": -1.3,
-      "date": "2026-12-29",
-      "marketCapUSD": 255724526000,
+      "changePct": -0.27,
+      "close": 95.64,
+      "date": "2026-12-30",
+      "marketCapUSD": 255031217000,
+      "source": "https://qt.gtimg.cn/q=usLRLCY",
       "ticker": "LRLCY"
     },
     "mcd": {
-      "changePct": 0.81,
-      "close": 290.14,
-      "date": "2026-12-29",
-      "marketCapUSD": 204776386000,
-      "source": "https://qt.gtimg.cn/q=usMCD",
+      "changePct": -0.49,
+      "close": 288.72,
+      "date": "2026-12-30",
+      "marketCapUSD": 203774171288,
+      "source": "https://stockanalysis.com/stocks/mcd/financials/ratios/",
       "ticker": "MCD"
     },
     "meta": {
-      "changePct": -0.97,
-      "close": 722.07,
-      "date": "2026-12-29",
-      "marketCapUSD": 1845785122000,
-      "source": "https://qt.gtimg.cn/q=usMETA",
+      "changePct": -2.34,
+      "close": 705.19,
+      "date": "2026-12-30",
+      "marketCapUSD": 1802635769203,
+      "source": "https://stockanalysis.com/stocks/meta/financials/ratios/",
       "ticker": "META"
     },
     "mo": {
-      "changePct": 0.28,
-      "close": 77.78,
-      "date": "2026-12-29",
-      "marketCapUSD": 129382123000,
-      "source": "https://qt.gtimg.cn/q=usMO",
+      "changePct": -0.67,
+      "close": 77.26,
+      "date": "2026-12-30",
+      "marketCapUSD": 128517136053,
+      "source": "https://stockanalysis.com/stocks/mo/financials/ratios/",
       "ticker": "MO"
     },
     "msft": {
-      "changePct": -0.41,
-      "close": 461.84,
-      "date": "2026-12-29",
-      "marketCapUSD": 3429713692000,
-      "source": "https://qt.gtimg.cn/q=usMSFT",
+      "changePct": 0.07,
+      "close": 462.17,
+      "date": "2026-12-30",
+      "marketCapUSD": 3432164336098,
+      "source": "https://stockanalysis.com/stocks/msft/financials/ratios/",
       "ticker": "MSFT"
     },
     "nflx": {
-      "changePct": -2.43,
-      "close": 63.03,
-      "date": "2026-12-29",
-      "marketCapUSD": 258821722000,
-      "source": "https://qt.gtimg.cn/q=usNFLX",
+      "changePct": -1.19,
+      "close": 62.28,
+      "date": "2026-12-30",
+      "marketCapUSD": 255741977239,
+      "source": "https://stockanalysis.com/stocks/nflx/financials/ratios/",
       "ticker": "NFLX"
     },
     "nio": {
@@ -151,49 +156,51 @@
       "ticker": "NIO"
     },
     "nke": {
-      "changePct": -0.8,
-      "close": 33.42,
-      "date": "2026-12-29",
-      "marketCapUSD": 49639021000,
-      "source": "https://qt.gtimg.cn/q=usNKE",
+      "changePct": -2.84,
+      "close": 32.47,
+      "date": "2026-12-30",
+      "marketCapUSD": 48227977678,
+      "source": "https://stockanalysis.com/stocks/nke/financials/ratios/",
       "ticker": "NKE"
     },
     "ntdo": {
-      "changePct": 1.52,
-      "date": "2026-12-29",
-      "marketCapUSD": 67653284000,
+      "changePct": 0.82,
+      "close": 14.79,
+      "date": "2026-12-30",
+      "marketCapUSD": 68206685000,
+      "source": "https://qt.gtimg.cn/q=usNTDOY",
       "ticker": "NTDOY"
     },
     "nvda": {
-      "changePct": -1.23,
-      "close": 140.11,
-      "date": "2026-12-29",
-      "marketCapUSD": 3362640000000,
-      "source": "https://qt.gtimg.cn/q=usNVDA",
+      "changePct": -2.46,
+      "close": 136.67,
+      "date": "2026-12-30",
+      "marketCapUSD": 3288690210000,
+      "source": "https://stockanalysis.com/stocks/nvda/financials/ratios/",
       "ticker": "NVDA"
     },
     "pdd": {
-      "changePct": -1.33,
-      "close": 88.15,
-      "date": "2026-12-29",
-      "marketCapUSD": 125472398000,
-      "source": "https://qt.gtimg.cn/q=usPDD",
+      "changePct": -2.42,
+      "close": 86.02,
+      "date": "2026-12-30",
+      "marketCapUSD": 122440563661,
+      "source": "https://stockanalysis.com/stocks/pdd/financials/ratios/",
       "ticker": "PDD"
     },
     "pltr": {
-      "changePct": 0.83,
-      "close": 208.53,
-      "date": "2026-12-29",
-      "marketCapUSD": 502452508000,
-      "source": "https://qt.gtimg.cn/q=usPLTR",
+      "changePct": 2.11,
+      "close": 212.92,
+      "date": "2026-12-30",
+      "marketCapUSD": 513030202164,
+      "source": "https://stockanalysis.com/stocks/pltr/financials/ratios/",
       "ticker": "PLTR"
     },
     "pypl": {
-      "changePct": -0.56,
-      "close": 56.49,
-      "date": "2026-12-29",
-      "marketCapUSD": 46923887000,
-      "source": "https://qt.gtimg.cn/q=usPYPL",
+      "changePct": -1.15,
+      "close": 55.84,
+      "date": "2026-12-30",
+      "marketCapUSD": 46383959360,
+      "source": "https://stockanalysis.com/stocks/pypl/financials/ratios/",
       "ticker": "PYPL"
     },
     "rivn": {
@@ -205,19 +212,19 @@
       "ticker": "RIVN"
     },
     "sbux": {
-      "changePct": -0.06,
-      "close": 107.82,
-      "date": "2026-12-29",
-      "marketCapUSD": 122925582000,
-      "source": "https://qt.gtimg.cn/q=usSBUX",
+      "changePct": -0.42,
+      "close": 107.37,
+      "date": "2026-12-30",
+      "marketCapUSD": 122412537000,
+      "source": "https://stockanalysis.com/stocks/sbux/financials/ratios/",
       "ticker": "SBUX"
     },
     "shop": {
-      "changePct": 1.26,
-      "close": 177.28,
-      "date": "2026-12-29",
-      "marketCapUSD": 228074622000,
-      "source": "https://qt.gtimg.cn/q=usSHOP",
+      "changePct": -0.69,
+      "close": 176.06,
+      "date": "2026-12-30",
+      "marketCapUSD": 226505065609,
+      "source": "https://stockanalysis.com/stocks/shop/financials/ratios/",
       "ticker": "SHOP"
     },
     "spcx": {
@@ -227,11 +234,11 @@
       "ticker": "SPCX"
     },
     "spot": {
-      "changePct": 0.87,
-      "close": 624.92,
-      "date": "2026-12-29",
-      "marketCapUSD": 128436967000,
-      "source": "https://qt.gtimg.cn/q=usSPOT",
+      "changePct": -0.33,
+      "close": 622.88,
+      "date": "2026-12-30",
+      "marketCapUSD": 128017694788,
+      "source": "https://stockanalysis.com/stocks/spot/financials/ratios/",
       "ticker": "SPOT"
     },
     "tencent": {
@@ -254,43 +261,43 @@
       "ticker": "TRIP"
     },
     "tsla": {
-      "changePct": -0.41,
-      "close": 384.24,
-      "date": "2026-12-29",
-      "marketCapUSD": 1518807713000,
-      "source": "https://qt.gtimg.cn/q=usTSLA",
+      "changePct": 0.86,
+      "close": 387.54,
+      "date": "2026-12-30",
+      "marketCapUSD": 1531851814393,
+      "source": "https://stockanalysis.com/stocks/tsla/financials/ratios/",
       "ticker": "TSLA"
     },
     "tsm": {
-      "changePct": -0.5,
-      "date": "2026-12-24",
-      "estimated": false,
-      "marketCapUSD": 1665756000000,
+      "changePct": -0.35,
+      "close": 341.38,
+      "date": "2026-12-30",
+      "marketCapUSD": 1703551719682,
       "source": "https://stockanalysis.com/stocks/tsm/financials/ratios/",
       "ticker": "TSM"
     },
     "unh": {
-      "changePct": -0.38,
-      "close": 353.85,
-      "date": "2026-12-29",
-      "marketCapUSD": 317057601000,
-      "source": "https://qt.gtimg.cn/q=usUNH",
+      "changePct": -1.23,
+      "close": 349.5,
+      "date": "2026-12-30",
+      "marketCapUSD": 313159902545,
+      "source": "https://stockanalysis.com/stocks/unh/financials/ratios/",
       "ticker": "UNH"
     },
     "visa": {
-      "changePct": -0.04,
-      "close": 446.89,
-      "date": "2026-12-29",
-      "marketCapUSD": 833136666000,
-      "source": "https://qt.gtimg.cn/q=usV",
+      "changePct": -0.85,
+      "close": 443.11,
+      "date": "2026-12-30",
+      "marketCapUSD": 835174663848,
+      "source": "https://stockanalysis.com/stocks/v/financials/ratios/",
       "ticker": "V"
     },
     "wmt": {
-      "changePct": 0.23,
-      "close": 124.61,
-      "date": "2026-12-29",
-      "marketCapUSD": 986720534000,
-      "source": "https://qt.gtimg.cn/q=usWMT",
+      "changePct": -1.05,
+      "close": 123.3,
+      "date": "2026-12-30",
+      "marketCapUSD": 976347338423,
+      "source": "https://stockanalysis.com/stocks/wmt/financials/ratios/",
       "ticker": "WMT"
     }
   },
