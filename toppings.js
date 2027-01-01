@@ -63,13 +63,7 @@ function showToppingRequired(){
         <path fill="#191a19" stroke="none" d="M18.7 14h6.6l-.6 8q0 .7-.7.7h-4q-.7 0-.7-.7Z"/>
         <path d="M16.5 9h11"/>
       </g>`),
-     t('完整对比','Full comparisons'),t('最多对比 5 家公司的营收、增速和净利润','Compare up to 5 companies.')],
-    [icon(`<g transform="translate(14 14) scale(.94 .87) translate(-12 -13.75)">
-      <path fill="#191a19" d="M12 7C5 5 1 9 2.3 15.2C3.4 20.6 8.6 26 12 26s8.6-5.4 9.7-10.8C23 9 19 5 12 7Z"/>
-      <path fill="#fff" stroke-width="1.4" d="M8.8 6Q7 4 5.4 3.6Q8.6 3 10.8 4.7L12 1.5l1.6 3.2Q15.5 3.3 18 4l-2.8 2.6L18.6 9q-3 .8-5.1-.3L12 11l-1.8-2.4Q8 10 5.4 9Z"/>
-      <path stroke="#fff" stroke-width="1.5" d="M6.6 13v1m5.4 0v1m5.4-2v1m-8.2 3.5v1m5.6-1v1M12 21v.8"/>
-    </g>`),
-     t('财报更新提醒','Earnings review alerts'),t('关注的公司有新财报解读时，收到提醒','Get alerts when we review companies you follow.')]
+     t('完整对比','Full comparisons'),t('最多对比 5 家公司的营收、增速和净利润','Compare up to 5 companies.')]
   ];
   dialog.innerHTML=`
     <div class="pass-sheet">
