@@ -1,43 +1,43 @@
 {
   "companies": {
     "aapl": {
-      "changePct": -1.0,
-      "close": 339.98,
-      "date": "2026-12-30",
-      "marketCapUSD": 4940651236360,
+      "changePct": -0.78,
+      "close": 337.33,
+      "date": "2026-12-31",
+      "marketCapUSD": 4902140954060,
       "source": "https://stockanalysis.com/stocks/aapl/financials/ratios/",
       "ticker": "AAPL"
     },
     "amzn": {
-      "changePct": -0.78,
-      "close": 271.84,
-      "date": "2026-12-30",
-      "marketCapUSD": 2939443517103,
+      "changePct": -0.67,
+      "close": 270.02,
+      "date": "2026-12-31",
+      "marketCapUSD": 2919763605386,
       "source": "https://stockanalysis.com/stocks/amzn/financials/ratios/",
       "ticker": "AMZN"
     },
     "ant": {
-      "changePct": 2.02,
-      "close": 153.37,
-      "date": "2026-12-30",
+      "changePct": -5.65,
+      "close": 144.7,
+      "date": "2026-12-31",
       "estimated": true,
-      "marketCapUSD": 2098085539247,
+      "marketCapUSD": 1979480847161,
       "source": "https://stockanalysis.com/stocks/ant/financials/ratios/",
       "ticker": "ANT"
     },
     "baba": {
-      "changePct": -0.12,
-      "close": 81.58,
-      "date": "2026-12-30",
-      "marketCapUSD": 202950232124,
+      "changePct": 0.75,
+      "close": 82.19,
+      "date": "2026-12-31",
+      "marketCapUSD": 204467756536,
       "source": "https://stockanalysis.com/stocks/baba/financials/ratios/",
       "ticker": "BABA"
     },
     "brkb": {
-      "changePct": 0.08,
-      "close": 591.36,
-      "date": "2026-12-30",
-      "marketCapUSD": 1255981159852,
+      "changePct": -0.74,
+      "close": 587.01,
+      "date": "2026-12-31",
+      "marketCapUSD": 1246626568539,
       "source": "https://stockanalysis.com/stocks/brk.b/financials/ratios/",
       "ticker": "BRK.B"
     },
@@ -56,26 +56,26 @@
       "ticker": "COIN"
     },
     "cola": {
-      "changePct": -0.62,
-      "close": 94.11,
-      "date": "2026-12-30",
-      "marketCapUSD": 404852028747,
+      "changePct": -0.92,
+      "close": 93.24,
+      "date": "2026-12-31",
+      "marketCapUSD": 401109373715,
       "source": "https://stockanalysis.com/stocks/ko/financials/ratios/",
       "ticker": "KO"
     },
     "cost": {
-      "changePct": -0.28,
-      "close": 1053.83,
-      "date": "2026-12-30",
-      "marketCapUSD": 467661549294,
+      "changePct": -0.23,
+      "close": 1051.37,
+      "date": "2026-12-31",
+      "marketCapUSD": 466569867133,
       "source": "https://stockanalysis.com/stocks/cost/financials/ratios/",
       "ticker": "COST"
     },
     "dis": {
-      "changePct": -0.47,
-      "close": 134.86,
-      "date": "2026-12-30",
-      "marketCapUSD": 230344881026,
+      "changePct": -1.29,
+      "close": 133.12,
+      "date": "2026-12-31",
+      "marketCapUSD": 227372909404,
       "source": "https://stockanalysis.com/stocks/dis/financials/ratios/",
       "ticker": "DIS"
     },
@@ -88,10 +88,10 @@
       "ticker": "GOOGL"
     },
     "hermes": {
-      "changePct": -1.33,
-      "close": 25.2,
-      "date": "2026-12-30",
-      "marketCapUSD": 131487418000,
+      "changePct": -0.75,
+      "close": 25.01,
+      "date": "2026-12-31",
+      "marketCapUSD": 130496045000,
       "source": "https://qt.gtimg.cn/q=usHESAY",
       "ticker": "HESAY"
     },
@@ -102,50 +102,50 @@
       "ticker": "LI"
     },
     "loreal": {
-      "changePct": -0.27,
-      "close": 95.64,
-      "date": "2026-12-30",
-      "marketCapUSD": 255031217000,
+      "changePct": -0.62,
+      "close": 95.05,
+      "date": "2026-12-31",
+      "marketCapUSD": 253457938000,
       "source": "https://qt.gtimg.cn/q=usLRLCY",
       "ticker": "LRLCY"
     },
     "mcd": {
-      "changePct": -0.49,
-      "close": 288.72,
-      "date": "2026-12-30",
-      "marketCapUSD": 203774171288,
+      "changePct": -0.06,
+      "close": 288.55,
+      "date": "2026-12-31",
+      "marketCapUSD": 203654187881,
       "source": "https://stockanalysis.com/stocks/mcd/financials/ratios/",
       "ticker": "MCD"
     },
     "meta": {
-      "changePct": -2.34,
-      "close": 705.19,
-      "date": "2026-12-30",
-      "marketCapUSD": 1802635769203,
+      "changePct": -0.29,
+      "close": 703.13,
+      "date": "2026-12-31",
+      "marketCapUSD": 1797369912222,
       "source": "https://stockanalysis.com/stocks/meta/financials/ratios/",
       "ticker": "META"
     },
     "mo": {
-      "changePct": -0.67,
-      "close": 77.26,
-      "date": "2026-12-30",
-      "marketCapUSD": 128517136053,
+      "changePct": -0.84,
+      "close": 76.61,
+      "date": "2026-12-31",
+      "marketCapUSD": 127435902058,
       "source": "https://stockanalysis.com/stocks/mo/financials/ratios/",
       "ticker": "MO"
     },
     "msft": {
-      "changePct": 0.07,
-      "close": 462.17,
-      "date": "2026-12-30",
-      "marketCapUSD": 3432164336098,
+      "changePct": -1.05,
+      "close": 457.31,
+      "date": "2026-12-31",
+      "marketCapUSD": 3396073030575,
       "source": "https://stockanalysis.com/stocks/msft/financials/ratios/",
       "ticker": "MSFT"
     },
     "nflx": {
-      "changePct": -1.19,
-      "close": 62.28,
-      "date": "2026-12-30",
-      "marketCapUSD": 255741977239,
+      "changePct": 0.1,
+      "close": 62.34,
+      "date": "2026-12-31",
+      "marketCapUSD": 255988356793,
       "source": "https://stockanalysis.com/stocks/nflx/financials/ratios/",
       "ticker": "NFLX"
     },
@@ -156,50 +156,50 @@
       "ticker": "NIO"
     },
     "nke": {
-      "changePct": -2.84,
-      "close": 32.47,
-      "date": "2026-12-30",
-      "marketCapUSD": 48227977678,
+      "changePct": -0.09,
+      "close": 32.44,
+      "date": "2026-12-31",
+      "marketCapUSD": 48267035140,
       "source": "https://stockanalysis.com/stocks/nke/financials/ratios/",
       "ticker": "NKE"
     },
     "ntdo": {
-      "changePct": 0.82,
-      "close": 14.79,
-      "date": "2026-12-30",
-      "marketCapUSD": 68206685000,
+      "changePct": -0.41,
+      "close": 14.73,
+      "date": "2026-12-31",
+      "marketCapUSD": 67929985000,
       "source": "https://qt.gtimg.cn/q=usNTDOY",
       "ticker": "NTDOY"
     },
     "nvda": {
-      "changePct": -2.46,
-      "close": 136.67,
-      "date": "2026-12-30",
-      "marketCapUSD": 3288690210000,
+      "changePct": -1.33,
+      "close": 134.85,
+      "date": "2026-12-31",
+      "marketCapUSD": 3244895550000,
       "source": "https://stockanalysis.com/stocks/nvda/financials/ratios/",
       "ticker": "NVDA"
     },
     "pdd": {
-      "changePct": -2.42,
-      "close": 86.02,
-      "date": "2026-12-30",
-      "marketCapUSD": 122440563661,
+      "changePct": 0.53,
+      "close": 86.48,
+      "date": "2026-12-31",
+      "marketCapUSD": 123095326034,
       "source": "https://stockanalysis.com/stocks/pdd/financials/ratios/",
       "ticker": "PDD"
     },
     "pltr": {
-      "changePct": 2.11,
-      "close": 212.92,
-      "date": "2026-12-30",
-      "marketCapUSD": 513030202164,
+      "changePct": -1.12,
+      "close": 210.54,
+      "date": "2026-12-31",
+      "marketCapUSD": 507295598176,
       "source": "https://stockanalysis.com/stocks/pltr/financials/ratios/",
       "ticker": "PLTR"
     },
     "pypl": {
-      "changePct": -1.15,
-      "close": 55.84,
-      "date": "2026-12-30",
-      "marketCapUSD": 46383959360,
+      "changePct": -2.44,
+      "close": 54.48,
+      "date": "2026-12-31",
+      "marketCapUSD": 45254264075,
       "source": "https://stockanalysis.com/stocks/pypl/financials/ratios/",
       "ticker": "PYPL"
     },
@@ -212,18 +212,18 @@
       "ticker": "RIVN"
     },
     "sbux": {
-      "changePct": -0.42,
-      "close": 107.37,
-      "date": "2026-12-30",
-      "marketCapUSD": 122412537000,
+      "changePct": -1.55,
+      "close": 105.71,
+      "date": "2026-12-31",
+      "marketCapUSD": 120519971000,
       "source": "https://stockanalysis.com/stocks/sbux/financials/ratios/",
       "ticker": "SBUX"
     },
     "shop": {
-      "changePct": -0.69,
-      "close": 176.06,
-      "date": "2026-12-30",
-      "marketCapUSD": 226505065609,
+      "changePct": -2.24,
+      "close": 172.11,
+      "date": "2026-12-31",
+      "marketCapUSD": 221423303657,
       "source": "https://stockanalysis.com/stocks/shop/financials/ratios/",
       "ticker": "SHOP"
     },
@@ -234,10 +234,10 @@
       "ticker": "SPCX"
     },
     "spot": {
-      "changePct": -0.33,
-      "close": 622.88,
-      "date": "2026-12-30",
-      "marketCapUSD": 128017694788,
+      "changePct": 0.18,
+      "close": 624.02,
+      "date": "2026-12-31",
+      "marketCapUSD": 128251993805,
       "source": "https://stockanalysis.com/stocks/spot/financials/ratios/",
       "ticker": "SPOT"
     },
@@ -262,42 +262,42 @@
       "ticker": "TRIP"
     },
     "tsla": {
-      "changePct": 0.86,
-      "close": 387.54,
-      "date": "2026-12-30",
-      "marketCapUSD": 1531851814393,
+      "changePct": 0.63,
+      "close": 389.99,
+      "date": "2026-12-31",
+      "marketCapUSD": 1541536071361,
       "source": "https://stockanalysis.com/stocks/tsla/financials/ratios/",
       "ticker": "TSLA"
     },
     "tsm": {
-      "changePct": -0.35,
-      "close": 341.38,
-      "date": "2026-12-30",
-      "marketCapUSD": 1703551719682,
+      "changePct": -0.67,
+      "close": 339.09,
+      "date": "2026-12-31",
+      "marketCapUSD": 1682446223577,
       "source": "https://stockanalysis.com/stocks/tsm/financials/ratios/",
       "ticker": "TSM"
     },
     "unh": {
-      "changePct": -1.23,
-      "close": 349.5,
-      "date": "2026-12-30",
-      "marketCapUSD": 313159902545,
+      "changePct": 0.17,
+      "close": 350.1,
+      "date": "2026-12-31",
+      "marketCapUSD": 313697516111,
       "source": "https://stockanalysis.com/stocks/unh/financials/ratios/",
       "ticker": "UNH"
     },
     "visa": {
-      "changePct": -0.85,
-      "close": 443.11,
-      "date": "2026-12-30",
-      "marketCapUSD": 835174663848,
+      "changePct": -2.0,
+      "close": 434.24,
+      "date": "2026-12-31",
+      "marketCapUSD": 818456469115,
       "source": "https://stockanalysis.com/stocks/v/financials/ratios/",
       "ticker": "V"
     },
     "wmt": {
-      "changePct": -1.05,
-      "close": 123.3,
-      "date": "2026-12-30",
-      "marketCapUSD": 976347338423,
+      "changePct": -0.07,
+      "close": 123.21,
+      "date": "2026-12-31",
+      "marketCapUSD": 975634676133,
       "source": "https://stockanalysis.com/stocks/wmt/financials/ratios/",
       "ticker": "WMT"
     }
