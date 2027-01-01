@@ -11,8 +11,8 @@ const bobaPassIcon=`<svg width="56" height="46" viewBox="0 0 56 46" fill="none" 
 </svg>`;
 function passBannerBenefits(){
   return document.documentElement.lang==='en'
-      ?'Deep dives · Compare up to 5 companies'
-      :'免费加料，最多对比 5 家公司';
+      ?'Anthropic deep dive · Compare 5 companies'
+      :'Anthropic 加料，对比 5 家公司';
 }
 // iOS owns the banner's eligibility, trial title and purchase handler.
 // Its legacy renderer rewrites the subtitle on every DOM change, so keep
@@ -53,7 +53,7 @@ function showToppingRequired(){
       <circle cx="8" cy="19" r="5"/>
       <circle cx="20" cy="19" r="5"/>
     </g>`),
-     t('免费加料','Toppings included'),t('看懂业务风险、利润变化和估值假设','Explore risks, profits and valuation.')],
+     t('Anthropic 市销率加料','Anthropic P/S deep dive'),t('用图看懂估值是收入的多少倍','See how its valuation compares with its sales.')],
     [icon(`<g class="cheers-left">
         <path fill="#fff" d="M1.5 5h9L9.5 22q-.1 1.5-1.5 1.5H4q-1.4 0-1.5-1.5Z"/>
         <path fill="#191a19" stroke="none" d="M2.65 10h6.7l-.68 12q0 .7-.67.7H4q-.67 0-.67-.7Z"/>
