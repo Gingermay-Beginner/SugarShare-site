@@ -315,8 +315,8 @@
     "byddy": {
       "ticker": "BYDDY",
       "metric": "PE",
-      "now": 14.26,
-      "date": "2026-12-30",
+      "now": 14.48,
+      "date": "2026-12-31",
       "mode": "M1",
       "fy": 2025,
       "past": [
@@ -331,7 +331,7 @@
       "filing": "https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF#page=2",
       "currency": "CNY",
       "quote_currency": "USD",
-      "close": 7.38,
+      "close": 7.49,
       "ttm_month": "Sep '26",
       "net_millions": 31339,
       "eps": 3.47,
@@ -505,8 +505,8 @@
     "googl": {
       "ticker": "GOOGL",
       "metric": "PE",
-      "now": 14.75,
-      "date": "2026-12-30",
+      "now": 14.71,
+      "date": "2026-12-31",
       "mode": "M2",
       "fy": 2025,
       "past": [
@@ -521,12 +521,12 @@
       "filing": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
       "currency": "USD",
       "quote_currency": "USD",
-      "close": 282.05,
+      "close": 281.25,
       "ttm_month": "Sep '26",
       "net_millions": 235310,
       "eps": 19.12,
       "ocf_millions": 179551,
-      "ps": 7.36,
+      "ps": 7.34,
       "review_by": "2027-01-05",
       "reason": "持有的股票升值，即使没有卖出，也会推高账面利润。|Unrealized gains on investments lifted reported earnings.",
       "boundary": "结合市销率和经营现金流，判断主业能否持续赚钱。|Check P/S and operating cash flow to assess the underlying business.",
@@ -1447,17 +1447,5 @@
     "thin_losses": "过去 {years} 年中有 {losses} 年亏损，只有 {n} 年的市盈率可供比较，暂不定档。|The company lost money in {losses} of the past {years} years. With only {n} years of P/E ratios to compare, we’re leaving it unrated for now.",
     "thin": "近 {years} 年只有 {n} 年的数据能用来比较，至少要有 3 年才能判断。|We need at least 3 years of comparable data. Only {n} of the last {years} qualify.",
     "missing": "当天没有能直接比较的市场数据。|There’s no comparable market figure for that date."
-  },
-  "previous_benchmarks": {
-    "2026-12-30": {
-      "SP500": {
-        "value": 20.31,
-        "title": "标普 500|S&P 500",
-        "date": "2026-12-30",
-        "metric": "PE",
-        "source": "https://streetstats.finance/valuation/market",
-        "peer": false
-      }
-    }
   }
 }
